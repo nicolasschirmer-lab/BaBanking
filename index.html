@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Boîte à outils du Business Analyst bancaire : crédit, TAEG, tableaux d'amortissement et pilotage projet.">
+  <title>BA Banking Assistant</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">BA</div><div><strong>BA Banking Assistant</strong><small>La boîte à outils du consultant bancaire</small></div></div>
+  <div class="top-actions"><span class="offline" id="networkStatus">● En ligne</span><button class="btn ghost" id="installBtn" hidden>Installer l’application</button></div>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="nav-caption">ESPACE DE TRAVAIL</div>
+    <button class="nav active" data-page="dashboard">◫ <span>Vue d’ensemble</span></button>
+    <button class="nav" data-page="projects">▤ <span>Projets & tâches</span></button>
+    <div class="nav-caption">OUTILS BANCAIRES</div>
+    <button class="nav" data-page="taeg">％ <span>Calculateur TAEG</span></button>
+    <button class="nav" data-page="amort">▦ <span>Tableau d’amortissement</span></button>
+    <button class="nav" data-page="factoring">⇄ <span>Affacturage & DSO</span></button>
+    <button class="nav" data-page="requirements">☷ <span>Exigences & actions</span></button>
+    <button class="nav" data-page="documents">▧ <span>Modèles documentaires</span></button>
+    <div class="nav-caption">DONNÉES</div>
+    <button class="nav" data-page="data">⇧ <span>Exporter / importer</span></button>
+    <div class="sidebar-foot">Prototype autonome · v0.2</div>
+  </aside>
+  <main class="main">
+    <section class="page active" id="page-dashboard">
+      <div class="eyebrow">VOTRE ENVIRONNEMENT DE TRAVAIL</div><h1>Bonjour, consultant.</h1>
+      <p class="lead">Centralisez vos travaux de Business Analyst et accédez rapidement aux principaux calculateurs bancaires.</p>
+      <div class="stats">
+        <article class="stat"><span>Projets</span><strong id="statProjects">0</strong><small>dans votre espace</small></article>
+        <article class="stat"><span>Tâches ouvertes</span><strong id="statTasks">0</strong><small>à traiter</small></article>
+        <article class="stat"><span>Exigences</span><strong id="statReq">0</strong><small>référencées</small></article>
+      </div>
+      <h2>Accès rapide</h2>
+      <div class="quick-grid">
+        <button class="quick" data-go="taeg"><b>％</b><strong>Calculer un TAEG</strong><small>Immobilier ou consommation</small></button>
+        <button class="quick" data-go="amort"><b>▦</b><strong>Créer un tableau</strong><small>Échéances et capital restant dû</small></button>
+        <button class="quick" data-go="factoring"><b>⇄</b><strong>Analyser l’affacturage</strong><small>DSO, financement et réserve</small></button>
+        <button class="quick" data-go="projects"><b>▤</b><strong>Suivre un projet</strong><small>Projets et tâches BA</small></button>
+      </div>
+      <div class="notice"><strong>À savoir</strong><p>Les calculs sont indicatifs et destinés à l’analyse fonctionnelle. Pour une offre ou un document contractuel, vérifier les flux, frais obligatoires et règles réglementaires applicables.</p></div>
+    </section>
+
+    <section class="page" id="page-projects">
+      <div class="page-head"><div><div class="eyebrow">ORGANISATION</div><h1>Projets & tâches</h1><p class="lead">Suivez vos projets, ateliers, livrables et actions.</p></div></div>
+      <form id="projectForm" class="panel inline-form"><label>Nom du projet<input id="projectName" required placeholder="Ex. Refonte parcours crédit"></label><label>Client / domaine<input id="projectClient" placeholder="Ex. Banque de détail"></label><button class="btn primary">Ajouter le projet</button></form>
+      <div id="projectList" class="stack-list"></div>
+      <h2>Ajouter une tâche</h2>
+      <form id="taskForm" class="panel form-grid"><label>Projet<select id="taskProject"></select></label><label>Intitulé<input id="taskTitle" required placeholder="Ex. Valider les règles de gestion"></label><label>Échéance<input id="taskDue" type="date"></label><label>Statut<select id="taskStatus"><option>À faire</option><option>En cours</option><option>Terminé</option></select></label><button class="btn primary">Ajouter la tâche</button></form>
+      <div id="taskList" class="stack-list"></div>
+    </section>
+
+    <section class="page" id="page-taeg">
+      <div class="eyebrow">FINANCEMENT · CALCUL RÉGLEMENTAIRE INDICATIF</div><h1>Calculateur de TAEG</h1>
+      <p class="lead">Estimez le taux annuel effectif global à partir des flux réellement supportés par l’emprunteur.</p>
+      <div class="panel">
+        <div class="form-grid">
+          <label>Type de crédit<select id="creditType"><option value="immobilier">Crédit immobilier</option><option value="consumer">Crédit à la consommation</option></select></label>
+          <label>Capital emprunté (€)<input id="loanAmount" type="number" min="1" step="0.01" value="200000"></label>
+          <label>Taux débiteur annuel (%)<input id="nominalRate" type="number" min="0" step="0.001" value="3.5"></label>
+          <label>Durée (mois)<input id="loanMonths" type="number" min="1" max="600" value="240"></label>
+          <label>Frais de dossier (€)<input id="fileFees" type="number" min="0" step="0.01" value="1000"></label>
+          <label>Frais de garantie / courtage (€)<input id="otherFees" type="number" min="0" step="0.01" value="1500"></label>
+          <label>Assurance mensuelle (€)<input id="insuranceMonthly" type="number" min="0" step="0.01" value="35"></label>
+          <label>Autres frais obligatoires initiaux (€)<input id="mandatoryFees" type="number" min="0" step="0.01" value="0"></label>
+        </div>
+        <div class="actions"><button class="btn primary" id="calcTaeg">Calculer le TAEG</button><button class="btn secondary" id="resetTaeg">Réinitialiser</button></div>
+      </div>
+      <div id="taegResult" class="result-panel" aria-live="polite"><div class="muted">Renseignez les paramètres puis lancez le calcul.</div></div>
+      <div class="notice"><strong>Méthode et limites</strong><p>Estimation par recherche du taux annuel effectif qui actualise les flux nets (capital reçu diminué des frais initiaux, puis échéances et assurance). Le calcul suppose un déblocage unique et des mensualités régulières. Les dates exactes de mise à disposition, périodes irrégulières, frais conditionnels, paliers, différés et règles légales de prise en compte doivent être traités pour un TAEG contractuel. Pour un crédit à la consommation, vérifier également les plafonds d’usure applicables.</p></div>
+    </section>
+
+    <section class="page" id="page-amort">
+      <div class="eyebrow">FINANCEMENT · ÉCHÉANCIER</div><h1>Tableau d’amortissement</h1>
+      <p class="lead">Construisez un échéancier détaillé avec intérêts, capital amorti et capital restant dû.</p>
+      <div class="panel"><div class="form-grid">
+        <label>Capital (€)<input id="amAmount" type="number" min="1" value="200000"></label>
+        <label>Taux nominal annuel (%)<input id="amRate" type="number" min="0" step="0.001" value="3.5"></label>
+        <label>Durée (mois)<input id="amMonths" type="number" min="1" max="600" value="240"></label>
+        <label>Différé (mois)<input id="amDefer" type="number" min="0" max="120" value="0"></label>
+        <label>Assurance mensuelle (€)<input id="amInsurance" type="number" min="0" step="0.01" value="0"></label>
+      </div><div class="actions"><button class="btn primary" id="buildAmort">Générer le tableau</button><button class="btn secondary" id="exportAmort" disabled>Exporter en CSV</button></div></div>
+      <div id="amortSummary" class="result-panel"></div>
+      <div class="table-wrap"><table id="amortTable"><thead><tr><th>Mois</th><th>Échéance hors ass.</th><th>Intérêts</th><th>Capital amorti</th><th>Assurance</th><th>CRD</th></tr></thead><tbody><tr><td colspan="6" class="muted">Aucun échéancier généré.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-factoring">
+      <div class="eyebrow">FINANCEMENT DU POSTE CLIENTS</div><h1>Affacturage & DSO</h1>
+      <p class="lead">Estimez le financement mobilisable, la retenue de garantie et le délai moyen de règlement.</p>
+      <div class="panel"><div class="form-grid">
+        <label>Encours de créances TTC (€)<input id="factReceivables" type="number" min="0" value="500000"></label>
+        <label>Quotité de financement (%)<input id="factAdvance" type="number" min="0" max="100" value="90"></label>
+        <label>Fonds de garantie / réserve (%)<input id="factReserve" type="number" min="0" max="100" value="10"></label>
+        <label>Chiffre d’affaires annuel TTC (€)<input id="factRevenue" type="number" min="0" value="3000000"></label>
+        <label>Créances clients moyennes (€)<input id="factAverage" type="number" min="0" value="450000"></label>
+        <label>Commission de financement annuelle (%)<input id="factRate" type="number" min="0" step="0.01" value="4.5"></label>
+        <label>Durée moyenne financée (jours)<input id="factDays" type="number" min="0" value="45"></label>
+      </div><div class="actions"><button class="btn primary" id="calcFactoring">Calculer</button></div></div>
+      <div id="factResult" class="result-panel muted">Saisissez vos données pour obtenir une estimation.</div>
+    </section>
+
+    <section class="page" id="page-requirements">
+      <div class="eyebrow">ANALYSE FONCTIONNELLE</div><h1>Exigences & actions</h1><p class="lead">Structurez les besoins, règles de gestion, critères d’acceptation et décisions.</p>
+      <form id="reqForm" class="panel form-grid"><label>Type<select id="reqType"><option>Exigence fonctionnelle</option><option>Règle de gestion</option><option>Critère d’acceptation</option><option>Décision</option><option>Action</option></select></label><label>Référence<input id="reqRef" placeholder="EXG-001"></label><label class="wide">Description<textarea id="reqText" required rows="3" placeholder="Décrire le besoin ou l’action..."></textarea></label><label>Priorité<select id="reqPriority"><option>Haute</option><option>Moyenne</option><option>Basse</option></select></label><button class="btn primary">Ajouter</button></form>
+      <div id="reqList" class="stack-list"></div>
+    </section>
+
+    <section class="page" id="page-documents">
+      <div class="eyebrow">LIVRABLES BA</div><h1>Modèles documentaires</h1><p class="lead">Générez rapidement une trame de travail à copier dans vos outils bureautiques.</p>
+      <div class="panel form-grid"><label>Modèle<select id="docType"><option value="atelier">Compte rendu d’atelier</option><option value="spec">Spécification fonctionnelle</option><option value="recette">Cas de test / recette</option><option value="rg">Règle de gestion</option><option value="cadrage">Note de cadrage</option></select></label><label>Projet / sujet<input id="docSubject" placeholder="Ex. Mise en place d’un parcours crédit"></label><button class="btn primary" id="generateDoc">Générer la trame</button><label class="wide">Contenu généré<textarea id="docOutput" rows="18" placeholder="Votre trame apparaîtra ici..."></textarea></label><button class="btn secondary" id="copyDoc">Copier le contenu</button></div>
+    </section>
+
+    <section class="page" id="page-data">
+      <div class="eyebrow">SAUVEGARDE LOCALE</div><h1>Exporter / importer</h1><p class="lead">Vos données sont conservées dans le stockage local du navigateur. Exportez-les régulièrement pour les sauvegarder.</p>
+      <div class="panel"><h3>Export complet</h3><p class="muted">Télécharge les projets, tâches et exigences au format JSON.</p><button class="btn primary" id="exportJson">Télécharger la sauvegarde JSON</button><hr><h3>Importer une sauvegarde</h3><input type="file" id="importJson" accept=".json,application/json"><p class="muted">L’import remplace les données locales actuelles.</p><hr><button class="btn danger" id="clearData">Effacer toutes les données locales</button></div>
+    </section>
+  </main>
+</div>
+<footer>BA Banking Assistant · Outil d’aide au travail du Business Analyst · Données stockées sur cet appareil</footer>
+<script src="app.js"></script>
+</body></html>
