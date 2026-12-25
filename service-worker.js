@@ -1,5 +1,5 @@
-const CACHE="ba-banking-assistant-v02";
-const ASSETS=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request).then(cached=>cached||fetch(e.request).then(response=>{const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return response}).catch(()=>caches.match("./index.html"))))});
+const CACHE='ba-banking-v1.0.0';
+const FILES=['./','./index.html','./manifest.webmanifest','./assets/style.css','./assets/icon-192.png','./assets/icon-512.png','./src/app.js','./src/core/ui.js','./src/core/store.js','./src/core/finance.js','./src/core/workflow.js','./src/modules/dashboard.js','./src/modules/edb.js','./src/modules/model.js','./src/modules/toolbox.js','./src/modules/testing.js'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ba-banking-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;const url=new URL(e.request.url);if(!url.pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith(fetch(e.request).then(async response=>{if(response.ok){const c=await caches.open(CACHE);await c.put(e.request,response.clone())}return response}).catch(async()=>await caches.match(e.request)||(e.request.mode==='navigate'?await caches.match('./index.html'):Response.error())))});

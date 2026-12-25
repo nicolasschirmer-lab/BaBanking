@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {blank,createProject,addProject} from '../src/core/store.js';
+import {sampleProcess} from '../src/core/workflow.js';
+import {dashboard,projects} from '../src/modules/dashboard.js';
+import * as edb from '../src/modules/edb.js';
+import * as model from '../src/modules/model.js';
+import * as toolbox from '../src/modules/toolbox.js';
+import * as testing from '../src/modules/testing.js';
+test('Toutes les vues se rendent sans projet',()=>{let ctx={state:blank(),project:null};for(const render of [dashboard,projects,edb.render,model.render,toolbox.render,testing.render])assert.match(render(ctx),/<h1>/)});
+test('Rendu des sous-écrans avec projet, modèle et données',()=>{const state=blank(),project=addProject(state,createProject('Banque <test>'));project.model={kind:'BPMN',title:'Factures',source:sampleProcess};project.requirements.push({id:'r',ref:'EXG-001',text:'Contrôler la facture <script>',priority:'Haute',type:'Exigence fonctionnelle'});project.tests.push({id:'t',idTest:'TC-001',ref:'EXG-001',scenario:'Contrôle',expected:'Accepté',status:'Réussi'});const c={state,project};for(const [render,tabs] of [[edb.render,['atelier','exigences','edb']],[model.render,['diagram','spec']],[toolbox.render,['taeg','amort','factoring','docs']],[testing.render,['cases','plan','trace']]])for(const tab of tabs)assert.match(render(c,tab),/<h1>/);assert.match(model.render(c,'diagram'),/<svg/);assert.match(edb.render(c,'exigences'),/&lt;script&gt;/);assert.match(testing.render(c,'trace'),/100 %/)});
