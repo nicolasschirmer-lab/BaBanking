@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolveFrottementPolicy as resolve} from '../src/core/frottement-policy.js';
+import {simulateFrottement as sim} from '../src/core/frottement.js';
+const versions=[{id:'v1',from:'2026-01-01',to:'2027-01-01',policy:{threshold:5}},{id:'v2',from:'2027-01-01',to:null,policy:{threshold:3}}];
+test('Effective date selects new version inclusively',()=>{const base={invoiceExists:true,currency:'EUR',paymentCurrency:'EUR',remainingDue:1000,allocatedPayment:996,paymentType:'final',authorized:true,blockingDispute:false,inclusive:true};assert.equal(sim({...base,...resolve(versions,'2026-12-31').policy}).decision,'eligible');assert.equal(sim({...base,...resolve(versions,'2027-01-01').policy}).decision,'above-threshold');});
+test('Reject uncovered date',()=>assert.throws(()=>resolve(versions,'2025-12-31')));
+test('Reject overlap',()=>assert.throws(()=>resolve([{...versions[0],to:'2027-02-01'},versions[1]],'2026-12-31')));
+test('Reject impossible date',()=>assert.throws(()=>resolve(versions,'2026-02-30')));
+test('Returned policy is detached',()=>{resolve(versions,'2026-12-31').policy.threshold=0;assert.equal(versions[0].policy.threshold,5);});
