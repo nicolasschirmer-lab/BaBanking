@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planRemediation as plan,verifyRemediation as verify} from '../src/core/campaign-remediation.js';
+const a={id:'A1',version:'v1'};
+const c={anomalyId:'A1',version:'v1',rootCause:'mapping',reproductionRef:'trace',regressionTestId:'R1'};
+const run={version:'v2',scope:['R1'],results:[{id:'R1',status:'passed',expected:1,actual:1,matches:true}],fixRef:'commit'};
+test('missing evidence blocks plan',()=>assert.equal(plan(a,{...c,reproductionRef:''}).status,'investigation_required'));
+test('wrong anomaly or version blocks plan',()=>{assert.equal(plan(a,{...c,anomalyId:'B'}).status,'investigation_required');assert.equal(plan(a,{...c,version:'v0'}).status,'investigation_required')});
+test('confirmed inputs allow review only',()=>{const p=plan(a,c);assert.equal(p.status,'ready_for_review');assert.equal(p.automaticFixAllowed,false)});
+test('unchanged version cannot verify fix',()=>assert.equal(verify(plan(a,c),{...run,version:'v1'}).status,'not_verified'));
+test('missing regression cannot verify fix',()=>assert.equal(verify(plan(a,c),{...run,scope:['R2']}).status,'not_verified'));
+test('failed regression cannot verify fix',()=>assert.equal(verify(plan(a,c),{...run,results:[{id:'R1',status:'failed'}]}).status,'not_verified'));
+test('successful campaign records test success without automatic capitalisation',()=>{const v=verify(plan(a,c),run);assert.equal(v.status,'tests_passed');assert.equal(v.capitalizable,false)});
