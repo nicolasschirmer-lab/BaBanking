@@ -233,6 +233,38 @@
             "remainingDue": "1000",
             "allocatedPayment": "998"
           }
+        },
+        {
+          "id": "TC-FROT-013",
+          "description": "Seuil relatif : 1000 EUR dus, 995 imputés, seuil inclusif 0.5 % du restant dû => écart 5 EUR, candidat à régularisation sous conditions."
+        },
+        {
+          "id": "TC-FROT-014",
+          "description": "Seuil combiné ET : 1000 dus, 996 imputés, seuil absolu 5 EUR et relatif 0.3 % => écart 4 EUR dépasse 3 EUR, pas de régularisation automatique."
+        },
+        {
+          "id": "TC-FROT-015",
+          "description": "Date d'effet : seuil 5 puis 3 EUR, écart 4 EUR ; appliquer version selon date de rattachement contractuelle, avant changement candidat, après changement non éligible."
+        },
+        {
+          "id": "TC-FROT-016",
+          "description": "Cumul débiteur : deux écarts de 3 EUR, plafond cumulé illustratif 5 EUR sur période ; second écart dépasse plafond si premier régularisé, aucune régularisation automatique du second."
+        },
+        {
+          "id": "TC-FROT-017",
+          "description": "Écart 2 EUR, utilisateur non habilité : décision de régularisation refusée, solde conservé, tentative tracée."
+        },
+        {
+          "id": "TC-FROT-018",
+          "description": "Référence facture inexistante : aucune imputation ni régularisation, événement en exception."
+        },
+        {
+          "id": "TC-FROT-019",
+          "description": "Écart 2 EUR identifié comme frais bancaires : qualifier et appliquer traitement contractuel autorisé, ne pas solder automatiquement sur seule tolérance."
+        },
+        {
+          "id": "TC-FROT-020",
+          "description": "Deux traitements concurrents du même règlement : une seule imputation effective, aucune double régularisation, soldes cohérents."
         }
       ]
     },
