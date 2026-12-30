@@ -38,6 +38,15 @@ URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
 - **PBI-18 / EXG-18 — Bureau numérique Atlas — espace privé** : Authentification serveur et stockage protégé ; aucune donnée de candidatures, prompt ou rémunération dans la vitrine publique ; accès non autorisé refusé réellement. Statut : V2 : espace non activé ; architecture sécurisée à concevoir.
 - **PBI-19 / EXG-19 — Passerelle ARCANA** : Présenter la dimension auteur et l’univers littéraire, lien seulement après vérification de l’URL publique et sélection autorisée. Statut : V2 : présentation sans lien non vérifié ; destination à confirmer.
 
+- **PBI-20 / EXG-20 — Référencement naturel Google (SEO)** : En tant que recruteur, je veux trouver le profil professionnel de Nicolas Schirmer via des recherches métiers pertinentes en français. Priorité P1 ; statut : planifié, dépend de la publication PBI-08. Étend PBI-07 (socle SEO).
+
+### User stories et critères d'acceptation — PBI-20
+- **US-20.1 — Sémantique métier** : titres, descriptions et contenus uniques et naturels ciblant Business Analyst crédit, consultant MOA bancaire, Business Analyst affacturage, administrateur fonctionnel IMX/CODIX, crédit immobilier, crédit corporate, reverse factoring, Paris/Île-de-France. Pas de bourrage de mots-clés ni de noms clients non validés.
+- **US-20.2 — Pages indexables** : HTML directement lisible, une URL canonique publiquement accessible par page, H1 pertinent, liens internes descriptifs, sitemap.xml contenant uniquement les URLs publiques validées ; retirer la directive noindex des pages publiques au moment de la publication validée, la conserver sur le bureau non activé et les prévisualisations. Aucune donnée privée dans les fichiers publics ; noindex n'est pas une protection d'accès.
+- **US-20.3 — Données structurées** : Person / ProfilePage et BreadcrumbList si appropriées, informations publiques vérifiées, cohérentes avec les contenus visibles, sans promesse de résultat enrichi.
+- **US-20.4 — Google Search Console** : après disponibilité du site, créer/vérifier la propriété préfixe d'URL avec le propriétaire si nécessaire, soumettre le sitemap, inspecter l'URL d'accueil et les pages métiers, relever l'état réel d'exploration/indexation et les éventuelles erreurs ; l'indexation et le classement ne sont pas garantis.
+- **US-20.5 — Visibilité continue** : prévoir suivi des impressions, clics et requêtes métier dans Search Console ; enrichissement éditorial régulier via études de cas, méthodes, chroniques BA et contenu pertinent. Lien depuis le profil LinkedIn avec accord du propriétaire.
+
 ## Recette et traçabilité
 
 | Test | PBI | Contrôle | Résultat |
@@ -66,6 +75,12 @@ URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
 | TC-17 | PBI-17 | FAQ IMX, refus salaire, repli question inconnue ; IA et sécurité serveur | Réussi (3 assertions FAQ), IA non implémentée |
 | TC-18 | PBI-18 | Aucun secret, prompt, données privées ni fausse connexion ; auth serveur et refus accès non autorisé | Réussi (revue source), auth non implémentée |
 | TC-19 | PBI-19 | Attribution ARCANA et URL vérifiée avant lien | Attribution intégrée ; URL à confirmer |
+
+| TC-20.1 | PBI-20 / US-20.1 | Titres et descriptions uniques, contenu métier naturel et pertinent | À exécuter |
+| TC-20.2 | PBI-20 / US-20.2 | URL canonique, sitemap public, HTTP 200, robots meta adaptée à chaque page, aucune donnée privée | À exécuter |
+| TC-20.3 | PBI-20 / US-20.3 | Validation données structurées et cohérence avec contenu visible | À exécuter |
+| TC-20.4 | PBI-20 / US-20.4 | Propriété Search Console vérifiée, sitemap soumis, inspection pages | Bloqué avant déploiement |
+| TC-20.5 | PBI-20 / US-20.5 | Suivi impressions/clics/requêtes et contrôle de la cohérence éditoriale | À exécuter après indexation |
 
 ## Anomalies / obstacles
 - ANO-01 (bloquante, ouverte) : initialisation GitHub refusée (403 « Resource not accessible by integration »). Dépôt cible confirmé vide ; résolution : autorisation adéquate ou publication manuelle.
