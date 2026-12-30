@@ -1,6 +1,6 @@
-import {esc,header,empty,button,field,area,select,tabs,bindForm,bindClick,download,copy,table,notice,slug} from '../core/ui.js';
-import {uid,nextRef} from '../core/store.js';
-import {domains,questionnaire,expression} from '../core/workflow.js';
+import {esc,header,empty,button,field,area,select,tabs,bindForm,bindClick,download,copy,table,notice,slug} from './ui.js';
+import {uid,nextRef} from './store.js';
+import {domains,questionnaire,expression} from './workflow.js';
 const reqTypes=['Exigence fonctionnelle','Règle de gestion','Critère d’acceptation','Décision','Action'];
 const prefix=t=>({'Exigence fonctionnelle':'EXG','Règle de gestion':'RG','Critère d’acceptation':'CA','Décision':'DEC','Action':'ACT'}[t]||'EXG');
 export function render(ctx,tab){const p=ctx.project,t=['atelier','exigences','edb'].includes(tab)?tab:'atelier';if(!p)return header('Module 1','EDB & ateliers','Formalisez les besoins métier.')+notice('Créez ou sélectionnez un projet pour commencer.')+'<a class="button primary" href="#projects">Créer un projet</a>';let w=p.workshop||{},out=header('Analyse métier','EDB & ateliers','Préparez vos ateliers, formalisez les exigences et partagez les livrables.')+tabs('edb',t,[['atelier','Atelier métier'],['exigences','Exigences & règles'],['edb','Expression de besoin']]);
