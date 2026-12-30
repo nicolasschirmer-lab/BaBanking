@@ -1,6 +1,6 @@
-import {esc,header,empty,button,field,area,select,tabs,bindForm,bindClick,download,table,csv,notice,slug,metric} from '../core/ui.js';
-import {uid,nextRef} from '../core/store.js';
-import {parseModel,testCandidates} from '../core/workflow.js';
+import {esc,header,empty,button,field,area,select,tabs,bindForm,bindClick,download,table,csv,notice,slug,metric} from './ui.js';
+import {uid,nextRef} from './store.js';
+import {parseModel,testCandidates} from './workflow.js';
 const statuses=['À exécuter','Réussi','Échec','Bloqué','Non applicable'],statusTag=s=>s==='Réussi'?'good':s==='Échec'?'bad':'';
 const testId=p=>{const used=new Set(p.tests.map(t=>t.idTest));let i=1;while(used.has('TC-'+String(i).padStart(3,'0')))i++;return 'TC-'+String(i).padStart(3,'0')};
 export function render(ctx,tab){const p=ctx.project;if(!p)return header('Module 4','Outils de recette','Transformez vos besoins en scénarios de validation.')+notice('Sélectionnez un projet.')+'<a class="button primary" href="#projects">Créer un projet</a>';const t=tab==='trace'?'trace':tab==='plan'?'plan':'cases';let out=header('Validation métier','Outils de recette','Créez les scénarios, suivez leur exécution et vérifiez la couverture des exigences.')+tabs('testing',t,[['cases','Cahier de recette'],['plan','Plan de recette'],['trace','Traçabilité']]);const reqs=p.requirements.filter(r=>!['Décision','Action'].includes(r.type)),total=p.tests.length,ok=p.tests.filter(t=>t.status==='Réussi').length,fail=p.tests.filter(t=>t.status==='Échec').length;
