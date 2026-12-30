@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "featureRef": "AFF-004",
+  "status": "draft",
+  "cases": [
+    {
+      "id": "TC-FROT-001",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 1000,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer et rapprocher",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart nul; facture soldée; aucune régularisation"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-001",
+        "RG-FROT-005"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-002",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer puis valider la régularisation autorisée",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart +2; résiduel 2 avant validation; solde nul après validation"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-001",
+        "RG-FROT-002",
+        "RG-FROT-005",
+        "RG-FROT-006"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-003",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 995,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer et comparer au seuil inclusif",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart +5; candidat à régularisation"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-002"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-004",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 994.99,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer et comparer au seuil",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart +5,01; résiduel conservé; pas de régularisation automatique"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-002"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-005",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 1002,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Rapprocher et consulter le trop-perçu",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart -2; excédent distinct; aucune compensation implicite"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-001",
+        "RG-FROT-004"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-006",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "partial",
+        "threshold": 5,
+        "inclusive": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer comme paiement partiel",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Résiduel 2 conservé; pas de régularisation automatique"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-003"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-007",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": null,
+        "inclusive": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer sans seuil applicable",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart 2; aucune régularisation automatique"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-002"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-008",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "blockingDispute": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer et tenter la régularisation",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Blocage de régularisation; motif tracé"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-006"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-009",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "replay": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Intégrer puis rejouer le même identifiant",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Une seule imputation; aucune double écriture"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-005"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-010",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "paymentCurrency": "USD",
+        "conversionApproved": false
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Tenter le rapprochement sans conversion validée",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Blocage; aucun écart monétaire calculé entre devises"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-001",
+        "RG-FROT-006"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-011",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 980,
+        "allocatedPayment": 980,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "originalInvoice": 1000,
+        "postedCredit": 20
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Contrôler le restant dû puis imputer",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart nul; avoir non déduit deux fois"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-001"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-012",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "cancel": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer, régulariser puis annuler les deux opérations",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Restant dû restauré; contrepassations et historique"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-005",
+        "RG-FROT-006"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-013",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 995,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": null,
+        "inclusive": true,
+        "relativePercent": 0.5
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Appliquer le seuil relatif inclusif",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart 5; candidat sous conditions"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-002"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-014",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 996,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "relativePercent": 0.3,
+        "combination": "AND"
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Comparer aux deux seuils",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Écart 4 supérieur au seuil relatif 3; pas de régularisation automatique"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-002"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-015",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 996,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "thresholdBefore": 5,
+        "thresholdAfter": 3
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Exécuter sur deux fixtures avant et après date d'effet",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Candidat avant; non éligible après"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-002"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-016",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 997,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "cumulativeLimit": 5,
+        "priorAdjustment": 3
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Imputer un second écart de 3 sur même périmètre",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Cumul 6 supérieur à 5; seconde régularisation automatique interdite"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-002",
+        "RG-FROT-005"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-017",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "authorized": false
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Tenter de valider avec utilisateur non habilité",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Refus; résiduel conservé; tentative tracée"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-006"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-018",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": null,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "invoiceExists": false
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Présenter une référence inexistante",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Aucune imputation; exception tracée"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-006"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-019",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "reason": "bank-fees"
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Qualifier les frais et consulter la politique applicable",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Pas de solde automatique sur seule tolérance"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-003",
+        "RG-FROT-006"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "TC-FROT-020",
+      "priority": "P1",
+      "preconditions": [
+        "Fixture isolée; politique illustrative applicable; contrat et habilitations valides sauf exception explicite du scénario."
+      ],
+      "inputs": {
+        "remainingDue": 1000,
+        "allocatedPayment": 998,
+        "currency": "EUR",
+        "paymentType": "final",
+        "threshold": 5,
+        "inclusive": true,
+        "concurrent": true
+      },
+      "steps": [
+        "Préparer les données et paramètres du scénario.",
+        "Soumettre simultanément deux traitements du même règlement",
+        "Contrôler soldes, décisions et piste d'audit."
+      ],
+      "expectedResults": [
+        "Une seule imputation et régularisation; soldes cohérents"
+      ],
+      "proposedRuleRefs": [
+        "RG-FROT-005"
+      ],
+      "reviewRequired": true
+    }
+  ]
+}
