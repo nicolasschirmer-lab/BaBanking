@@ -13,3 +13,6 @@ Run 52832152648 sans jobs. Correction : réécriture complète du workflow, jobs
 
 ## Validation du run 52832286524
 QA-001 : corrigée, Chromium installé. 15/15 tests navigateur réussis en 8,8 s. QA-002 : garde validée, zéro test unitaire entraîne un échec. La suite unitaire reste à restaurer ou développer. Qualification globale refusée, aucune fusion.
+
+## QA-004 — Découverte et imports des tests
+Les 10 tests existaient à la racine, mais npm ciblait tests/*.test.js et les imports pointaient vers des dossiers src absents. Correction des chemins dans huit fichiers, sans supprimer de tests. Prévention : vérifier arborescence, résolution des imports et nombre de tests exécutés. Run 52833174251 : 10/10 unitaires, 15/15 navigateur, zéro échec. Périmètre : Chromium, trois tailles d'écran ; ne constitue pas une qualification exhaustive de tous les modules.
