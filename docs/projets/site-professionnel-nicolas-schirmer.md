@@ -1,6 +1,6 @@
 # Projet PRO-NS — Site professionnel Nicolas Schirmer
 
-Date : 30/12/2026 • Version : 1.1-backlog • Qualification : **NON QUALIFIÉ** (publication et recette navigateur non réalisées).
+Date : 30/12/2026 • Version : 2.0-candidat • Qualification : **NON QUALIFIÉ** (publication et recette navigateur non réalisées).
 
 Dépôt cible : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro
 URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
@@ -17,7 +17,7 @@ URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
 - **PBI-08 / EXG-08 — Publication GitHub Pages** : En tant que recruteur ou visiteur, je veux publication github pages afin d'évaluer le profil et les projets. Critère : index.html versionné sur main ; Pages main/root ; URL publique répond 200 et affiche le contenu attendu.
 - **PBI-09 / EXG-09 — Qualification Sentinelle** : En tant que recruteur ou visiteur, je veux qualification sentinelle afin d'évaluer le profil et les projets. Critère : Traçabilité exigences/tests, aucune anomalie bloquante, recette exécutée non vide et réussite du smoke test public.
 
-- **PBI-10 / EXG-10 — L'entreprise autrement (rubrique publique)** : En tant que visiteur ou recruteur, je veux découvrir une sélection de fables originales sur le monde du travail afin de comprendre l'état d'esprit de Nicolas Schirmer : recul, esprit critique constructif, pragmatisme et humour. Priorité : P2, après la vitrine de base. Statut : à réaliser.
+- **PBI-10 / EXG-10 — L'entreprise autrement (rubrique publique)** : En tant que visiteur ou recruteur, je veux découvrir une sélection de fables originales sur le monde du travail afin de comprendre l'état d'esprit de Nicolas Schirmer : recul, esprit critique constructif, pragmatisme et humour. Priorité : P2, après la vitrine de base. Statut : développé V2 en aperçu ; publication non effectuée.
 
 ### User stories et critères d'acceptation — PBI-10
 
@@ -25,6 +25,18 @@ URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
 - **US-10.2 — Sélection éditoriale** : présenter des fables de Nicolas sur le management, la bureaucratie, l'agilité, les réunions et la Business Analysis. Sélection à valider avant publication ; humour subtil, critique des mécanismes plutôt que des personnes, aucun règlement de comptes, client identifiable ou information confidentielle. Ne publier que les textes autorisés pour cet usage.
 - **US-10.3 — Passerelle littéraire** : identifier le recueil « Fables des vanités humaines » et prévoir un lien vers ARCANA uniquement quand sa destination publique est vérifiée. Ne pas inventer de lien ou de disponibilité commerciale.
 - **US-10.4 — Séparation public / privé** : la rubrique ne doit contenir ni prompt privé de recherche d'emploi, ni objectifs salariaux, candidatures ou autres données du bureau numérique Atlas. Aucun accès privé dissimulé dans les fichiers publics.
+
+### Incrément V2 — développements et évolutions
+
+- **PBI-11 / EXG-11 — Navigation multipage** : Le visiteur accède à neuf pages, onglets actifs, menu mobile, liens statiques de repli, historique et continuité audio si navigation HTTP améliorée. Statut : V2 : développé, recette navigateur à faire.
+- **PBI-12 / EXG-12 — Fable de la semaine** : Une seule fable mise en avant, rotation hebdomadaire déterministe à compter du 28/12/2026 parmi trois textes sélectionnés ; publication conditionnée à validation éditoriale. Statut : V2 : développé, recette et validation à faire.
+- **PBI-13 / EXG-13 — Jazz facultatif** : Composition originale Blue Note for Atlas ; démarrage à la demande, bouton pause, volume discret, fichier MP3, lecture continue entre onglets en HTTP si possible. Statut : V2 : audio et lecteur intégrés ; écoute et recette à faire.
+- **PBI-14 / EXG-14 — Philosophie du métier** : Présenter les cinq convictions de Nicolas telles que proposées, puis validées avant publication. Statut : V2 : développé, validation éditoriale à faire.
+- **PBI-15 / EXG-15 — Études de cas et confidentialité** : Cas d’école explicitement fictifs, synthétiques, aucune donnée ou règle interne ; revue de confidentialité obligatoire avant publication. Statut : V2 : un cas d’école tarifaire, deux sujets à enrichir.
+- **PBI-16 / EXG-16 — Laboratoire bancaire** : Deux simulateurs indicatifs testés : financement brut et DSO ; validation des bornes et aucun résultat pour paramètres invalides. Statut : V2 : implémenté et tests de calcul réussis ; recette UI à faire.
+- **PBI-17 / EXG-17 — Atlas public — ambassadeur professionnel** : FAQ locale fondée sur le CV public, puis véritable IA côté serveur avec base validée, confidentialité, limitation de requêtes et test de résistance aux injections. Refuser données privées et non vérifiées. Statut : V2 : FAQ déterministe uniquement, IA réelle à développer.
+- **PBI-18 / EXG-18 — Bureau numérique Atlas — espace privé** : Authentification serveur et stockage protégé ; aucune donnée de candidatures, prompt ou rémunération dans la vitrine publique ; accès non autorisé refusé réellement. Statut : V2 : espace non activé ; architecture sécurisée à concevoir.
+- **PBI-19 / EXG-19 — Passerelle ARCANA** : Présenter la dimension auteur et l’univers littéraire, lien seulement après vérification de l’URL publique et sélection autorisée. Statut : V2 : présentation sans lien non vérifié ; destination à confirmer.
 
 ## Recette et traçabilité
 
@@ -45,9 +57,22 @@ URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
 | TC-10.3 | PBI-10 / US-10.3 | Vérifier attribution au recueil et destination ARCANA si publiée | À exécuter |
 | TC-10.4 | PBI-10 / US-10.4 | Contrôler absence des données privées dans le HTML, les ressources et le dépôt public | À exécuter |
 
+| TC-11 | PBI-11 | 9 pages, un H1 par page, ancres/ressources internes existantes ; navigation/historique/menu mobile en navigateur | Réussi (statique), navigateur à exécuter |
+| TC-12 | PBI-12 | Cycle de rotation hebdomadaire à 0,1,2 puis 0 ; rendu une seule fable mise en avant | Réussi (4 assertions), navigateur à exécuter |
+| TC-13 | PBI-13 | MP3 32,04 s, pas d’autoplay ; commande lecture/pause, continuité et écoute | Réussi (format et statique), écoute et navigateur à exécuter |
+| TC-14 | PBI-14 | Cinq convictions présentes et validées pour publication | À valider |
+| TC-15 | PBI-15 | Vérifier cas d’école et revue de confidentialité ; aucune donnée client réelle | Réussi (revue source), validation finale à faire |
+| TC-16 | PBI-16 | Calculs de financement et DSO, bornes, valeurs invalides | Réussi (10 assertions JS) ; recette UI à faire |
+| TC-17 | PBI-17 | FAQ IMX, refus salaire, repli question inconnue ; IA et sécurité serveur | Réussi (3 assertions FAQ), IA non implémentée |
+| TC-18 | PBI-18 | Aucun secret, prompt, données privées ni fausse connexion ; auth serveur et refus accès non autorisé | Réussi (revue source), auth non implémentée |
+| TC-19 | PBI-19 | Attribution ARCANA et URL vérifiée avant lien | Attribution intégrée ; URL à confirmer |
+
 ## Anomalies / obstacles
 - ANO-01 (bloquante, ouverte) : initialisation GitHub refusée (403 « Resource not accessible by integration »). Dépôt cible confirmé vide ; résolution : autorisation adéquate ou publication manuelle.
 - ANO-02 (ouverte) : lien de démonstration Copro Optimizer non confirmé ; contact LinkedIn utilisé à la place.
 
+- ANO-03 (ouverte) : navigateur local Chromium incomplet, recette visuelle à réaliser dans un navigateur opérationnel.
+- ANO-04 (ouverte) : accès au nouveau dépôt toujours absent de l'installation GitHub ; archive V2 candidate conservée dans la bibliothèque.
+
 ## Sentinelle
-Décision : non qualifié ; tests statiques et documentaires ne valent pas recette navigateur ni preuve de déploiement. Requalifier après correction, exécution de TC-06/08/09 et TC-10.1 à TC-10.4 pour le périmètre enrichi et vérification de toutes les références et anomalies. Aucun changement de code d'application BA requis.
+Décision : **NON QUALIFIÉ**. V2 : neuf pages, dix-sept assertions JS réussies sur les calculs, rotation et FAQ, liens/ancres et ressources contrôlés ; MP3 original vérifié techniquement. Les tests statiques et unitaires ne valent pas une recette navigateur ni une preuve de déploiement. Requalifier après correction des obstacles, validation des textes, recette complète et contrôle de confidentialité. L'espace privé et l'IA conversationnelle restent hors périmètre de la V2 fonctionnelle, non implémentés. Aucun changement de code d'application BA requis.
