@@ -1,5 +1,5 @@
-import {esc,header,button,field,tabs,bindForm,bindClick,download,copy,notice,metric,money,fmt,table,csv,select,area} from '../core/ui.js';
-import {taeg,amortize,factoring} from '../core/finance.js';
+import {esc,header,button,field,tabs,bindForm,bindClick,download,copy,notice,metric,money,fmt,table,csv,select,area} from './ui.js';
+import {taeg,amortize,factoring} from './finance.js';
 const templates={
  'Compte rendu d’atelier':'# Compte rendu d’atelier — [Sujet]\n\n## Participants / date\n\n## Objectif\n\n## Points abordés\n\n## Décisions\n\n## Questions ouvertes\n\n## Actions (responsable, échéance, statut)',
  'Note de cadrage':'# Note de cadrage — [Sujet]\n\n## Contexte et enjeux\n\n## Objectifs mesurables\n\n## Périmètre / hors périmètre\n\n## Parties prenantes\n\n## Planning et jalons\n\n## Risques et dépendances\n\n## Livrables et validation',
