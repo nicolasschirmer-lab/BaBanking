@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {generateRecipeBook,reviewRecipeCase} from '../src/core/recipe-book.js';
+const data=()=>JSON.parse(readFileSync(new URL('../docs/knowledge/affacturage.json',import.meta.url),'utf8'));
+test('Frottement generates 20 draft cases with source and no fabricated steps',()=>{const b=generateRecipeBook(data(),['AFF-004']);assert.equal(b.cases.length,20);assert.ok(b.cases.every(c=>c.source&&c.reviewRequired&&c.steps.length===0&&c.executionStatus==='not-run'));});
+test('Full catalog generates 115 cases',()=>{const d=data();assert.equal(generateRecipeBook(d,d.features.map(f=>f.id)).cases.length,115);});
+test('Unknown selection rejected',()=>assert.throws(()=>generateRecipeBook(data(),['AFF-999'])));
+test('Incomplete draft cannot pass review',()=>assert.ok(reviewRecipeCase(generateRecipeBook(data(),['AFF-004']).cases[0]).length));
+test('Complete reviewed case passes and orphan rule fails',()=>{const c=generateRecipeBook(data(),['AFF-004']).cases[0];Object.assign(c,{preconditions:['Fixture ready'],steps:['Apply payment'],expectedResults:['Expected balance'],confirmedRuleRefs:[c.candidateRuleRefs[0]],priority:'P1',reviewRequired:false});assert.deepEqual(reviewRecipeCase(c),[]);c.confirmedRuleRefs=['RG-FROT-999'];assert.ok(reviewRecipeCase(c).length);});
