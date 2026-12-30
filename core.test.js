@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {payment,taeg,amortize,factoring} from '../src/core/finance.js';
-import {parseModel,sampleProcess,specifications,testCandidates,bpmn,questionnaire} from '../src/core/workflow.js';
-import {normalize,createProject,blank,addProject,getActive,nextRef,backup} from '../src/core/store.js';
+import {payment,taeg,amortize,factoring} from './finance.js';
+import {parseModel,sampleProcess,specifications,testCandidates,bpmn,questionnaire} from './workflow.js';
+import {normalize,createProject,blank,addProject,getActive,nextRef,backup} from './store.js';
 test('TAEG sans frais correspond au taux nominal capitalisé mensuellement',()=>{const r=taeg({capital:200000,rate:3.5,months:240});assert.ok(Math.abs(r.annual-((1+3.5/1200)**12-1)*100)<1e-8);assert.ok(r.monthly>1100&&r.monthly<1200);assert.ok(taeg({capital:2e5,rate:3.5,months:240,fees:2500,insurance:35}).annual>r.annual)});
 test('Crédit à taux zéro et validation',()=>{assert.equal(payment(1200,0,12),100);assert.equal(taeg({capital:1200,rate:0,months:12}).annual,0);assert.throws(()=>taeg({capital:1000,rate:2,months:12,fees:1000}));assert.throws(()=>payment(1000,-1,12))});
 test('Amortissement avec différé et solde final nul',()=>{const a=amortize({capital:100000,rate:3,months:120,defer:6,insurance:20});assert.equal(a.rows.length,120);assert.equal(a.rows[0].principal,0);assert.equal(a.rows.at(-1).balance,0);assert.ok(Math.abs(a.rows.reduce((s,r)=>s+r.principal,0)-100000)<1e-6)});
