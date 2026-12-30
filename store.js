@@ -23,7 +23,7 @@ export function normalize(raw){
  return {version:1,activeProject:projects[0]?.id||null,projects};
 }
 export function getActive(state){return state.projects.find(p=>p.id===state.activeProject)||null}
-export function load(storage=localStorage){try{let v=storage.getItem(KEY);if(v)return normalize(JSON.parse(v));v=storage.getItem(LEGACY);return v?normalize(JSON.parse(v)):blank()}catch(e){return blank()}}
+export function load(storage=localStorage){try{let v=storage.getItem(KEY);if(v)return normalize(JSON.parse(v));v=storage.getItem(LEGACY);return v?normalize(JSON.parse(v)):blank()}catch(e){throw new Error('Impossible de charger la sauvegarde. Les données originales sont conservées.',{cause:e})}}
 export function save(state,storage=localStorage){storage.setItem(KEY,JSON.stringify(state))}
 export function addProject(state,project){state.projects.push(project);state.activeProject=project.id;return project}
 export function nextRef(list,prefix){const used=new Set(list.map(x=>x.ref));let i=1;while(used.has(prefix+'-'+String(i).padStart(3,'0')))i++;return prefix+'-'+String(i).padStart(3,'0')}
