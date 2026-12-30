@@ -7,11 +7,16 @@ permissions:
   contents: read
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - run: npm test
+      - name: Run nonempty regression suite
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test | tee unit-tests.log
+          grep -Exq '# tests [1-9][0-9]*' unit-tests.log
