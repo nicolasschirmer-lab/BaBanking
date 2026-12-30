@@ -1,4 +1,17 @@
-import {isDeepStrictEqual} from 'node:util';
+// Evidence contract: finite JSON values only; reject cycles and exotic objects.
+function canonical(value, ancestors=new Set()){
+ if(value===null||typeof value==='string'||typeof value==='boolean')return JSON.stringify(value);
+ if(typeof value==='number'&&Number.isFinite(value))return JSON.stringify(value);
+ if(typeof value!=='object'||ancestors.has(value))throw new Error('Invalid evidence');
+ const next=new Set(ancestors).add(value);
+ if(Array.isArray(value)){
+  if(Object.keys(value).length!==value.length)throw new Error('Invalid array');
+  return '['+Array.from(value,v=>canonical(v,next)).join(',')+']';
+ }
+ if(Object.getPrototypeOf(value)!==Object.prototype&&Object.getPrototypeOf(value)!==null)throw new Error('Invalid object');
+ return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k],next)).join(',')+'}';
+}
+function isDeepStrictEqual(a,b){try{return canonical(a)===canonical(b)}catch{return false}}
 // Pure qualification: explicit scope, no mutation, fail closed.
 export function qualifyCampaign(scope, results) {
  const anomalies=[];
