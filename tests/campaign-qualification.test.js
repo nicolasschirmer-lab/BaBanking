@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {qualifyCampaign as q} from '../src/core/campaign-qualification.js';
+const pass=id=>({id,status:'passed',expected:1,actual:1,matches:true});
+test('complete campaign qualifies',()=>assert.equal(q(['a'],[pass('a')]).qualified,true));
+test('empty or malformed campaign rejected',()=>{for(const s of [[],null,{}])assert.equal(q(s,[]).qualified,false)});
+test('missing result rejected',()=>assert.equal(q(['a','b'],[pass('a')]).qualified,false));
+test('duplicate scope and result rejected',()=>{assert.equal(q(['a','a'],[pass('a')]).qualified,false);assert.equal(q(['a'],[pass('a'),pass('a')]).qualified,false)});
+test('orphan result rejected',()=>assert.equal(q(['a'],[pass('a'),pass('b')]).qualified,false));
+test('unsupported pass rejected',()=>{assert.equal(q(['a'],[{id:'a',status:'passed'}]).qualified,false);assert.equal(q(['a'],[{...pass('a'),matches:false}]).qualified,false)});
+test('qualification recalculated after change',()=>{const r=pass('a');assert.equal(q(['a'],[r]).qualified,true);r.status='failed';assert.equal(q(['a'],[r]).qualified,false)});
+test('invalid status and blocked result rejected',()=>{for(const status of ['unknown','blocked','pending'])assert.equal(q(['a'],[{...pass('a'),status}]).qualified,false)});
