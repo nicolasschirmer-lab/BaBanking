@@ -1,0 +1,1046 @@
+{
+  "schemaVersion": 1,
+  "domain": "Affacturage",
+  "status": "draft-not-executed",
+  "traceability": "Feature-level only; individual rule-to-test mappings pending review.",
+  "software": [
+    "CODIX IMX",
+    "HPD"
+  ],
+  "features": [
+    {
+      "id": "AFF-001",
+      "title": "Cession",
+      "source": "docs/knowledge/affacturage-lot-01.md",
+      "rules": [
+        {
+          "id": "RG-AFF-001",
+          "description": "vérifier existence et validité du contrat et des parties."
+        },
+        {
+          "id": "RG-AFF-002",
+          "description": "contrôler unicité selon clé contractuelle et gérer les rejets sans double comptabilisation."
+        },
+        {
+          "id": "RG-AFF-003",
+          "description": "tracer chaque transition et motif."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-001",
+          "description": "facture valide enregistrée une seule fois."
+        },
+        {
+          "id": "TC-AFF-002",
+          "description": "rejeu identique sans double cession."
+        },
+        {
+          "id": "TC-AFF-003",
+          "description": "contrat absent, rejet explicite."
+        }
+      ]
+    },
+    {
+      "id": "AFF-002",
+      "title": "Éligibilité",
+      "source": "docs/knowledge/affacturage-lot-01.md",
+      "rules": [
+        {
+          "id": "RG-AFF-004",
+          "description": "appliquer critères versionnés du contrat ; ne pas supposer qu'une facture cédée est finançable."
+        },
+        {
+          "id": "RG-AFF-005",
+          "description": "données obligatoires manquantes => décision indéterminée ou rejet motivé selon politique ; jamais acceptation implicite."
+        },
+        {
+          "id": "RG-AFF-006",
+          "description": "conserver motifs et version des règles."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-004",
+          "description": "facture éligible selon jeu contractuel."
+        },
+        {
+          "id": "TC-AFF-005",
+          "description": "facture litigieuse exclue si contrat le prévoit."
+        },
+        {
+          "id": "TC-AFF-006",
+          "description": "limite absente => pas de qualification automatique."
+        }
+      ]
+    },
+    {
+      "id": "AFF-003",
+      "title": "Financement",
+      "source": "docs/knowledge/affacturage-lot-01.md",
+      "rules": [
+        {
+          "id": "RG-AFF-007",
+          "description": "calculer sur assiette éligible, limites et paramètres contractuels, avec arrondis définis."
+        },
+        {
+          "id": "RG-AFF-008",
+          "description": "intégrer encours existants et retenues sans double déduction ; distinguer montant brut et net."
+        },
+        {
+          "id": "RG-AFF-009",
+          "description": "empêcher financement négatif ou dépassement des limites applicables."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-007",
+          "description": "exemple plafonné ci-dessus."
+        },
+        {
+          "id": "TC-AFF-008",
+          "description": "disponibilité nulle => nouveau financement nul."
+        },
+        {
+          "id": "TC-AFF-009",
+          "description": "quotité hors domaine autorisé => erreur explicite."
+        }
+      ]
+    },
+    {
+      "id": "AFF-004",
+      "title": "Frottement de règlement",
+      "source": "docs/knowledge/affacturage-frottement.md",
+      "rules": [
+        {
+          "id": "RG-FROT-001",
+          "description": "écart signé = restant dû avant imputation - règlement imputé, dans une même devise et après prise en compte des avoirs déjà comptabilisés."
+        },
+        {
+          "id": "RG-FROT-002",
+          "description": "seuil absolu et/ou relatif, mode de combinaison, inclusivité, devise, arrondis et périmètre définis par politique versionnée ; seuil absent => aucune régularisation automatique."
+        },
+        {
+          "id": "RG-FROT-003",
+          "description": "distinguer paiement partiel attendu et règlement présenté comme définitif ; ne pas solder un paiement partiel par tolérance sans autorisation."
+        },
+        {
+          "id": "RG-FROT-004",
+          "description": "traiter séparément trop-perçu et sous-paiement ; ne pas compenser entre factures sans règle explicite."
+        },
+        {
+          "id": "RG-FROT-005",
+          "description": "tracer imputation, écart, motif, décision, écritures et éventuelle annulation ; rejeu idempotent."
+        },
+        {
+          "id": "RG-FROT-006",
+          "description": "contrôler les litiges, devises, références orphelines et autorisations avant régularisation ; recalculer soldes et impacts financement selon contrat."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-FROT-001",
+          "description": "Écart nul, rapprochement exact",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "1000"
+          }
+        },
+        {
+          "id": "TC-FROT-002",
+          "description": "Écart +2, candidat à régularisation",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "998"
+          }
+        },
+        {
+          "id": "TC-FROT-003",
+          "description": "Écart +5, seuil inclus",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "995"
+          }
+        },
+        {
+          "id": "TC-FROT-004",
+          "description": "Écart +5.01, résiduel à traiter",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "994.99"
+          }
+        },
+        {
+          "id": "TC-FROT-005",
+          "description": "Écart -2, trop-perçu distinct",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "1002"
+          }
+        },
+        {
+          "id": "TC-FROT-006",
+          "description": "Paiement partiel déclaré, solde 2 conservé",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "998"
+          }
+        },
+        {
+          "id": "TC-FROT-007",
+          "description": "Seuil absent, pas de régularisation automatique",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "998"
+          }
+        },
+        {
+          "id": "TC-FROT-008",
+          "description": "Litige bloquant, traitement manuel",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "998"
+          }
+        },
+        {
+          "id": "TC-FROT-009",
+          "description": "Rejeu du même règlement, aucune double écriture",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "998"
+          }
+        },
+        {
+          "id": "TC-FROT-010",
+          "description": "Devises différentes sans conversion validée, blocage",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "998"
+          }
+        },
+        {
+          "id": "TC-FROT-011",
+          "description": "Avoir de 20 déjà comptabilisé sur facture initiale 1000, écart nul",
+          "inputs": {
+            "remainingDue": "980",
+            "allocatedPayment": "980"
+          }
+        },
+        {
+          "id": "TC-FROT-012",
+          "description": "Annulation après imputation, restauration des soldes et traçabilité",
+          "inputs": {
+            "remainingDue": "1000",
+            "allocatedPayment": "998"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AFF-005",
+      "title": "Fonds de garantie et fonds de réserve",
+      "source": "docs/knowledge/affacturage-lot-02.md",
+      "rules": [
+        {
+          "id": "RG-AFF-010",
+          "description": "calculer chaque retenue sur son assiette contractuelle, avec taux, plafond, devise et arrondi versionnés."
+        },
+        {
+          "id": "RG-AFF-011",
+          "description": "distinguer constitution, utilisation, restitution et solde ; tracer les mouvements."
+        },
+        {
+          "id": "RG-AFF-012",
+          "description": "empêcher toute double déduction et toute restitution non autorisée."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-010",
+          "description": "assiette 100000 EUR, retenue illustrative 10 % => 10000 EUR."
+        },
+        {
+          "id": "TC-AFF-011",
+          "description": "restitution autorisée de 2000 EUR sur solde 10000 => 8000 EUR."
+        },
+        {
+          "id": "TC-AFF-012",
+          "description": "restitution de 11000 sur solde 10000 => rejet selon politique sans découvert."
+        },
+        {
+          "id": "TC-AFF-013",
+          "description": "retenue déjà intégrée dans la quotité => aucune seconde déduction."
+        }
+      ]
+    },
+    {
+      "id": "AFF-006",
+      "title": "Définancement",
+      "source": "docs/knowledge/affacturage-lot-02.md",
+      "rules": [
+        {
+          "id": "RG-AFF-013",
+          "description": "réévaluer l'éligibilité après litige, échéance ou événement contractuel ; distinguer retrait d'éligibilité et écriture de régularisation."
+        },
+        {
+          "id": "RG-AFF-014",
+          "description": "recalculer la disponibilité et identifier un éventuel dépassement, sans masquer le déficit."
+        },
+        {
+          "id": "RG-AFF-015",
+          "description": "tracer cause, date, montant et annulation éventuelle ; assurer idempotence."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-014",
+          "description": "créance de 10000 exclue, quotité 90 %, autres paramètres constants et plafond non contraignant => capacité brute réduite de 9000."
+        },
+        {
+          "id": "TC-AFF-015",
+          "description": "rejeu du même événement => aucune double régularisation."
+        },
+        {
+          "id": "TC-AFF-016",
+          "description": "levée du litige => réévaluation selon critères actuels, pas de refinancement implicite."
+        }
+      ]
+    },
+    {
+      "id": "AFF-007",
+      "title": "Encours et disponibilité",
+      "source": "docs/knowledge/affacturage-lot-02.md",
+      "rules": [
+        {
+          "id": "RG-AFF-016",
+          "description": "distinguer capacité autorisée, encours utilisé, disponibilité signée et montant mobilisable."
+        },
+        {
+          "id": "RG-AFF-017",
+          "description": "appliquer les plafonds et retenues contractuels sans double comptage."
+        },
+        {
+          "id": "RG-AFF-018",
+          "description": "préserver la visibilité des dépassements et bloquer les nouveaux tirages non autorisés."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-017",
+          "description": "capacité 80000, encours 60000 => disponibilité 20000."
+        },
+        {
+          "id": "TC-AFF-018",
+          "description": "capacité 80000, encours 85000 => disponibilité signée -5000, nouveau tirage autorisé 0 en absence de dérogation."
+        },
+        {
+          "id": "TC-AFF-019",
+          "description": "capacité égale à encours => disponibilité nulle."
+        },
+        {
+          "id": "TC-AFF-020",
+          "description": "encours absent => calcul non qualifiable."
+        }
+      ]
+    },
+    {
+      "id": "AFF-008",
+      "title": "Tarification TPE et forfaitaire",
+      "source": "docs/knowledge/affacturage-lot-03.md",
+      "rules": [
+        {
+          "id": "RG-AFF-019",
+          "description": "sélectionner la grille applicable selon contrat, segment, date d'effet et événement facturable. TPE désigne ici le segment très petites entreprises, à confirmer selon nomenclature interne."
+        },
+        {
+          "id": "RG-AFF-020",
+          "description": "distinguer forfait, commission proportionnelle, minimum, maximum, périodicité et fiscalité applicable ; appliquer l'ordre contractuel."
+        },
+        {
+          "id": "RG-AFF-021",
+          "description": "versionner les grilles, interdire les chevauchements ambigus et les doubles facturations."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-021",
+          "description": "forfait mensuel illustratif 100 EUR => 100 EUR hors taxes avant autres frais."
+        },
+        {
+          "id": "TC-AFF-022",
+          "description": "rejeu de facturation => pas de doublon."
+        },
+        {
+          "id": "TC-AFF-023",
+          "description": "deux grilles applicables sans priorité => anomalie bloquante."
+        },
+        {
+          "id": "TC-AFF-024",
+          "description": "changement de grille à date d'effet => appliquer règle de rattachement contractuelle."
+        }
+      ]
+    },
+    {
+      "id": "AFF-009",
+      "title": "Commission de financement",
+      "source": "docs/knowledge/affacturage-lot-03.md",
+      "rules": [
+        {
+          "id": "RG-AFF-022",
+          "description": "calculer sur encours financé, taux, durée et convention de jours contractuels."
+        },
+        {
+          "id": "RG-AFF-023",
+          "description": "gérer variations de taux et d'encours par périodes sans chevauchement."
+        },
+        {
+          "id": "RG-AFF-024",
+          "description": "tracer arrondis, régularisations et annulations."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-025",
+          "description": "100000 EUR, 4.5 % annuel, 30 jours ACT/360 => 375 EUR."
+        },
+        {
+          "id": "TC-AFF-026",
+          "description": "encours nul => commission proportionnelle nulle hors forfait distinct."
+        },
+        {
+          "id": "TC-AFF-027",
+          "description": "15 jours à 4 % puis 15 jours à 5 %, encours 100000 ACT/360 => 375 EUR avant arrondi intermédiaire."
+        },
+        {
+          "id": "TC-AFF-028",
+          "description": "convention de jours absente => calcul non qualifiable."
+        }
+      ]
+    },
+    {
+      "id": "AFF-010",
+      "title": "Commission d'affacturage",
+      "source": "docs/knowledge/affacturage-lot-03.md",
+      "rules": [
+        {
+          "id": "RG-AFF-025",
+          "description": "définir assiette (cession, chiffre d'affaires ou autre), taux et événement facturable."
+        },
+        {
+          "id": "RG-AFF-026",
+          "description": "appliquer minima, maxima et traitement des avoirs selon contrat."
+        },
+        {
+          "id": "RG-AFF-027",
+          "description": "prévenir double facturation et tracer corrections."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-029",
+          "description": "assiette 100000 EUR, taux 0.5 % => 500 EUR."
+        },
+        {
+          "id": "TC-AFF-030",
+          "description": "commission calculée 20 EUR, minimum contractuel 50 EUR => 50 EUR."
+        },
+        {
+          "id": "TC-AFF-031",
+          "description": "avoir de 1000 EUR, taux 0.5 %, régularisation proportionnelle autorisée => crédit de 5 EUR hors taxes."
+        }
+      ]
+    },
+    {
+      "id": "AFF-011",
+      "title": "DSO",
+      "source": "docs/knowledge/affacturage-lot-03.md",
+      "rules": [
+        {
+          "id": "RG-AFF-028",
+          "description": "définir méthode, période, périmètre et cohérence HT/TTC."
+        },
+        {
+          "id": "RG-AFF-029",
+          "description": "méthode illustrative DSO = encours moyen / chiffre d'affaires de période * nombre de jours ; ne pas confondre avec méthode countback."
+        },
+        {
+          "id": "RG-AFF-030",
+          "description": "chiffre d'affaires nul ou données incompatibles => indicateur non calculable, motif explicite."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-032",
+          "description": "encours moyen 150000, CA annuel 1200000, 365 jours => 45.625 jours."
+        },
+        {
+          "id": "TC-AFF-033",
+          "description": "CA nul => non calculable."
+        },
+        {
+          "id": "TC-AFF-034",
+          "description": "encours nul et CA positif => 0 jour."
+        },
+        {
+          "id": "TC-AFF-035",
+          "description": "encours TTC et CA HT non harmonisés => anomalie de périmètre."
+        }
+      ]
+    },
+    {
+      "id": "AFF-012",
+      "title": "Reverse factoring",
+      "source": "docs/knowledge/affacturage-lot-03.md",
+      "rules": [
+        {
+          "id": "RG-AFF-031",
+          "description": "identifier donneur d'ordre, fournisseur, factor et facture approuvée ; contrôler autorisations et éligibilité."
+        },
+        {
+          "id": "RG-AFF-032",
+          "description": "distinguer paiement anticipé fournisseur et règlement du donneur d'ordre à échéance ; frais et recours selon contrat."
+        },
+        {
+          "id": "RG-AFF-033",
+          "description": "contrôler doublons, litiges, annulations, échéances et plafonds."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-036",
+          "description": "facture approuvée et éligible => proposition de paiement anticipé selon contrat."
+        },
+        {
+          "id": "TC-AFF-037",
+          "description": "facture non approuvée => blocage du financement."
+        },
+        {
+          "id": "TC-AFF-038",
+          "description": "facture déjà financée => pas de double financement."
+        },
+        {
+          "id": "TC-AFF-039",
+          "description": "annulation après financement => traitement de régularisation autorisé et tracé, pas de suppression silencieuse."
+        }
+      ]
+    },
+    {
+      "id": "AFF-013",
+      "title": "Recouvrement et relances",
+      "source": "docs/knowledge/affacturage-lot-04.md",
+      "rules": [
+        {
+          "id": "RG-AFF-034",
+          "description": "Planifier selon échéance et politique."
+        },
+        {
+          "id": "RG-AFF-035",
+          "description": "Suspendre selon litige ou accord autorisé."
+        },
+        {
+          "id": "RG-AFF-036",
+          "description": "Tracer et éviter les doublons."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-040",
+          "description": "Facture échue : relance selon calendrier."
+        },
+        {
+          "id": "TC-AFF-041",
+          "description": "Facture non échue : pas de relance de retard."
+        },
+        {
+          "id": "TC-AFF-042",
+          "description": "Litige bloquant : suspension."
+        },
+        {
+          "id": "TC-AFF-043",
+          "description": "Rejeu : aucune relance en double."
+        }
+      ]
+    },
+    {
+      "id": "AFF-014",
+      "title": "Litiges et avoirs",
+      "source": "docs/knowledge/affacturage-lot-04.md",
+      "rules": [
+        {
+          "id": "RG-AFF-037",
+          "description": "Contrôler référence et montant."
+        },
+        {
+          "id": "RG-AFF-038",
+          "description": "Recalculer solde et éligibilité."
+        },
+        {
+          "id": "RG-AFF-039",
+          "description": "Tracer résolution et annulation."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-044",
+          "description": "Avoir 200 sur solde 1000 : solde 800."
+        },
+        {
+          "id": "TC-AFF-045",
+          "description": "Référence absente : exception."
+        },
+        {
+          "id": "TC-AFF-046",
+          "description": "Litige partiel : réévaluation contractuelle."
+        },
+        {
+          "id": "TC-AFF-047",
+          "description": "Annulation avoir : restauration du solde."
+        }
+      ]
+    },
+    {
+      "id": "AFF-015",
+      "title": "Lettrage et rapprochement",
+      "source": "docs/knowledge/affacturage-lot-04.md",
+      "rules": [
+        {
+          "id": "RG-AFF-040",
+          "description": "Contrôler référence, devise et unicité."
+        },
+        {
+          "id": "RG-AFF-041",
+          "description": "Conserver les montants non affectés."
+        },
+        {
+          "id": "RG-AFF-042",
+          "description": "Appliquer AFF-004 et tracer le délettrage."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-048",
+          "description": "1000 imputés sur 600 et 400 : résiduel nul."
+        },
+        {
+          "id": "TC-AFF-049",
+          "description": "Référence incertaine : attente."
+        },
+        {
+          "id": "TC-AFF-050",
+          "description": "Rejeu relevé : pas de doublon."
+        },
+        {
+          "id": "TC-AFF-051",
+          "description": "Délettrage autorisé : soldes restaurés."
+        }
+      ]
+    },
+    {
+      "id": "AFF-016",
+      "title": "Impayés et rejets",
+      "source": "docs/knowledge/affacturage-lot-04.md",
+      "rules": [
+        {
+          "id": "RG-AFF-043",
+          "description": "Identifier règlement initial et motif."
+        },
+        {
+          "id": "RG-AFF-044",
+          "description": "Contrepasser selon schéma validé."
+        },
+        {
+          "id": "RG-AFF-045",
+          "description": "Réévaluer financement et garantie."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-052",
+          "description": "Rejet de 500 : restaurer créance de 500 si règlement initial intégralement annulé."
+        },
+        {
+          "id": "TC-AFF-053",
+          "description": "Rejet sans règlement initial : exception."
+        },
+        {
+          "id": "TC-AFF-054",
+          "description": "Rejeu rejet : pas de double écriture."
+        },
+        {
+          "id": "TC-AFF-055",
+          "description": "Recalcul disponibilité après rejet."
+        }
+      ]
+    },
+    {
+      "id": "AFF-017",
+      "title": "Comptabilité et interfaces",
+      "source": "docs/knowledge/affacturage-lot-04.md",
+      "rules": [
+        {
+          "id": "RG-AFF-046",
+          "description": "Contrôler équilibre par devise et schéma comptable."
+        },
+        {
+          "id": "RG-AFF-047",
+          "description": "Garantir unicité des événements et rapprochement des totaux."
+        },
+        {
+          "id": "RG-AFF-048",
+          "description": "Isoler les rejets et tracer les reprises."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-056",
+          "description": "Écriture déséquilibrée : rejet."
+        },
+        {
+          "id": "TC-AFF-057",
+          "description": "Lot rejoué : pas de doublon."
+        },
+        {
+          "id": "TC-AFF-058",
+          "description": "Compte absent : exception."
+        },
+        {
+          "id": "TC-AFF-059",
+          "description": "Écart de total interface : alerte."
+        }
+      ]
+    },
+    {
+      "id": "AFF-018",
+      "title": "E-invoicing et e-reporting",
+      "source": "docs/knowledge/affacturage-lot-04.md",
+      "rules": [
+        {
+          "id": "RG-AFF-049",
+          "description": "Valider format et champs selon profil applicable."
+        },
+        {
+          "id": "RG-AFF-050",
+          "description": "Distinguer statuts techniques et métier."
+        },
+        {
+          "id": "RG-AFF-051",
+          "description": "Tracer identifiants, rejets et reprises."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-060",
+          "description": "Facture conforme au profil : acceptation technique."
+        },
+        {
+          "id": "TC-AFF-061",
+          "description": "Champ obligatoire absent : rejet motivé."
+        },
+        {
+          "id": "TC-AFF-062",
+          "description": "Message dupliqué : traitement idempotent."
+        },
+        {
+          "id": "TC-AFF-063",
+          "description": "Statut inconnu : exception sans transition implicite."
+        }
+      ]
+    },
+    {
+      "id": "AFF-019",
+      "title": "Affacturage revolving",
+      "source": "docs/knowledge/affacturage-lot-04.md",
+      "rules": [
+        {
+          "id": "RG-AFF-052",
+          "description": "Recalculer capacité selon assiette et encours."
+        },
+        {
+          "id": "RG-AFF-053",
+          "description": "Contrôler plafonds avant chaque tirage."
+        },
+        {
+          "id": "RG-AFF-054",
+          "description": "Tracer remboursements, nouvelles cessions et dépassements."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-064",
+          "description": "Capacité 80000, encours 60000 : disponible 20000."
+        },
+        {
+          "id": "TC-AFF-065",
+          "description": "Remboursement 10000 à capacité constante : disponible 30000."
+        },
+        {
+          "id": "TC-AFF-066",
+          "description": "Tirage supérieur à disponibilité : blocage hors dérogation."
+        },
+        {
+          "id": "TC-AFF-067",
+          "description": "Baisse capacité sous encours : dépassement visible."
+        }
+      ]
+    },
+    {
+      "id": "AFF-020",
+      "title": "Contrats adhérents",
+      "source": "docs/knowledge/affacturage-lot-05.md",
+      "rules": [
+        {
+          "id": "RG-AFF-055",
+          "description": "Contrôler parties, dates et paramètres obligatoires."
+        },
+        {
+          "id": "RG-AFF-056",
+          "description": "Versionner les modifications à date d'effet."
+        },
+        {
+          "id": "RG-AFF-057",
+          "description": "Bloquer les configurations incompatibles."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-068",
+          "description": "Contrat complet : activation autorisée selon habilitation."
+        },
+        {
+          "id": "TC-AFF-069",
+          "description": "Date de fin antérieure au début : rejet."
+        },
+        {
+          "id": "TC-AFF-070",
+          "description": "Modification future : ancienne version conservée jusqu'à date d'effet."
+        },
+        {
+          "id": "TC-AFF-071",
+          "description": "Paramètre obligatoire absent : activation bloquée."
+        }
+      ]
+    },
+    {
+      "id": "AFF-021",
+      "title": "Paramétrage débiteurs",
+      "source": "docs/knowledge/affacturage-lot-05.md",
+      "rules": [
+        {
+          "id": "RG-AFF-058",
+          "description": "Contrôler unicité et identité selon référentiel."
+        },
+        {
+          "id": "RG-AFF-059",
+          "description": "Gérer rattachements et limites par périmètre."
+        },
+        {
+          "id": "RG-AFF-060",
+          "description": "Tracer modifications et désactivation."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-072",
+          "description": "Débiteur valide : rattachement autorisé."
+        },
+        {
+          "id": "TC-AFF-073",
+          "description": "Doublon selon clé : alerte ou rejet selon politique."
+        },
+        {
+          "id": "TC-AFF-074",
+          "description": "Référence orpheline : blocage."
+        },
+        {
+          "id": "TC-AFF-075",
+          "description": "Désactivation : préserver historique et contrôler nouvelles opérations."
+        }
+      ]
+    },
+    {
+      "id": "AFF-022",
+      "title": "Agréments et couverture du risque",
+      "source": "docs/knowledge/affacturage-lot-05.md",
+      "rules": [
+        {
+          "id": "RG-AFF-061",
+          "description": "Distinguer agrément, garantie et financement."
+        },
+        {
+          "id": "RG-AFF-062",
+          "description": "Appliquer plafond, devise, dates et conditions."
+        },
+        {
+          "id": "RG-AFF-063",
+          "description": "Réévaluer exposition après modification sans effacer dépassements."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-076",
+          "description": "Agrément 50000, exposition 40000 : marge illustrative 10000."
+        },
+        {
+          "id": "TC-AFF-077",
+          "description": "Agrément expiré : pas de nouvelle couverture selon politique."
+        },
+        {
+          "id": "TC-AFF-078",
+          "description": "Réduction sous exposition : dépassement visible."
+        },
+        {
+          "id": "TC-AFF-079",
+          "description": "Absence de décision : aucune couverture implicite."
+        }
+      ]
+    },
+    {
+      "id": "AFF-023",
+      "title": "Habilitations",
+      "source": "docs/knowledge/affacturage-lot-05.md",
+      "rules": [
+        {
+          "id": "RG-AFF-064",
+          "description": "Appliquer moindre privilège et séparation des tâches selon politique."
+        },
+        {
+          "id": "RG-AFF-065",
+          "description": "Contrôler autorisation côté serveur pour chaque opération sensible."
+        },
+        {
+          "id": "RG-AFF-066",
+          "description": "Tracer modifications et révocations."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-080",
+          "description": "Utilisateur lecture : modification refusée."
+        },
+        {
+          "id": "TC-AFF-081",
+          "description": "Administrateur habilité : modification tracée."
+        },
+        {
+          "id": "TC-AFF-082",
+          "description": "Habilitation révoquée : accès refusé."
+        },
+        {
+          "id": "TC-AFF-083",
+          "description": "Auto-validation interdite si séparation des tâches requise."
+        }
+      ]
+    },
+    {
+      "id": "AFF-024",
+      "title": "Événements et traitements batch",
+      "source": "docs/knowledge/affacturage-lot-05.md",
+      "rules": [
+        {
+          "id": "RG-AFF-067",
+          "description": "Versionner calendrier, dépendances et paramètres."
+        },
+        {
+          "id": "RG-AFF-068",
+          "description": "Garantir idempotence et verrouillage approprié."
+        },
+        {
+          "id": "RG-AFF-069",
+          "description": "Isoler échecs et permettre reprise contrôlée."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-084",
+          "description": "Prérequis absent : traitement bloqué."
+        },
+        {
+          "id": "TC-AFF-085",
+          "description": "Rejeu même événement : aucun doublon."
+        },
+        {
+          "id": "TC-AFF-086",
+          "description": "Échec partiel : reprise des éléments non traités."
+        },
+        {
+          "id": "TC-AFF-087",
+          "description": "Exécutions concurrentes : pas de double traitement."
+        }
+      ]
+    },
+    {
+      "id": "AFF-025",
+      "title": "Supervision des interfaces",
+      "source": "docs/knowledge/affacturage-lot-05.md",
+      "rules": [
+        {
+          "id": "RG-AFF-070",
+          "description": "Contrôler schéma, identifiants et totaux."
+        },
+        {
+          "id": "RG-AFF-071",
+          "description": "Distinguer réception, validation et intégration."
+        },
+        {
+          "id": "RG-AFF-072",
+          "description": "Tracer erreurs et reprises."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-088",
+          "description": "Fichier valide : intégration tracée."
+        },
+        {
+          "id": "TC-AFF-089",
+          "description": "Format invalide : rejet explicite."
+        },
+        {
+          "id": "TC-AFF-090",
+          "description": "Écart de total : alerte et blocage selon politique."
+        },
+        {
+          "id": "TC-AFF-091",
+          "description": "Rejeu fichier : pas de double intégration."
+        }
+      ]
+    },
+    {
+      "id": "AFF-026",
+      "title": "Incidents et reprises",
+      "source": "docs/knowledge/affacturage-lot-05.md",
+      "rules": [
+        {
+          "id": "RG-AFF-073",
+          "description": "Qualifier impact, périmètre et cause connue ou inconnue."
+        },
+        {
+          "id": "RG-AFF-074",
+          "description": "Préserver preuves et autoriser reprises selon procédure."
+        },
+        {
+          "id": "RG-AFF-075",
+          "description": "Vérifier réconciliation et non-régression avant clôture."
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-AFF-092",
+          "description": "Incident mémoire Java : collecter journaux et métriques sans présumer la cause."
+        },
+        {
+          "id": "TC-AFF-093",
+          "description": "Reprise après échec : aucun doublon."
+        },
+        {
+          "id": "TC-AFF-094",
+          "description": "Écart comptable persistant : clôture bloquée."
+        },
+        {
+          "id": "TC-AFF-095",
+          "description": "Correction validée : preuve et test de régression archivés."
+        }
+      ]
+    }
+  ]
+}
