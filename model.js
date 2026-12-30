@@ -1,6 +1,6 @@
-import {esc,header,button,field,area,select,tabs,bindForm,bindClick,download,copy,notice,empty,slug} from '../core/ui.js';
-import {parseModel,sampleProcess,specifications,mermaid,bpmn} from '../core/workflow.js';
-import {uid} from '../core/store.js';
+import {esc,header,button,field,area,select,tabs,bindForm,bindClick,download,copy,notice,empty,slug} from './ui.js';
+import {parseModel,sampleProcess,specifications,mermaid,bpmn} from './workflow.js';
+import {uid} from './store.js';
 function diagram(nodes){
  // Layout: one row per model node; connectors use alternating side rails. Responsive SVG.
  const W=720,H=Math.max(210,nodes.length*103+38),cx=360,positions=new Map(nodes.map((n,i)=>[n.id,55+i*103]));

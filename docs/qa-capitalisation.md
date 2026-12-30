@@ -1,0 +1,18 @@
+# Capitalisation recette
+
+## QA-001 — incompatibilité système
+Preuve : run 52831980702, Ubuntu 26.04 non supporté par Playwright 1.58.2. Correction : runner ubuntu-24.04. Validation en attente.
+
+## QA-002 — succès à vide
+Preuve : même run, npm test retourne 0 tests et un code succès. Correction : garde bloquante sur le nombre de tests. Validation en attente. Retrouver la suite de 10 tests montrée par le propriétaire et vérifier sa présence sur la branche principale.
+
+Règles transversales : épingler les environnements compatibles, interdire les qualifications sans test exécuté, conserver les preuves, ne pas fusionner avant validation.
+
+## QA-003 — YAML invalide
+Run 52832152648 sans jobs. Correction : réécriture complète du workflow, jobs unit et browser indépendants. Validation : run 52832286524 exécuté.
+
+## Validation du run 52832286524
+QA-001 : corrigée, Chromium installé. 15/15 tests navigateur réussis en 8,8 s. QA-002 : garde validée, zéro test unitaire entraîne un échec. La suite unitaire reste à restaurer ou développer. Qualification globale refusée, aucune fusion.
+
+## QA-004 — Découverte et imports des tests
+Les 10 tests existaient à la racine, mais npm ciblait tests/*.test.js et les imports pointaient vers des dossiers src absents. Correction des chemins dans huit fichiers, sans supprimer de tests. Prévention : vérifier arborescence, résolution des imports et nombre de tests exécutés. Run 52833174251 : 10/10 unitaires, 15/15 navigateur, zéro échec. Périmètre : Chromium, trois tailles d'écran ; ne constitue pas une qualification exhaustive de tous les modules.
