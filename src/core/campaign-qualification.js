@@ -1,3 +1,4 @@
+import {isDeepStrictEqual} from 'node:util';
 // Pure qualification: explicit scope, no mutation, fail closed.
 export function qualifyCampaign(scope, results) {
  const anomalies=[];
@@ -20,7 +21,7 @@ export function qualifyCampaign(scope, results) {
   seen.add(id);
   if(!['passed','failed','blocked','pending'].includes(status)){add('INVALID_STATUS',id);continue;}
   if(status==='passed'){
-   if(!Object.hasOwn(row,'expected')||!Object.hasOwn(row,'actual')||row.expected===undefined||row.actual===undefined||typeof row.matches!=='boolean'||!row.matches){add('UNSUPPORTED_PASS',id);continue;}
+   if(!Object.hasOwn(row,'expected')||!Object.hasOwn(row,'actual')||row.expected===undefined||row.actual===undefined||typeof row.matches!=='boolean'||!row.matches||!isDeepStrictEqual(row.expected,row.actual)){add('UNSUPPORTED_PASS',id);continue;}
    passed++;
   }else add(status==='failed'?'TEST_FAILED':'TEST_INCOMPLETE',id);
  }
