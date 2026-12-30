@@ -19,5 +19,4 @@ jobs:
         run: |
           set -o pipefail
           npm test | tee unit-tests.log
-          grep -Eq '^# tests [1-9][0-9]*
- unit-tests.log
+          grep -Exq '# tests [1-9][0-9]*' unit-tests.log
