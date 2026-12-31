@@ -1,6 +1,6 @@
+import {validSecurityIdentifier as valid} from './maestro-security-policy.js';
 export function createIdentityService({verifyIdentity,findUser,sessions}){
  if(typeof verifyIdentity!=='function'||typeof findUser!=='function'||typeof sessions?.issue!=='function')throw Error('INVALID_IDENTITY_CONFIG');
- const valid=x=>typeof x==='string'&&x.trim()&&x.length<=256;
  return Object.freeze({async login(assertion){
  if(typeof assertion!=='string'||!assertion.trim()||assertion.length>16384)throw Error('UNAUTHENTICATED');
  const identity=await verifyIdentity(assertion);
