@@ -1,3 +1,4 @@
+import {ScopedRequest} from './scoped-request';
 import {Component,input,signal,computed,effect,inject,OnDestroy} from '@angular/core';
 import {MaestroApiService} from './maestro-api.service';
 import {DashboardResponse} from './dashboard-contract';
@@ -25,19 +26,19 @@ export class TasksComponent implements OnDestroy {
  readonly message=signal('Sélectionnez un projet et connectez-vous.');
  readonly filter=signal('');
  readonly visible=computed(()=>this.data()?.tasks.filter(t=>!this.filter()||t.quality===this.filter())??[]);
- private readonly api=inject(MaestroApiService);private pending?:AbortController;
+ private readonly api=inject(MaestroApiService);private readonly requests=new ScopedRequest();
  constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}
- private clear(){this.pending?.abort();this.pending=undefined;this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set('Actualisez les tâches pour consulter le projet.');}
+ private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set('Actualisez les tâches pour consulter le projet.');}
  ngOnDestroy(){this.clear();}
  async load(){
   this.clear();
   const scope={tenantId:this.tenantId(),projectId:this.projectId()},credential=this.credential();
   if(!scope.tenantId||!scope.projectId||!credential){this.message.set('Connexion et projet requis.');return;}
-  const controller=new AbortController();this.pending=controller;this.busy.set(true);this.message.set('Chargement des tâches…');
+  const controller=this.requests.begin();this.busy.set(true);this.message.set('Chargement des tâches…');
   try{const data=await this.api.dashboard(scope,credential,controller.signal);
-   if(this.pending!==controller||controller.signal.aborted||scope.tenantId!==this.tenantId()||scope.projectId!==this.projectId()||credential!==this.credential())return;
+   if(!this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))return;
    this.data.set(data);this.message.set('Tâches actualisées.');
-  }catch(e){if(this.pending===controller&&!controller.signal.aborted)this.message.set(e instanceof Error&&e.message==='FORBIDDEN'?'Accès refusé. Vérifiez vos droits.':'Les tâches sont momentanément indisponibles.');}
-  finally{if(this.pending===controller){this.pending=undefined;this.busy.set(false);}}
+  }catch(e){if(this.requests.owns(controller))this.message.set(e instanceof Error&&e.message==='FORBIDDEN'?'Accès refusé. Vérifiez vos droits.':'Les tâches sont momentanément indisponibles.');}
+  finally{if(this.requests.finish(controller)){this.busy.set(false);}}
  }
 }
