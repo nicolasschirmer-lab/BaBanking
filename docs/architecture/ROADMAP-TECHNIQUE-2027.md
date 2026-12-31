@@ -27,3 +27,20 @@ Chaque orientation doit être rapprochée des PBI existantes avant déclinaison 
 ## Extension obligatoire Nexus — Hedera
 
 Décision PO : Hedera est un réseau obligatoire aux côtés de Solana et XRP Ledger. Cible T2–T3 2027, testnet uniquement initialement. Adaptateur TypeScript indépendant, Mirror Node lecture seule, HCS pour engagements de preuve sans données personnelles, HTS et contrats en étude/simulation. Tests de finalité, erreurs, reprise, isolation, frais, signatures et vérification indépendante Sentinelle. Aucun fonds réel, dépense ou activité réglementée sans autorisation. L'ancrage HCS ne vaut pas qualification eIDAS. Crypto-agilité et limites du réseau à documenter.
+
+## Nexus — sélection multiréseau validée PO
+
+Ordre des démonstrateurs : Hedera (preuves), XRP Ledger (flux consultatifs), Solana (simulation transactionnelle), puis EVM et Fabric selon besoin. Le routage recommande seulement; aucune migration d'actifs ni transaction réelle automatique. Qualification indépendante Sentinelle. Les scores comparatifs sont hypothétiques jusqu'au benchmark.
+
+| PBI | Objet | Priorité | Critère |
+|---|---|---|---|
+| BC-033 | Moteur de sélection des réseaux | P1 | Recommandation explicable selon politique client, sans transfert automatique |
+| BC-034 | Benchmark multiréseau | P1 | Mesures reproductibles coût, latence, finalité et disponibilité |
+| BC-035 | Estimation préalable des frais | P1 | Coût total estimé et refus si plafond dépassé |
+| BC-036 | Matrice de conformité par réseau | P0 | Refus par défaut des usages non autorisés; validation juridique externe |
+| BC-037 | Gestion des indisponibilités | P1 | Reprise bornée sans double transaction ni changement de réseau implicite |
+| BC-038 | Abstraction des SDK | P1 | Contrats communs et tests par adaptateur |
+| BC-039 | Vérification indépendante des preuves | P1 | Vérification hors producteur et refus des preuves altérées |
+| BC-040 | Tableau de bord multiblockchain | P2 | Statuts, coûts et finalité par réseau |
+| BC-041 | Politique de sélection par client | P1 | Isolation et liste de réseaux autorisés |
+| BC-042 | Simulation sans transaction réelle | P1 | Aucun fonds réel ni dépense; tests locaux et testnets |
