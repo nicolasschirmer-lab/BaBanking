@@ -1,3 +1,4 @@
+import {buildAgentSupervision} from './maestro-agent-supervision.js';
 import {createAnomalyAgentRuntime} from './maestro-anomaly-agent-runtime.js';
 import {createAnomalyCoordinator} from './maestro-anomaly-coordinator.js';
 import {createAnomalyMonitor} from './maestro-anomaly-monitor.js';
@@ -24,6 +25,7 @@ export function createAnomalyRuntime({filename,scope,agents,agentConfig,fetchImp
  start:()=>!closed&&journalHealthy&&scheduler.start(),
  stop:()=>!closed&&scheduler.stop(),
  status:()=>({...scheduler.status(),journalHealthy,closed}),
+ agentSummary:()=>{if(!allowed({action:'supervision:agents'}))throw Error('FORBIDDEN');return buildAgentSupervision({configuredAgents:configuredAgents??{},actions:actions.list(s)});},
  history:options=>{if(closed)throw Error('RUNTIME_CLOSED');return journal.list(s,options);},
  acceptEvidence:(id,evidence)=>{if(closed)throw Error('RUNTIME_CLOSED');return coordinator.acceptEvidence(s,id,evidence);},
  close:()=>{if(closed)return;if(scheduler.status().active||scheduler.status().inFlight)throw Error('STOP_SCHEDULER_FIRST');closed=true;journal.close();actions.close();anomalies.close();}
