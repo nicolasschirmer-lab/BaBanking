@@ -8,6 +8,7 @@ export function createSessionRegistry({now=Date.now,ttlMs=900000,maxSessions=100
  return Object.freeze({
   issue(principal){
    if(!principal||!['id','tenantId'].every(k=>typeof principal[k]==='string'&&principal[k].trim()&&principal[k].length<=256))throw Error('INVALID_PRINCIPAL');
+   if(isActive({id:principal.id,tenantId:principal.tenantId})!==true)throw Error('UNAUTHENTICATED');
    purge();if(sessions.size>=maxSessions)throw Error('SESSION_CAPACITY');
    const token=randomBytes(32).toString('hex'),expiresAt=now()+ttlMs;
    sessions.set(digest(token),{principal:Object.freeze({id:principal.id,tenantId:principal.tenantId}),expiresAt});
