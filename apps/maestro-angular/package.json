@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "scripts": {
     "build": "ng build",
-    "test": "tsc -p tsconfig.test.json && node --test tests/*.test.mjs"
+    "test": "tsc -p tsconfig.test.json && node --test tests/*.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@angular/core": "~21.0.0",
@@ -18,7 +19,8 @@
     "@angular/cli": "~21.0.0",
     "@angular/build": "~21.0.0",
     "@angular/compiler-cli": "~21.0.0",
-    "typescript": "~5.9.0"
+    "typescript": "~5.9.0",
+    "@playwright/test": "1.56.1"
   },
   "engines": {
     "node": "^24.0.0"
