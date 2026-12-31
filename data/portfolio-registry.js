@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 9,
+  "revision": 10,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -396,9 +396,11 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-028",
           "title": "Circuit de traitement des anomalies",
-          "priority": null,
-          "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ANOMALY-CIRCUIT.md"
+          "priority": "P1",
+          "status": "Moteur de transitions et persistance développés ; frise interactive à développer et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ANOMALY-CIRCUIT.md",
+          "criteria": "Pour chaque anomalie : frise interactive des six étapes, étape actuelle et agent responsable, dates et historique complet des transitions, preuves et décisions consultables, retours en correction visibles sans perte d'historique, respect des habilitations, affichage responsive ordinateur/tablette/smartphone, tests de parcours nominal et de rejet par Éclaireur et qualification Sentinelle.",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/869103c519353c9373aae51899d976f065d77ba4/src/core/maestro-anomaly-store.js"
         },
         {
           "ref": "MAE-029",
