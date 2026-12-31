@@ -1,4 +1,5 @@
 import {classifyFallbackRecovery} from './maestro-fallback-recovery.js';
+import {encodeFallbackBinding} from './maestro-fallback-binding.js';
 import {selectNextWork} from './maestro-blocker-policy.js';
 // Trusted local coordinator. Dispatch must enforce its own authorization and idempotency.
 export function createFallbackCoordinator({store,authorize,dispatch,recover,maxAttempts=5}){
@@ -25,10 +26,12 @@ export function createFallbackCoordinator({store,authorize,dispatch,recover,maxA
   const decision=selectNextWork({items,blockers,now,attempted:recovery.attempted,maxAttempts});
   if(decision.status!=='selected')return decision;
   if(await authorize(scope,'dispatch',decision.id)!==true)throw Error('FORBIDDEN');
-  if(!store.reserve(scope,decision.id,evidence))return {status:'reconciliation-required'};
+  const task={...scope,id:decision.id};
+  const binding=resolveTask?encodeFallbackBinding(task,await resolveTask(task)):evidence;
+  if(!store.reserve(scope,decision.id,binding))return {status:'reconciliation-required'};
   // Any exception or unknown receipt leaves the reservation unresolved.
   if(await authorize(scope,'dispatch',decision.id)!==true)return {status:'reconciliation-required'};
-  const receipt=await dispatch({...scope,id:decision.id});
+  const receipt=await dispatch(task,binding);
   if(!receipt||receipt.id!==decision.id||receipt.tenantId!==scope.tenantId||receipt.projectId!==scope.projectId||receipt.runId!==scope.runId||!['completed','failed'].includes(receipt.status)||typeof receipt.evidence!=='string'||!receipt.evidence.trim())return {status:'reconciliation-required'};
   if(!store.finalize(scope,decision.id,receipt.status,receipt.evidence))return {status:'reconciliation-required'};
   return {status:receipt.status,id:decision.id};
