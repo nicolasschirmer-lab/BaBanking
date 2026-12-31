@@ -39,11 +39,12 @@ export function addItem(db,id,input){
  const item={ref:input.ref,title:input.title,criteria:input.criteria,priority:input.priority,dependsOn:input.dependsOn,status:'À faire',test:{status:'À exécuter',evidence:''}};
  const next=[...p.backlog,item];validateBacklog(next);touch(p);p.backlog=next;return item;
 }
-export function updateItem(db,id,ref,status,testStatus,evidence){
+export function updateItem(db,id,ref,status,testStatus,evidence,meta){
  const p=findProject(db,id);
  if(!p.backlog.some(x=>x.ref===ref))throw Error('Exigence introuvable.');
  const next=p.backlog.map(x=>x.ref===ref?{...x,status,test:{status:testStatus,evidence}}:x);
- validateBacklog(next);const revision=touch(p);p.backlog=next.map(x=>x.ref===ref?{...x,testRevision:revision}:x);afterResult(p,ref,testStatus);
+ validateBacklog(next);const draft={...p};const revision=touch(draft);draft.backlog=next.map(x=>x.ref===ref?{...x,testRevision:revision}:x);afterResult(draft,ref,testStatus,meta);
+ p.qualityRevision=draft.qualityRevision;p.backlog=draft.backlog;p.anomalies=draft.anomalies;
 }
 export function qualify(items){
  try{validateBacklog(items)}catch(e){return {qualified:false,total:0,done:0,passed:0,failed:0,blocked:0,reason:e.message}}

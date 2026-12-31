@@ -1,4 +1,5 @@
 import {renderCentralBacklog} from './portfolio-ui.js';
+import {renderAnomalyOverview,renderAnomalyTracking} from './anomaly-ui.js';
 import {orchestrate,qualityJournal} from './src/core/orchestrator.js';
 import {frottementCaseIds} from './src/core/frottement-runner.js';
 import {reportAnomaly,markFixed,closeAfterReplay} from './src/core/quality-records.js';
@@ -24,6 +25,7 @@ export function renderPilotage(host,db,project,commit,selectProject,newId){
   const open=button('Ouvrir '+p.name,()=>selectProject(p.id));open.disabled=project?.id===p.id;card.append(open);dashboard.append(card);
  }
  host.append(dashboard);
+ renderAnomalyOverview(host,db,selectProject);
  const feedback=el('p');feedback.setAttribute('role','status');host.append(feedback);
  const safe=fn=>{try{fn()}catch(e){feedback.textContent=e.message}};
  const pilot=button('Créer le pilote ARCANA Quiz',()=>safe(()=>{createArcanaPilot(db,newId());commit(true)}));pilot.disabled=db.projects.some(p=>p.pilot==='ARCANA-QUIZ-001');host.append(pilot);
@@ -64,6 +66,7 @@ function renderQuality(host,p,commit,newId,feedback){
  for(const a of p.anomalies){
   const card=el('article');card.className='pilot-card';card.dataset.anomaly=a.id;
   card.append(el('h4',a.ref+' — '+a.title),el('p',a.priority+' · '+a.status));
+  renderAnomalyTracking(card,p,a,commit,safe);
   if(a.correction)card.append(el('p','Correction : '+a.correction));
   if(a.replayEvidence)card.append(el('p','Preuve de rejeu déclarée : '+a.replayEvidence));
   if(a.status==='Ouverte'){
