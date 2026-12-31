@@ -1,3 +1,4 @@
+import {connectionRequired,moduleMessages,requestError} from './user-messages';
 import {ScopedRequest} from './scoped-request';
 import {Component,OnDestroy,input,signal,inject,effect} from '@angular/core';
 import {MaestroApiService,RecoveryStatus} from './maestro-api.service';
@@ -18,10 +19,11 @@ export class RecoveryComponent implements OnDestroy {
  async inspect(runId:string){
   this.clear();if(!runId.trim()){this.message.set('Renseignez un identifiant.');return;}
   const scope={tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()};
-  const controller=this.requests.begin();this.busy.set(true);
+  if(!scope.tenantId||!scope.projectId||!scope.credential){this.message.set(connectionRequired);return;}
+  const controller=this.requests.begin();this.busy.set(true);this.message.set(moduleMessages.recovery.loading);
   try{const result=await this.api.recovery({tenantId:scope.tenantId,projectId:scope.projectId,runId:runId.trim()},scope.credential,controller.signal);
    if(this.requests.accepts(controller,scope,{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))this.message.set(this.describe(result.status));
-  }catch(e){if(this.requests.accepts(controller,scope,{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))this.message.set(e instanceof Error&&e.message==='FORBIDDEN'?'Accès refusé.':'Diagnostic indisponible.');}
+  }catch(e){if(this.requests.accepts(controller,scope,{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))this.message.set(requestError(e,'recovery'));}
   finally{if(this.requests.finish(controller))this.busy.set(false);}
  }
  private describe(status:RecoveryStatus):string{return ({TERMINAL:'Traitement terminé.',READY_FOR_AUTHORIZED_STEP:'Traitement prêt pour une étape autorisée.',RECONCILE_WITH_AUTHORIZATION:'Preuve disponible : réconciliation sous autorisation.',MANUAL_UNKNOWN_OUTCOME:'Résultat non confirmé. Ne relancez pas la tâche.',MANUAL_STALE_CLAIM:'Dossier modifié : vérification nécessaire.',MANUAL_RECEIPT_MISMATCH:'Preuve incohérente. Ne relancez pas la tâche.',INVALID:'Diagnostic indisponible.'})[status];}
