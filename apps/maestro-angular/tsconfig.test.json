@@ -12,6 +12,7 @@
     "src/dashboard-contract.ts",
     "src/scoped-request.ts",
     "src/maestro-transport.ts",
-    "src/user-messages.ts"
+    "src/user-messages.ts",
+    "src/cookie-session-transport.ts"
   ]
 }
