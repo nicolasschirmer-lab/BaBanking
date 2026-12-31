@@ -2,7 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {isAbsolute,dirname} from 'node:path';
 import {lstatSync,openSync,closeSync,existsSync} from 'node:fs';
 import {nextFallbackRetry} from './maestro-fallback-retry-policy.js';
-const key=s=>{const a=[s?.tenantId,s?.projectId,s?.runId];if(!a.every(v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(v)))throw Error('INVALID_SCOPE');return JSON.stringify(a);};
+import {fallbackScopeKey as key} from './maestro-fallback-scan-order.js';
 export function openFallbackRetryStore(filename){
  if(typeof filename!=='string'||!isAbsolute(filename))throw Error('PRIVATE_PATH_REQUIRED');
  const parent=lstatSync(dirname(filename));if(!parent.isDirectory()||parent.isSymbolicLink()||(parent.mode&63)!==0)throw Error('PRIVATE_DIRECTORY_REQUIRED');
