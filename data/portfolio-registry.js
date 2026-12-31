@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 11,
+  "revision": 12,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -186,6 +186,26 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Version identifiable, contrôles de santé et rollback"
+        },
+        {
+          "ref": "TECH-ANG-003",
+          "title": "Socle Angular et bibliothèque UI commune",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 3,
+          "criteria": "Composants accessibles, responsive, thème sombre, CI et budget performance",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-005",
+          "title": "Migration incrémentale des interfaces BA Banking Assistant",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 5,
+          "criteria": "Parité des parcours, exports, données conservées, non-régression",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -496,6 +516,26 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/maestro-registry/docs/maestro-qualification-2026-12-31.md",
           "roadmapSprint": 5,
           "auditAcceptance": "Documentation utilisateur, support, recette métier, risques résiduels et Go/No-Go explicite."
+        },
+        {
+          "ref": "TECH-ANG-002",
+          "title": "Typage progressif des contrats et moteurs critiques",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 3,
+          "criteria": "Compilation stricte progressive, contrats API, tests existants verts",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-004",
+          "title": "Pilote Angular supervision et anomalies",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 4,
+          "criteria": "Parité fonctionnelle, sécurité, tests desktop tablette mobile, rollback",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -1210,6 +1250,26 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Branche dédiée et non-régression"
+        },
+        {
+          "ref": "TECH-ANG-001",
+          "title": "Audit de migration Angular / TypeScript",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 2,
+          "criteria": "Inventaire, ADR, coûts, compatibilité, versions supportées, stratégie rollback",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-006",
+          "title": "Extension du socle aux autres projets selon audit",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Décision par projet, coût justifié, documentation, Go Sentinelle",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
