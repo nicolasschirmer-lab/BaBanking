@@ -1,7 +1,8 @@
+import {validRepository} from './maestro-github-policy.js';
 // GitHub Actions transport contract. Requires an authenticated client and a
 // workflow accepting maestro_task as an input and exposing a matching receipt.
 export function createGithubTransport({client,repository,ref,workflows}){
- if(!/^[\w.-]+\/[\w.-]+$/.test(repository)||typeof ref!=='string'||!ref.startsWith('feature/')||typeof client?.dispatch!=='function'||typeof client?.lookupReceipt!=='function')throw Error('INVALID_TRANSPORT');
+ if(!validRepository(repository)||typeof ref!=='string'||!ref.startsWith('feature/')||typeof client?.dispatch!=='function'||typeof client?.lookupReceipt!=='function')throw Error('INVALID_TRANSPORT');
  const allowed=new Map(Object.entries(workflows??{}));
  for(const [agent,file] of allowed)if(!['architecte','eclaireur','sentinelle'].includes(agent)||typeof file!=='string'||!/^[-\w.]+\.ya?ml$/.test(file))throw Error('INVALID_WORKFLOW');
  function target(s){
