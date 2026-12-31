@@ -1,6 +1,6 @@
 # Projet PRO-NS — Site professionnel Nicolas Schirmer
 
-Date : 30/12/2026 • Version : 2.0-candidat • Qualification : **NON QUALIFIÉ** (publication et recette navigateur non réalisées).
+Date : 30/12/2026 • Version : V1 publique — code versionné • Qualification : **PARTIELLE / NON QUALIFIÉ GLOBAL** (Pages et recette navigateur à valider).
 
 Dépôt cible : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro
 URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
@@ -58,7 +58,7 @@ URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
 | TC-05 | PBI-05 | Contrôler absence téléphone et email ; URL LinkedIn CV | Réussi (revue source) |
 | TC-06 | PBI-06 | Tester à 360 / 768 / 1280 px et au clavier | À exécuter |
 | TC-07 | PBI-07 | Contrôler meta et ancres, identifiants uniques | Réussi (statique) |
-| TC-08 | PBI-08 | Vérifier push et réponse HTTP du site | Bloqué |
+| TC-08 | PBI-08 | Vérifier push et réponse HTTP du site | Push confirmé ; HTTP public à vérifier |
 | TC-09 | PBI-09 | Vérifier couverture, résultats, anomalies et décision | À exécuter |
 
 | TC-10.1 | PBI-10 / US-10.1 | Vérifier navigation, titre, signature, clavier et mobile | À exécuter |
@@ -83,11 +83,20 @@ URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
 | TC-20.5 | PBI-20 / US-20.5 | Suivi impressions/clics/requêtes et contrôle de la cohérence éditoriale | À exécuter après indexation |
 
 ## Anomalies / obstacles
-- ANO-01 (bloquante, ouverte) : initialisation GitHub refusée (403 « Resource not accessible by integration »). Dépôt cible confirmé vide ; résolution : autorisation adéquate ou publication manuelle.
+- ANO-01 (résolue) : initialisation GitHub désormais effectuée ; code présent sur main, preuve commit a545eeba9db7824a0c9f039b1b0c0b290e5efadf.
 - ANO-02 (ouverte) : lien de démonstration Copro Optimizer non confirmé ; contact LinkedIn utilisé à la place.
 
 - ANO-03 (ouverte) : navigateur local Chromium incomplet, recette visuelle à réaliser dans un navigateur opérationnel.
-- ANO-04 (ouverte) : accès au nouveau dépôt toujours absent de l'installation GitHub ; archive V2 candidate conservée dans la bibliothèque.
+- ANO-04 (résolue pour lecture du dépôt) : fichiers et exécutions CI visibles via le connecteur. Réglages Pages non accessibles sans session administrateur.
 
 ## Sentinelle
 Décision : **NON QUALIFIÉ**. V2 : neuf pages, dix-sept assertions JS réussies sur les calculs, rotation et FAQ, liens/ancres et ressources contrôlés ; MP3 original vérifié techniquement. Les tests statiques et unitaires ne valent pas une recette navigateur ni une preuve de déploiement. Requalifier après correction des obstacles, validation des textes, recette complète et contrôle de confidentialité. L'espace privé et l'IA conversationnelle restent hors périmètre de la V2 fonctionnelle, non implémentés. Aucun changement de code d'application BA requis.
+
+
+## Requalification V1 — 31/12/2026
+- Révision contrôlée : [a545eeb](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/commit/a545eeba9db7824a0c9f039b1b0c0b290e5efadf). Les neuf HTML, CSS, JS, MP3 et tests correspondent byte pour byte à l'archive V3 qualifiée (empreintes Git).
+- 5/5 tests Node et 3/3 tests Python réexécutés avec succès. CI GitHub : [run 52881330386](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52881330386), résultat success sur cette révision.
+- Correspondance des registres : PBI-01/02 → PRO-01 ; PBI-03/04 → PRO-03 ; PBI-05 → PRO-07 ; PBI-06/11/13 → PRO-08 ; PBI-07/20 → PRO-06/12 ; PBI-08 → PRO-09 ; PBI-09 → PRO-10/13 ; PBI-15 → PRO-02 ; PBI-16 → PRO-04 ; PBI-17 → PRO-05. Les PBI éditoriales et privées conservent leurs décisions et limites ci-dessus.
+- Registre opérationnel : [BACKLOG.md](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/main/BACKLOG.md), [issue #1](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/issues/1).
+- ANO-05 : GitHub Pages à activer/vérifier ; la page des réglages renvoie HTTP 404 dans une session non connectée. ANO-03 demeure ouverte (Chromium local incomplet).
+- Sentinelle : qualification partielle seulement, aucun verdict global avant recette navigateur, contact confirmé et smoke test public. Ce suivi documentaire est versionné dans le dépôt BA Banking Assistant ; il ne constitue pas un import de données dans l'interface applicative.
