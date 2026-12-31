@@ -101,3 +101,20 @@ test('modified snapshot or receipt is detected by integrity verification',async 
  const tamper=new DatabaseSync(f.filename);tamper.exec("UPDATE snapshots SET payload='{}' WHERE version=7");tamper.close();
  assert.throws(()=>reopened.read(scope),/SNAPSHOT_INTEGRITY/);
 });
+
+test('recovery status uses durable receipt without dispatch or mutation',async t=>{
+ const f=setup(t);await fixture(f.store).circuit.start(input);f.store.close();crash(f.filename,'repair');
+ const store=f.open(),c=fixture(store),before=store.read(scope);
+ assert.equal(await c.circuit.recoveryStatus(scope),'RECONCILE_WITH_AUTHORIZATION');
+ assert.deepEqual(store.read(scope),before);assert.deepEqual(c.calls,[]);
+ const denied=fixture(store,{revoked:new Set(['m'])});
+ await assert.rejects(denied.circuit.recoveryStatus(scope),/PERMISSION_/);
+ store.compareAndSwap({...scope,expectedVersion:before.version,project:before.project,runs:before.runs});
+ assert.equal(await c.circuit.recoveryStatus(scope),'MANUAL_STALE_CLAIM');
+});
+test('recovery status without receipt requires manual investigation',async t=>{
+ const f=setup(t);await fixture(f.store).circuit.start(input);f.store.close();crash(f.filename,'repair',false);
+ const store=f.open(),c=fixture(store),before=store.read(scope);
+ assert.equal(await c.circuit.recoveryStatus(scope),'MANUAL_UNKNOWN_OUTCOME');
+ assert.deepEqual(store.read(scope),before);assert.deepEqual(c.calls,[]);
+});
