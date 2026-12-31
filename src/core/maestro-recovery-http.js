@@ -1,6 +1,6 @@
+import {isRecoveryStatus} from '../contracts/maestro-recovery-contract.js';
 import {auditedReply,readProjectId} from './maestro-http-primitives.js';
 const validId=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(v);
-const statuses=new Set(['TERMINAL','READY_FOR_AUTHORIZED_STEP','RECONCILE_WITH_AUTHORIZATION','MANUAL_UNKNOWN_OUTCOME','MANUAL_STALE_CLAIM','MANUAL_RECEIPT_MISMATCH','INVALID']);
 // resolveScope must authenticate and authorize the credential for the exact project and run.
 export function createRecoveryHttpHandler({resolveScope,readRecovery,onDenied=()=>{}}={}){
  if(typeof resolveScope!=='function'||typeof readRecovery!=='function')throw Error('INVALID_HANDLER');
@@ -19,7 +19,7 @@ export function createRecoveryHttpHandler({resolveScope,readRecovery,onDenied=()
    const status=await readRecovery({tenantId:scope.tenantId,projectId,runId});
    const current=await resolveScope(args);
    if(current?.tenantId!==scope.tenantId||current.projectId!==projectId||current.runId!==runId)throw Error('FORBIDDEN');
-   if(!statuses.has(status))throw Error('INVALID_STATUS');
+   if(!isRecoveryStatus(status))throw Error('INVALID_STATUS');
    return reply(200,{tenantId:scope.tenantId,projectId,runId,status});
   }catch(e){
    if(e?.message==='UNAUTHENTICATED')return reply(401,{error:'UNAUTHENTICATED'});
