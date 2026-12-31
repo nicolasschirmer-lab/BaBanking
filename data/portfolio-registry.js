@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 40,
+  "revision": 41,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -507,15 +507,6 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
-          "ref": "ARCH-2027-001",
-          "title": "Multi-tenant et isolation",
-          "priority": "P0",
-          "roadmapSprint": 1,
-          "criteria": "Tests inter-tenant, isolation données, quotas",
-          "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
-        },
-        {
           "ref": "ARCH-2027-002",
           "title": "API First et OpenAPI",
           "priority": "P0",
@@ -561,38 +552,11 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
-          "ref": "ARCH-2027-007",
-          "title": "AI Gateway multi-fournisseurs",
-          "priority": "P1",
-          "roadmapSprint": 2,
-          "criteria": "Adaptateurs, confidentialité, budgets, évaluation",
-          "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
-        },
-        {
-          "ref": "ARCH-2027-008",
-          "title": "FinOps et coûts unitaires",
-          "priority": "P1",
-          "roadmapSprint": 2,
-          "criteria": "Mesures par tenant, plafonds, alertes",
-          "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
-        },
-        {
           "ref": "ARCH-2027-009",
           "title": "Observabilité OpenTelemetry",
           "priority": "P1",
           "roadmapSprint": 2,
           "criteria": "Traces, métriques, journaux corrélés sans données sensibles",
-          "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
-        },
-        {
-          "ref": "ARCH-2027-010",
-          "title": "Data lineage",
-          "priority": "P0",
-          "roadmapSprint": 1,
-          "criteria": "Provenance versionnée jusqu'à décision et preuve",
           "status": "Validé PO — déclinaison transverse à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
@@ -1572,7 +1536,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Tests inter-tenant, isolation données, quotas",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-002",
@@ -1622,20 +1586,20 @@ export const portfolioRegistry = {
         {
           "ref": "TC-ARCH-2027-007",
           "title": "Qualification AI Gateway multi-fournisseurs",
-          "priority": "P1",
-          "roadmapSprint": 2,
+          "priority": "P0",
+          "roadmapSprint": 1,
           "criteria": "Adaptateurs, confidentialité, budgets, évaluation",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-008",
           "title": "Qualification FinOps et coûts unitaires",
           "priority": "P1",
-          "roadmapSprint": 2,
+          "roadmapSprint": 1,
           "criteria": "Mesures par tenant, plafonds, alertes",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-009",
@@ -1653,7 +1617,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Provenance versionnée jusqu'à décision et preuve",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-011",
@@ -3278,6 +3242,78 @@ export const portfolioRegistry = {
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md"
+    },
+    {
+      "id": "citadel",
+      "name": "CITADEL",
+      "coverage": "documented",
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md",
+      "priorityRank": 1,
+      "items": [
+        {
+          "ref": "ARCH-2027-001",
+          "title": "Multi-tenant et isolation",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Tests inter-tenant, isolation données, quotas",
+          "status": "Validé PO — MVP à développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        }
+      ]
+    },
+    {
+      "id": "nova",
+      "name": "NOVA",
+      "coverage": "documented",
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md",
+      "priorityRank": 6,
+      "items": [
+        {
+          "ref": "ARCH-2027-007",
+          "title": "AI Gateway multi-fournisseurs",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Adaptateurs, confidentialité, budgets, évaluation",
+          "status": "Validé PO — MVP à développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        }
+      ]
+    },
+    {
+      "id": "mercure",
+      "name": "MERCURE",
+      "coverage": "documented",
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md",
+      "priorityRank": 7,
+      "items": [
+        {
+          "ref": "ARCH-2027-008",
+          "title": "FinOps et coûts unitaires",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Mesures par tenant, plafonds, alertes",
+          "status": "Validé PO — MVP à développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        }
+      ]
+    },
+    {
+      "id": "argos",
+      "name": "ARGOS",
+      "coverage": "documented",
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md",
+      "priorityRank": 8,
+      "items": [
+        {
+          "ref": "ARCH-2027-010",
+          "title": "Data lineage",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Provenance versionnée jusqu'à décision et preuve",
+          "status": "Validé PO — MVP à développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        }
+      ]
     }
   ]
 };
