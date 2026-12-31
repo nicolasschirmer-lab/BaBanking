@@ -50,3 +50,6 @@ Les identifiants sont stables à l'intérieur du workspace. Les exports utilisen
 - Connecteur IA sécurisé via un backend avec authentification, contrôle des données et gestion des clés, si nécessaire.
 - Authentification, contrôle d'accès, chiffrement, audit et stockage serveur avant usage en entreprise.
 - Génération DOCX/XLSX et exigences de conformité spécifiques après qualification.
+
+## État réel de l'entrée V3 (audit 31/12/2026)
+Le contrat décrit ci-dessus concerne les modules historiques non raccordés à l'entrée publique actuelle. index.html charge app.js et editor.js ; la clé de stockage active est ba-v2 ({projects,active}), et le diagramme utilise une clé séparée par projet. L'incrément Sentinelle ajoute un backlog optionnel sur chaque projet, conserve docs et identifiants, et calcule les décisions documentaires à la demande via src/core/pilotage.js. L'interface pilotage-ui.js n'utilise pas le store historique. Une convergence des deux modèles reste à concevoir et tester sans perte de données.

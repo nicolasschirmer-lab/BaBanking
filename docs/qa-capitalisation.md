@@ -19,3 +19,10 @@ Les 10 tests existaient à la racine, mais npm ciblait tests/*.test.js et les im
 
 ## Consolidation
 PR 2 en conflit avec main (46 commits supplémentaires au diagnostic). Nouvelle branche issue de main, conservation des workflows existants, ajout de la garde de suite vide et de quatre scénarios complémentaires sur trois tailles. Qualification à confirmer.
+
+## QA-005 — séparation frontend actif / modules non raccordés
+L'entrée index.html charge app.js et editor.js, stockage ba-v2 (docs). Les modules store/dashboard/testing ont un autre contrat et leurs tests de rendu ne prouvent pas leur activation. Correction incrémentale : raccorder Sentinelle à la page réellement testée, préserver les données ba-v2 et éviter une migration globale non maîtrisée. Tests navigateur pilotage ajoutés.
+## QA-006 — fuite visuelle lors du changement de projet
+editor.js rechargeait le diagramme mais conservait le texte des spécifications, les champs sélectionnés et le mode de liaison. Réinitialisation de ces états lors du changement. Test E2E Banque A → Projet B → Banque A.
+## QA-007 — garde de qualification
+Backlog projet : refus des doublons locaux, références orphelines, cycles et collections invalides ; garde suite vide, preuve obligatoire pour un test réussi, qualification recalculée après changement. Aucun GO sur simple absence d'échec. La preuve reste déclarative et ne constitue pas un contrôle indépendant.
