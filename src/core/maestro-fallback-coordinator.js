@@ -28,7 +28,7 @@ export function createFallbackCoordinator({store,authorize,dispatch,recover,reso
   if(await authorize(scope,'dispatch',decision.id)!==true)throw Error('FORBIDDEN');
   const task={...scope,id:decision.id};
   const binding=resolveTask?encodeFallbackBinding(task,await resolveTask(task)):evidence;
-  if(!store.reserve(scope,decision.id,binding))return {status:'reconciliation-required'};
+  if(!store.reserve(scope,decision.id,binding,maxAttempts))return {status:'reconciliation-required'};
   // Any exception or unknown receipt leaves the reservation unresolved.
   if(await authorize(scope,'dispatch',decision.id)!==true)return {status:'reconciliation-required'};
   const receipt=await dispatch(task,binding);
