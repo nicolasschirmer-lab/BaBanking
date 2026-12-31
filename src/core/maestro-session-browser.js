@@ -1,3 +1,4 @@
+import {isLoginResponse} from '../contracts/maestro-api-validation.js';
 export function createBrowserSession({fetchImpl=globalThis.fetch,now=Date.now}={}){
  let session=null,revision=0;
  function current(){if(session&&session.expiresAt<=now())session=null;return session;}
@@ -6,7 +7,7 @@ export function createBrowserSession({fetchImpl=globalThis.fetch,now=Date.now}={
   const response=await fetchImpl('/api/maestro/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({assertion}),cache:'no-store',redirect:'error',credentials:'same-origin'});
   if(!response.ok)throw Error(response.status===401?'UNAUTHENTICATED':'LOGIN_UNAVAILABLE');
   const data=await response.json();
-  if(!/^[a-f0-9]{64}$/.test(data?.token||'')||!Number.isFinite(data.expiresAt)||data.expiresAt<=now())throw Error('INVALID_SESSION');
+  if(!isLoginResponse(data)||data.expiresAt<=now())throw Error('INVALID_SESSION');
   if(attempt!==revision)throw Error('SESSION_SUPERSEDED');
   session=Object.freeze({token:data.token,expiresAt:data.expiresAt});return {expiresAt:session.expiresAt};
  }
