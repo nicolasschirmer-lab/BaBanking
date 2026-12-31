@@ -1,4 +1,7 @@
 import {test,expect} from '@playwright/test';
+const dashboard=(tenantId,projectId)=>({tenantId,projectId,tasks:[],totalTasks:0,counts:{GO:0,NO_GO:0,UNDETERMINED:0}});
+const supervisionStatus=(active=false,telemetryHealthy=true)=>({active,inFlight:false,journalHealthy:true,telemetryHealthy,closed:false,intervalMs:60000});
+const anomaly=(tenantId,projectId,{code,status,lifecycle=[]})=>({id:'a',tenantId,projectId,agent:'architecte',category:'execution',code,status,assignee:'architecte',version:lifecycle.length,occurrences:2,firstSeen:'2026-12-31T09:00:00Z',lastSeen:'2026-12-31T10:00:00Z',history:[{runId:'run-1',key:'task-1',at:'2026-12-31T09:00:00Z'},{runId:'run-2',key:'task-1',at:'2026-12-31T10:00:00Z'}],lifecycle});
 async function project(page){await page.locator('#name').fill('Projet Maestro');await page.locator('#create').click();await page.locator('#nav').getByRole('button',{name:'Maestro',exact:true}).click();}
 test('Maestro requires project and fails closed without identity configuration',async({page})=>{
  await page.goto('/');await page.locator('#nav').getByRole('button',{name:'Maestro',exact:true}).click();
@@ -11,7 +14,7 @@ test('Maestro simulated identity login refresh logout',async({page})=>{
  await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
  await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
  let reads=0;
- await page.route('**/api/maestro/dashboard?*',r=>{reads++;return r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}});});
+ await page.route('**/api/maestro/dashboard?*',r=>{reads++;return r.fulfill({json:dashboard('t',new URL(r.request().url()).searchParams.get('projectId'))});});
  await page.route('**/api/maestro/logout',r=>r.fulfill({json:{ok:true}}));
  await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();
  await expect(page.getByRole('heading',{name:'Supervision Maestro',exact:true})).toBeVisible();
@@ -22,10 +25,10 @@ test('Maestro simulated identity login refresh logout',async({page})=>{
 test('Maestro anomaly tab filters and displays return-to-diagnosis evidence',async({page})=>{
  await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
  await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
- await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));
+ await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:dashboard('t',new URL(r.request().url()).searchParams.get('projectId'))}));
  await page.route('**/api/maestro/anomalies?*',r=>{
  const projectId=new URL(r.request().url()).searchParams.get('projectId');
- return r.fulfill({json:{tenantId:'t',projectId,entries:[{id:'a',tenantId:'t',projectId,code:'UNKNOWN',status:'diagnosing',assignee:'architecte',occurrences:2,firstSeen:'2026-12-31',lifecycle:[{from:'retesting',to:'diagnosing',actor:'tester',action:'fail',at:'2026-12-31',evidence:'receipt-1'}]}]}});
+ return r.fulfill({json:{tenantId:'t',projectId,entries:[anomaly('t',projectId,{code:'UNKNOWN',status:'diagnosing',lifecycle:[{from:'open',to:'diagnosing',actor:'architecte',role:'architecte',action:'diagnose',at:'2026-12-31T10:01:00Z',evidence:'diagnostic-1'},{from:'diagnosing',to:'retesting',actor:'architecte',role:'architecte',action:'repair',at:'2026-12-31T10:02:00Z',evidence:'repair-1'},{from:'retesting',to:'diagnosing',actor:'tester',role:'eclaireur',action:'fail',at:'2026-12-31T10:03:00Z',evidence:'receipt-1'}]})]}});
  });
  await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();
  await page.getByRole('button',{name:'Anomalies',exact:true}).click();
@@ -42,10 +45,10 @@ test('Maestro anomaly tab filters and displays return-to-diagnosis evidence',asy
 test('Maestro displays actionable legacy anomaly guidance without horizontal overflow',async({page})=>{
  await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
  await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
- await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));
+ await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:dashboard('t',new URL(r.request().url()).searchParams.get('projectId'))}));
  await page.route('**/api/maestro/anomalies?*',r=>{
  const projectId=new URL(r.request().url()).searchParams.get('projectId');
- return r.fulfill({json:{tenantId:'t',projectId,entries:[{id:'a',tenantId:'t',projectId,code:'LEGACY_ATTEMPT_UNVERIFIED',status:'open',assignee:'architecte',occurrences:2,firstSeen:'2026-12-31',lifecycle:[]}]}});
+ return r.fulfill({json:{tenantId:'t',projectId,entries:[anomaly('t',projectId,{code:'LEGACY_ATTEMPT_UNVERIFIED',status:'open'})]}});
  });
  await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();
  await page.getByRole('button',{name:'Anomalies',exact:true}).click();
@@ -58,7 +61,7 @@ test('Maestro displays actionable legacy anomaly guidance without horizontal ove
 test('Maestro Control Center starts and stops with explicit feedback and handles denied control',async({page})=>{
  await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
  await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
- await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));
+ await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:dashboard('t',new URL(r.request().url()).searchParams.get('projectId'))}));
  let active=false,deny=false,commands=0;
  await page.route('**/api/maestro/supervision**',r=>{
  const url=new URL(r.request().url()),command=url.pathname.split('/').pop();
@@ -66,7 +69,7 @@ test('Maestro Control Center starts and stops with explicit feedback and handles
  if(deny)return r.fulfill({status:403,json:{error:'FORBIDDEN'}});
  expect(r.request().method()).toBe('POST');commands++;active=command==='start';
  }
- return r.fulfill({json:{tenantId:'t',projectId:url.searchParams.get('projectId'),changed:true,status:{active,inFlight:false,journalHealthy:true,intervalMs:60000},history:[{at:'2026-12-31T10:00:00Z',state:'completed',processed:3}]}});
+ return r.fulfill({json:{tenantId:'t',projectId:url.searchParams.get('projectId'),changed:true,status:supervisionStatus(active),history:[{at:'2026-12-31T10:00:00Z',state:'completed',processed:3}]}});
  });
  await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();
  await page.getByRole('button',{name:'Pilotage',exact:true}).click();
@@ -87,9 +90,9 @@ test('Maestro Control Center starts and stops with explicit feedback and handles
 test('Maestro displays measured agent telemetry and distinguishes missing measurements',async({page})=>{
  await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
  await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
- await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));
+ await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:dashboard('t',new URL(r.request().url()).searchParams.get('projectId'))}));
  const names=['architecte','eclaireur','sentinelle','maestro'];
- await page.route('**/api/maestro/supervision?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),status:{active:false,inFlight:false,journalHealthy:true,telemetryHealthy:false,intervalMs:60000},history:[],agents:names.map(agent=>({agent,configured:agent==='architecte',availability:'unknown',reserved:0,claimed:0,completed:0,lastMissionAt:null})),telemetry:names.map(agent=>({agent,communications:agent==='architecte'?4:0,errors:agent==='architecte'?1:0,meanResponseMs:agent==='architecte'?120:null,communicationSuccessRate:agent==='architecte'?.75:null,lastCommunicationAt:agent==='architecte'?'2026-12-31T10:00:00Z':null}))}}));
+ await page.route('**/api/maestro/supervision?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),status:supervisionStatus(false,false),history:[],agents:names.map(agent=>({agent,configured:agent==='architecte',availability:'unknown',reserved:0,claimed:0,completed:0,lastMissionAt:null})),telemetry:names.map(agent=>({agent,communications:agent==='architecte'?4:0,errors:agent==='architecte'?1:0,meanResponseMs:agent==='architecte'?120:null,communicationSuccessRate:agent==='architecte'?.75:null,lastCommunicationAt:agent==='architecte'?'2026-12-31T10:00:00Z':null}))}}));
  await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();await page.getByRole('button',{name:'Pilotage',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Supervision des agents'})).toBeVisible();
  await expect(page.getByText('Réussite des communications : 75.0 %',{exact:true})).toBeVisible();
@@ -99,4 +102,17 @@ test('Maestro displays measured agent telemetry and distinguishes missing measur
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
-for(const viewport of [{width:1280,height:800},{width:768,height:1024},{width:390,height:844}])test('Maestro isolated simulated tenant sessions '+viewport.width,async({browser})=>{for(const tenant of ['client-a','client-b']){const context=await browser.newContext({viewport});try{const page=await context.newPage();await page.addInitScript(t=>{globalThis.maestroIdentityConfig={tenantId:t,requestIdentity:async()=> 'test-assertion'};},tenant);await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:(tenant==='client-a'?'a':'b').repeat(64),expiresAt:Date.now()+60000}}));await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:tenant,projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();await expect(page.getByRole('heading',{name:'Supervision Maestro',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}finally{await context.close();}}});
+for(const viewport of [{width:1280,height:800},{width:768,height:1024},{width:390,height:844}])test('Maestro isolated simulated tenant sessions '+viewport.width,async({browser})=>{for(const tenant of ['client-a','client-b']){const context=await browser.newContext({viewport});try{const page=await context.newPage();await page.addInitScript(t=>{globalThis.maestroIdentityConfig={tenantId:t,requestIdentity:async()=> 'test-assertion'};},tenant);await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:(tenant==='client-a'?'a':'b').repeat(64),expiresAt:Date.now()+60000}}));await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:dashboard(tenant,new URL(r.request().url()).searchParams.get('projectId'))}));await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();await expect(page.getByRole('heading',{name:'Supervision Maestro',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}finally{await context.close();}}});
+
+// A malformed response must remain fail-closed; never weaken API validation to make E2E pass.
+test('Maestro rejects malformed and cross-tenant API data',async({page})=>{
+ await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
+ await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
+ await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));
+ await page.route('**/api/maestro/anomalies?*',r=>r.fulfill({json:{tenantId:'other',projectId:new URL(r.request().url()).searchParams.get('projectId'),entries:[]}}));
+ await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();
+ await expect(page.getByText('La supervision Maestro est momentanément indisponible.',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Anomalies',exact:true}).click();
+ await expect(page.getByText('Le registre des anomalies est momentanément indisponible.',{exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Cycle de vie de l’anomalie'})).toHaveCount(0);
+});
