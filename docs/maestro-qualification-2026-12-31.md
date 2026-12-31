@@ -40,3 +40,10 @@ Commit 80c927a4ab65ef1c8a7f65f390277de9989de2e1 : 311/311 tests réussis, run 52
 
 ## Reprise fonctionnelle — état documentaire
 Commit b7a8ee6dfc47420c1aee338dff39bfce1396767e : le rapprochement conserve controlResult (success/failure) dans la décision confirm lorsque la preuve vérifiée le fournit. La fin d'exécution ne constitue pas un GO qualité. En absence de verdict, qualification indéterminée. Tests spécifiques, restitution tableau de bord, assemblage du runtime avec le stockage et autorisations restent à réaliser. Le GO de la campagne précédente ne qualifie pas ce nouveau commit. NO-GO opérationnel maintenu.
+
+## Qualification sécurité et supervision — incrément b400bee
+- Non-régression : 338/338, zéro échec, run 52961535646.
+- Couverture Maestro : lignes 99,07 %, branches 92,62 %, fonctions 99,00 %, run 52961535663.
+- Runtime sécurité : lignes 100 %, branches 75 %, fonctions 100 %. Référentiel utilisateurs : branches 79,17 %.
+- Tests validés : API HTTP, serveur loopback, connecteur DOM simulé, sessions, habilitations SQLite, audit, identité simulée, révocation et runtime intégré.
+- GO pour le périmètre automatisé testé ; NO-GO exploitation. Fournisseur d'identité réel, HTTPS, raccordement UI, recette mobile et exécution réelle des workflows restent ouverts. Sessions en mémoire mono-instance ; politique d'administration injectée ; couverture des erreurs de construction et fermeture à renforcer. Tests navigateur encore en cours lors du relevé.
