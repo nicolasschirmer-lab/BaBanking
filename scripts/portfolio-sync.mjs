@@ -97,10 +97,12 @@ export function reconcileRegistry(previous,bundle){
     rows.push({...entry,status:'Absent du dernier relevé — dernier état : '+last.slice(0,240),sourceMissing:true,lastSourceStatus:last});
     report.missing.push(key);continue;
    }
+   const merged={...fresh};
+   for(const field of ['roadmapSprint','owner'])if(Object.hasOwn(entry,field))merged[field]=entry[field];
    if(entry.sourceMissing===true)report.restored.push(key);
-   else if(canonical(entry)!==canonical(fresh))report.updated.push(key);
+   else if(canonical(entry)!==canonical(merged))report.updated.push(key);
    else report.unchanged++;
-   rows.push(fresh);
+   rows.push(merged);
   }
   for(const fresh of incoming.values())if(!old.has(fresh.ref)){rows.push(fresh);report.added.push(p.id+'/'+fresh.ref);}
   p.items=rows;p.coverage=rows.length?'documented':'to_consolidate';
