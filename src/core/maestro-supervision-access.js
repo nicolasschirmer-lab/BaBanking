@@ -9,7 +9,7 @@ export function createSupervisionAccess({runtime,scope,sessions,findGrants}){
  return principal;
  }
  return Object.freeze({
- async read(request){await guard(request,'supervision:read');return {...s,status:runtime.status(),history:runtime.history({limit:100}),...(typeof runtime.agentSummary==='function'?{agents:runtime.agentSummary()}:{})};},
+ async read(request){await guard(request,'supervision:read');return {...s,status:runtime.status(),history:runtime.history({limit:100}),...(typeof runtime.agentSummary==='function'?{agents:runtime.agentSummary()}:{}),...(typeof runtime.telemetrySummary==='function'?{telemetry:runtime.telemetrySummary()}:{})};},
  async control(request){if(!['start','stop'].includes(request.command))throw Error('INVALID_COMMAND');await guard(request,'supervision:control');const changed=runtime[request.command]();return {...s,changed,status:runtime.status()};}
  });
 }
