@@ -1,0 +1,29 @@
+import {openPrivateDatabase,transactionRunner} from './maestro-sqlite-policy.js';
+export function openGrantStore({filename,authorize,now=Date.now}){
+ if(typeof authorize!=='function')throw Error('INVALID_AUTHORIZATION');
+ const db=openPrivateDatabase(filename),tx=transactionRunner(db);
+ db.exec('CREATE TABLE IF NOT EXISTS grants (id TEXT PRIMARY KEY, userId TEXT NOT NULL, tenantId TEXT NOT NULL, projectId TEXT NOT NULL, payload TEXT NOT NULL, revoked INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS grant_audit (seq INTEGER PRIMARY KEY, id TEXT NOT NULL, actor TEXT NOT NULL, operation TEXT NOT NULL, at INTEGER NOT NULL)');
+ const valid=x=>typeof x==='string'&&x.trim()&&x.length<=256;
+ function normalize(g){
+ if(!g||!['userId','tenantId','projectId'].every(k=>valid(g[k]))||!['dashboard:read','task:read'].includes(g.action))throw Error('INVALID_GRANT');
+ const result={userId:g.userId,tenantId:g.tenantId,projectId:g.projectId,action:g.action};
+ if(g.action==='task:read'){if(!valid(g.runId)||!valid(g.key)||!['architecte','eclaireur','sentinelle'].includes(g.agent))throw Error('INVALID_GRANT');Object.assign(result,{runId:g.runId,key:g.key,agent:g.agent});}
+ return result;
+ }
+ function change(actor,input,operation){
+ const g=normalize(input);if(!valid(actor)||authorize({actor,...g,operation})!==true)throw Error('FORBIDDEN');
+ const id=JSON.stringify(g);
+ return tx(()=>{
+ const old=db.prepare('SELECT revoked FROM grants WHERE id=?').get(id);
+ if(operation==='revoke'&&!old)return false;
+ const revoked=operation==='revoke'?1:0;
+ if(old&&old.revoked===revoked)return false;
+ db.prepare('INSERT INTO grants VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET revoked=excluded.revoked').run(id,g.userId,g.tenantId,g.projectId,JSON.stringify(g),revoked);
+ db.prepare('INSERT INTO grant_audit(id,actor,operation,at) VALUES (?,?,?,?)').run(id,actor,operation,now());
+ return true;
+ });
+ }
+ return Object.freeze({grant:(actor,g)=>change(actor,g,'grant'),revoke:(actor,g)=>change(actor,g,'revoke'),
+ findGrants(s){if(!s||!['userId','tenantId','projectId'].every(k=>valid(s[k])))throw Error('INVALID_SCOPE');return db.prepare('SELECT payload FROM grants WHERE userId=? AND tenantId=? AND projectId=? AND revoked=0').all(s.userId,s.tenantId,s.projectId).map(r=>JSON.parse(r.payload));},
+ close:()=>db.close()});
+}
