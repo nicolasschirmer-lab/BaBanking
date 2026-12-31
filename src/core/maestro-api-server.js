@@ -1,12 +1,13 @@
 import {createSupervisionHttpHandler} from './maestro-supervision-http.js';
+import {randomUUID} from 'node:crypto';
 import {createServer} from 'node:http';
 import {Readable} from 'node:stream';
 import {createSessionHttpHandler} from './maestro-session-http.js';
 import {createDashboardHttpHandler} from './maestro-dashboard-http.js';
 import {createAnomalyHttpHandler} from './maestro-anomaly-http.js';
-export function createMaestroApiServer({login,logout,readDashboard,readAnomalies,readSupervision,controlSupervision}){
+export function createMaestroApiServer({login,logout,readDashboard,readAnomalies,readSupervision,controlSupervision,onAccessDenied=()=>{}}){
  const session=createSessionHttpHandler({login,logout}),dashboard=createDashboardHttpHandler({readDashboard});
- const anomalies=readAnomalies?createAnomalyHttpHandler({readAnomalies}):null;
+ const anomalies=readAnomalies?createAnomalyHttpHandler({readAnomalies,onDenied:event=>{const record={...event,eventId:randomUUID(),timestamp:new Date().toISOString()};return Promise.resolve(onAccessDenied(record)).catch(()=>{});}}):null;
  const supervision=readSupervision&&controlSupervision?createSupervisionHttpHandler({readSupervision,controlSupervision}):null;
  return createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:5000},async(req,res)=>{
   try{
