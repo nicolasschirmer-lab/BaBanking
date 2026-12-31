@@ -1,3 +1,4 @@
+import {isSupervisionResponse,isSupervisionControlResponse} from '../contracts/maestro-api-validation.js';
 export async function loadMaestroSupervision({root,tenantId,projectId,credential,fetchImpl=globalThis.fetch,signal}){
  const doc=root.ownerDocument;
  const make=(tag,text)=>{const e=doc.createElement(tag);e.textContent=text;return e;};
@@ -8,7 +9,7 @@ export async function loadMaestroSupervision({root,tenantId,projectId,credential
  if(response.status===401||response.status===403)throw Error('FORBIDDEN');
  if(!response.ok)throw Error('UNAVAILABLE');
  const data=await response.json();
- if(data.tenantId!==tenantId||data.projectId!==projectId||typeof data.status?.active!=='boolean'||typeof data.status.inFlight!=='boolean'||typeof data.status.journalHealthy!=='boolean')throw Error('SCOPE');
+ if(!(command?isSupervisionControlResponse:isSupervisionResponse)(data,{tenantId,projectId}))throw Error('SCOPE');
  return data;
  };
  async function refresh(notice=''){
