@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -175,175 +175,175 @@ export const portfolioRegistry = {
           "ref": "MAE-001",
           "title": "registre agents",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-REGISTRY.md"
         },
         {
           "ref": "MAE-002",
           "title": "moteur",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-WORKFLOW.md"
         },
         {
           "ref": "MAE-003",
           "title": "contrats",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-MESSAGE.md"
         },
         {
           "ref": "MAE-004",
           "title": "reprises",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-RETRY.md"
         },
         {
           "ref": "MAE-005",
           "title": "historique",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-AUDIT.md"
         },
         {
           "ref": "MAE-006",
           "title": "permissions",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-PERMISSIONS.md"
         },
         {
           "ref": "MAE-007",
           "title": "supervision",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-DASHBOARD.md"
         },
         {
           "ref": "MAE-008",
           "title": "capitalisation",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-KNOWLEDGE.md"
         },
         {
           "ref": "MAE-009",
           "title": "budgets",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-BUDGET.md"
         },
         {
           "ref": "MAE-010",
           "title": "API autonome",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-API.md"
         },
         {
           "ref": "MAE-011",
           "title": "indice de faisabilité fondé sur preuves et données manquantes explicites",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-001-MAESTRO.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-FEASIBILITY.md"
         },
         {
           "ref": "MAE-012",
           "title": "historique permanent",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-HISTORY.md"
         },
         {
           "ref": "MAE-013",
           "title": "console multiclient",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-CONSOLE.md"
         },
         {
           "ref": "MAE-014",
           "title": "inventaire",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-INVENTORY.md"
         },
         {
           "ref": "MAE-015",
           "title": "déploiement distant signé et autorisé",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-ROLLOUT.md"
         },
         {
           "ref": "MAE-016",
           "title": "rollback",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-ROLLBACK.md"
         },
         {
           "ref": "MAE-017",
           "title": "télémétrie minimale",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-TELEMETRY.md"
         },
         {
           "ref": "MAE-018",
           "title": "licences",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-LICENSE.md"
         },
         {
           "ref": "MAE-019",
           "title": "intégration Atlas",
           "priority": null,
-          "status": "Prototype local sur branche (non fusionnée)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md"
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-ATLAS.md"
         },
         {
           "ref": "MAE-020",
           "title": "délégation granulaire",
           "priority": null,
-          "status": "À développer (architecture cible)",
+          "status": "À développer (besoin documenté)",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-021",
           "title": "portail client",
           "priority": null,
-          "status": "À développer (architecture cible)",
+          "status": "À développer (besoin documenté)",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-022",
           "title": "budgets et quotas",
           "priority": null,
-          "status": "À développer (architecture cible)",
+          "status": "À développer (besoin documenté)",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-023",
           "title": "capitalisation réutilisable",
           "priority": null,
-          "status": "À développer (architecture cible)",
+          "status": "À développer (besoin documenté)",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-024",
           "title": "autonomie selon risque",
           "priority": null,
-          "status": "À développer (architecture cible)",
+          "status": "À développer (besoin documenté)",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-025",
           "title": "audit des délégations",
           "priority": null,
-          "status": "À développer (architecture cible)",
+          "status": "À développer (besoin documenté)",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         }
       ],
@@ -437,6 +437,13 @@ export const portfolioRegistry = {
           "priority": "P2",
           "status": "Ouvert dans le ticket",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/7"
+        },
+        {
+          "ref": "AUD-PORTFOLIO",
+          "title": "Intégrer le portefeuille dans l'interface BA Banking Assistant.",
+          "priority": null,
+          "status": "Ouvert dans le ticket",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/7"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -448,295 +455,313 @@ export const portfolioRegistry = {
       "items": [
         {
           "ref": "REG-001",
-          "priority": "P0",
           "title": "Référencer une source et figer son contenu",
-          "status": "ID unique, date, nature, URI, empreinte et rejet hors liste",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "Prototype réalisé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "ID unique, date, nature, URI, empreinte et rejet hors liste"
         },
         {
           "ref": "REG-002",
-          "priority": "P0",
           "title": "Versionner les règles",
-          "status": "Mutation interdite, dates effectives, coexistence historique et remplacement explicite",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "Prototype réalisé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Mutation interdite, dates effectives, coexistence historique et remplacement explicite"
         },
         {
           "ref": "REG-003",
-          "priority": "P0",
           "title": "Workflow de qualification",
-          "status": "Aucune exécution avant proposition, tests et approbation indépendante",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "Prototype réalisé, identités fictives",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Aucune exécution avant proposition, tests et approbation indépendante"
         },
         {
           "ref": "REG-004",
-          "priority": "P0",
           "title": "Moteur d'exécution déterministe",
-          "status": "Comparaison exacte, unités explicites, réponse indéterminée si absence de règle/donnée",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "Démo réalisée",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Comparaison exacte, unités explicites, réponse indéterminée si absence de règle/donnée"
         },
         {
           "ref": "REG-005",
-          "priority": "P0",
           "title": "Analyse d'impact",
-          "status": "Retour des règles et applications dépendantes d'une preuve",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "Prototype réalisé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Retour des règles et applications dépendantes d'une preuve"
         },
         {
           "ref": "REG-006",
-          "priority": "P0",
           "title": "Registre durable",
-          "status": "Relecture/rejeu, sauvegarde, migrations, contrôle de concurrence et intégrité",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "À développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Relecture/rejeu, sauvegarde, migrations, contrôle de concurrence et intégrité"
         },
         {
           "ref": "REG-007",
-          "priority": "P0",
           "title": "Connecteurs de publications",
-          "status": "Import autorisé, conservation source brute, empreinte, dédoublonnage, erreurs, retries",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "Prototype : 4 pages accessibles + canal LEGI open data validé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Import autorisé, conservation source brute, empreinte, dédoublonnage, erreurs, retries"
         },
         {
           "ref": "REG-008",
-          "priority": "P0",
           "title": "Veille et différentiel",
-          "status": "Détecter un changement, version et date de publication, alerte d'obsolescence, aucune activation implicite",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "Partiel : empreintes, alertes, fraîcheur et dates LEGI ; interprétation non validée",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Détecter un changement, version et date de publication, alerte d'obsolescence, aucune activation implicite"
         },
         {
           "ref": "REG-009",
-          "priority": "P0",
           "title": "Habilitations et preuve d'approbation",
-          "status": "Séparation des rôles authentifiés, journal durable, requalification",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "À développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Séparation des rôles authentifiés, journal durable, requalification"
         },
         {
           "ref": "REG-010",
-          "priority": "P0",
           "title": "Référentiel crédit",
-          "status": "Règles documentées et validées: périmètre, exclusions, dates, sources primaires, calculs et tests frontières",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "À spécifier avec référent",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Règles documentées et validées: périmètre, exclusions, dates, sources primaires, calculs et tests frontières"
         },
         {
           "ref": "REG-011",
-          "priority": "P0",
           "title": "Référentiel frais bancaires",
-          "status": "Distinguer plafonds réglementaires et grilles contractuelles, contrôler typologie et bénéficiaires",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P0",
+          "status": "À spécifier avec référent",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Distinguer plafonds réglementaires et grilles contractuelles, contrôler typologie et bénéficiaires"
         },
         {
           "ref": "REG-012",
-          "priority": "P1",
           "title": "Adaptateur Maestro",
-          "status": "Contrats d'événements, idempotence, reprise, métriques, routage aux agents",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P1",
+          "status": "À intégrer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Contrats d'événements, idempotence, reprise, métriques, routage aux agents"
         },
         {
           "ref": "REG-013",
-          "priority": "P1",
           "title": "BA Assistant",
-          "status": "Créer fiches projet/exigences, liens aux sources, tests, anomalies, statut",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P1",
+          "status": "À intégrer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Créer fiches projet/exigences, liens aux sources, tests, anomalies, statut"
         },
         {
           "ref": "REG-014",
-          "priority": "P1",
           "title": "Éclaireur / Sentinelle",
-          "status": "Envoi des scénarios, preuve d'exécution, validation GO/NO-GO, traçabilité",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P1",
+          "status": "À intégrer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Envoi des scénarios, preuve d'exécution, validation GO/NO-GO, traçabilité"
         },
         {
           "ref": "REG-015",
-          "priority": "P1",
           "title": "Affacturage / e-invoicing",
-          "status": "Nouvelles familles qualifiées sans modifier le noyau",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P1",
+          "status": "À spécifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Nouvelles familles qualifiées sans modifier le noyau"
         },
         {
           "ref": "REG-016",
-          "priority": "P1",
           "title": "Portail de veille",
-          "status": "Filtres, alertes, diff, dates, export et lecture du référentiel",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P1",
+          "status": "À développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Filtres, alertes, diff, dates, export et lecture du référentiel"
         },
         {
           "ref": "REG-017",
-          "priority": "P1",
           "title": "Sécurité, RGPD, disponibilité",
-          "status": "Protection des données, permissions, sauvegardes, gestion d'erreur, niveau de service",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P1",
+          "status": "À qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Protection des données, permissions, sauvegardes, gestion d'erreur, niveau de service"
         },
         {
           "ref": "REG-018",
-          "priority": "P2",
           "title": "Commercialisation",
-          "status": "Analyse juridique, marché, coûts, modèle tarifaire et pilote",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+          "priority": "P2",
+          "status": "À étudier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+          "criteria": "Analyse juridique, marché, coûts, modèle tarifaire et pilote"
         },
         {
           "ref": "REG-019",
-          "priority": "P0",
           "title": "Journal de veille persistant, dédoublonnage des snapshots, verrou et intégrité",
+          "priority": "P0",
           "status": "Prototype testé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-020",
-          "priority": "P0",
           "title": "Connecteur PISTE/JORF structuré : accès autorisé, identifiant texte/version, quotas, pagination et tests",
+          "priority": "P0",
           "status": "Alternative DILA LEGI opérationnelle ; JORF et PISTE restent à développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-021",
-          "priority": "P0",
           "title": "Différentiel juridique structuré et qualification des faux positifs de présentation",
+          "priority": "P0",
           "status": "Partiel : différentiel textuel LEGI en revue, pas d’interprétation juridique",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-022",
-          "priority": "P1",
           "title": "Planification, suivi des échecs, rétention, exploitation et monitoring",
+          "priority": "P1",
           "status": "À développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-023",
-          "priority": "P0",
           "title": "Recette de collecte HTTP réelle sur chacune des sources et traitement des redirections",
+          "priority": "P0",
           "status": "Partiel : 4/6 OK, deux HTTP 403 Légifrance",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-024",
-          "priority": "P0",
           "title": "Import sécurisé DILA LEGI et rapprochement des versions",
+          "priority": "P0",
           "status": "Prototype testé réel",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-025",
-          "priority": "P0",
           "title": "Rattachement des actes JORF, preuve de publication, dispositions transitoires et exceptions",
+          "priority": "P0",
           "status": "À développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-026",
-          "priority": "P0",
           "title": "Fonds de référence et suivi chronologique des deltas : manifestes, historique des versions, fraîcheur et rejouabilité",
+          "priority": "P0",
           "status": "Partiel : SQLite, historique et rejeu des deltas importés ; fonds de référence à constituer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-027",
-          "priority": "P0",
           "title": "File de revue durable, qualification des conflits, recodifications, fins/abrogations et suppressions de données",
+          "priority": "P0",
           "status": "À développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-028",
-          "priority": "P1",
           "title": "Export des brouillons d'exigences/tests à BA Assistant et événements Maestro ; routage métier fin",
+          "priority": "P1",
           "status": "Candidats JSON prêts, intégration à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-029",
-          "priority": "P0",
           "title": "Schéma versionné et import transactionnel des archives/observations",
+          "priority": "P0",
           "status": "Prototype réalisé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-030",
-          "priority": "P0",
           "title": "Consultation à une date documentaire et une date de connaissance, historique et preuve",
+          "priority": "P0",
           "status": "Prototype réalisé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-031",
-          "priority": "P0",
           "title": "Détection des conflits d'archives/version, rapprochements cumulés sans activation",
+          "priority": "P0",
           "status": "Prototype réalisé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-032",
-          "priority": "P0",
           "title": "Vérification intégrité et sauvegarde/restauration SQLite",
+          "priority": "P0",
           "status": "Prototype réalisé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-033",
-          "priority": "P0",
           "title": "Automatisation des manifestes/deltas, contrôle des lacunes, stratégie de chargement initial, rétention",
+          "priority": "P0",
           "status": "Partiel : découverte et rattrapage borné ; fonds global et planification à traiter",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-034",
-          "priority": "P1",
           "title": "API et revue métier durable, intégration BA/agents et habilitations",
+          "priority": "P1",
           "status": "À développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-035",
-          "priority": "P0",
           "title": "Découverte du répertoire DILA, manifeste horodaté, intégrité",
+          "priority": "P0",
           "status": "Prototype testé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-036",
-          "priority": "P0",
           "title": "Rapprochement visible/importé, trous connus et rapports de fraîcheur",
+          "priority": "P0",
           "status": "Prototype testé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-037",
-          "priority": "P0",
           "title": "Récupération bornée, reprise, erreurs et absence de doublons",
+          "priority": "P0",
           "status": "Prototype testé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-038",
-          "priority": "P0",
           "title": "Migration SQLite explicite, journal durable",
+          "priority": "P0",
           "status": "Prototype testé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-039",
-          "priority": "P1",
           "title": "Contrat JSON d’événement Maestro et suivi des exécutions",
+          "priority": "P1",
           "status": "Préparé, non intégré",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-040",
-          "priority": "P0",
           "title": "Chargement initial segmenté du fonds LEGI, suivi des rétentions et couverture par code, stratégie de niveau de service",
+          "priority": "P0",
           "status": "À développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-041",
-          "priority": "P1",
           "title": "Planification effective, supervision et déploiement privé",
+          "priority": "P1",
           "status": "À développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         },
         {
           "ref": "REG-042",
-          "priority": "P0",
           "title": "Requalification traçable des archives partielles, périodes incohérentes, preuve JORF, réanalyse sans rétroactivité des dates de connaissance",
+          "priority": "P0",
           "status": "Bloquant : 41 rejets réels",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
         }
@@ -858,4 +883,3 @@ export const portfolioRegistry = {
     }
   ]
 };
-
