@@ -70,3 +70,23 @@ test('policy can reject a delegation shorter than system maximum without persist
   assert.deepEqual(store.findGrants({...root,userId:'reader'}),[]);assert.deepEqual(store.delegationHistory('admin',root),[]);
  }finally{store.close();}
 });
+
+test('delegated grant that expires while verifying principals is not returned',t=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-expiry-during-read-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const root={userId:'owner',tenantId:'t',projectId:'p',action:'dashboard:read'},reader={...root,userId:'reader'};
+ let at=1000,advance=false;
+ const store=openGrantStore({filename:join(dir,'db'),now:()=>at,authorize:()=>true,isPrincipalActive:({id})=>{if(advance&&id==='owner')at=2000;return true;}});
+ try{store.grant('admin',root);store.delegate('admin',{...reader,delegatorId:'owner',expiresAt:2000});assert.deepEqual(store.findGrants(reader),[reader]);advance=true;assert.deepEqual(store.findGrants(reader),[]);}finally{store.close();}
+});
+
+test('parent revocation by another SQLite connection during identity check suppresses stale child grant',t=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-delegation-concurrent-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const root={userId:'owner',tenantId:'t',projectId:'p',action:'dashboard:read'},reader={...root,userId:'reader'};
+ const filename=join(dir,'db'),opts={filename,now:()=>1000,authorize:()=>true};let revoke=false;
+ const other=openGrantStore({...opts,isPrincipalActive:()=>true});
+ const store=openGrantStore({...opts,isPrincipalActive:({id})=>{if(revoke&&id==='owner'){revoke=false;other.revoke('admin',root);}return true;}});
+ try{
+  store.grant('admin',root);store.delegate('admin',{...reader,delegatorId:'owner',expiresAt:2000});revoke=true;
+  assert.deepEqual(store.findGrants(reader),[]);assert.equal(store.delegationHistory('admin',root).at(-1).operation,'parent:revoke');
+ }finally{store.close();other.close();}
+});
