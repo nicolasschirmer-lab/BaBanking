@@ -16,7 +16,9 @@ export function createDispatcher({manager,store,transports,authorize,requireExpe
   if(claim.action!=='claimed')return claim;
   const current=await store.read(scope);
   if(current?.state!=='running'||current.version!==task.version+1||current.agent!==task.agent)return {action:'block',reason:'CLAIM_NOT_CURRENT'};
-  const request=Object.freeze({...scope,agent:task.agent,idempotencyKey:taskScopeKey(scope)});
+  const attempt=typeof store.currentAttempt==='function'?await store.currentAttempt(scope):null;
+  if(typeof store.currentAttempt==='function'&&(!Number.isSafeInteger(attempt)||attempt!==current.version))return {action:'reconcile',reason:'ATTEMPT_NOT_CURRENT'};
+  const request=Object.freeze({...scope,agent:task.agent,...(attempt!==null?{attempt}:{}),idempotencyKey:taskScopeKey(scope)});
   try{
    if(await authorize({...scope,agent:task.agent,action:'dispatch'})!==true)return {action:'reconcile',reason:'PERMISSION_CHANGED'};
    await transport.submit(request);
