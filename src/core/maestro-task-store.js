@@ -19,6 +19,20 @@ export function openTaskStore({filename}){
  if(d.action!=='block'&&(typeof d.receipt!=='string'||!d.receipt.trim()||['key','projectId','runId'].some(k=>d[k]!==s[k])))throw Error('INVALID_RECEIPT');
  const state=d.action==='confirm'?'completed':'reconcile';
  db.prepare('UPDATE tasks SET state=?,version=version+1,receipt=? WHERE '+where).run(state,d.receipt??null,...keys(s));log(s,v+1,d);return read(s);});}
+ function authorizeRetry(s,v,{actor,authorize}={}){
+ if(typeof actor!=='string'||!actor.trim()||actor.length>256||typeof authorize!=='function')throw Error('FORBIDDEN');
+ return tx(()=>{
+ const old=read(s);
+ if(!old||old.version!==v||old.state!=='reconcile')throw Error('STALE_RETRY');
+ const row=db.prepare('SELECT decision FROM task_history WHERE '+where+' AND version=?').get(...keys(s),v);
+ const decision=row?JSON.parse(row.decision):null;
+ if(decision?.action!=='request_retry'||!old.receipt||decision.receipt!==old.receipt)throw Error('RETRY_EVIDENCE_REQUIRED');
+ if(authorize({...old,actor,action:'retry',receipt:old.receipt})!==true)throw Error('FORBIDDEN');
+ db.prepare("UPDATE tasks SET state='pending',version=version+1,receipt=NULL WHERE "+where).run(...keys(s));
+ log(s,v+1,{action:'authorize_retry',actor,receipt:old.receipt});
+ return read(s);
+ });
+ }
  function expectedCommit(s){return db.prepare('SELECT commit_sha FROM task_commits WHERE '+where).get(...keys(s))?.commit_sha??null;}
  function bindCommit(s,sha){if(!/^[a-f0-9]{40}$/.test(sha??''))throw Error('INVALID_COMMIT');return tx(()=>{const task=read(s);if(!task||task.agent!==s.agent)throw Error('INVALID_TASK');const old=expectedCommit(s);if(old!==null){if(old!==sha)throw Error('COMMIT_CONFLICT');return old;}if(task.state!=='pending')throw Error('TASK_ALREADY_STARTED');db.prepare('INSERT INTO task_commits VALUES(?,?,?,?,?)').run(...keys(s),sha);return sha;});}
  function listTaskScopes({tenantId,projectId}){
@@ -27,5 +41,5 @@ export function openTaskStore({filename}){
  if(rows.length>1000)throw Error('TASK_SCOPE_LIMIT');
  return rows.map(r=>({tenantId:r.tenant,projectId:r.project,runId:r.run,key:r.key,agent:r.agent}));
  }
- return Object.freeze({register,read,claim,record,bindCommit,expectedCommit,listTaskScopes,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
+ return Object.freeze({register,read,claim,record,authorizeRetry,bindCommit,expectedCommit,listTaskScopes,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
 }
