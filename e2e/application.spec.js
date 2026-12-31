@@ -15,7 +15,7 @@ test('Credit zero rate and invalid capital',async({page})=>{
  await page.locator('#nav').getByRole('button',{name:'Crédit',exact:true}).click();
  for(const [id,value] of Object.entries({cap:'1200',rate:'0',months:'12',fees:'0',ins:'0'}))await page.locator('#'+id).fill(value);
  await page.locator('#calc').click();await expect(page.locator('#out')).toContainText('100.00 €');
- await page.locator('#cap').fill('0');await page.locator('#calc').click();await expect(page.locator('#out')).toHaveText('Paramètres invalides');
+ await page.locator('#cap').fill('0');await page.locator('#calc').click();await expect(page.locator('#out')).toHaveText('Simulation impossible : Vérifiez les frais et l’assurance.');
 });
 test('Factoring calculation',async({page})=>{
  await page.locator('#nav').getByRole('button',{name:'Affacturage',exact:true}).click();
