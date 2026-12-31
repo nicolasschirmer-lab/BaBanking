@@ -34,3 +34,12 @@ Qualification opérationnelle NO-GO. Aucune fusion ni publication.
 - Persistance : tables maestro_users, grants et grant_audit ; transactions et politique de fichiers privés partagées. Journal d'habilitations paginé et cloisonné.
 - Qualification : 338 tests réussis, zéro échec (52961535646) ; couverture Maestro lignes 99,07 %, branches 92,62 %, fonctions 99 %. GO tests automatisés, NO-GO exploitation.
 - Risques ouverts : identité réelle, politique administrative, HTTPS, intégration UI, recette mobile, cycle de fermeture, concurrence et multi-instance, workflows réels. Priorité Architecte : durcir la composition et les chemins d'erreur avant raccordement.
+
+
+## Sprint 1 — autonomie et supervision (2026-12-31)
+- Cycle des anomalies : planification, réservation et claim SQLite atomiques, collecte automatique des preuves, validation et transition conditionnées aux habilitations. Aucun renvoi automatique après résultat incertain.
+- Transport externe HTTPS : configuration par agent, jeton injecté, redirections interdites, délai par défaut 15 s, preuve limitée à 64 Kio. Vérificateurs de preuves obligatoires pour les agents configurés.
+- Supervision : API authentifiée, périmètre tenant/projet, missions réservées/engagées/terminées, disponibilité inconnue tant que non mesurée.
+- Télémétrie : événements submit/lookup, durée, résultat, date ; rétention maximale 10 000 événements par projet ; aucune conservation de jeton ou contenu de preuve. Échec de journalisation signalé sans réexécution. Taux de réussite technique distinct du résultat métier.
+- Qualification confirmée : 391/391 tests de régression (run 52976655738), couverture réussie (52976655752), recette navigateur précédente réussie (52976655749). Recette dédiée télémétrie run 52976818600 encore en cours lors de la rédaction.
+- Limites : agents et réseau simulés, aucun endpoint externe opérationnel qualifié, vérification réelle des preuves à configurer, pas de déploiement. GO technique limité aux scénarios réussis ; NO-GO opérationnel.
