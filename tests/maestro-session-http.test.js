@@ -20,3 +20,23 @@ test('session HTTP sanitizes identity failures',async()=>{
  const r=await h(request('login','{"assertion":"x"}',{'content-type':'application/json'}));assert.equal(r.status,status);assert.ok(!(await r.text()).includes('private secret'));
  }
 });
+
+test('successful cookie login rotates prior session: previous token revoked, new token not in JSON',async()=>{
+ const origin='https://maestro.example',old='b'.repeat(64),revoked=[];
+ const h=createSessionHttpHandler({cookieOrigin:origin,now:()=>1000,login:async()=>({token,expiresAt:61000}),logout:async value=>revoked.push(value)});
+ const r=await h(request('login','{"assertion":"verified"}',{'content-type':'application/json',origin,cookie:'__Host-maestro='+old}));
+ assert.equal(r.status,200);assert.deepEqual(revoked,[old]);assert.deepEqual(await r.json(),{expiresAt:61000});
+ assert.match(r.headers.get('set-cookie'),new RegExp('^__Host-maestro='+token+';'));assert.match(r.headers.get('set-cookie'),/HttpOnly/);
+});
+test('failed prior-session revocation does not deliver a new cookie and cleans up new session',async()=>{
+ const origin='https://maestro.example',old='b'.repeat(64),revoked=[];
+ const h=createSessionHttpHandler({cookieOrigin:origin,now:()=>1000,login:async()=>({token,expiresAt:61000}),logout:async value=>{revoked.push(value);if(value===old)throw Error('offline');}});
+ const r=await h(request('login','{"assertion":"verified"}',{'content-type':'application/json',origin,cookie:'__Host-maestro='+old}));
+ assert.equal(r.status,500);assert.equal(r.headers.get('set-cookie'),null);assert.deepEqual(revoked,[old,token]);assert.doesNotMatch(await r.text(),new RegExp(token));
+});
+test('invalid new-session lifetime cleans up without issuing a cookie',async()=>{
+ const origin='https://maestro.example',revoked=[];
+ const h=createSessionHttpHandler({cookieOrigin:origin,now:()=>1000,login:async()=>({token,expiresAt:999}),logout:async value=>revoked.push(value)});
+ const r=await h(request('login','{"assertion":"verified"}',{'content-type':'application/json',origin}));
+ assert.equal(r.status,500);assert.equal(r.headers.get('set-cookie'),null);assert.deepEqual(revoked,[token]);
+});
