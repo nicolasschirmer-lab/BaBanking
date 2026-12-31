@@ -1,6 +1,6 @@
 // MAE-014 — tenant-scoped inventory, trusted inputs, in-memory.
+import {isNonNegativeSafeInteger as time} from './validation-primitives.js';
 const valid=v=>typeof v==='string'&&v.trim().length>0&&v.length<=256;
-const time=v=>Number.isSafeInteger(v)&&v>=0;
 export function createInventory({tenantId}){
  if(!valid(tenantId))throw Error('Tenant invalide.');
  const records=new Map();
@@ -16,3 +16,4 @@ export function createInventory({tenantId}){
  }
  return Object.freeze({report,list});
 }
+

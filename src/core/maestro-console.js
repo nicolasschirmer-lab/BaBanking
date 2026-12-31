@@ -1,6 +1,5 @@
 // MAE-013 — read-only central console projection; trusted server inputs.
-const valid=v=>typeof v==='string'&&v.trim().length>0;
-const count=v=>Number.isSafeInteger(v)&&v>=0;
+import {isNonEmptyString as valid,isNonNegativeSafeInteger as count} from './validation-primitives.js';
 export function buildConsole({principal,grants,clients,nowMs}){
  if(!valid(principal?.subjectId)||principal.central!==true||!Array.isArray(grants)||!Array.isArray(clients)||!count(nowMs))throw Error('Console non autorisée.');
  const allowed=new Set(grants.filter(g=>g&&g.subjectId===principal.subjectId&&g.permission==='technical_summary'&&g.revoked===false&&count(g.expiresAt)&&g.expiresAt>nowMs&&valid(g.tenantId)).map(g=>g.tenantId));
@@ -14,3 +13,4 @@ export function buildConsole({principal,grants,clients,nowMs}){
  }
  return {clients:rows,visibleClients:rows.length,attentionClients:rows.filter(r=>r.attention).length};
 }
+

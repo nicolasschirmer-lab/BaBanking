@@ -1,11 +1,11 @@
 // MAE-002 — deterministic workflow; no external execution.
+import {isNonEmptyString as valid} from './validation-primitives.js';
 const rules={
  pending:{start:['maestro','orchestrate','workflow:coordinate','testing']},
  testing:{pass:['eclaireur','test','test:execute','qualification'],fail:['eclaireur','test','test:execute','repair']},
  repair:{fixed:['architecte','repair','code:propose','testing']},
  qualification:{approve:['sentinelle','qualify','qualification:decide','qualified'],reject:['sentinelle','qualify','qualification:decide','repair']}
 };
-const valid=v=>typeof v==='string'&&v.trim().length>0;
 export function createWorkflow({projectId,runId,registry,maxRepairs=3}){
  if(!valid(projectId)||!valid(runId)||typeof registry?.can!=='function'||!Number.isInteger(maxRepairs)||maxRepairs<0)throw Error('Configuration invalide.');
  let state='pending',repairs=0;const history=[],seen=new Set();
@@ -23,3 +23,4 @@ export function createWorkflow({projectId,runId,registry,maxRepairs=3}){
  }
  return Object.freeze({snapshot,transition});
 }
+

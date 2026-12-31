@@ -1,10 +1,10 @@
 // MAE-026 — local technical governance, not an execution or deployment agent.
 // Inputs (principal, grants, classification and evidence) must be verified by a trusted server.
 import {authorize} from './maestro-permissions.js';
+import {isNonNegativeSafeInteger as count} from './validation-primitives.js';
 const identifier=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(v);
 const sha=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
 const hash=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
-const count=v=>Number.isSafeInteger(v)&&v>=0;
 const fields=['scopeVerified','projectBranchOnly','reversible','businessChange','sharedCore','securityChange','dataMigration','productionChange','irreversible'];
 const outcome=(status,reason)=>({status,reason});
 const categories=new Set(['duplication','maintainability','performance','testability','technical_debt']);

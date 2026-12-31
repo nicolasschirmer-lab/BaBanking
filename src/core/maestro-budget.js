@@ -1,6 +1,5 @@
 // MAE-009 — synchronous in-memory budget ledger, integer cents.
-const money=v=>Number.isSafeInteger(v)&&v>=0;
-const valid=v=>typeof v==='string'&&v.trim().length>0;
+import {isNonEmptyString as valid,isNonNegativeSafeInteger as money} from './validation-primitives.js';
 export function createBudget({tenantId,periodId,limitCents}){
  if(!valid(tenantId)||!valid(periodId)||!money(limitCents))throw Error('Budget invalide.');
  const reservations=new Map();let spent=0,reserved=0;
@@ -21,3 +20,4 @@ export function createBudget({tenantId,periodId,limitCents}){
  }
  return Object.freeze({snapshot,reserve,settle,cancel});
 }
+

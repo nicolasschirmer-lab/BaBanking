@@ -1,7 +1,7 @@
 // MAE-018 — local commercial entitlements and quotas. No payment or execution.
 import {authorize} from './maestro-permissions.js';
+import {isNonNegativeSafeInteger as nat} from './validation-primitives.js';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(v);
-const nat=v=>Number.isSafeInteger(v)&&v>=0;
 const pos=v=>nat(v)&&v>0;
 const actions=new Set(['read','diagnose','test','configure','propose_fix','qualify','deploy','migrate']);
 const statuses=new Set(['active','suspended','revoked']);

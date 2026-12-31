@@ -1,6 +1,6 @@
 // MAE-019 — read-only local Atlas contract. No transport or cross-tenant raw data.
+import {isNonNegativeSafeInteger as nat} from './validation-primitives.js';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(v);
-const nat=v=>Number.isSafeInteger(v)&&v>=0;
 const runStates=['pending','testing','repair','qualification','qualified','blocked'];
 const agentStates=['healthy','degraded','offline','stale','unknown'];
 const permissions=new Set(['atlas:technical','atlas:costs','atlas:licenses']);

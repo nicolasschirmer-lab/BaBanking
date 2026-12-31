@@ -1,6 +1,6 @@
 // MAE-003 — versioned JSON envelope, no transport.
+import {isNonEmptyString as nonempty} from './validation-primitives.js';
 const fields=['version','messageId','projectId','runId','correlationId','sender','recipient','type','payload'];
-const nonempty=v=>typeof v==='string'&&v.trim().length>0;
 const routes={start:['maestro','eclaireur'],test_result:['eclaireur','maestro'],repair_request:['maestro','architecte'],repair_result:['architecte','maestro'],qualification_request:['maestro','sentinelle'],qualification_result:['sentinelle','maestro']};
 function jsonValue(v,depth=0){if(depth>32)return false;if(v===null||typeof v==='string'||typeof v==='boolean'||(typeof v==='number'&&Number.isFinite(v)))return true;if(Array.isArray(v))return v.every(x=>jsonValue(x,depth+1));return typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype&&Object.values(v).every(x=>jsonValue(x,depth+1));}
 export function validateMessage(m,{projectId,runId,registry}){
@@ -12,3 +12,4 @@ export function validateMessage(m,{projectId,runId,registry}){
  return structuredClone(m);
 }
 export function createInbox(context){const seen=new Set();return Object.freeze({accept(message){const m=validateMessage(message,context);if(seen.has(m.messageId))throw Error('Message déjà reçu.');seen.add(m.messageId);return m;}});}
+

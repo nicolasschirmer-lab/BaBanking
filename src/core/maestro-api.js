@@ -1,7 +1,7 @@
 // MAE-010 — local read-only API contract, not an HTTP server.
 import {authorize} from './maestro-permissions.js';
 import {buildDashboard} from './maestro-dashboard.js';
-const valid=v=>typeof v==='string'&&v.trim().length>0;
+import {isNonEmptyString as valid} from './validation-primitives.js';
 export function createApi({loadDashboard,clock=Date.now}){
  if(typeof loadDashboard!=='function'||typeof clock!=='function')throw Error('Configuration API invalide.');
  return Object.freeze({async handle({version,method,path,principal,grant,projectId}={}){
@@ -20,3 +20,4 @@ export function createApi({loadDashboard,clock=Date.now}){
   }catch{return fail(500,'INTERNAL_ERROR');}
  }});
 }
+

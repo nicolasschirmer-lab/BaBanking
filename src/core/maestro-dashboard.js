@@ -1,6 +1,6 @@
 // MAE-007 — scoped dashboard projection, no UI or external access.
+import {isNonEmptyString as valid} from './validation-primitives.js';
 const states=['pending','testing','repair','qualification','qualified','blocked'];
-const valid=v=>typeof v==='string'&&v.trim().length>0;
 export function buildDashboard({tenantId,projectId,runs,agents}){
  if(!valid(tenantId)||!valid(projectId)||!Array.isArray(runs)||!Array.isArray(agents))throw Error('Contexte tableau de bord invalide.');
  const counts=Object.fromEntries(states.map(s=>[s,0])),seen=new Set();
@@ -14,3 +14,4 @@ export function buildDashboard({tenantId,projectId,runs,agents}){
  });
  return {tenantId,projectId,totalRuns:runs.length,counts,activeRuns:counts.testing+counts.repair+counts.qualification,qualificationRate:runs.length?counts.qualified/runs.length:null,agents:availability};
 }
+

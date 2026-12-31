@@ -1,5 +1,5 @@
 // MAE-006 — pure authorization decision. Inputs must be server-authenticated.
-const valid=v=>typeof v==='string'&&v.trim().length>0;
+import {isNonEmptyString as valid} from './validation-primitives.js';
 const actions=Object.freeze({read:1,diagnose:1,test:1,configure:2,propose_fix:2,qualify:3,deploy:3,migrate:3,delete_irreversible:4,modify_shared_core:4});
 const levels=Object.freeze({observer:1,operator:2,administrator:3,supervised:4});
 const owns=(o,k)=>Object.hasOwn(o,k);
@@ -20,3 +20,4 @@ export function authorize({grant,request,nowMs}){
  if(!Number.isSafeInteger(request.costCents)||request.costCents<0||!Number.isSafeInteger(grant.remainingBudgetCents)||grant.remainingBudgetCents<request.costCents)return deny('BUDGET_EXCEEDED');
  return {allowed:true,reason:'AUTHORIZED',risk};
 }
+

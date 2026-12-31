@@ -14,3 +14,6 @@ Architecte assume la gestion de l'architecture, la dette technique, l'audit, la 
 
 ## Critères d'acceptation et qualification
 19 tests nouveaux, incluant la séparation de rôles, le refus intertenant, la révocation, la dérive métier, le rollback non vérifié, les régressions et les tentatives de déploiement. Suite Maestro matérialisée : 169/169 tests locaux (150 précédents + 19 nouveaux). GO prototype local; NO-GO exploitation autonome réelle tant que l'adaptateur d'exécution isolé, le contrôle des preuves, les journaux persistants et la qualification indépendante ne sont pas opérationnels. Les décisions centralisées ou engageantes ne sont pas déléguées par ce module.
+
+## Campagne ARCH-REF-001
+Première intervention manuelle sur Maestro et BA : optimisation de la planification, de l'historique et du rattachement, mutualisation de 19 définitions locales en deux prédicats. Mesures et qualification : docs/qa/architecte-refactor-01-maestro.md. 174 tests Maestro locaux réussis ; 80 BA Node et 36 Python. Le moteur MAE-026 ne s'est pas exécuté automatiquement.
