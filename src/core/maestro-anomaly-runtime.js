@@ -17,7 +17,7 @@ export function createAnomalyRuntime({filename,scope,agents,agentConfig,fetchImp
  if(agentConfig!==undefined&&(typeof verify!=='function'||typeof verifyCompletion!=='function'))throw Error('EVIDENCE_VERIFIERS_REQUIRED');
  try{
  telemetry=openAgentTelemetryStore({filename,authorize:allowed});
- const configuredAgents=agentConfig!==undefined?createAnomalyAgentRuntime({config:agentConfig,authorize:allowed,fetchImpl,onEvent:event=>{try{telemetry.record(s,event);}catch{telemetryHealthy=false;}}}):agents;
+ const configuredAgents=agentConfig!==undefined?createAnomalyAgentRuntime({config:agentConfig,authorize:allowed,fetchImpl,onFailure:()=>{telemetryHealthy=false;},onEvent:event=>telemetry.record(s,event)}):agents;
  anomalies=openAnomalyStore({filename});
  actions=openAnomalyActionStore({filename,authorize:allowed});
  journal=openSchedulerStore({filename,authorize:allowed});
