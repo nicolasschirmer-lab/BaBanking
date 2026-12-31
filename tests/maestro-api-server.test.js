@@ -25,3 +25,28 @@ test('real HTTP server integrates login dashboard grants and logout',async()=>{
  assert.equal((await dashboard()).status,401);
  }finally{if(server.listening)await new Promise(resolve=>server.close(resolve));runtime.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('real HTTP server routes recovery and rejects unauthorized requests',async()=>{
+ const calls=[],denials=[];
+ const server=createMaestroApiServer({
+ login:async()=>({}),logout:async()=>({}),readDashboard:async()=>assert.fail('unexpected dashboard'),
+ resolveRecoveryScope:async({credential,projectId,runId})=>{
+  if(credential!=='verified')throw Error('UNAUTHENTICATED');
+  if(projectId!=='p'||runId!=='r')throw Error('FORBIDDEN');
+  return {tenantId:'t',projectId,runId};
+ },
+ readRecovery:async scope=>{calls.push(scope);return 'MANUAL_UNKNOWN_OUTCOME';},
+ onAccessDenied:event=>denials.push(event)
+ });
+ try{
+ server.listen(0,'127.0.0.1');await once(server,'listening');
+ const base='http://127.0.0.1:'+server.address().port+'/api/maestro/recovery?';
+ const headers={authorization:'Bearer verified'};
+ assert.equal((await fetch(base+'projectId=p&runId=r')).status,401);
+ assert.equal((await fetch(base+'projectId=other&runId=r',{headers})).status,403);
+ const r=await fetch(base+'projectId=p&runId=r',{headers});
+ assert.equal(r.status,200);assert.deepEqual(await r.json(),{tenantId:'t',projectId:'p',runId:'r',status:'MANUAL_UNKNOWN_OUTCOME'});
+ assert.deepEqual(calls,[{tenantId:'t',projectId:'p',runId:'r'}]);
+ assert.deepEqual(denials.map(e=>e.status),[401,403]);
+ }finally{if(server.listening)await new Promise(resolve=>server.close(resolve));}
+});
