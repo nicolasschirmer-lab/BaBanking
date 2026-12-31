@@ -16,6 +16,12 @@ export interface DashboardDto extends ScopeDto {
 /** Nested payloads deliberately remain unknown until their schemas are audited. */
 export interface AnomaliesDto extends ScopeDto { entries: unknown[] }
 export interface SupervisionDto extends ScopeDto {
- status: unknown; history: unknown[]; agents?: unknown[]; telemetry?: unknown[];
+ status: SupervisionStatusDto; history: SchedulerEventDto[]; agents?: AgentSummaryDto[]; telemetry?: AgentTelemetryDto[];
 }
-export interface SupervisionControlDto extends ScopeDto { changed: boolean; status: unknown }
+export interface SupervisionControlDto extends ScopeDto { changed: boolean; status: SupervisionStatusDto }
+
+export type SupervisedAgent = TaskAgent | 'maestro';
+export interface SupervisionStatusDto { active: boolean; inFlight: boolean; intervalMs: number; journalHealthy: boolean; telemetryHealthy: boolean; closed: boolean }
+export type SchedulerEventDto = {at: string; state: 'completed'; processed: number} | {at: string; state: 'blocked'; reason: 'FORBIDDEN'} | {at: string; state: 'failed'; reason: 'SCHEDULER_TICK_FAILED'};
+export interface AgentSummaryDto { agent: SupervisedAgent; configured: boolean; availability: 'unknown'; reserved: number; claimed: number; completed: number; lastMissionAt: string | null }
+export interface AgentTelemetryDto { agent: SupervisedAgent; communications: number; errors: number; communicationSuccessRate: number | null; meanResponseMs: number | null; lastCommunicationAt: string | null }
