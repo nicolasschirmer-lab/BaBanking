@@ -8,7 +8,7 @@ import re
 import sqlite3
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 MAX_BYTES = 8_000_000
 MAX_INT = 2**53 - 1
 REPO = "nicolasschirmer-lab/BaBanking"
@@ -16,6 +16,13 @@ ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 REF = re.compile(r"[A-Z0-9][A-Z0-9-]{0,49}")
 SHA = re.compile(r"[0-9a-f]{40}")
 SOURCE = re.compile(r"https://github\.com/nicolasschirmer-lab/BaBanking/(?:issues(?:/\d+)?|pull/\d+|blob/[0-9a-f]{40}/[A-Za-z0-9_.\/-]+)")
+JOURNAL_SCHEMA = """
+CREATE TABLE sync_runs(
+ id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, manifest_sha256 TEXT NOT NULL CHECK(length(manifest_sha256)=64),
+ started_at TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('IMPORTED','UNCHANGED','BLOCKED')),
+ before_revision INTEGER, after_revision INTEGER, imported_count INTEGER NOT NULL CHECK(imported_count>=0), error_code TEXT
+);
+"""
 SCHEMA = """
 CREATE TABLE workspaces(id TEXT PRIMARY KEY, created_at TEXT NOT NULL);
 CREATE TABLE revisions(
@@ -25,7 +32,7 @@ CREATE TABLE revisions(
  payload TEXT NOT NULL, imported_at TEXT NOT NULL,
  PRIMARY KEY(workspace_id,revision)
 );
-"""
+""" + JOURNAL_SCHEMA
 class Invalid(ValueError): pass
 class Conflict(ValueError): pass
 def valid_id(v): return isinstance(v,str) and ID.fullmatch(v) is not None
@@ -64,7 +71,9 @@ def parse_json(s):
     try:return json.loads(s,object_pairs_hook=no_duplicates,parse_constant=lambda _: (_ for _ in ()).throw(Invalid("Constante JSON invalide")))
     except (ValueError,TypeError,RecursionError) as e:raise Invalid("JSON invalide") from e
 def read_registry(path):
-    data=Path(path).read_bytes()
+    with Path(path).open("rb") as f: data=f.read(MAX_BYTES+1)
+    return parse_registry_bytes(data)
+def parse_registry_bytes(data):
     if len(data)>MAX_BYTES: raise Invalid("Fichier trop volumineux")
     try:s=data.decode('utf-8')
     except UnicodeError as e:raise Invalid("Encodage invalide") from e
@@ -86,6 +95,20 @@ def open_db(path,readonly=False):
         if con.execute('PRAGMA user_version').fetchone()[0]!=SCHEMA_VERSION:raise Invalid("Schéma SQLite inconnu")
         return con
     except BaseException:con.close();raise
+def migrate_db(path):
+    # Explicit, transactional v1 -> v2 only; never creates a missing database.
+    con=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5)
+    try:
+        con.execute('BEGIN IMMEDIATE')
+        version=con.execute('PRAGMA user_version').fetchone()[0]
+        if version==SCHEMA_VERSION:
+            con.rollback();return {'status':'UNCHANGED','schemaVersion':version}
+        if version!=1:raise Invalid("Schéma SQLite inconnu")
+        con.execute(JOURNAL_SCHEMA)
+        con.execute('PRAGMA user_version=2')
+        con.commit();return {'status':'MIGRATED','schemaVersion':2}
+    except BaseException:con.rollback();raise
+    finally:con.close()
 def init_db(path):
     path=Path(path)
     fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
@@ -149,7 +172,12 @@ class Store:
                     if record['revision']!=expected or seen is not None and record['observedOn']<seen:raise Invalid("Historique incohérent")
                     expected+=1;seen=record['observedOn'];count+=1
                 if expected==1:raise Invalid("Espace sans révision")
-            return {'status':'INTEGRITY_OK','workspaces':len(workspaces),'revisions':count,'schemaVersion':SCHEMA_VERSION}
+            runs=list(con.execute('SELECT * FROM sync_runs'))
+            for r in runs:
+                if not valid_id(r['workspace_id']) or not re.fullmatch(r'[0-9a-f]{64}',r['manifest_sha256']):raise Invalid("Journal invalide")
+                before,after,n=r['before_revision'],r['after_revision'],r['imported_count']
+                if not integer(n) or (r['status']=='BLOCKED' and (n!=0 or before is not None or after is not None or r['error_code'] not in ('INVALID_SOURCE','CONFLICT'))) or (r['status']!='BLOCKED' and (not integer(before) or not integer(after) or after-before!=n or r['error_code'] is not None or (n>0)!=(r['status']=='IMPORTED'))):raise Invalid("Journal incohérent")
+            return {'status':'INTEGRITY_OK','workspaces':len(workspaces),'revisions':count,'syncRuns':len(runs),'schemaVersion':SCHEMA_VERSION}
         finally:con.close()
     def backup(self,destination):
         dest=Path(destination);fd=os.open(dest,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)

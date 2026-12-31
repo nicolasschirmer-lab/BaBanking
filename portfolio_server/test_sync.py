@@ -1,0 +1,80 @@
+import hashlib,json,os,secrets,sqlite3,subprocess,tempfile,threading,unittest
+from pathlib import Path
+from .store import Store,Invalid,Conflict,init_db,migrate_db
+from .sync import git_blob,sync_batch,sync_history
+from .api import create_server
+from .test_portfolio import catalog,SHA
+
+class SyncTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name)
+  self.db=self.base/'test.sqlite3';init_db(self.db);self.store=Store(self.db)
+ def manifest(self,revs,expected=0,workspace='a'):
+  entries=[]
+  for x in revs:
+   p=self.base/('rev-'+str(x['revision'])+'.json');data=json.dumps(x).encode();p.write_bytes(data)
+   entries.append({'revision':x['revision'],'commit':SHA,'blobSha':git_blob(data),'file':p.name})
+  p=self.base/'manifest.json';p.write_text(json.dumps({'workspaceId':workspace,'expectedCurrent':expected,'entries':entries}))
+  return p
+ def test_import_batch_replay(self):
+  p=self.manifest([catalog(1),catalog(2)])
+  self.assertEqual(sync_batch(self.store,p)['importedCount'],2)
+  self.assertEqual(sync_batch(self.store,p)['status'],'UNCHANGED')
+  self.assertEqual(self.store.verify()['syncRuns'],2)
+  self.assertEqual(self.store.get('a')['revision'],2)
+ def test_incremental(self):
+  sync_batch(self.store,self.manifest([catalog(1)]))
+  self.assertEqual(sync_batch(self.store,self.manifest([catalog(2)],1))['afterRevision'],2)
+ def test_conflict_rollback(self):
+  sync_batch(self.store,self.manifest([catalog(1)]))
+  p=self.manifest([catalog(2),catalog(3,date='2020-01-01')],1)
+  with self.assertRaises(Conflict):sync_batch(self.store,p)
+  self.assertEqual(self.store.get('a')['revision'],1)
+  self.assertEqual(sync_history(self.store,'a')[-1]['status'],'BLOCKED')
+ def test_divergence(self):
+  sync_batch(self.store,self.manifest([catalog(1)]))
+  with self.assertRaises(Conflict):sync_batch(self.store,self.manifest([catalog(1,name='different')]))
+ def test_stale(self):
+  sync_batch(self.store,self.manifest([catalog(1),catalog(2)]))
+  with self.assertRaises(Conflict):sync_batch(self.store,self.manifest([catalog(1)]))
+ def test_expected_current(self):
+  sync_batch(self.store,self.manifest([catalog(1)]))
+  with self.assertRaises(Conflict):sync_batch(self.store,self.manifest([catalog(2)]))
+ def test_gap(self):
+  with self.assertRaises(Conflict):sync_batch(self.store,self.manifest([catalog(1),catalog(3)]))
+  self.assertIsNone(self.store.get('a'))
+ def test_blob_tamper(self):
+  p=self.manifest([catalog(1)])
+  (self.base/'rev-1.json').write_text('{}')
+  with self.assertRaises(Invalid):sync_batch(self.store,p)
+  self.assertEqual(sync_history(self.store,'a')[-1]['error_code'],'INVALID_SOURCE')
+ def test_path_escape(self):
+  p=self.manifest([catalog(1)]);m=json.loads(p.read_text());m['entries'][0]['file']='../outside.json';p.write_text(json.dumps(m))
+  with self.assertRaises(Invalid):sync_batch(self.store,p)
+ def test_isolation(self):
+  sync_batch(self.store,self.manifest([catalog(1)],workspace='a'))
+  sync_batch(self.store,self.manifest([catalog(1,name='other')],workspace='b'))
+  self.assertNotEqual(self.store.get('a')['digest'],self.store.get('b')['digest'])
+  self.assertEqual(len(sync_history(self.store,'a')),1)
+ def test_migration(self):
+  self.store.import_registry('a',catalog(1),SHA,0)
+  c=sqlite3.connect(self.db);c.executescript('DROP TABLE sync_runs; PRAGMA user_version=1;');c.close()
+  self.assertEqual(migrate_db(self.db)['status'],'MIGRATED')
+  self.assertEqual(migrate_db(self.db)['status'],'UNCHANGED')
+  self.assertEqual(self.store.get('a')['revision'],1)
+ def test_unknown_schema(self):
+  c=sqlite3.connect(self.db);c.execute('PRAGMA user_version=99');c.close()
+  with self.assertRaises(Invalid):migrate_db(self.db)
+ def test_three_real_clients(self):
+  sync_batch(self.store,self.manifest([catalog(1)]))
+  tokens={c:secrets.token_urlsafe(32) for c in ('ba','maestro','atlas')}
+  rights=[{'client':c,'workspaceId':'a','tokenSha256':hashlib.sha256(t.encode()).hexdigest()} for c,t in tokens.items()]
+  server=create_server(self.store,rights,0);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+  try:
+   env={**os.environ,'PORTFOLIO_ORIGIN':f'http://127.0.0.1:{server.server_port}','PORTFOLIO_WORKSPACE':'a',**{'PORTFOLIO_TOKEN_'+c.upper():t for c,t in tokens.items()}}
+   r=subprocess.run(['node','scripts/portfolio-recipe.mjs'],env=env,capture_output=True,text=True,timeout=15,check=True)
+   self.assertEqual([x['client'] for x in json.loads(r.stdout)],['ba','maestro','atlas'])
+   env['PORTFOLIO_TOKEN_ATLAS']=secrets.token_urlsafe(32)
+   r=subprocess.run(['node','scripts/portfolio-recipe.mjs'],env=env,capture_output=True,text=True,timeout=15)
+   self.assertNotEqual(r.returncode,0);self.assertIn('401',r.stderr)
+  finally:server.shutdown();server.server_close();thread.join()
