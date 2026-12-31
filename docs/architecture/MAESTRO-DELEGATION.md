@@ -9,3 +9,7 @@ Incrément S2-03/S2-04. Délégation explicite côté serveur, adossée à une h
 - Runtime expose `delegateGrant`, `revokeDelegation`, `delegationHistory` aux appelants serveur de confiance. Aucun endpoint HTTP d'administration, aucune UI, aucun agent externe ni identité réelle raccordée dans cet incrément. La politique de délégation doit être explicitement déployée et qualifiée par environnement.
 
 Tests : `tests/maestro-delegation.test.js`. Vérifier CI, concurrence, réactivation et procédures de révocation avant exploitation. NO-GO opérationnel inchangé. Aucun merge vers main, aucun déploiement.
+
+
+## MAE-020 — contrôle de l'échéance par la politique d'autorisation
+L'échéance `expiresAt` est capturée avant l'appel à authorize, incluse dans la demande `delegate`, et seule la valeur ainsi autorisée est enregistrée. Le plafond technique de 24 h et la validation à la date courante restent appliqués transactionnellement. Une politique peut imposer une échéance plus courte. Deux défauts reproduits avant correction. Commits 98c3cb616ed2517bfcf5fcd928596b811739a2d8, 129a38dbbfc52879ba71f6ffb714836a95eeff68. Résultat local : 20/20 tests ciblés Node 24.24.0, dont deux nouveaux cas : modification d'entrée lors de l'autorisation, politique de durée plus restrictive. Runtime de sécurité et lecture déléguée locaux testés ; pas d'IdP réel ni de recette indépendante. GO local ; NO-GO exploitation. CI de cette version en cours/non attestée.
