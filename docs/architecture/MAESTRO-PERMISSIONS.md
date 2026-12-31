@@ -1,0 +1,3 @@
+# MAE-006 — Autorisation déterministe
+
+Refus par défaut, périmètre tenant/projet/sujet, expiration, révocation, liste explicite des actions, niveaux, risque fixé par action, précontrôles, restauration, qualification indépendante, approbation et budget. Opérations critiques interdites dans ce moteur délégué. Automatisation limitée aux niveaux de risque 1 et 2 pour le niveau supervised. Les entrées sont déclaratives : authentification, preuves vérifiées, réservation atomique du budget, révocation persistante, délégation récursive et application systématique côté serveur restent à implémenter. Aucun déploiement réel. Tests : tests/maestro-permissions.test.js.
