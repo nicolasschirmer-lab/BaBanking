@@ -14,7 +14,7 @@ export function openGrantStore({filename,authorize,now=Date.now,isPrincipalActiv
   db.prepare('INSERT INTO delegation_audit(id,actor,operation,tenantId,projectId,payload,expiresAt,at) VALUES (?,?,?,?,?,?,?,?)').run(row.id,actor,operation,row.tenantId,row.projectId,row.payload,row.expiresAt,at);
  }
  function normalize(g){
- if(!g||!['userId','tenantId','projectId'].every(k=>valid(g[k]))||!['dashboard:read','task:read','anomaly:read','supervision:read','supervision:control'].includes(g.action))throw Error('INVALID_GRANT');
+ if(!g||!['userId','tenantId','projectId'].every(k=>valid(g[k]))||!['dashboard:read','task:read','anomaly:read','supervision:read','supervision:control','fallback:read','fallback:plan','fallback:execute','fallback:reconcile'].includes(g.action))throw Error('INVALID_GRANT');
  const result={userId:g.userId,tenantId:g.tenantId,projectId:g.projectId,action:g.action};
  if(g.action==='task:read'){if(!valid(g.runId)||!valid(g.key)||!['architecte','eclaireur','sentinelle'].includes(g.agent))throw Error('INVALID_GRANT');Object.assign(result,{runId:g.runId,key:g.key,agent:g.agent});}
  return result;
