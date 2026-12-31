@@ -22,3 +22,9 @@ GO technique limité au périmètre simulé testé. NO-GO opérationnel : workfl
 - Navigateur en cours : https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52957523063
 - Persistance du commit et garde de déclenchement codées. Les workflows vérifient GITHUB_SHA avant les contrôles.
 - Risques ouverts : workflow mutable, exécution réelle non qualifiée, intégration du résolveur persistant dans le point de composition à vérifier, tests navigateur en attente. NO-GO opérationnel maintenu.
+
+## Consolidation des refactorings
+- Référence avant : 297 tests réussis. Après : 299/299, zéro échec, zéro ignoré, commit 201dd0d967339b9c66cbe5306be1a0fdae109d4e, run https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52958017573.
+- Navigateur en cours : run 52958017624.
+- Mutualisation des politiques GitHub, identité des tâches et diagnostics réalisée. Registre anomalies en mémoire non qualifié spécifiquement.
+- Priorité : stabilisation, audit des interfaces, SQLite et couverture des tests avant nouvelles fonctionnalités. Aucun GO opérationnel.
