@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 16,
+  "revision": 17,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -587,6 +587,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 4,
           "status": "À cadrer / développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/25"
+        },
+        {
+          "ref": "DS-001",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 4,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -775,6 +785,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 4,
           "status": "À cadrer / développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/25"
+        },
+        {
+          "ref": "DS-002",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -1111,6 +1131,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Import rejouable, sauvegarde et alertes de fraîcheur"
+        },
+        {
+          "ref": "DS-003",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -1198,6 +1228,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Réponses et références contrôlées avant publication"
+        },
+        {
+          "ref": "DS-004",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/4"
@@ -1222,6 +1262,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Échanges authentifiés et journalisés"
+        },
+        {
+          "ref": "DS-005",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1246,6 +1296,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Résultats comparés à des cas de référence"
+        },
+        {
+          "ref": "DS-006",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1270,6 +1330,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Écart justifié par tarif et date"
+        },
+        {
+          "ref": "DS-007",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1294,6 +1364,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Écarts traçables et alertes testées"
+        },
+        {
+          "ref": "DS-008",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1318,6 +1398,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Calculs reproductibles sur données fictives"
+        },
+        {
+          "ref": "DS-009",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1342,6 +1432,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Isolation, sauvegarde et Go indépendant"
+        },
+        {
+          "ref": "DS-010",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1436,6 +1536,16 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
           "status": "À cadrer / développer",
           "owner": "Architecte"
+        },
+        {
+          "ref": "DS-011",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1460,6 +1570,16 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Preuves et anomalies reproductibles"
+        },
+        {
+          "ref": "DS-012",
+          "title": "Adoption du Design System commun",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
