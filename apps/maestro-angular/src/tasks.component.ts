@@ -29,7 +29,7 @@ export class TasksComponent implements OnDestroy {
  readonly visible=computed(()=>this.data()?.tasks.filter(t=>!this.filter()||t.quality===this.filter())??[]);
  private readonly api=inject(MaestroApiService);private readonly requests=new ScopedRequest();
  constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}
- private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set(moduleMessages.tasks.idle);}
+ private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set(this.tenantId() && this.projectId() && this.credential() ? moduleMessages.tasks.idle : connectionRequired);}
  ngOnDestroy(){this.clear();}
  async load(){
   this.clear();

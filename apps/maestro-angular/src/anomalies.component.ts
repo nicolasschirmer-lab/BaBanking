@@ -28,7 +28,7 @@ export class AnomaliesComponent implements OnDestroy{
  readonly visible=computed(()=>this.data()?.entries.filter(a=>!this.filter()||a.status===this.filter())??[]);
  private readonly api=inject(MaestroApiService);private readonly requests=new ScopedRequest();
  constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}
- private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set(moduleMessages.anomalies.idle);}
+ private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set(this.tenantId() && this.projectId() && this.credential() ? moduleMessages.anomalies.idle : connectionRequired);}
  ngOnDestroy(){this.clear();}
  async load(){
   this.clear();const scope={tenantId:this.tenantId(),projectId:this.projectId()},credential=this.credential();

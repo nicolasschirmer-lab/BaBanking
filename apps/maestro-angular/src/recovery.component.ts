@@ -6,7 +6,7 @@ import {MaestroApiService,RecoveryStatus} from './maestro-api.service';
 <section><h2>Diagnostic de reprise</h2>
 <label for="run">Identifiant du traitement</label>
 <input id="run" #run (input)="clear()" />
-<button type="button" [disabled]="!credential() || busy()" (click)="inspect(run.value)">Consulter le diagnostic</button>
+<button type="button" [disabled]="!credential() || !tenantId() || !projectId() || busy()" (click)="inspect(run.value)">Consulter le diagnostic</button>
 <p role="status" aria-live="polite">{{message()}}</p>
 <p>Ce diagnostic ne constitue pas une autorisation d’exécution.</p></section>`})
 export class RecoveryComponent implements OnDestroy {
@@ -14,7 +14,7 @@ export class RecoveryComponent implements OnDestroy {
  readonly busy=signal(false);readonly message=signal('');
  private readonly api=inject(MaestroApiService);private readonly requests=new ScopedRequest();
  constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}
- clear(){this.requests.cancel();this.busy.set(false);this.message.set('');}
+ clear(){this.requests.cancel();this.busy.set(false);this.message.set(this.tenantId() && this.projectId() && this.credential() ? moduleMessages.recovery.idle : connectionRequired);}
  ngOnDestroy(){this.clear();}
  async inspect(runId:string){
   this.clear();if(!runId.trim()){this.message.set('Renseignez un identifiant.');return;}
