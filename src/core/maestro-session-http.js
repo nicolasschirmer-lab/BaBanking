@@ -1,8 +1,9 @@
-export function createSessionHttpHandler({login,logout}){
+import {auditedReply} from './maestro-http-primitives.js';
+export function createSessionHttpHandler({login,logout,onDenied=()=>{}}){
  if(typeof login!=='function'||typeof logout!=='function')throw Error('INVALID_SESSION_HTTP');
- const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff'}});
  return async request=>{
   const path=new URL(request.url).pathname;
+  const reply=auditedReply(path.endsWith('/logout')?'session:logout':'session:login',onDenied);
   if(!['/api/maestro/login','/api/maestro/logout'].includes(path))return reply(404,{error:'NOT_FOUND'});
   if(request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
   try{
