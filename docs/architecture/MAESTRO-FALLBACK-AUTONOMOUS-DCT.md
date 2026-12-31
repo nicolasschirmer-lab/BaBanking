@@ -1,0 +1,13 @@
+# DCT — Maestro : bascule autonome (#29)
+Date : 2026-12-31. Branche fix/29-blocker-fallback. Statut : prototype intégré, non qualifié pour production.
+## Architecture
+Le host compose le déclencheur périodique, le scheduler, le runtime SQLite de temporisation et le service authentifié. Les identifiants d'accès sont fournis par le host par périmètre et ne sont pas persistés dans le journal. Le service vérifie le périmètre tenant/projet/run. La sélection privilégie la dernière tentative la plus ancienne ; les suspensions et délais persistants sont respectés. Un verrou global SQLite exclut les cycles concurrents partageant la même base. Une erreur incertaine conserve le verrou.
+## Récupération
+Le service exige une autorisation globale, un fournisseur de preuve attestant l'arrêt de l'ancienne instance et la réconciliation des travaux, puis revérifie l'identité. La libération conditionnelle et l'audit sont atomiques. Aucun délai d'expiration automatique. Le fournisseur de preuve et l'identité globale sont injectés, pas encore intégrés à un système réel.
+## Preuves CI
+- 53028155762 et 53028155857 : succès, panne du fournisseur d'habilitation et bascule simulée.
+- 53028526963 : succès, rotation persistante.
+- 53028812896 et 53028812877 : succès, deux runtimes SQLite et conservation du verrou.
+- 53029997176 : succès, récupération avec fournisseurs simulés. Seconde campagne 53029997225 encore en cours lors de la consultation.
+## Réserves
+Pas de démarrage réel, identité de service réelle, agents externes ni vérificateur de preuve opérationnel. Pas de garantie distribuée multi-hôte. Les refus d'autorisation sans tentative peuvent affamer les projets au-delà de maxScopes ; une stratégie de pagination/rotation est requise. Les contrôles d'autorisation injectés ne sont pas atomiques avec les effets externes. Prévoir qualification multiprocessus, reprise après arrêt brutal, intégrité des journaux, supervision, intégration Sentinelle indépendante et synchronisation du registre BA. Ne pas fermer #29 ni fusionner ou déployer sur ces seules preuves.
