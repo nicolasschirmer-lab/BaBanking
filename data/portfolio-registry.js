@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 32,
+  "revision": 33,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -417,6 +417,14 @@ export const portfolioRegistry = {
           "status": "Validé PO — déclinaison et qualification à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Recette accessibilité et parcours mobiles"
+        },
+        {
+          "ref": "RT-012-HED",
+          "title": "Nexus — adaptateur Hedera obligatoire",
+          "priority": "P1",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Testnet, Mirror Node, HCS, finalité et reprise; aucun fonds réel"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -1198,6 +1206,14 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
           "roadmapSprint": 4,
           "criteria": "Pilote, compatibilité, retour arrière autorisé et critères de passage."
+        },
+        {
+          "ref": "TC-HED-001",
+          "title": "Qualification Hedera par Sentinelle",
+          "priority": "P1",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Vérification indépendante des preuves, isolation, erreurs et frais"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
