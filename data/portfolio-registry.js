@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 6,
+  "revision": 7,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -162,6 +162,30 @@ export const portfolioRegistry = {
           "priority": null,
           "status": "Ticket ouvert",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/15"
+        },
+        {
+          "ref": "AUD-BA-BANKING-1",
+          "title": "Persistance et isolation des projets",
+          "priority": "P0",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Redémarrage sans perte; accès interprojet refusé"
+        },
+        {
+          "ref": "AUD-BA-BANKING-2",
+          "title": "Sauvegarde et restauration",
+          "priority": "P0",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Restauration testée sur copie isolée"
+        },
+        {
+          "ref": "AUD-BA-BANKING-3",
+          "title": "Déploiement et supervision",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Version identifiable, contrôles de santé et rollback"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -373,6 +397,30 @@ export const portfolioRegistry = {
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ANOMALY-PERSISTENCE.md"
+        },
+        {
+          "ref": "AUD-MAESTRO-1",
+          "title": "Exécution durable des workflows",
+          "priority": "P0",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Reprise idempotente après interruption"
+        },
+        {
+          "ref": "AUD-MAESTRO-2",
+          "title": "Connecteurs agents réels",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Circuit complet avec preuves et identités distinctes"
+        },
+        {
+          "ref": "AUD-MAESTRO-3",
+          "title": "Qualification rollback et permissions",
+          "priority": "P0",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Refus des autorisations expirées et sauvegardes non vérifiées"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -472,6 +520,30 @@ export const portfolioRegistry = {
           "priority": null,
           "status": "Ouvert dans le ticket",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/7"
+        },
+        {
+          "ref": "AUD-SENTINELLE-1",
+          "title": "Qualification indépendante",
+          "priority": "P0",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Aucun Go sans preuves ni tests exécutés"
+        },
+        {
+          "ref": "AUD-SENTINELLE-2",
+          "title": "Capitalisation interprojets",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Régression détectée et règle réutilisée"
+        },
+        {
+          "ref": "AUD-SENTINELLE-3",
+          "title": "Contrôle des mises en production",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Go/No-Go versionné et traçable"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -792,6 +864,22 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Bloquant : 41 rejets réels",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+        },
+        {
+          "ref": "AUD-REGULA-1",
+          "title": "Qualification des règles réglementaires",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Source officielle, date effective et validation indépendante"
+        },
+        {
+          "ref": "AUD-REGULA-2",
+          "title": "Exploitation durable du corpus",
+          "priority": "P0",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Import rejouable, sauvegarde et alertes de fraîcheur"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -863,6 +951,22 @@ export const portfolioRegistry = {
           "priority": null,
           "status": "Ouvert dans le ticket",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/4"
+        },
+        {
+          "ref": "AUD-ARCANA-QUIZ-1",
+          "title": "Consolidation du corpus",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "1000 identifiants uniques et sources vérifiées"
+        },
+        {
+          "ref": "AUD-ARCANA-QUIZ-2",
+          "title": "Qualification éditoriale",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Réponses et références contrôlées avant publication"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/4"
@@ -870,44 +974,194 @@ export const portfolioRegistry = {
     {
       "id": "atlas",
       "name": "Atlas",
-      "coverage": "to_consolidate",
-      "items": [],
-      "source": null
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "AUD-ATLAS-1",
+          "title": "Cadrer les usages et interfaces",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Périmètre et contrats validés"
+        },
+        {
+          "ref": "AUD-ATLAS-2",
+          "title": "Intégration Maestro",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Échanges authentifiés et journalisés"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
     },
     {
       "id": "credit-expert",
       "name": "Credit Expert",
-      "coverage": "to_consolidate",
-      "items": [],
-      "source": null
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "AUD-CREDIT-EXPERT-1",
+          "title": "Cadrer les parcours crédit",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Règles et cas limites documentés"
+        },
+        {
+          "ref": "AUD-CREDIT-EXPERT-2",
+          "title": "Calculs et conformité",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Résultats comparés à des cas de référence"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
     },
     {
       "id": "bank-fees-control",
       "name": "Bank Fees Control",
-      "coverage": "to_consolidate",
-      "items": [],
-      "source": null
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "AUD-BANK-FEES-CONTROL-1",
+          "title": "Importer et normaliser les frais",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Doublons et erreurs signalés"
+        },
+        {
+          "ref": "AUD-BANK-FEES-CONTROL-2",
+          "title": "Contrôler les écarts tarifaires",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Écart justifié par tarif et date"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
     },
     {
       "id": "cash-control",
       "name": "Cash Control",
-      "coverage": "to_consolidate",
-      "items": [],
-      "source": null
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "AUD-CASH-CONTROL-1",
+          "title": "Cadrer les flux de trésorerie",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Sources et rapprochements définis"
+        },
+        {
+          "ref": "AUD-CASH-CONTROL-2",
+          "title": "Contrôler les anomalies de flux",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Écarts traçables et alertes testées"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
     },
     {
       "id": "factor-optimizer",
       "name": "Factor Optimizer",
-      "coverage": "to_consolidate",
-      "items": [],
-      "source": null
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "AUD-FACTOR-OPTIMIZER-1",
+          "title": "Cadrer les indicateurs affacturage",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "DSO, financement et réserves définis"
+        },
+        {
+          "ref": "AUD-FACTOR-OPTIMIZER-2",
+          "title": "Simuler et qualifier les optimisations",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Calculs reproductibles sur données fictives"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
     },
     {
       "id": "copro-optimizer",
       "name": "Copro Optimizer",
-      "coverage": "to_consolidate",
-      "items": [],
-      "source": null
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "AUD-COPRO-OPTIMIZER-1",
+          "title": "Qualifier le pilote",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Import et contrôles comptables testés"
+        },
+        {
+          "ref": "AUD-COPRO-OPTIMIZER-2",
+          "title": "Sécurité et préparation commerciale",
+          "priority": "P0",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Isolation, sauvegarde et Go indépendant"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
+    },
+    {
+      "id": "architecte",
+      "name": "Architecte",
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "AUD-ARCHITECTE-1",
+          "title": "Audit technique autonome",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Rapport avec preuves et risques"
+        },
+        {
+          "ref": "AUD-ARCHITECTE-2",
+          "title": "Correction et refactoring contrôlés",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Branche dédiée et non-régression"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
+    },
+    {
+      "id": "eclaireur",
+      "name": "Éclaireur",
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "AUD-ECLAIREUR-1",
+          "title": "Recette fonctionnelle autonome",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Scénarios reliés aux exigences"
+        },
+        {
+          "ref": "AUD-ECLAIREUR-2",
+          "title": "Exécution navigateur et mobile",
+          "priority": "P1",
+          "status": "À cadrer / développer — préconisation audit",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+          "criteria": "Preuves et anomalies reproductibles"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
     }
   ]
 };
