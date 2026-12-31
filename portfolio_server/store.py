@@ -15,7 +15,7 @@ REPO = "nicolasschirmer-lab/BaBanking"
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 REF = re.compile(r"[A-Z0-9][A-Z0-9-]{0,49}")
 SHA = re.compile(r"[0-9a-f]{40}")
-SOURCE = re.compile(r"https://github\.com/nicolasschirmer-lab/BaBanking/(?:issues(?:/\d+)?|pull/\d+|blob/[0-9a-f]{40}/[A-Za-z0-9_.\/-]+)")
+SOURCE = re.compile(r"https://github\.com/nicolasschirmer-lab/(?:BaBanking|nicolas-schirmer-pro)/(?:issues(?:/\d+)?|pull/\d+|blob/[0-9a-f]{40}/[A-Za-z0-9_.\/-]+)")
 JOURNAL_SCHEMA = """
 CREATE TABLE sync_runs(
  id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, manifest_sha256 TEXT NOT NULL CHECK(length(manifest_sha256)=64),
@@ -54,7 +54,7 @@ def validate_registry(x):
             raise Invalid("Projet invalide")
         ids.add(p['id']); refs=set()
         for i in p['items']:
-            if not exact(i,('ref','title','priority','status','source'),('criteria','sourceMissing','lastSourceStatus')) or not isinstance(i['ref'],str) or not REF.fullmatch(i['ref']) or i['ref'] in refs or not text(i['title'],1000) or not text(i['status'],300) or i['priority'] not in (None,'P0','P1','P2','P3') or not source(i['source']):
+            if not exact(i,('ref','title','priority','status','source'),('criteria','sourceMissing','lastSourceStatus','roadmapSprint','owner')) or not isinstance(i['ref'],str) or not REF.fullmatch(i['ref']) or i['ref'] in refs or not text(i['title'],1000) or not text(i['status'],300) or i['priority'] not in (None,'P0','P1','P2','P3') or not source(i['source']):
                 raise Invalid("Élément de backlog invalide")
             if 'criteria' in i and not text(i['criteria'],1000): raise Invalid("Critère invalide")
             if 'sourceMissing' in i and (i['sourceMissing'] is not True or not text(i.get('lastSourceStatus'),300)):raise Invalid("Absence source invalide")
