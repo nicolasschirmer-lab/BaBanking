@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 13,
+  "revision": 14,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -195,7 +195,14 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
           "roadmapSprint": 3,
           "criteria": "Composants accessibles, responsive, thème sombre, CI et budget performance",
-          "owner": "Architecte"
+          "owner": "Architecte",
+          "technicalRecommendation": {
+            "title": "Design System commun",
+            "priority": "P1",
+            "roadmapSprint": 3,
+            "criteria": "Bibliothèque versionnée, tokens, composants accessibles, documentation et tests visuels",
+            "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24"
+          }
         },
         {
           "ref": "TECH-ANG-005",
@@ -205,6 +212,16 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
           "roadmapSprint": 5,
           "criteria": "Parité des parcours, exports, données conservées, non-régression",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-IND-008",
+          "title": "Mode hors connexion",
+          "priority": "P2",
+          "roadmapSprint": 6,
+          "criteria": "Pilote selon besoins, synchronisation et conflits, protection des données locales",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "status": "À cadrer / développer",
           "owner": "Architecte"
         }
       ],
@@ -299,7 +316,14 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-API.md",
           "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
           "roadmapSprint": 3,
-          "auditAcceptance": "Hébergement API HTTPS et configuration opérationnelle."
+          "auditAcceptance": "Hébergement API HTTPS et configuration opérationnelle.",
+          "technicalRecommendation": {
+            "title": "API OpenAPI",
+            "priority": "P1",
+            "roadmapSprint": 3,
+            "criteria": "Contrats OpenAPI versionnés, validation et tests de compatibilité",
+            "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24"
+          }
         },
         {
           "ref": "MAE-011",
@@ -357,7 +381,14 @@ export const portfolioRegistry = {
           "status": "Documentation de prototype présente ; qualification à vérifier",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-TELEMETRY.md",
           "roadmapSprint": 4,
-          "auditAcceptance": "Alertes, métriques, incidents et absence de fuite de secrets."
+          "auditAcceptance": "Alertes, métriques, incidents et absence de fuite de secrets.",
+          "technicalRecommendation": {
+            "title": "Observabilité",
+            "priority": "P0",
+            "roadmapSprint": 2,
+            "criteria": "Logs structurés sans secrets, métriques disponibilité latence mémoire erreurs coûts, alertes et corrélation",
+            "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24"
+          }
         },
         {
           "ref": "MAE-018",
@@ -536,6 +567,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 4,
           "criteria": "Parité fonctionnelle, sécurité, tests desktop tablette mobile, rollback",
           "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-IND-004",
+          "title": "Feature flags",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "criteria": "Activation par périmètre, audit, défaut sûr, rollback; ne remplace pas les habilitations",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "status": "À cadrer / développer",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -557,7 +598,14 @@ export const portfolioRegistry = {
           "title": "surveillance projet, backlog, dépendances et couverture exigences/tests.",
           "priority": null,
           "status": "Ouvert dans le ticket",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/5"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/5",
+          "technicalRecommendation": {
+            "title": "Gestion des dépendances",
+            "priority": "P1",
+            "roadmapSprint": 2,
+            "criteria": "Inventaire versions licences, mises à jour contrôlées et non-régression",
+            "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24"
+          }
         },
         {
           "ref": "SNT-03",
@@ -689,6 +737,16 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/23",
           "roadmapSprint": 4,
           "owner": "Sentinelle"
+        },
+        {
+          "ref": "TECH-IND-007",
+          "title": "Tests de charge",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "criteria": "Baseline, concurrence, latence p95, ressources, scénarios reproductibles et seuils justifiés",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "status": "À cadrer / développer",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -1299,6 +1357,56 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
           "roadmapSprint": 6,
           "criteria": "Décision par projet, coût justifié, documentation, Go Sentinelle",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-IND-001",
+          "title": "Architecture hexagonale",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Ports et adaptateurs; règles métier indépendantes du framework et de la base; tests de contrats",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "status": "À cadrer / développer",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-IND-002",
+          "title": "Conteneurisation Docker",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Images reproductibles non-root, healthcheck, volumes, secrets externes",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "status": "À cadrer / développer",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-IND-003",
+          "title": "Abstraction de persistance",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Contrats de stockage et tests SQLite; pilote PostgreSQL si besoin démontré",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "status": "À cadrer / développer",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-IND-005",
+          "title": "Versionnement SemVer",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Versions, changelog, compatibilité et migrations documentées",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "status": "À cadrer / développer",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-IND-006",
+          "title": "DevSecOps",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "criteria": "Analyse code et secrets, dépendances, SBOM, contrôles CI et traitement des vulnérabilités",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+          "status": "À cadrer / développer",
           "owner": "Architecte"
         }
       ],
