@@ -1,9 +1,9 @@
-import {jsonReply,readProjectId} from './maestro-http-primitives.js';
-export function createSupervisionHttpHandler({readSupervision,controlSupervision}){
- const reply=jsonReply;
+import {auditedReply,readProjectId} from './maestro-http-primitives.js';
+export function createSupervisionHttpHandler({readSupervision,controlSupervision,onDenied=()=>{}}){
  return async request=>{
  const url=new URL(request.url),path=url.pathname;
  const command=path==='/api/maestro/supervision/start'?'start':path==='/api/maestro/supervision/stop'?'stop':null;
+ const reply=auditedReply('supervision:'+(command??'read'),onDenied);
  if(!command&&path!=='/api/maestro/supervision')return reply(404,{error:'NOT_FOUND'});
  if(request.method!==(command?'POST':'GET'))return reply(405,{error:'METHOD_NOT_ALLOWED'});
  const auth=/^Bearer ([a-f0-9]{64})$/.exec(request.headers.get('authorization')||'');
