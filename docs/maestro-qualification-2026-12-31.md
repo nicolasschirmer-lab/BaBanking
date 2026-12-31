@@ -16,3 +16,9 @@ GO technique limité au périmètre simulé testé. NO-GO opérationnel : workfl
 - Intégrer la résolution persistante du commit attendu.
 - Qualifier les workflows et artefacts réels après autorisation appropriée.
 - Synchroniser le registre central du portefeuille avec les preuves ci-dessus.
+
+## Actualisation — verrouillage des versions
+- Commit bfdea0294127ddb515d3be94c7e38dadc1562041 : 297/297 tests réussis, zéro échec et zéro ignoré. https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52957523036
+- Navigateur en cours : https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52957523063
+- Persistance du commit et garde de déclenchement codées. Les workflows vérifient GITHUB_SHA avant les contrôles.
+- Risques ouverts : workflow mutable, exécution réelle non qualifiée, intégration du résolveur persistant dans le point de composition à vérifier, tests navigateur en attente. NO-GO opérationnel maintenu.
