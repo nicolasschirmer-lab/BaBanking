@@ -26,3 +26,15 @@ for(const endpoint of Object.keys(responses)){
   });
  }
 }
+
+for(const endpoint of Object.keys(responses)){
+ test(endpoint+' cookie mode validates scope and never sends Bearer',async t=>{
+  const scope={tenantId:'tenant-a',projectId:'project-a',runId:'run-a'};
+  const mock=t.mock.method(globalThis,'fetch',async(url,options)=>{
+   assert.equal(options.credentials,'same-origin');assert.equal(options.headers?.Authorization,undefined);
+   return {ok:true,json:async()=>responses[endpoint]({...scope,tenantId:'other'})};
+  });
+  await assert.rejects(new MaestroApiService()[endpoint](scope,{mode:'cookie'}),{message:'SCOPE'});
+  assert.equal(mock.mock.callCount(),1);
+ });
+}

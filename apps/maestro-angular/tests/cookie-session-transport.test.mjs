@@ -9,3 +9,10 @@ test('reject token exposure and invalid expiry',async t=>{for(const body of [{to
 test('reject forbidden and unavailable responses',async t=>{for(const [status,error] of [[401,/FORBIDDEN/],[403,/FORBIDDEN/],[503,/UNAVAILABLE/]]){const mock=t.mock.method(globalThis,'fetch',async()=>reply({},status));await assert.rejects(cookieSessionRequest('logout'),error);mock.mock.restore();}});
 test('invalid input and pre-abort avoid network',async t=>{const mock=t.mock.method(globalThis,'fetch',async()=>{throw Error('unexpected');});await assert.rejects(cookieSessionRequest('login',''),/INVALID_REQUEST/);const controller=new AbortController();controller.abort();await assert.rejects(cookieSessionRequest('logout',undefined,controller.signal));assert.equal(mock.mock.callCount(),0);});
 test('reject response after cancellation',async t=>{const controller=new AbortController();t.mock.method(globalThis,'fetch',async()=>{controller.abort();return reply({ok:true});});await assert.rejects(cookieSessionRequest('logout',undefined,controller.signal));});
+
+test('cookie session rejects unexpected extra fields, including nested secrets',async t=>{
+ for(const [endpoint,body] of [['login',{expiresAt,extra:{token:'secret'}}],['logout',{ok:true,debug:'extra'}]]){
+  const mock=t.mock.method(globalThis,'fetch',async()=>reply(body));
+  await assert.rejects(cookieSessionRequest(endpoint,endpoint==='login'?'proof':undefined),/INVALID_RESPONSE/);mock.mock.restore();
+ }
+});
