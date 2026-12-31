@@ -15,7 +15,7 @@ test('runtime dispatches and validates an authenticated simulated GitHub receipt
  const archive=zip(Buffer.from(JSON.stringify({...task,githubRunId:'123',commit,controlResult:'success'})));
  let dispatched=0;
  const runtime=createGithubRuntime({token:'fixture',repository,ref,resolveExpectedCommit:async()=>commit,fetchImpl:async(url,o)=>{
- if(url.endsWith('/dispatches')){assert.deepEqual(JSON.parse(JSON.parse(o.body).inputs.maestro_task),task);dispatched++;return new Response(null,{status:204});}
+ if(url.endsWith('/dispatches')){assert.deepEqual(JSON.parse(JSON.parse(o.body).inputs.maestro_task),{...task,expectedCommit:commit});dispatched++;return new Response(null,{status:204});}
  if(url.includes('/runs?'))return Response.json({total_count:1,workflow_runs:[run]});
  if(url.includes('/runs/123/artifacts?'))return Response.json({total_count:1,artifacts:[{id:9,name:'maestro-receipt',expired:false,size_in_bytes:archive.length,workflow_run:{id:123}}]});
  if(url.endsWith('/artifacts/9/zip'))return new Response(null,{status:302,headers:{location:'https://example.blob.core.windows.net/receipt'}});
