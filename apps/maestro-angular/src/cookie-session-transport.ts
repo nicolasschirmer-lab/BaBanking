@@ -1,13 +1,9 @@
-// Opt-in transport; existing bearer clients remain unchanged.
+import {maestroJsonRequest} from './maestro-json-http.js';
+// Cookie session adapter, isolated from Bearer credentials.
 export async function cookieSessionRequest(endpoint:'login'|'logout',assertion?:string,signal?:AbortSignal):Promise<{expiresAt:number}|{ok:true}>{
  if(endpoint!=='login'&&endpoint!=='logout')throw Error('INVALID_REQUEST');
  if(endpoint==='login'&&(typeof assertion!=='string'||!assertion.trim()||assertion.length>16384))throw Error('INVALID_REQUEST');
- signal?.throwIfAborted();
- const response=await fetch('/api/maestro/'+endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',signal,...(endpoint==='login'?{headers:{'Content-Type':'application/json'},body:JSON.stringify({assertion})}:{})});
- signal?.throwIfAborted();
- if(response.status===401||response.status===403)throw Error('FORBIDDEN');
- if(!response.ok)throw Error('UNAVAILABLE');
- const body:unknown=await response.json();
+ const body=await maestroJsonRequest(endpoint,'cookie',{signal,...(endpoint==='login'?{assertion}:{})});
  signal?.throwIfAborted();
  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==1||'token' in body)throw Error('INVALID_RESPONSE');
  if(endpoint==='logout'&&Object.hasOwn(body,'ok')&&'ok' in body&&body.ok===true)return {ok:true};

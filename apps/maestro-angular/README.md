@@ -18,3 +18,6 @@ Consulter `../../docs/qa/MAESTRO-ANGULAR-BROWSER-QUALIFICATION.md` pour les preu
 
 ## Refactoring des lectures
 `ScopedReadState<T>` mutualise la gestion des lectures (annulation, cycle de chargement, refus des réponses et erreurs hors contexte, réinitialisation et messages). Chaque module garde sa propre instance et conserve ses filtres, son contrat et sa restitution métier. Les contrôles d'autorisation restent côté serveur. Les tests de non-régression et la recette navigateur doivent rester verts à chaque changement.
+
+## Refactoring HTTP
+`maestroJsonRequest` centralise les appels relatifs `/api/maestro`, l'allowlist d'endpoints, le choix explicite GET/POST, la séparation cookie/Bearer/anonyme, l'absence de cache et de redirection, les contrôles d'annulation et le décodage JSON. Les adaptateurs conservent leurs validations métier et leurs erreurs spécifiques. Le mode Bearer historique n'envoie plus de cookies ambiants même lors du login/logout. Aucun changement de contrat serveur.
