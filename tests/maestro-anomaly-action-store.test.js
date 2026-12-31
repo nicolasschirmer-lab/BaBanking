@@ -46,3 +46,27 @@ test('claim is exclusive, authorized and checks current persisted anomaly',()=>{
  assert.equal(b.claim(p).reason,'STALE_ANOMALY');
  }finally{b.close();a.close();anomalies.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('completion atomically persists lifecycle and consumes claimed action',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-complete-')),filename=join(dir,'db');
+ const anomalies=openAnomalyStore({filename});
+ let allowed=true;
+ const a=openAnomalyActionStore({filename,authorize:()=>allowed});
+ try{
+ const at='2026-12-31T10:00:00Z',e=anomalies.record({tenantId:'t',projectId:'p',runId:'r',key:'k',agent:'architecte',code:'SUBMISSION_UNCERTAIN'},at);
+ const p=a.reserve(e),decision={action:'transition',scope:{tenantId:'t',projectId:'p'},id:e.id,expectedVersion:0,command:{action:'diagnose',actor:'a',role:'architecte',evidence:'receipt-1',at}};
+ const verifyEvidence=()=>true;
+ assert.throws(()=>a.complete(p,decision,{verifyEvidence}),/NOT_CLAIMED/);
+ const claim=a.claim(p);
+ assert.throws(()=>a.complete(claim,decision),/INVALID_EVIDENCE/);
+ allowed=false;assert.throws(()=>a.complete(claim,decision,{verifyEvidence}),/FORBIDDEN/);allowed=true;
+ assert.equal(anomalies.list(e)[0].version,0);assert.equal(a.list(e)[0].state,'claimed');
+ const next=a.complete(claim,decision,{verifyEvidence});
+ assert.equal(next.status,'diagnosing');assert.equal(next.version,1);assert.deepEqual(anomalies.list(e)[0],next);assert.equal(a.list(e)[0].state,'completed');
+ assert.throws(()=>a.complete(claim,decision,{verifyEvidence}),/STALE_ANOMALY/);
+ const second=a.claim(a.reserve(next)),repair={...decision,expectedVersion:1,command:{...decision.command,action:'repair'}};
+ assert.throws(()=>a.complete(second,repair,{verifyEvidence}),/EVIDENCE_REUSED/);
+ assert.equal(anomalies.list(e)[0].version,1);assert.equal(a.list(e)[1].state,'claimed');
+ assert.equal(a.complete(second,{...repair,command:{...repair.command,evidence:'receipt-2'}},{verifyEvidence}).status,'retesting');
+ }finally{a.close();anomalies.close();rmSync(dir,{recursive:true,force:true});}
+});
