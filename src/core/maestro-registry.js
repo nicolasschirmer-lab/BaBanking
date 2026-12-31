@@ -2,7 +2,7 @@
 const definitions = [
  ['maestro','Maestro',['orchestrate'],['workflow:coordinate']],
  ['eclaireur','Éclaireur',['test'],['test:execute']],
- ['architecte','Architecte',['audit','repair'],['code:propose']],
+ ['architecte','Architecte',['audit','repair','refactor','maintain'],['code:propose']],
  ['sentinelle','Sentinelle',['qualify'],['qualification:decide']]
 ];
 export function createRegistry(){
@@ -18,3 +18,4 @@ export function createRegistry(){
  return Object.freeze({register,get,list:()=>Array.from(agents.keys(),get),setAvailable,can});
 }
 export function defaultRegistry(){const r=createRegistry();for(const [id,name,capabilities,permissions] of definitions)r.register({id,name,capabilities,permissions});return r;}
+

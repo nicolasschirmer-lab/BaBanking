@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaultRegistry} from '../src/core/maestro-registry.js';
+import {classifyRefactor,createRefactorCampaign} from '../src/core/maestro-refactor.js';
+const candidate={category:'duplication',scopeVerified:true,projectBranchOnly:true,reversible:true,businessChange:false,sharedCore:false,securityChange:false,dataMigration:false,productionChange:false,irreversible:false,costCents:0};
+const roles={architecte:'a',eclaireur:'e',sentinelle:'s'};
+const scope={tenantId:'tenant',projectId:'ba',runId:'R1'}, baseCommit='a'.repeat(40), commit='b'.repeat(40), h=n=>String(n).repeat(64);
+const baseline={commit:baseCommit,reportHash:h(1),suiteHash:h(2),passed:10,failed:0,skipped:0,contractsVerified:true};
+const proposal={baseCommit,commit,branch:'refactor/ba/R1',diffHash:h(3),recoveryEvidenceHash:h(4),diffVerified:true,recoveryVerified:true,contractsPreserved:true,noExternalActions:true};
+const regression={commit,reportHash:h(5),suiteHash:h(2),passed:11,failed:0,skipped:0,contractsVerified:true};
+const qualification={commit,testReportHash:h(5),decisionHash:h(6),approved:true};
+function fixture(overrides={}){
+ const registry=defaultRegistry();for(const a of Object.keys(roles))registry.setAvailable(a,true);
+ let revoked=false,seq=0;
+ const grant=({subjectId,tenantId,projectId,action})=>({subjectId,tenantId,projectId,actions:[action],level:'supervised',revoked,expiresAt:100,remainingBudgetCents:0});
+ const flow=createRefactorCampaign({...scope,baseCommit,candidate,roles,registry,resolveGrant:grant,clock:()=>1,...overrides});
+ const advance=(event,actor,evidence,extra={})=>flow.advance({...scope,eventId:'e'+(++seq),event,actor,subjectId:roles[actor],evidence,...extra});
+ return {flow,registry,advance,revoke(){revoked=true},start(){advance('baseline','eclaireur',baseline);advance('propose','architecte',proposal)},test(){this.start();advance('regression','eclaireur',regression)}};
+}
+test('refactoring réversible et sans coût autorisé à préparer',()=>assert.equal(classifyRefactor(candidate).status,'autonomous_proposal'));
+test('unknown or missing risk blocks',()=>{assert.equal(classifyRefactor({}).status,'blocked');assert.equal(classifyRefactor({...candidate,category:'unknown'}).status,'blocked')});
+test('business, security, migration, production, cost require review',()=>{for(const k of ['businessChange','securityChange','dataMigration','productionChange'])assert.equal(classifyRefactor({...candidate,[k]:true}).status,'review_required');assert.equal(classifyRefactor({...candidate,costCents:1}).status,'review_required')});
+test('shared core and irreversibility centrally blocked',()=>{for(const k of ['sharedCore','irreversible'])assert.equal(classifyRefactor({...candidate,[k]:true}).status,'blocked')});
+test('unverified scope or recovery blocked',()=>{for(const k of ['scopeVerified','projectBranchOnly','reversible'])assert.equal(classifyRefactor({...candidate,[k]:false}).status,'blocked')});
+test('full workflow independent qualification; never deploy',()=>{const f=fixture();f.test();const s=f.advance('qualify','sentinelle',qualification);assert.equal(s.state,'qualified_for_review');assert.equal(s.productionAuthorized,false);assert.equal(s.events.length,4);assert.throws(()=>f.advance('deploy','architecte',{}));});
+test('no user approval required for isolated proposal but no self qualification',()=>{const f=fixture();f.test();assert.throws(()=>f.advance('qualify','architecte',qualification));assert.equal(f.flow.snapshot().state,'tested')});
+test('same principal across roles is refused',()=>assert.throws(()=>fixture({roles:{...roles,sentinelle:'a'}})));
+test('deny cross project, tenant, run and impersonation',()=>{const f=fixture();for(const extra of [{projectId:'other'},{tenantId:'other'},{runId:'other'},{subjectId:'a'}])assert.throws(()=>f.advance('baseline','eclaireur',baseline,extra));});
+test('inactive agent and revoked grant fail closed',()=>{const f=fixture();f.registry.setAvailable('eclaireur',false);assert.throws(()=>f.advance('baseline','eclaireur',baseline));f.registry.setAvailable('eclaireur',true);f.advance('baseline','eclaireur',baseline);f.revoke();assert.throws(()=>f.advance('propose','architecte',proposal),/INACTIVE_GRANT/);});
+test('missing baseline and skipped tests refused',()=>{const f=fixture();assert.throws(()=>f.advance('propose','architecte',proposal));assert.throws(()=>f.advance('baseline','eclaireur',{...baseline,skipped:1}));});
+test('proposal bound to isolated branch and verified rollback',()=>{const f=fixture();f.advance('baseline','eclaireur',baseline);for(const extra of [{branch:'main'},{recoveryVerified:false},{contractsPreserved:false},{noExternalActions:false},{commit:baseCommit}])assert.throws(()=>f.advance('propose','architecte',{...proposal,...extra}));});
+test('regression or coverage loss blocks qualification',()=>{for(const extra of [{failed:1},{passed:9},{skipped:1},{contractsVerified:false}]){const f=fixture();f.start();assert.equal(f.advance('regression','eclaireur',{...regression,...extra}).state,'blocked');assert.throws(()=>f.advance('qualify','sentinelle',qualification));}});
+test('reject different test suite or commit and reused report',()=>{const f=fixture();f.start();for(const extra of [{suiteHash:h(7)},{commit:baseCommit},{reportHash:baseline.reportHash}])assert.throws(()=>f.advance('regression','eclaireur',{...regression,...extra}));});
+test('independent NO-GO is terminal',()=>{const f=fixture();f.test();assert.throws(()=>f.advance('qualify','sentinelle',{...qualification,testReportHash:h(8)}));assert.equal(f.advance('qualify','sentinelle',{...qualification,approved:false}).state,'rejected');assert.throws(()=>f.advance('qualify','sentinelle',qualification));});
+test('snapshot isolation and duplicate event rejected',()=>{const f=fixture();const s=f.advance('baseline','eclaireur',baseline,{eventId:'same'});s.baseline.passed=0;s.events.length=0;assert.equal(f.flow.snapshot().baseline.passed,10);assert.throws(()=>f.advance('propose','architecte',proposal,{eventId:'same'}));assert.equal(f.flow.snapshot().events.length,1);});
+test('candidates needing review cannot start autonomously',()=>{const f=fixture({candidate:{...candidate,businessChange:true}});assert.equal(f.flow.snapshot().state,'review_required');assert.throws(()=>f.advance('baseline','eclaireur',baseline));});
+test('grant cannot be elevated from operator or a different project',()=>{for(const overrides of [{level:'operator'},{projectId:'x'}]){const f=fixture({resolveGrant:({subjectId,tenantId,projectId,action})=>({subjectId,tenantId,projectId,actions:[action],level:'supervised',revoked:false,expiresAt:100,remainingBudgetCents:0,...(action==='propose_fix'?overrides:{})})});f.advance('baseline','eclaireur',baseline);assert.throws(()=>f.advance('propose','architecte',proposal));}});
+test('Architecte has maintenance/refactor proposal, no release capability',()=>{const r=defaultRegistry();r.setAvailable('architecte',true);assert.ok(r.can('architecte','refactor','code:propose'));assert.ok(r.can('architecte','maintain','code:propose'));assert.equal(r.can('architecte','qualify','qualification:decide'),false);assert.equal(r.can('architecte','refactor','deploy'),false);});
