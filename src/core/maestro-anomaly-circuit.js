@@ -1,5 +1,5 @@
 // MAE-028 — scoped anomaly treatment coordinator. Trusted local adapters only.
-// No code execution facility, persistent storage, external dispatch or production authority.
+// Optional MAE-029 durable store; no external dispatch or production authority.
 import {validateAnomalies,assignAnomaly,markFixed,recordRequirementReplay,closeAfterReplay} from './anomaly-registry.js';
 import {authorize} from './maestro-permissions.js';
 import {classifyRefactor} from './maestro-refactor.js';
@@ -41,6 +41,7 @@ export function createMemoryAnomalyStore({projects=[]}={}){
 }
 export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock=Date.now}={}){
  assert(typeof store?.read==='function'&&typeof store?.compareAndSwap==='function'&&typeof registry?.can==='function'&&typeof resolveGrant==='function'&&typeof clock==='function'&&['repair','replay','qualification'].every(k=>typeof adapters?.[k]==='function'),'INVALID_CONFIG');
+ const durable=typeof store.recordReceipt==='function'&&typeof store.readReceipt==='function';
  const now=()=>{const t=clock();assert(count(t)&&t<=8640000000000000,'INVALID_CLOCK');return t;};
  const stamp=(r,phase,at)=>({at:new Date(at).toISOString(),actor:r.roles[rules[phase][0]]});
  function journal(r,phase,event,at){assert(!r.history.length||at>=r.history.at(-1).atMs,'CLOCK_REVERSED');r.history.push({phase,event,actor:r.roles[rules[phase][0]],atMs:at,attempt:r.attempts});}
@@ -117,29 +118,61 @@ export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock
   try{checkCurrent(rec.project,r,phase);await permitted(r,phase);}
   catch(e){r.state='blocked';journal(r,phase,'PRECONDITION_REFUSED',now());return clone(locate(await save(scope,rec),scope));}
   if(phase==='repair'){assert(r.attempts<r.maxAttempts,'ATTEMPTS_EXHAUSTED');r.attempts++;}
-  r.task={key:[r.tenantId,r.projectId,r.runId,phase,r.attempts].join('/'),phase};
+  r.task={key:[r.tenantId,r.projectId,r.runId,phase,r.attempts].join('/'),phase,claimVersion:rec.version+1,projectRevision:rec.project.qualityRevision??0};
   r.state='inflight';journal(r,phase,'DISPATCHED',now());
   rec=await save(scope,rec);r=locate(rec,scope);
   const a=findAnomaly(rec.project,r);
   const task=clone({taskKey:r.task.key,tenantId:r.tenantId,projectId:r.projectId,runId:r.runId,anomalyId:r.anomalyId,ref:a.ref,title:a.title,attempt:r.attempts,baseCommit:r.baseCommit,branch:r.branch,expectedSuiteHash:r.suiteHash,proposal:r.proposal,replay:r.replay,subjectId:r.roles[rules[phase][0]]});
-  const working=clone(rec);
-  const w=locate(working,scope);
-  try{
-   const result=await adapters[phase](task);
-   await permitted(w,phase);
-   output(working.project,w,phase,result,now());
-  }catch(e){
-   // Discard all partially applied project changes. Keep the claimed task for investigation.
+  if(durable){
+   let result;
+   // An interrupted or failed adapter may already have performed a side effect.
+   // Preserve the claim, even on an exception; never dispatch this task again.
+   try{result=await adapters[phase](task);}catch(e){return clone(locate(await store.read(scope),scope));}
+   // If the adapter persisted a receipt itself, the identical insert is idempotent.
+   // A storage failure or conflicting receipt is not converted into a new attempt.
+   const saved=await store.recordReceipt({...scope,taskKey:task.taskKey,result});
+   return finish(scope,rec,saved.result,false);
+  }
+  let result;
+  try{result=await adapters[phase](task);}catch(e){
    r.state='blocked';journal(r,phase,'RESULT_REFUSED_OR_ADAPTER_FAILED',now());
    return clone(locate(await save(scope,rec),scope));
   }
-  // No automatic retry of an external call on conflict. A stale claim remains visible.
+  return finish(scope,rec,result,false);
+ }
+ async function finish(scope,rec,result,recovered){
+  const r=locate(rec,scope),phase=r.task?.phase;
+  assert(r.state==='inflight'&&r.task.claimVersion===rec.version&&(rec.project.qualityRevision??0)===r.task.projectRevision,'CLAIM_NOT_CURRENT');
+  const working=clone(rec),w=locate(working,scope);
+  try{
+   if(recovered)await permitted(w,'assignment');
+   await permitted(w,phase);
+   if(recovered)journal(w,phase,'RECOVERED_RECEIPT',now());
+   output(working.project,w,phase,result,now());
+  }catch(e){
+   r.state='blocked';journal(r,phase,'RESULT_REFUSED_OR_ADAPTER_FAILED',now());
+   return clone(locate(await save(scope,rec),scope));
+  }
   return clone(locate(await save(scope,working),scope));
+ }
+ async function reconcile(scope){
+  assert(durable,'DURABLE_STORE_REQUIRED');
+  const rec=await store.read(scope),r=locate(rec,scope);
+  if(r.state!=='inflight')return clone(r);
+  const receipt=await store.readReceipt({...scope,taskKey:r.task.key});
+  if(!receipt)return clone(r); // Unknown outcome. No timeout/retry guessing.
+  assert(receipt.claimVersion===r.task.claimVersion,'RECEIPT_SCOPE_MISMATCH');
+  return finish(scope,rec,receipt.result,true);
+ }
+ async function resume(scope){
+  const r=await reconcile(scope);
+  if(terminal.has(r.state)||r.state==='inflight')return r;
+  return run(scope);
  }
  async function run(scope){
   let r;
   for(let i=0;i<16;i++){r=await step(scope);if(terminal.has(r.state)||r.state==='inflight')return r;}
   throw Error('CIRCUIT_LIMIT');
  }
- return Object.freeze({start,step,run,get:async scope=>clone(locate(await store.read(scope),scope))});
+ return Object.freeze({start,step,run,reconcile,resume,get:async scope=>clone(locate(await store.read(scope),scope))});
 }
