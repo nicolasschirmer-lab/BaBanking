@@ -13,7 +13,9 @@ export function createTaskManager({store,adapters,authorize}){
   const adapter=Object.hasOwn(adapters??{},task.agent)?adapters[task.agent]:null;
   if(typeof adapter?.lookup!=='function'||typeof adapter?.verify!=='function')return {action:'block',reason:'ADAPTER_UNAVAILABLE'};
   if(decision.action==='reconcile'){
-   const result=await reconcileTask({task,lookup:async s=>{const e=await adapter.lookup({...s,tenantId:scope.tenantId});return e?.tenantId===scope.tenantId?e:null;},verify:(e,s)=>adapter.verify(e,{...s,tenantId:scope.tenantId})});
+   const attempt=typeof store.currentAttempt==='function'?await store.currentAttempt(scope):null;
+   const correlation=attempt===null?{}:{attempt};
+   const result=await reconcileTask({task,lookup:async s=>{const e=await adapter.lookup({...s,tenantId:scope.tenantId,...correlation});return e?.tenantId===scope.tenantId?e:null;},verify:(e,s)=>adapter.verify(e,{...s,tenantId:scope.tenantId,...correlation})});
    await store.record(scope,task.version,result);
    return result;
   }
