@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generateKeyPairSync} from 'node:crypto';
+import {createSecuredCircuitHttp} from '../src/core/maestro-secured-circuit-http.js';
+import {createTaskReceiptSigner} from '../src/core/maestro-task-receipt-signature.js';
+function fixture(){const agents={},signers={};for(const role of ['architecte','eclaireur','sentinelle']){const k=generateKeyPairSync('ed25519');agents[role]={url:'https://'+role+'.example/tasks',token:'test-'+role,publicKey:k.publicKey.export({type:'spki',format:'pem'})};signers[role]=createTaskReceiptSigner({role,privateKey:k.privateKey.export({type:'pkcs8',format:'pem'})});}return {agents,signers};}
+const task={tenantId:'t',projectId:'p',runId:'r',subjectId:'s',attempt:1,taskKey:'t/p/r/repair/1'};
+test('secured HTTP circuit verifies real role signature over simulated HTTPS response',async()=>{const {agents,signers}=fixture();const bridge=createSecuredCircuitHttp({agents,authorize:()=>true,fetchImpl:async(url,opts)=>{assert.equal(url,agents.architecte.url);assert.equal(opts.headers.Authorization,'Bearer test-architecte');const {tenantId,projectId,runId,subjectId,taskKey}=JSON.parse(opts.body);return Response.json(signers.architecte({tenantId,projectId,runId,subjectId,taskKey,role:'architecte',phase:'repair',result:{taskKey,commit:'abc'}}));}});assert.deepEqual(await bridge.repair(task),{taskKey:task.taskKey,commit:'abc'});});
+test('secured HTTP circuit rejects unsigned remote receipt',async()=>{const {agents}=fixture();const bridge=createSecuredCircuitHttp({agents,authorize:()=>true,fetchImpl:async()=>{const {attempt,...scope}=task;return Response.json({...scope,role:'architecte',phase:'repair',result:{taskKey:task.taskKey}})}});await assert.rejects(bridge.repair(task),/INVALID_RECEIPT/);});
+test('secured HTTP circuit denies before network call',async()=>{const {agents}=fixture();let calls=0;const bridge=createSecuredCircuitHttp({agents,authorize:()=>false,fetchImpl:async()=>{calls++}});await assert.rejects(bridge.repair(task),/FORBIDDEN/);assert.equal(calls,0);});
