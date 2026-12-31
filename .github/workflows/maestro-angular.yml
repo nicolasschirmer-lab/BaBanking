@@ -1,7 +1,7 @@
 name: Maestro Angular build
 on:
   push:
-    branches: [feature/maestro-angular-foundation]
+    branches: [feature/maestro-angular-foundation, feature/maestro-convergence]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - run: npm install --no-audit --no-fund
+      - if: hashFiles('apps/maestro-angular/package-lock.json') == ''
+        run: npm install --package-lock-only --no-audit --no-fund
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build
