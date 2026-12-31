@@ -20,3 +20,10 @@ jobs:
           set -o pipefail
           npm test | tee unit-tests.log
           grep -Exq '# tests [1-9][0-9]*' unit-tests.log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run SQLite portfolio regression suite
+        run: python -m unittest -v portfolio_server.test_portfolio portfolio_server.test_sync
+      - name: Validate current published registry against SQLite contract
+        run: python -c "from portfolio_server.store import read_registry; x=read_registry('data/portfolio-registry.js'); print('Validated revision',x['revision'],'projects',len(x['projects']))"
