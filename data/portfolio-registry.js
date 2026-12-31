@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 14,
+  "revision": 15,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -577,6 +577,15 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
           "status": "À cadrer / développer",
           "owner": "Architecte"
+        },
+        {
+          "ref": "IQC-003",
+          "title": "Tableau de bord IQC et historique",
+          "criteria": "Scores par projet/version, tendances, preuves et état non évalué",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/25"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -747,6 +756,24 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
           "status": "À cadrer / développer",
           "owner": "Architecte"
+        },
+        {
+          "ref": "IQC-001",
+          "title": "Référentiel et calcul IQC",
+          "criteria": "Pondérations 30/25/20/15/10, preuves, données manquantes, calcul reproductible",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/25"
+        },
+        {
+          "ref": "IQC-002",
+          "title": "Qualification et calibration IQC",
+          "criteria": "Baseline réelle, cible indicative 85/100, veto sécurité et anomalies bloquantes",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/25"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
