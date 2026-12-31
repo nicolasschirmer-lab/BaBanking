@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 42,
+  "revision": 43,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -3298,6 +3298,438 @@ export const portfolioRegistry = {
           "criteria": "Tests inter-tenant, isolation données, quotas",
           "status": "Validé PO — MVP à développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        },
+        {
+          "ref": "CIT-001",
+          "title": "Initialiser le socle Angular / TypeScript",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-002",
+          "title": "Initialiser le backend Node.js",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-003",
+          "title": "Définir les contrats API REST / OpenAPI",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-004",
+          "title": "Constituer les livrables de conception",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-005",
+          "title": "Définir la licence open source",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-006",
+          "title": "Industrialiser la CI/CD",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-007",
+          "title": "Créer une organisation cliente",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-008",
+          "title": "Modifier une organisation",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-009",
+          "title": "Suspendre et réactiver une organisation",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-010",
+          "title": "Sélectionner son organisation active",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-011",
+          "title": "Personnaliser une organisation",
+          "priority": "P2",
+          "roadmapSprint": 1,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-012",
+          "title": "Gérer le cycle de vie des tenants",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-013",
+          "title": "S’authentifier via OIDC",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-014",
+          "title": "Activer MFA",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-015",
+          "title": "Inviter un utilisateur",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-016",
+          "title": "Gérer les rôles et permissions",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-017",
+          "title": "Appartenir à plusieurs organisations",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-018",
+          "title": "Révoquer les sessions",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-019",
+          "title": "Gérer les comptes techniques",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-020",
+          "title": "Isoler les données par tenant",
+          "priority": "P0",
+          "roadmapSprint": 3,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-021",
+          "title": "Empêcher les accès inter-tenants",
+          "priority": "P0",
+          "roadmapSprint": 3,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-022",
+          "title": "Isoler les fichiers et documents",
+          "priority": "P0",
+          "roadmapSprint": 3,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-023",
+          "title": "Isoler les caches et traitements asynchrones",
+          "priority": "P0",
+          "roadmapSprint": 3,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-024",
+          "title": "Exporter les données d’une organisation",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-025",
+          "title": "Supprimer les données d’une organisation",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-026",
+          "title": "Administrer les quotas",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-027",
+          "title": "Suivre la consommation",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-028",
+          "title": "Activer des fonctionnalités par tenant",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-029",
+          "title": "Gérer les offres et abonnements",
+          "priority": "P2",
+          "roadmapSprint": 4,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-030",
+          "title": "Console super-administrateur",
+          "priority": "P0",
+          "roadmapSprint": 4,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-031",
+          "title": "Configurer les paramètres par organisation",
+          "priority": "P1",
+          "roadmapSprint": 4,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-032",
+          "title": "Journaliser les actions sensibles",
+          "priority": "P0",
+          "roadmapSprint": 5,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-033",
+          "title": "Consulter les journaux d’audit",
+          "priority": "P1",
+          "roadmapSprint": 5,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-034",
+          "title": "Détecter les événements de sécurité",
+          "priority": "P0",
+          "roadmapSprint": 5,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-035",
+          "title": "Gérer les politiques de conservation",
+          "priority": "P1",
+          "roadmapSprint": 5,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-036",
+          "title": "Superviser la disponibilité",
+          "priority": "P1",
+          "roadmapSprint": 5,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-037",
+          "title": "Sauvegarder et restaurer",
+          "priority": "P0",
+          "roadmapSprint": 5,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-038",
+          "title": "Fournir un SDK TypeScript",
+          "priority": "P1",
+          "roadmapSprint": 6,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-039",
+          "title": "Intégrer Maestro",
+          "priority": "P1",
+          "roadmapSprint": 6,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-040",
+          "title": "Intégrer BA Banking Assistant",
+          "priority": "P1",
+          "roadmapSprint": 6,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-041",
+          "title": "Intégrer Regula",
+          "priority": "P2",
+          "roadmapSprint": 6,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-042",
+          "title": "Publier des événements d’intégration",
+          "priority": "P1",
+          "roadmapSprint": 6,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-043",
+          "title": "Exécuter les tests de sécurité",
+          "priority": "P0",
+          "roadmapSprint": 7,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-044",
+          "title": "Qualifier les performances",
+          "priority": "P1",
+          "roadmapSprint": 7,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-045",
+          "title": "Qualifier l’accessibilité et l’UX",
+          "priority": "P1",
+          "roadmapSprint": 7,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-046",
+          "title": "Documentation développeur",
+          "priority": "P1",
+          "roadmapSprint": 7,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-047",
+          "title": "Déploiement Docker",
+          "priority": "P1",
+          "roadmapSprint": 7,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "CIT-048",
+          "title": "Publier la première version open source",
+          "priority": "P1",
+          "roadmapSprint": 7,
+          "status": "À réaliser — périmètre validé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "parent": "ARCH-2027-001"
         }
       ]
     },
