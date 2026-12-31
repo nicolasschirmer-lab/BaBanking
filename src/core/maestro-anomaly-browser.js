@@ -1,3 +1,4 @@
+import {isAnomaliesResponse} from '../contracts/maestro-api-validation.js';
 import {renderAnomalyList} from './maestro-anomaly-list-view.js';
 export async function loadMaestroAnomalies({root,tenantId,projectId,credential,fetchImpl=globalThis.fetch,signal}){
  const message=(value,role='status')=>{const p=root.ownerDocument.createElement('p');p.textContent=value;p.setAttribute('role',role);root.replaceChildren(p);};
@@ -11,7 +12,7 @@ export async function loadMaestroAnomalies({root,tenantId,projectId,credential,f
  if(!response.ok)throw Error('UNAVAILABLE');
  const data=await response.json();
  if(signal?.aborted)return;
- if(data.tenantId!==tenantId||data.projectId!==projectId||!Array.isArray(data.entries)||data.entries.length>1000)throw Error('SCOPE');
+ if(!isAnomaliesResponse(data,{tenantId,projectId}))throw Error('SCOPE');
  renderAnomalyList(root,{tenantId,projectId,entries:data.entries});
  }catch{if(!signal?.aborted)message('Le registre des anomalies est momentanément indisponible.','alert');}
 }
