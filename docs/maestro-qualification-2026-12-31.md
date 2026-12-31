@@ -53,3 +53,7 @@ Commit b7a8ee6dfc47420c1aee338dff39bfce1396767e : le rapprochement conserve cont
 - Benchmark 2000 habilitations, 1000 recherches et 1000 audits par configuration : initial 0,058718/0,115835 ms ; trois index 0,023246/0,175144 ms ; index recherche seul 0,009431/0,131579 ms (52962023404, 52962149029, 52962237375).
 - Conservation de l'index recherche seul, retrait des index audit expérimentaux. Mesures sur runners distincts, non contrôlées statistiquement ; coût écriture, stockage et concurrence non mesurés.
 - GO non-régression automatisée ; NO-GO exploitation. Retour au raccordement fonctionnel, sous réserve de recette navigateur.
+
+
+## Qualification intégration interface et API
+Commit testé : `8e55ef5e7300b8966f6f641399748e7d36835bda`. Régression GitHub Actions 52964024011 : 347 tests réussis, zéro échec. Playwright 52964024041 : 36 réussis, dont six Maestro (deux scénarios sur desktop, tablette et mobile Chromium). Identité et API simulées dans les tests navigateur; serveur HTTP local et SQLite couverts par la régression. GO pour le périmètre automatisé; NO-GO production : fournisseur réel, hébergement HTTPS, recette physique et workflows agents réels non qualifiés. Aucune fusion ni publication.
