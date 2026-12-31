@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createFallbackAccess} from '../src/core/maestro-fallback-access.js';
+const scope={tenantId:'t',projectId:'p',runId:'r'},principal={id:'u',tenantId:'t'};
+const make=(action,authenticate=()=>principal,overrides={})=>createFallbackAccess({credential:'token',sessions:{authenticate},findGrants:()=>[{userId:'u',tenantId:'t',projectId:'p',action,...overrides}]});
+test('read permission cannot execute or reconcile',async()=>{const a=make('fallback:read');assert.equal(await a(scope,'read'),true);for(const action of ['plan','dispatch','circuit-dispatch','reconcile','inspect','finalize','unknown'])assert.equal(await a(scope,action),false);});
+test('execution permission cannot cross tenant or project',async()=>{const a=make('fallback:execute');assert.equal(await a(scope,'dispatch'),true);assert.equal(await a({...scope,tenantId:'other'},'dispatch'),false);assert.equal(await a({...scope,projectId:'other'},'dispatch'),false);assert.equal(await a(scope,'circuit-dispatch',{...scope,projectId:'other'}),false);});
+test('revoked grant is refused',async()=>assert.equal(await make('fallback:execute',()=>principal,{revoked:true})(scope,'dispatch'),false));
+test('session revoked during grant lookup is refused',async()=>{let calls=0;assert.equal(await make('fallback:plan',()=>++calls===1?principal:null)(scope,'plan'),false);});
+test('reconciliation grant cannot dispatch',async()=>{const a=make('fallback:reconcile');for(const action of ['reconcile','inspect','finalize'])assert.equal(await a(scope,action),true);assert.equal(await a(scope,'dispatch'),false);});
+test('invalid scope and missing session are refused',async()=>{assert.equal(await make('fallback:plan')( {...scope,runId:'../r'},'plan'),false);assert.equal(await make('fallback:plan',()=>null)(scope,'plan'),false);});
