@@ -20,3 +20,26 @@ export function isDashboardResponse(value,scope){
  }
  return qualities.every(q=>value.counts[q]===counts[q]);
 }
+
+const anomalyOwners={open:'architecte',diagnosing:'architecte',retesting:'eclaireur',qualifying:'sentinelle',qualified:'maestro',closed:null};
+const anomalyRules={diagnose:['open','diagnosing','architecte'],repair:['diagnosing','retesting','architecte'],pass:['retesting','qualifying','eclaireur'],fail:['retesting','diagnosing','eclaireur'],approve:['qualifying','qualified','sentinelle'],reject:['qualifying','diagnosing','sentinelle'],close:['qualified','closed','maestro']};
+const dateString=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+export function isAnomaliesResponse(value,scope){
+ if(!value||!scope||!nonempty(scope.tenantId)||!nonempty(scope.projectId)||value.tenantId!==scope.tenantId||value.projectId!==scope.projectId||!Array.isArray(value.entries)||value.entries.length>1000)return false;
+ const seen=new Set();
+ for(const e of value.entries){
+  if(!e||e.tenantId!==scope.tenantId||e.projectId!==scope.projectId||!nonempty(e.id)||seen.has(e.id)||![e.agent,e.code,e.category].every(nonempty)||!Object.hasOwn(anomalyOwners,e.status)||e.assignee!==anomalyOwners[e.status]||!Number.isSafeInteger(e.version)||e.version<0||!Number.isSafeInteger(e.occurrences)||e.occurrences<1||!dateString(e.firstSeen)||!dateString(e.lastSeen)||!Array.isArray(e.history)||e.history.length!==e.occurrences)return false;
+  seen.add(e.id);
+  if(e.history.some(h=>!h||!nonempty(h.runId)||!nonempty(h.key)||!dateString(h.at)))return false;
+  const lifecycle=e.lifecycle===undefined?[]:e.lifecycle;if(!Array.isArray(lifecycle))return false;
+  let state='open';
+  for(const t of lifecycle){
+   if(!t||t.from!==state||!dateString(t.at)||!nonempty(t.actor))return false;
+   if(t.action==='recurrence'){if(!['closed','qualified','qualifying','retesting'].includes(state)||t.to!=='open'||t.actor!=='maestro'||t.evidence!==null)return false;}
+   else {const rule=Object.hasOwn(anomalyRules,t.action)?anomalyRules[t.action]:null;if(!rule||rule[0]!==state||rule[1]!==t.to||rule[2]!==t.role||!nonempty(t.evidence))return false;}
+   state=t.to;
+  }
+  if(state!==e.status)return false;
+ }
+ return true;
+}
