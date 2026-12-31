@@ -157,7 +157,11 @@ export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock
    output(working.project,w,phase,result,now());
   }catch(e){
    r.state='blocked';journal(r,phase,'RESULT_REFUSED_OR_ADAPTER_FAILED',now());
-   return clone(locate(await save(scope,rec),scope));
+   try{return clone(locate(await save(scope,rec),scope));}catch(conflict){
+    if(conflict?.message!=='STALE_RECORD')throw conflict;
+    // Do not turn a refused finalization into a successful result from another writer.
+    throw Error('CLAIM_NOT_CURRENT');
+   }
   }
   try{return clone(locate(await save(scope,working),scope));}catch(e){
    if(e?.message!=='STALE_RECORD')throw e;
