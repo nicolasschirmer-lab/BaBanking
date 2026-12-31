@@ -15,6 +15,12 @@ export function createDashboardGateway({authenticate,authorize,listTaskScopes,or
    if(await authorize({principal,...scope,runId:task.runId,key:task.key,agent:task.agent,action:'task:read'})!==true)throw Error('FORBIDDEN');
    statuses.push(await orchestrator.status(task));
   }
+  const current=await authenticate(credential);
+  if(!current||current.id!==principal.id||current.tenantId!==scope.tenantId)throw Error('UNAUTHENTICATED');
+  if(await authorize({principal:current,...scope,action:'dashboard:read'})!==true)throw Error('FORBIDDEN');
+  for(const task of tasks){
+   if(await authorize({principal:current,...scope,runId:task.runId,key:task.key,agent:task.agent,action:'task:read'})!==true)throw Error('FORBIDDEN');
+  }
   return buildTaskDashboard({...scope,tasks:statuses});
  };
 }
