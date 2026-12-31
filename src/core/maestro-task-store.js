@@ -21,5 +21,11 @@ export function openTaskStore({filename}){
  db.prepare('UPDATE tasks SET state=?,version=version+1,receipt=? WHERE '+where).run(state,d.receipt??null,...keys(s));log(s,v+1,d);return read(s);});}
  function expectedCommit(s){return db.prepare('SELECT commit_sha FROM task_commits WHERE '+where).get(...keys(s))?.commit_sha??null;}
  function bindCommit(s,sha){if(!/^[a-f0-9]{40}$/.test(sha??''))throw Error('INVALID_COMMIT');return tx(()=>{const task=read(s);if(!task||task.agent!==s.agent)throw Error('INVALID_TASK');const old=expectedCommit(s);if(old!==null){if(old!==sha)throw Error('COMMIT_CONFLICT');return old;}if(task.state!=='pending')throw Error('TASK_ALREADY_STARTED');db.prepare('INSERT INTO task_commits VALUES(?,?,?,?,?)').run(...keys(s),sha);return sha;});}
- return Object.freeze({register,read,claim,record,bindCommit,expectedCommit,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
+ function listTaskScopes({tenantId,projectId}){
+ if(![tenantId,projectId].every(v=>typeof v==='string'&&v.trim()&&v.length<=256))throw Error('INVALID_SCOPE');
+ const rows=db.prepare('SELECT tenant,project,run,key,agent FROM tasks WHERE tenant=? AND project=? ORDER BY run,key LIMIT 1001').all(tenantId,projectId);
+ if(rows.length>1000)throw Error('TASK_SCOPE_LIMIT');
+ return rows.map(r=>({tenantId:r.tenant,projectId:r.project,runId:r.run,key:r.key,agent:r.agent}));
+ }
+ return Object.freeze({register,read,claim,record,bindCommit,expectedCommit,listTaskScopes,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
 }
