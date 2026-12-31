@@ -104,5 +104,5 @@ Décision : **NON QUALIFIÉ**. V2 : neuf pages, dix-sept assertions JS réussies
 
 ### Incrément recette navigateur — 31/12/2026
 - TC-06, TC-11, TC-13 (absence d’autoplay), TC-16 et TC-17 : [suite Chromium](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/main/tests/test_browser.py) ajoutée pour couvrir 9 pages à 360/768/1280 px, navigation mobile et historique, simulateurs et FAQ Atlas.
-- Pipeline : [exécution 52883165903](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52883165903) sur d3ea670 ; résultat à relever, non présumé acquis. Reste notamment la revue clavier/contraste, lecture et continuité audio.
+- Pipeline : [exécution 52883165903](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52883165903) sur d3ea670 ; tests Node (5/5) et Python (3/3) réussis ; installation Chromium échouée (Ubuntu 26.04 incompatible avec Playwright 1.51). Le correctif CI fixe Ubuntu 24.04 ; [relance 52883241532](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52883241532) sur aa71858 : résultat à relever, non présumé acquis. Reste notamment la revue clavier/contraste, lecture et continuité audio.
 - ANO-05 : activation Pages toujours en attente d'une connexion administrateur. Les tests de CI restent indépendants de la publication.
