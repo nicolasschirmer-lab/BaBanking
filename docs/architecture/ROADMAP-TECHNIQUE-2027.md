@@ -1,0 +1,25 @@
+# Roadmap technique 2027 — décision PO
+
+Validée le 31/12/2026. P0 avant enrichissements non essentiels. Calendrier indicatif proposé par le Tech Lead, sans engagement de livraison.
+
+| Référence | Orientation | Priorité | Début cible | Critère de qualification |
+|---|---|---|---|---|
+| RT-001 | Angular/TypeScript progressif | P1 | T2 | Build strict et recette responsive |
+| RT-002 | Architecture modulaire mutualisée | P0 | T1 | Contrats et isolation des modules |
+| RT-003 | API et contrats d'interfaces | P0 | T1 | Tests de contrats et refus des entrées invalides |
+| RT-004 | Persistance transactionnelle PostgreSQL serveur | P0 | T1 | Reprise, concurrence et restauration testées |
+| RT-005 | Autonomie contrôlée Maestro | P0 | T1 | Agents réels, reprise et habilitations qualifiées |
+| RT-006 | Qualification indépendante Sentinelle | P0 | T1 | Preuves indépendantes et refus des qualifications sans tests |
+| RT-007 | Recette Éclaireur | P1 | T2 | Scénarios navigateur et mobile |
+| RT-008 | Dette technique Architecte | P1 | T1 | Audit et non-régression |
+| RT-009 | Supervision Atlas | P1 | T3 | Déploiement autorisé et rollback testé |
+| RT-010 | OIDC MFA cloisonnement | P0 | T1 | Identités réelles et tests intertenant |
+| RT-011 | Crypto-agilité post-quantique | P1 | T2 | Profils et rotation qualifiés |
+| RT-012 | Nexus interopérabilité blockchain | P1 | T3 | Solana Devnet et XRPL Testnet, lecture et preuves, sans fonds réels |
+| RT-013 | Conformité Regula | P0 | T1 | Sources versionnées et validation humaine |
+| RT-014 | CI/CD Docker observabilité | P0 | T1 | Build reproductible, métriques et restauration |
+| RT-015 | Design System accessibilité UX | P1 | T2 | Recette accessibilité et parcours mobiles |
+
+T1 : stabilisation et premiers pilotes Bank Fees Control / Factor Optimizer. T2 : Cash Control, modernisation progressive. T3 : confiance numérique et Nexus. T4 : industrialisation selon preuves et demande client.
+
+Chaque orientation doit être rapprochée des PBI existantes avant déclinaison par projet, avec ADR, DCT, tests et preuves Sentinelle. Préserver les moteurs métier. PostgreSQL cible serveur sous ADR et benchmark, SQLite local conservé si adapté. Nexus facultatif, aucune opération financière réelle, dépense ou mise en production sans autorisation. Validation juridique externe avant services réglementés. Aucun statut terminé sans preuve.
