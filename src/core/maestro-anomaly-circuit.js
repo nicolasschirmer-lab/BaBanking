@@ -1,6 +1,7 @@
 // MAE-028 — scoped anomaly treatment coordinator. Trusted local adapters only.
 // Optional MAE-029 durable store; no external dispatch or production authority.
 import {validateAnomalies,assignAnomaly,markFixed,recordRequirementReplay,closeAfterReplay} from './anomaly-registry.js';
+import {classifyRecovery} from './maestro-recovery-triage.js';
 import {authorize} from './maestro-permissions.js';
 import {classifyRefactor} from './maestro-refactor.js';
 const id=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(v);
@@ -155,6 +156,13 @@ export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock
   }
   return clone(locate(await save(scope,working),scope));
  }
+ async function recoveryStatus(scope){
+  const rec=await store.read(scope),r=locate(rec,scope);
+  await permitted(r,'assignment');
+  const receipt=durable&&r.state==='inflight'?await store.readReceipt({...scope,taskKey:r.task.key}):null;
+  await permitted(r,'assignment');
+  return classifyRecovery({run:r,receipt,version:rec.version,projectRevision:rec.project.qualityRevision??0});
+ }
  async function reconcile(scope){
   assert(durable,'DURABLE_STORE_REQUIRED');
   const rec=await store.read(scope),r=locate(rec,scope);
@@ -174,5 +182,5 @@ export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock
   for(let i=0;i<16;i++){r=await step(scope);if(terminal.has(r.state)||r.state==='inflight')return r;}
   throw Error('CIRCUIT_LIMIT');
  }
- return Object.freeze({start,step,run,reconcile,resume,get:async scope=>clone(locate(await store.read(scope),scope))});
+ return Object.freeze({start,step,run,reconcile,resume,recoveryStatus,get:async scope=>clone(locate(await store.read(scope),scope))});
 }
