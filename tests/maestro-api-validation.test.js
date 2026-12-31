@@ -19,3 +19,16 @@ test('dashboard validates scope, counts and proof shape',()=>{
  assert.equal(isDashboardResponse(dto,scope),true);
  for(const invalid of [{...dto,tenantId:'tenant-b'},{...dto,projectId:'project-b'},{...dto,totalTasks:2},{...dto,counts:{...dto.counts,GO:0}},{...dto,tasks:[{...task,receipt:null}]},{...dto,tasks:[{...task,state:'running'}]},{...dto,tasks:[{...task,expectedCommit:'invalid'}]},{...dto,totalTasks:2,tasks:[task,task],counts:{...dto.counts,GO:2}}]) assert.equal(isDashboardResponse(invalid,scope),false);
 });
+
+import {isAnomaliesResponse} from '../src/contracts/maestro-api-validation.js';
+test('anomaly validator rejects inconsistent lifecycle and foreign scope',()=>{
+ const scope={tenantId:'a',projectId:'p'},at='2026-12-31T12:00:00Z';
+ const entry={...scope,id:'id',agent:'maestro',code:'ERROR',category:'technical',status:'open',assignee:'architecte',version:0,occurrences:1,firstSeen:at,lastSeen:at,history:[{runId:'r',key:'k',at}]};
+ const dto={...scope,entries:[entry]};
+ assert.equal(isAnomaliesResponse(dto,scope),true);
+ const transition={from:'open',to:'diagnosing',actor:'a1',role:'architecte',action:'diagnose',at,evidence:'proof'};
+ const diagnosed={...entry,status:'diagnosing',version:1,lifecycle:[transition]};
+ assert.equal(isAnomaliesResponse({...scope,entries:[diagnosed]},scope),true);
+ for(const invalid of [{...entry,tenantId:'b'},{...entry,assignee:'sentinelle'},{...entry,occurrences:2},{...entry,version:-1},{...entry,status:'closed',assignee:null},{...diagnosed,lifecycle:[{...transition,role:'sentinelle'}]},{...diagnosed,lifecycle:[{...transition,evidence:null}]}])assert.equal(isAnomaliesResponse({...scope,entries:[invalid]},scope),false);
+ assert.equal(isAnomaliesResponse({...scope,entries:[entry,entry]},scope),false);
+});
