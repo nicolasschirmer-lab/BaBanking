@@ -1,5 +1,5 @@
+import {isRecoveryStatus} from '../contracts/maestro-recovery-contract.js';
 import {renderRecoveryStatus} from './maestro-recovery-view.js';
-const statuses=new Set(['TERMINAL','READY_FOR_AUTHORIZED_STEP','RECONCILE_WITH_AUTHORIZATION','MANUAL_UNKNOWN_OUTCOME','MANUAL_STALE_CLAIM','MANUAL_RECEIPT_MISMATCH','INVALID']);
 export async function loadRecoveryStatus({root,tenantId,projectId,runId,credential,fetchImpl=globalThis.fetch,signal}){
  const message=text=>{const p=root.ownerDocument.createElement('p');p.textContent=text;p.setAttribute('role','status');root.replaceChildren(p);};
  if(signal?.aborted)return;
@@ -12,7 +12,7 @@ export async function loadRecoveryStatus({root,tenantId,projectId,runId,credenti
  if(!response.ok)throw Error('UNAVAILABLE');
  const data=await response.json();
  if(signal?.aborted)return;
- if(data?.tenantId!==tenantId||data.projectId!==projectId||data.runId!==runId||!statuses.has(data.status))throw Error('INVALID_RESPONSE');
+ if(data?.tenantId!==tenantId||data.projectId!==projectId||data.runId!==runId||!isRecoveryStatus(data.status))throw Error('INVALID_RESPONSE');
  renderRecoveryStatus(root,data.status);
  }catch{if(!signal?.aborted)message('Diagnostic de reprise indisponible. Ne relancez pas la tâche.');}
 }
