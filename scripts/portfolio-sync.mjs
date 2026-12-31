@@ -10,6 +10,7 @@ const text=(v,max=1000000)=>typeof v==='string'&&v.trim().length>0&&v.length<=ma
 const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 const managed=['ba-banking','maestro','sentinelle','regula','arcana-quiz'];
 const issueNumbers=[1,4,5,7,10,11,12,13,14,15];
+const optionalIssueNumbers=[29];
 const adrs=['docs/architecture/ADR-001-MAESTRO.md','docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md','docs/architecture/ADR-003-HYBRID-GOVERNANCE.md'];
 const blob=(head,path)=>GH+'/blob/'+head+'/'+path;
 const issueUrl=n=>GH+'/issues/'+n;
@@ -51,12 +52,13 @@ function parseMaestro(m){
  return [...new Set([...found.keys(),...modules.keys()])].sort().map(ref=>modules.get(ref)??found.get(ref));
 }
 function issueMap(issues){
- if(!Array.isArray(issues)||issues.length!==issueNumbers.length)throw Error('Périmètre des tickets incomplet');
+ if(!Array.isArray(issues)||issues.length<issueNumbers.length||issues.length>issueNumbers.length+optionalIssueNumbers.length)throw Error('Périmètre des tickets incomplet');
  const result=new Map();
  for(const i of issues){
-  if(!i||!issueNumbers.includes(i.number)||result.has(i.number)||!['open','closed'].includes(i.state)||!text(i.title,1000)||!text(i.body))throw Error('Ticket manquant ou invalide');
+  if(!i||![...issueNumbers,...optionalIssueNumbers].includes(i.number)||result.has(i.number)||!['open','closed'].includes(i.state)||!text(i.title,1000)||!text(i.body))throw Error('Ticket manquant ou invalide');
   result.set(i.number,i);
  }
+ if(issueNumbers.some(n=>!result.has(n)))throw Error('Périmètre des tickets incomplet');
  return result;
 }
 function checklist(i,prefixes){
@@ -78,7 +80,7 @@ export function collectCandidates(bundle){
  // Stable local alias for the explicitly unnumbered action in issue #7.
  const action=i.get(7).body.split(/\r?\n/).find(l=>/^\s*-\s+\[[ xX]\]\s+Intégrer le portefeuille dans l.interface BA Banking Assistant\.?\s*$/i.test(l));
  if(action)snt.push(record('AUD-PORTFOLIO',action.replace(/^\s*-\s+\[[ xX]\]\s+/,'').trim(),null,action.includes('[x]')||action.includes('[X]')?'Coché dans le ticket (qualification non déduite)':i.get(7).state==='closed'?'Non coché dans un ticket clos':'Ouvert dans le ticket',issueUrl(7)));
- return new Map([['ba-banking',unique(ba,'BA')],['maestro',parseMaestro(bundle.maestro)],['sentinelle',unique(snt,'Sentinelle')],['regula',parseRegula(bundle.regula)],['arcana-quiz',checklist(i.get(4),['QUIZ-QR','BA-QUIZ'])]]);
+ return new Map([['ba-banking',unique(ba,'BA')],['maestro',[...parseMaestro(bundle.maestro),...(i.has(29)?[single(i.get(29),'ANO-MAE-BLOCK-001','P1')]:[])]],['sentinelle',unique(snt,'Sentinelle')],['regula',parseRegula(bundle.regula)],['arcana-quiz',checklist(i.get(4),['QUIZ-QR','BA-QUIZ'])]]);
 }
 const canonical=v=>JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 export function reconcileRegistry(previous,bundle){
@@ -92,6 +94,7 @@ export function reconcileRegistry(previous,bundle){
   for(const entry of p.items){
    const fresh=incoming.get(entry.ref);const key=p.id+'/'+entry.ref;
    if(!fresh){
+    if(entry.ref==='ANO-MAE-BLOCK-001'&&p.id==='maestro'&&!bundle.issues.some(i=>i.number===29)){rows.push(entry);report.unchanged++;continue;}
     // Retain every reference and its last factual status; never silently delete.
     const last=entry.lastSourceStatus??entry.status;
     rows.push({...entry,status:'Absent du dernier relevé — dernier état : '+last.slice(0,240),sourceMissing:true,lastSourceStatus:last});
