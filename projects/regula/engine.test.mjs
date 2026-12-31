@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Regula,sha256} from './engine.mjs';
+import {fixture,scope} from './fixtures.mjs';
+
+test('égalité au seuil et provenance',()=>{const {evaluate}=fixture();const x=evaluate();assert.equal(x.decision,'PASS');assert.equal(x.version,1);assert.equal(x.sourceDigest.length,64);assert.equal(x.demo,true);});
+test('dépassement du seuil',()=>assert.equal(fixture().evaluate({values:{rate:{value:101,unit:'TEST_UNIT'}}}).decision,'ALERT'));
+test('limite inférieure de période incluse',()=>assert.equal(fixture().evaluate({eventDate:'2026-02-01'}).decision,'PASS'));
+test('veille de la période indéterminée',()=>assert.equal(fixture().evaluate({eventDate:'2026-01-31'}).reason,'NO_APPROVED_RULE'));
+test('fin de période exclusive',()=>assert.equal(fixture().evaluate({eventDate:'2026-05-01'}).reason,'NO_APPROVED_RULE'));
+test('périmètre différent',()=>assert.equal(fixture().evaluate({scope:{...scope,segment:'other'}}).reason,'NO_APPROVED_RULE'));
+test('données manquantes',()=>assert.equal(fixture().evaluate({values:{}}).reason,'MISSING_OR_INVALID_INPUT'));
+test('unité erronée',()=>assert.equal(fixture().evaluate({values:{rate:{value:100,unit:'EUR'}}}).reason,'MISSING_OR_INVALID_INPUT'));
+test('flottant interdit',()=>assert.equal(fixture().evaluate({values:{rate:{value:100.1,unit:'TEST_UNIT'}}}).reason,'MISSING_OR_INVALID_INPUT'));
+test('brouillon inutilisable',()=>assert.equal(fixture({approved:false}).evaluate().reason,'NO_APPROVED_RULE'));
+test('date de connaissance antérieure à approbation',()=>assert.equal(fixture().evaluate({knownOn:'2026-01-04'}).reason,'NO_APPROVED_RULE'));
+test('production bloquée',()=>assert.equal(fixture().evaluate({mode:'PRODUCTION'}).reason,'PRODUCTION_DISABLED'));
+test('source officielle non exécutable',()=>assert.equal(fixture({kind:'OFFICIAL'}).evaluate().reason,'OFFICIAL_RULE_EXECUTION_DISABLED'));
+test('transition directe interdite',()=>assert.throws(()=>fixture({approved:false}).approve(),/Transition interdite/));
+test('tests échoués bloquent qualification',()=>{const {r,propose}=fixture({approved:false});propose();assert.throws(()=>r.transition({id:'DEMO-LIMIT',version:1,to:'QUALIFIED',actor:'qa',role:'QA',on:'2026-01-04',note:'x',tests:[{id:'A',result:'FAIL'}]}),/Tests réussis/);});
+test('auteur ne qualifie pas sa règle',()=>{const {r,propose}=fixture({approved:false});propose();assert.throws(()=>r.transition({id:'DEMO-LIMIT',version:1,to:'QUALIFIED',actor:'analyst',role:'QA',on:'2026-01-04',note:'x',tests:[{id:'A',result:'PASS'}]}),/indépendante/);});
+test('qualificateur ne peut pas approuver',()=>{const {r,propose,qualify}=fixture({approved:false});propose();qualify();assert.throws(()=>r.transition({id:'DEMO-LIMIT',version:1,to:'APPROVED',actor:'tester',role:'LEGAL_REVIEWER',on:'2026-01-05',note:'x'}),/indépendante/);});
+test('version en conflit bloquée',()=>{const {r,data,propose,qualify,approve}=fixture();r.draft({...data,version:2});propose(2);qualify(2);assert.throws(()=>approve(2),/Chevauchement/);});
+test('version suivante contiguë',()=>{const {r,data,propose,qualify,approve,evaluate}=fixture();r.draft({...data,version:2,start:'2026-05-01',end:null,condition:{...data.condition,limit:90}});propose(2);qualify(2);approve(2);assert.equal(evaluate({eventDate:'2026-05-01'}).version,2);assert.equal(evaluate({eventDate:'2026-05-01'}).decision,'ALERT');assert.equal(evaluate().version,1);});
+test('version immuable',()=>{const {r,data}=fixture();assert.throws(()=>r.draft(data),/déjà enregistrée/);const x=r.getRule(data.id,1);x.condition.limit=1;assert.equal(r.getRule(data.id,1).condition.limit,100);});
+test('date impossible rejetée',()=>assert.throws(()=>fixture().evaluate({eventDate:'2026-02-30'}),/inexistante/));
+test('source officielle usurpée rejetée',()=>{const r=new Regula();assert.throws(()=>r.addEvidence({id:'x',kind:'OFFICIAL',url:'https://banque-france.fr.example.org/a',title:'x',observedOn:'2026-01-01',publishedOn:'2026-01-01',content:'x'}),/hors liste/);});
+test('impact applications et journal',()=>{const {r}=fixture();assert.deepEqual(r.impact('E1').applications,['BA Banking Assistant','Credit Expert']);assert.equal(r.snapshot().audit.length,5);assert.equal(r.snapshot().evidence[0].digest,sha256(r.snapshot().evidence[0].content));});
+test('preuve sans mutation',()=>{const {r}=fixture();const snapshot=r.snapshot();snapshot.evidence[0].content='changed';assert.notEqual(r.snapshot().evidence[0].content,'changed');});
+test('source manquante',()=>{const {r,data}=fixture();assert.throws(()=>r.draft({...data,version:2,evidenceId:'inconnue'}),/Source absente/);});
+test('remplacement explicite et non rétroactif d’une règle ouverte',()=>{
+  const {r,data,propose,qualify,approve,evaluate}=fixture({approved:false});
+  // Une deuxième famille indépendante simule une règle ouverte initiale.
+  const base={...data,id:'OPEN',version:1,end:null};
+  r.draft(base);
+  const transition=(version,to,actor,role,on,tests=[])=>r.transition({id:'OPEN',version,to,actor,role,on,note:'synthetic',tests});
+  transition(1,'PROPOSED','analyst','ANALYST','2026-01-03');transition(1,'QUALIFIED','qa','QA','2026-01-04',[{id:'P',result:'PASS'}]);transition(1,'APPROVED','reviewer','LEGAL_REVIEWER','2026-01-05');
+  r.draft({...base,version:2,supersedes:1,start:'2026-04-01',end:'2026-06-01',condition:{...base.condition,limit:80}});
+  transition(2,'PROPOSED','analyst','ANALYST','2026-03-01');transition(2,'QUALIFIED','qa','QA','2026-03-02',[{id:'P',result:'PASS'}]);transition(2,'APPROVED','reviewer','LEGAL_REVIEWER','2026-03-03');
+  assert.equal(evaluate({id:'OPEN',eventDate:'2026-03-31',knownOn:'2026-04-01'}).version,1);
+  assert.equal(evaluate({id:'OPEN',eventDate:'2026-04-01',knownOn:'2026-04-01'}).version,2);
+  assert.equal(evaluate({id:'OPEN',eventDate:'2026-04-01',knownOn:'2026-03-02'}).version,1);
+  assert.equal(evaluate({id:'OPEN',eventDate:'2026-06-01',knownOn:'2026-06-02'}).reason,'NO_APPROVED_RULE');
+  assert.equal(r.getRule('OPEN',1).end,null);
+});
