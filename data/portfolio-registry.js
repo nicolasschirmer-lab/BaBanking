@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 30,
+  "revision": 31,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -239,8 +239,10 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 1,
           "criteria": "Interfaces versionnées, politiques de migration, refus du downgrade.",
-          "status": "À faire — préconisation validée",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+          "status": "Qualification technique partielle — CI 646/646 dépôt ; intégration réelle et Sentinelle restantes",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53035831809",
+          "auditAcceptance": "Rapport intermédiaire : https://github.com/nicolasschirmer-lab/BaBanking/blob/7d589c1bb93c0287de5edcd955239c6ba95599f7/docs/qa/SEC-PQC-004-intermediate-audit.md"
         },
         {
           "ref": "SEC-PQC-005",
@@ -734,8 +736,10 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 2,
           "criteria": "Vérifier signatures, identité, rejeu, altération et révocation.",
-          "status": "À faire — préconisation validée",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+          "status": "Qualification technique partielle — CI 646/646 dépôt ; intégration réelle et Sentinelle restantes",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53035831809",
+          "auditAcceptance": "Rapport intermédiaire : https://github.com/nicolasschirmer-lab/BaBanking/blob/7d589c1bb93c0287de5edcd955239c6ba95599f7/docs/qa/SEC-PQC-004-intermediate-audit.md"
         },
         {
           "ref": "DOC-PQC-003",
@@ -985,10 +989,12 @@ export const portfolioRegistry = {
           "ref": "TC-PQC-002",
           "title": "Recette — Architecture crypto-agile",
           "priority": "P1",
-          "status": "À concevoir et exécuter",
+          "status": "Qualification technique partielle — CI 646/646 dépôt ; intégration réelle et Sentinelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
           "roadmapSprint": 4,
-          "criteria": "Interfaces versionnées, politiques de migration, refus du downgrade."
+          "criteria": "Interfaces versionnées, politiques de migration, refus du downgrade.",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53035831809",
+          "auditAcceptance": "Rapport intermédiaire : https://github.com/nicolasschirmer-lab/BaBanking/blob/7d589c1bb93c0287de5edcd955239c6ba95599f7/docs/qa/SEC-PQC-004-intermediate-audit.md"
         },
         {
           "ref": "TC-PQC-003",
@@ -1003,10 +1009,12 @@ export const portfolioRegistry = {
           "ref": "TC-PQC-004",
           "title": "Recette — Signature hybride des missions agents",
           "priority": "P1",
-          "status": "À concevoir et exécuter",
+          "status": "Qualification technique partielle — CI 646/646 dépôt ; intégration réelle et Sentinelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
           "roadmapSprint": 4,
-          "criteria": "Vérifier signatures, identité, rejeu, altération et révocation."
+          "criteria": "Vérifier signatures, identité, rejeu, altération et révocation.",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53035831809",
+          "auditAcceptance": "Rapport intermédiaire : https://github.com/nicolasschirmer-lab/BaBanking/blob/7d589c1bb93c0287de5edcd955239c6ba95599f7/docs/qa/SEC-PQC-004-intermediate-audit.md"
         },
         {
           "ref": "TC-PQC-005",
