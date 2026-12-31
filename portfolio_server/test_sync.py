@@ -78,3 +78,11 @@ class SyncTests(unittest.TestCase):
    r=subprocess.run(['node','scripts/portfolio-recipe.mjs'],env=env,capture_output=True,text=True,timeout=15)
    self.assertNotEqual(r.returncode,0);self.assertIn('401',r.stderr)
   finally:server.shutdown();server.server_close();thread.join()
+
+ def test_blocker_evidence_survives_incremental_sync_and_reopen(self):
+  a=catalog(1);item=a['projects'][0]['items'][0];item.update(ref='ANO-MAE-BLOCK-001',status='Correction prototype',evidence='https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53032424781',auditAcceptance='Qualification indépendante restante')
+  sync_batch(self.store,self.manifest([a]))
+  b=json.loads(json.dumps(a));b['revision']=2;b['projects'][0]['items'][0]['status']='Ticket ouvert'
+  manifest=self.manifest([b],1);sync_batch(self.store,manifest)
+  reopened=Store(self.db);self.assertEqual(reopened.get('a')['registry'],b);self.assertEqual(reopened.get('a',1)['registry'],a)
+  self.assertEqual(sync_batch(reopened,manifest)['status'],'UNCHANGED');self.assertEqual(reopened.verify()['revisions'],2)
