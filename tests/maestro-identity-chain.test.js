@@ -24,3 +24,20 @@ test('disabled account cannot authenticate or reuse an invalidated session',asyn
  const fresh=await service.login('verified');assert.notEqual(fresh.token,token);assert.ok(sessions.authenticate(fresh.token));
  }finally{users.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+import {createUserAdmin} from '../src/core/maestro-user-admin.js';
+test('administrative deactivation revokes all sessions even without intervening access',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-revoke-'));
+ const users=openUserStore({filename:join(dir,'db'),authorize:x=>x.actor==='admin'});
+ try{
+ const u={issuer:'trusted',subject:'u',id:'u',tenantId:'t'},v={...u,subject:'v',tenantId:'other'};
+ users.register('admin',u);users.register('admin',v);
+ const sessions=createSessionRegistry({isActive:users.isActive}),admin=createUserAdmin({users,sessions});
+ const a=sessions.issue(u),b=sessions.issue(u),c=sessions.issue(v);
+ assert.throws(()=>admin.setActive('guest',u,false),/FORBIDDEN/);
+ assert.ok(sessions.authenticate(a.token));
+ admin.setActive('admin',u,false);admin.setActive('admin',u,true);
+ assert.equal(sessions.authenticate(a.token),null);assert.equal(sessions.authenticate(b.token),null);
+ assert.ok(sessions.authenticate(c.token));assert.ok(sessions.authenticate(sessions.issue(u).token));
+ }finally{users.close();rmSync(dir,{recursive:true,force:true});}
+});
