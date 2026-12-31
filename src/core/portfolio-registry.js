@@ -12,7 +12,7 @@ export function validateRegistry(registry){
   if(!p||!identifier(p.id)||ids.has(p.id)||!text(p.name,100)||!['documented','to_consolidate'].includes(p.coverage)||!Array.isArray(p.items)||p.items.length>5000||(p.coverage==='documented')!==(p.items.length>0)||!(p.source===null||safeSource(p.source))||(p.coverage==='documented'&&p.source===null))throw Error('Projet du registre invalide.');
   ids.add(p.id);const refs=new Set();
   for(const x of p.items){
-   if(!x||!reference(x.ref)||refs.has(x.ref)||!text(x.title)||!text(x.status,300)||!(x.priority===null||['P0','P1','P2','P3'].includes(x.priority))||!safeSource(x.source))throw Error('Élément du registre invalide.');
+   if(!x||!reference(x.ref)||refs.has(x.ref)||!text(x.title)||!text(x.status,300)||!(x.priority===null||['P0','P1','P2','P3'].includes(x.priority))||!safeSource(x.source)||(x.criteria!==undefined&&!text(x.criteria))||(x.sourceMissing!==undefined&&x.sourceMissing!==true)||(x.sourceMissing===true&&!text(x.lastSourceStatus,300)))throw Error('Élément du registre invalide.');
    refs.add(x.ref);
   }
  }
