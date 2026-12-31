@@ -61,3 +61,7 @@ Commit testé : `8e55ef5e7300b8966f6f641399748e7d36835bda`. Régression GitHub A
 
 ## Registre opérationnel et anomalies
 Commit testé c92b673613bdcc20809b7ed1e3bdac3eba0ae32c : GitHub Actions 52965259677, 351 tests réussis, zéro échec. Quatre nouveaux tests couvrent inventaire SQLite, limite de volumétrie, API intégrée avec verdict persisté, cycle de vie des anomalies avec habilitations et preuves simulées. Couverture workflow 52965259827 réussi ; navigateur 52965259653 en cours au contrôle. GO régression ciblée uniquement. À traiter : conservation des occurrences lors de réouverture et incidents pendant traitement, raccordement diagnostics, identités et preuves réelles, frise interactive. NO-GO production.
+
+
+## MAE-028 — Interface et récidives
+Commit testé 36f48d0fe79572574d6fd4f07e83abf2201bc915 : regression 52966381275, 355/355 réussis, zéro échec. Scénario de récidive SQLite explicitement réussi, conservation identité, historique et preuves après redémarrage. Couverture 52966381332 réussie. Contrôles HTTP et composants graphiques inclus dans la régression. Navigateur 52966381316 en cours au contrôle. GO régression et récidives testées ; qualification intégrée SQLite/API/interface, raccordement diagnostics, preuves et identités réelles encore nécessaires. NO-GO production.
