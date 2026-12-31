@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 29,
+  "revision": 30,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -259,6 +259,42 @@ export const portfolioRegistry = {
           "criteria": "Pilote, compatibilité, retour arrière autorisé et critères de passage.",
           "status": "À faire — préconisation validée",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "DOC-PQC-001",
+          "title": "Inventaire CBOM et analyse de risques",
+          "priority": "P1",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 1,
+          "criteria": "Livrable associé à SEC-PQC-001 ; revue et versionnement requis."
+        },
+        {
+          "ref": "DOC-PQC-002",
+          "title": "DCT et ADR de choix cryptographiques",
+          "priority": "P1",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 1,
+          "criteria": "Livrable associé à SEC-PQC-002 ; revue et versionnement requis."
+        },
+        {
+          "ref": "DOC-PQC-005",
+          "title": "Politique de gestion des clés",
+          "priority": "P1",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 1,
+          "criteria": "Livrable associé à SEC-PQC-005 ; revue et versionnement requis."
+        },
+        {
+          "ref": "DOC-PQC-010",
+          "title": "Plan de migration et retour arrière",
+          "priority": "P2",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 5,
+          "criteria": "Livrable associé à SEC-PQC-010 ; revue et versionnement requis."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -700,6 +736,24 @@ export const portfolioRegistry = {
           "criteria": "Vérifier signatures, identité, rejeu, altération et révocation.",
           "status": "À faire — préconisation validée",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "DOC-PQC-003",
+          "title": "Prototype TLS et rapport interopérabilité",
+          "priority": "P1",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 2,
+          "criteria": "Livrable associé à SEC-PQC-003 ; revue et versionnement requis."
+        },
+        {
+          "ref": "DOC-PQC-004",
+          "title": "Contrat de signature des missions",
+          "priority": "P1",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 2,
+          "criteria": "Livrable associé à SEC-PQC-004 ; revue et versionnement requis."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -917,6 +971,105 @@ export const portfolioRegistry = {
           "criteria": "Campagne indépendante, preuves et décision explicite.",
           "status": "À faire — préconisation validée",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "TC-PQC-001",
+          "title": "Recette — Inventaire cryptographique",
+          "priority": "P1",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Inventorier algorithmes, clés, dépendances, flux et durée de confidentialité."
+        },
+        {
+          "ref": "TC-PQC-002",
+          "title": "Recette — Architecture crypto-agile",
+          "priority": "P1",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Interfaces versionnées, politiques de migration, refus du downgrade."
+        },
+        {
+          "ref": "TC-PQC-003",
+          "title": "Recette — Prototype TLS hybride",
+          "priority": "P1",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Interopérabilité et négociation hybride via bibliothèque maintenue."
+        },
+        {
+          "ref": "TC-PQC-004",
+          "title": "Recette — Signature hybride des missions agents",
+          "priority": "P1",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Vérifier signatures, identité, rejeu, altération et révocation."
+        },
+        {
+          "ref": "TC-PQC-005",
+          "title": "Recette — Gestion et rotation des clés",
+          "priority": "P1",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Coffre, séparation des usages, rotation et récupération testées."
+        },
+        {
+          "ref": "TC-PQC-006",
+          "title": "Recette — Signature des mises à jour Atlas",
+          "priority": "P1",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Refuser paquet altéré, clé révoquée et retour de version non autorisé."
+        },
+        {
+          "ref": "DOC-PQC-007",
+          "title": "Rapport indépendant Sentinelle",
+          "priority": "P1",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Livrable associé à SEC-PQC-007 ; revue et versionnement requis."
+        },
+        {
+          "ref": "TC-PQC-007",
+          "title": "Recette — Qualification Sentinelle",
+          "priority": "P1",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Campagne indépendante, preuves et décision explicite."
+        },
+        {
+          "ref": "TC-PQC-008",
+          "title": "Recette — Benchmark des performances",
+          "priority": "P2",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Mesurer latence, mémoire, taille et compatibilité."
+        },
+        {
+          "ref": "TC-PQC-009",
+          "title": "Recette — Veille ANSSI et NIST via Regula",
+          "priority": "P2",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Sources officielles datées et suivi des changements."
+        },
+        {
+          "ref": "TC-PQC-010",
+          "title": "Recette — Migration progressive du portefeuille",
+          "priority": "P2",
+          "status": "À concevoir et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Pilote, compatibilité, retour arrière autorisé et critères de passage."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -1282,6 +1435,15 @@ export const portfolioRegistry = {
           "criteria": "Sources officielles datées et suivi des changements.",
           "status": "À faire — préconisation validée",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "DOC-PQC-009",
+          "title": "Registre de veille normative",
+          "priority": "P2",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 1,
+          "criteria": "Livrable associé à SEC-PQC-009 ; revue et versionnement requis."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -1442,6 +1604,15 @@ export const portfolioRegistry = {
           "criteria": "Refuser paquet altéré, clé révoquée et retour de version non autorisé.",
           "status": "À faire — préconisation validée",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "DOC-PQC-006",
+          "title": "Contrat de signature des mises à jour",
+          "priority": "P1",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 2,
+          "criteria": "Livrable associé à SEC-PQC-006 ; revue et versionnement requis."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1775,6 +1946,15 @@ export const portfolioRegistry = {
           "criteria": "Mesurer latence, mémoire, taille et compatibilité.",
           "status": "À faire — préconisation validée",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "DOC-PQC-008",
+          "title": "Rapport benchmark",
+          "priority": "P2",
+          "status": "À produire",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+          "roadmapSprint": 4,
+          "criteria": "Livrable associé à SEC-PQC-008 ; revue et versionnement requis."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
