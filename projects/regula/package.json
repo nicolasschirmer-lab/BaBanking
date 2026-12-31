@@ -1,5 +1,14 @@
 {
-  "name": "@regula/engine", "version": "0.1.0", "private": true,
-  "type": "module", "scripts": { "test": "node --test", "demo": "node demo.mjs" },
-  "engines": { "node": ">=20" }
+  "name": "@regula/engine",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.mjs",
+    "watch": "node watch-cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
