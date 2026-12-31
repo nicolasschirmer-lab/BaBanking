@@ -1,7 +1,8 @@
+import {TASK_IDENTITY_FIELDS,validTaskScope} from './maestro-task-scope.js';
 // Metadata and artifact must be retrieved by a trusted authenticated collector.
 export function validateGithubReceipt({task,run,artifact,expected}){
- const fields=['tenantId','projectId','runId','key','agent'];
- if(!fields.every(k=>typeof task?.[k]==='string'&&task[k].trim()&&artifact?.[k]===task[k]))return null;
+ const fields=TASK_IDENTITY_FIELDS;
+ if(!validTaskScope(task,{includeAgent:true})||!fields.every(k=>artifact?.[k]===task[k]))return null;
  if(!expected||typeof expected.repository!=='string'||typeof expected.ref!=='string'||!expected.ref.startsWith('feature/')||typeof expected.workflowPath!=='string'||!/^([a-f0-9]{40})$/.test(expected.commit??''))return null;
  if(!Number.isSafeInteger(run?.id)||run.id<=0||run.repository?.full_name!==expected.repository||run.head_branch!==expected.ref||run.head_sha!==expected.commit||run.path!==expected.workflowPath||run.event!=='workflow_dispatch'||run.status!=='completed'||String(run.id)!==artifact.githubRunId||artifact.commit!==run.head_sha)return null;
  if(!['success','failure'].includes(run.conclusion)||artifact.controlResult!==run.conclusion)return null;
