@@ -8,7 +8,7 @@ function showItems(host,p){
  const list=el('div');list.className='portfolio-items';
  for(const item of p.items){
   const article=el('article');article.className='pilot-card';article.dataset.centralRef=item.ref;
-  article.append(el('h4',item.ref+' — '+item.title),el('p',(item.priority??'Priorité non documentée')+' · '+item.status),sourceLink(item.source,'Source de l’élément'));list.append(article);
+  article.append(el('h4',item.ref+' — '+item.title),el('p',(item.priority??'Priorité non documentée')+' · '+item.status),sourceLink(item.source,'Source de l’élément'));if(item.criteria)article.append(el('p','Critère source : '+item.criteria));list.append(article);
  }
  host.append(list);
 }
