@@ -1,3 +1,4 @@
+import {createRecoveryHttpHandler} from './maestro-recovery-http.js';
 import {createSupervisionHttpHandler} from './maestro-supervision-http.js';
 import {randomUUID} from 'node:crypto';
 import {createServer} from 'node:http';
@@ -5,10 +6,11 @@ import {Readable} from 'node:stream';
 import {createSessionHttpHandler} from './maestro-session-http.js';
 import {createDashboardHttpHandler} from './maestro-dashboard-http.js';
 import {createAnomalyHttpHandler} from './maestro-anomaly-http.js';
-export function createMaestroApiServer({login,logout,readDashboard,readAnomalies,readSupervision,controlSupervision,onAccessDenied=()=>{}}){
+export function createMaestroApiServer({login,logout,readDashboard,readAnomalies,readSupervision,controlSupervision,resolveRecoveryScope,readRecovery,onAccessDenied=()=>{}}){
  const audit=event=>{const record={...event,eventId:randomUUID(),timestamp:new Date().toISOString()};return Promise.resolve(onAccessDenied(record)).catch(()=>{});};
  const session=createSessionHttpHandler({login,logout,onDenied:audit}),dashboard=createDashboardHttpHandler({readDashboard,onDenied:audit});
  const anomalies=readAnomalies?createAnomalyHttpHandler({readAnomalies,onDenied:audit}):null;
+ const recovery=resolveRecoveryScope&&readRecovery?createRecoveryHttpHandler({resolveScope:resolveRecoveryScope,readRecovery,onDenied:audit}):null;
  const supervision=readSupervision&&controlSupervision?createSupervisionHttpHandler({readSupervision,controlSupervision,onDenied:audit}):null;
  return createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:5000},async(req,res)=>{
   try{
@@ -18,7 +20,7 @@ export function createMaestroApiServer({login,logout,readDashboard,readAnomalies
    const options={method:req.method,headers};
    const isSession=['/api/maestro/login','/api/maestro/logout'].includes(url.pathname);
    if(isSession&&req.method==='POST'&&url.pathname.endsWith('/login')){options.body=Readable.toWeb(req);options.duplex='half';}
-   const response=await (isSession?session:supervision&&['/api/maestro/supervision','/api/maestro/supervision/start','/api/maestro/supervision/stop'].includes(url.pathname)?supervision:url.pathname==='/api/maestro/anomalies'&&anomalies?anomalies:dashboard)(new Request(url,options));
+   const response=await (isSession?session:url.pathname==='/api/maestro/recovery'&&recovery?recovery:supervision&&['/api/maestro/supervision','/api/maestro/supervision/start','/api/maestro/supervision/stop'].includes(url.pathname)?supervision:url.pathname==='/api/maestro/anomalies'&&anomalies?anomalies:dashboard)(new Request(url,options));
    res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));
   }catch{
    if(!res.headersSent)res.writeHead(500,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
