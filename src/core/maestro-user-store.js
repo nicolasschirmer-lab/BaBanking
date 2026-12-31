@@ -1,9 +1,9 @@
+import {validSecurityIdentifier as valid} from './maestro-security-policy.js';
 import {openPrivateDatabase,transactionRunner} from './maestro-sqlite-policy.js';
 export function openUserStore({filename,authorize}){
  if(typeof authorize!=='function')throw Error('INVALID_AUTHORIZATION');
  const db=openPrivateDatabase(filename),tx=transactionRunner(db);
  db.exec('CREATE TABLE IF NOT EXISTS maestro_users (issuer TEXT NOT NULL, subject TEXT NOT NULL, id TEXT NOT NULL, tenantId TEXT NOT NULL, active INTEGER NOT NULL, PRIMARY KEY(issuer,subject), UNIQUE(tenantId,id))');
- const valid=x=>typeof x==='string'&&x.trim()&&x.length<=256;
  function findUser(s){
  if(!s||!valid(s.issuer)||!valid(s.subject))throw Error('INVALID_IDENTITY');
  const row=db.prepare('SELECT * FROM maestro_users WHERE issuer=? AND subject=?').get(s.issuer,s.subject);
