@@ -23,3 +23,7 @@ Validée le 31/12/2026. P0 avant enrichissements non essentiels. Calendrier indi
 T1 : stabilisation et premiers pilotes Bank Fees Control / Factor Optimizer. T2 : Cash Control, modernisation progressive. T3 : confiance numérique et Nexus. T4 : industrialisation selon preuves et demande client.
 
 Chaque orientation doit être rapprochée des PBI existantes avant déclinaison par projet, avec ADR, DCT, tests et preuves Sentinelle. Préserver les moteurs métier. PostgreSQL cible serveur sous ADR et benchmark, SQLite local conservé si adapté. Nexus facultatif, aucune opération financière réelle, dépense ou mise en production sans autorisation. Validation juridique externe avant services réglementés. Aucun statut terminé sans preuve.
+
+## Extension obligatoire Nexus — Hedera
+
+Décision PO : Hedera est un réseau obligatoire aux côtés de Solana et XRP Ledger. Cible T2–T3 2027, testnet uniquement initialement. Adaptateur TypeScript indépendant, Mirror Node lecture seule, HCS pour engagements de preuve sans données personnelles, HTS et contrats en étude/simulation. Tests de finalité, erreurs, reprise, isolation, frais, signatures et vérification indépendante Sentinelle. Aucun fonds réel, dépense ou activité réglementée sans autorisation. L'ancrage HCS ne vaut pas qualification eIDAS. Crypto-agilité et limites du réseau à documenter.
