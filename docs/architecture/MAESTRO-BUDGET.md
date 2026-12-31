@@ -1,0 +1,3 @@
+# MAE-009 — Maîtrise des coûts IA
+
+Registre synchrone en mémoire par tenant et période, montants en centimes entiers. Réservation avant appel, refus si budget disponible insuffisant, règlement réel, annulation uniquement si absence de facturation confirmée, identifiants non réutilisables. Un dépassement réel est comptabilisé et bloque les nouvelles réservations si plafond atteint. Pas de garantie de plafond fournisseur : estimation maximale et limites fournisseur nécessaires. Atomicité limitée à une instance JS ; stockage transactionnel partagé, authentification, rapprochement factures, quotas et intégration aux agents restent à développer. Tests : tests/maestro-budget.test.js.
