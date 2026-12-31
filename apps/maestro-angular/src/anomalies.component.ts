@@ -1,3 +1,4 @@
+import {connectionRequired,moduleMessages,requestError} from './user-messages';
 import {ScopedRequest} from './scoped-request';
 import {Component,input,signal,computed,effect,inject,OnDestroy} from '@angular/core';
 import {MaestroApiService} from './maestro-api.service';
@@ -22,21 +23,21 @@ const labels:Record<AnomalyStatus,string>={open:'Ouverte',diagnosing:'Diagnostic
 </section>`})
 export class AnomaliesComponent implements OnDestroy{
  readonly tenantId=input('');readonly projectId=input('');readonly credential=input('');
- readonly data=signal<AnomalyResponse|null>(null);readonly busy=signal(false);readonly message=signal('Connexion et projet requis.');
+ readonly data=signal<AnomalyResponse|null>(null);readonly busy=signal(false);readonly message=signal(connectionRequired);
  readonly filter=signal('');readonly labels=labels;readonly statuses=Object.keys(labels) as AnomalyStatus[];
  readonly visible=computed(()=>this.data()?.entries.filter(a=>!this.filter()||a.status===this.filter())??[]);
  private readonly api=inject(MaestroApiService);private readonly requests=new ScopedRequest();
  constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}
- private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set('Actualisez le registre pour consulter le projet.');}
+ private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set(moduleMessages.anomalies.idle);}
  ngOnDestroy(){this.clear();}
  async load(){
   this.clear();const scope={tenantId:this.tenantId(),projectId:this.projectId()},credential=this.credential();
-  if(!scope.tenantId||!scope.projectId||!credential){this.message.set('Connexion et projet requis.');return;}
-  const controller=this.requests.begin();this.busy.set(true);this.message.set('Chargement des anomalies…');
+  if(!scope.tenantId||!scope.projectId||!credential){this.message.set(connectionRequired);return;}
+  const controller=this.requests.begin();this.busy.set(true);this.message.set(moduleMessages.anomalies.loading);
   try{const data=await this.api.anomalies(scope,credential,controller.signal);
    if(!this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))return;
-   this.data.set(data);this.message.set('Registre actualisé.');
-  }catch(e){if(this.requests.owns(controller))this.message.set(e instanceof Error&&e.message==='FORBIDDEN'?'Accès refusé. Vérifiez vos droits.':'Registre momentanément indisponible.');}
+   this.data.set(data);this.message.set(moduleMessages.anomalies.success);
+  }catch(e){if(this.requests.owns(controller))this.message.set(requestError(e,'anomalies'));}
   finally{if(this.requests.finish(controller)){this.busy.set(false);}}
  }
 }
