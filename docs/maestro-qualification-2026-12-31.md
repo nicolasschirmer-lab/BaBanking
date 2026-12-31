@@ -28,3 +28,6 @@ GO technique limité au périmètre simulé testé. NO-GO opérationnel : workfl
 - Navigateur en cours : run 52958017624.
 - Mutualisation des politiques GitHub, identité des tâches et diagnostics réalisée. Registre anomalies en mémoire non qualifié spécifiquement.
 - Priorité : stabilisation, audit des interfaces, SQLite et couverture des tests avant nouvelles fonctionnalités. Aucun GO opérationnel.
+
+## Mesures de performance
+Run réussi https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52958364344, commit 8d68cedf45044eb5e99df4d7ef2d4d891d2733b6. 1000 opérations par scénario, Node 24, Ubuntu CI. Moyennes ms : register 1.551055, read 0.026869, claim 0.962853, history 0.038114 ; journal 0/1/2 événements : 0.055141/0.067818/0.068065. Aucun objectif SLA défini ; pas de comparaison avant/après ni mesure de concurrence, mémoire ou historique long. Décision : conserver la durabilité SQLite et différer les optimisations non justifiées. Qualification opérationnelle toujours NO-GO.
