@@ -26,3 +26,11 @@ Ces preuves ne qualifient pas automatiquement les modifications ultérieures.
 Assembler store, runtime, adapters, manager et dispatcher avec résolution du commit depuis le store ; contrôler les droits d'accès à chaque opération ; conserver et restituer le verdict qualité ; intégrer les diagnostics au registre durable ; qualifier la reprise et les accès concurrents.
 Les workflows GitHub actuels exécutent des contrôles automatisés, pas des agents IA autonomes. Leur déclenchement réel reste bloqué tant que les workflows ne sont pas disponibles sur la branche par défaut. Ne pas modifier main sans autorisation. La branche de déclenchement reste mutable ; le contrôle du SHA ne rend pas le workflow lui-même immuable.
 Qualification opérationnelle NO-GO. Aucune fusion ni publication.
+
+## Extension supervision et sécurité — 31 décembre 2026
+- Navigateur : maestro-dashboard-browser.js, requêtes même origine, jeton non persisté, annulation et contrôle de périmètre. Navigation existante non raccordée.
+- HTTP : maestro-dashboard-server.js et maestro-dashboard-http.js, GET dashboard, Bearer, no-store, erreurs neutralisées. Serveur local testé ; HTTPS et hébergement non configurés.
+- Sécurité : maestro-security-runtime.js assemble identité externe injectée, utilisateurs et habilitations SQLite, sessions opaques en mémoire, administration et audit. Autorisation administrative injectée ; aucun fournisseur réel configuré. Révocation mono-instance via service administratif ; pas d'interruption des requêtes en cours.
+- Persistance : tables maestro_users, grants et grant_audit ; transactions et politique de fichiers privés partagées. Journal d'habilitations paginé et cloisonné.
+- Qualification : 338 tests réussis, zéro échec (52961535646) ; couverture Maestro lignes 99,07 %, branches 92,62 %, fonctions 99 %. GO tests automatisés, NO-GO exploitation.
+- Risques ouverts : identité réelle, politique administrative, HTTPS, intégration UI, recette mobile, cycle de fermeture, concurrence et multi-instance, workflows réels. Priorité Architecte : durcir la composition et les chemins d'erreur avant raccordement.
