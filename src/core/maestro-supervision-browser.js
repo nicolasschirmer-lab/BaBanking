@@ -21,6 +21,20 @@ export async function loadMaestroSupervision({root,tenantId,projectId,credential
  const history=make('ul','');
  for(const e of data.history){const label=e.state==='completed'?'Cycle terminé — '+e.processed+' anomalies examinées':e.state==='blocked'?'Cycle bloqué':'Cycle en échec';history.append(make('li',String(e.at)+' — '+label));}
  root.replaceChildren(heading,state,journal,frequency,start,stop,feedback,make('h4','Derniers cycles'),history);
+ if(data.agents!==undefined){
+ const names={architecte:'Architecte',eclaireur:'Éclaireur',sentinelle:'Sentinelle',maestro:'Maestro'};
+ const panel=make('section','');panel.append(make('h4','Supervision des agents'));
+ const seen=new Set();
+ if(!Array.isArray(data.agents)||data.agents.length!==4)throw Error('INVALID_AGENTS');
+ for(const a of data.agents){
+ if(!Object.hasOwn(names,a.agent)||seen.has(a.agent)||typeof a.configured!=='boolean'||a.availability!=='unknown'||!['reserved','claimed','completed'].every(k=>Number.isSafeInteger(a[k])&&a[k]>=0)||!(a.lastMissionAt===null||typeof a.lastMissionAt==='string'&&Number.isFinite(Date.parse(a.lastMissionAt))))throw Error('INVALID_AGENTS');
+ seen.add(a.agent);
+ const article=make('article','');article.style.overflowWrap='anywhere';
+ article.append(make('h5',names[a.agent]),make('p',a.configured?'Agent configuré — disponibilité non vérifiée':'Agent non configuré'),make('p','Réservées : '+a.reserved+' · Engagées : '+a.claimed+' · Terminées : '+a.completed),make('p','Dernière mission : '+(a.lastMissionAt??'Aucune')));
+ panel.append(article);
+ }
+ root.append(panel);
+ }
  for(const [button,command] of [[start,'start'],[stop,'stop']])button.addEventListener('click',async()=>{
  if(signal?.aborted||button.disabled)return;
  start.disabled=stop.disabled=true;
