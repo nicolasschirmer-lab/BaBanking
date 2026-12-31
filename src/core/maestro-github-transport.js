@@ -8,7 +8,8 @@ export function createGithubTransport({client,repository,ref,workflows}){
  for(const [agent,file] of allowed)if(!['architecte','eclaireur','sentinelle'].includes(agent)||typeof file!=='string'||!/^[-\w.]+\.ya?ml$/.test(file))throw Error('INVALID_WORKFLOW');
  function target(s){
   if(!validTaskScope(s)||!allowed.has(s.agent))throw Error('INVALID_SCOPE');
-  return {repository,ref,workflow:allowed.get(s.agent),task:{tenantId:s.tenantId,projectId:s.projectId,runId:s.runId,key:s.key,agent:s.agent}};
+  if(s.attempt!==undefined&&(!Number.isSafeInteger(s.attempt)||s.attempt<1))throw Error('INVALID_ATTEMPT');
+  return {repository,ref,workflow:allowed.get(s.agent),task:{tenantId:s.tenantId,projectId:s.projectId,runId:s.runId,key:s.key,agent:s.agent,...(s.attempt!==undefined?{attempt:s.attempt}:{})}};
  }
  return Object.freeze({
   async submit(s){
