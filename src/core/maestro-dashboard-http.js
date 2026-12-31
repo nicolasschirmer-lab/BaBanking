@@ -1,8 +1,8 @@
-import {jsonReply,readProjectId} from './maestro-http-primitives.js';
-export function createDashboardHttpHandler({readDashboard}){
+import {auditedReply,readProjectId} from './maestro-http-primitives.js';
+export function createDashboardHttpHandler({readDashboard,onDenied=()=>{}}){
  if(typeof readDashboard!=='function')throw Error('INVALID_HANDLER');
  return async function handle(request){
-  const reply=jsonReply;
+  const reply=auditedReply('dashboard:read',onDenied);
   const url=new URL(request.url);
   if(url.pathname!=='/api/maestro/dashboard')return reply(404,{error:'NOT_FOUND'});
   if(request.method!=='GET')return reply(405,{error:'METHOD_NOT_ALLOWED'});
