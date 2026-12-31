@@ -17,9 +17,21 @@ export function openAnomalyActionStore({filename,authorize=()=>false}){
  return {...p,action:result.changes===1?'reserved':'block',...(result.changes===1?{}:{reason:'ALREADY_RESERVED'})};
  });
  }
+ function claim(p){
+ if(!p||!['tenantId','projectId','anomalyId','operation','agent'].every(k=>typeof p[k]==='string'&&p[k].trim())||!Number.isSafeInteger(p.expectedVersion)||p.expectedVersion<0)throw Error('INVALID_ANOMALY_PLAN');
+ return tx(()=>{
+ const row=db.prepare('SELECT payload FROM maestro_anomalies WHERE tenant=? AND project=? AND id=?').get(p.tenantId,p.projectId,p.anomalyId);
+ if(!row)return {action:'block',reason:'ANOMALY_NOT_FOUND'};
+ const current=planAnomalyAction(JSON.parse(row.payload));
+ if(current.action!=='plan'||current.expectedVersion!==p.expectedVersion||current.operation!==p.operation||current.agent!==p.agent)return {action:'block',reason:'STALE_ANOMALY'};
+ if(authorize({...current,action:'claim'})!==true)return {action:'block',reason:'FORBIDDEN'};
+ const result=db.prepare("UPDATE anomaly_actions SET state='claimed' WHERE tenant=? AND project=? AND anomaly=? AND version=? AND operation=? AND agent=? AND state='reserved'").run(p.tenantId,p.projectId,p.anomalyId,p.expectedVersion,p.operation,p.agent);
+ return result.changes===1?{...current,action:'claimed'}:{action:'block',reason:'NOT_RESERVED'};
+ });
+ }
  function list({tenantId,projectId}){
  if(![tenantId,projectId].every(v=>typeof v==='string'&&v.trim()&&v.length<=256))throw Error('INVALID_SCOPE');
  return db.prepare('SELECT anomaly AS anomalyId,version AS expectedVersion,operation,agent,state,created_at AS createdAt FROM anomaly_actions WHERE tenant=? AND project=? ORDER BY anomaly,version,operation').all(tenantId,projectId);
  }
- return Object.freeze({reserve,list,close:()=>db.close()});
+ return Object.freeze({reserve,claim,list,close:()=>db.close()});
 }
