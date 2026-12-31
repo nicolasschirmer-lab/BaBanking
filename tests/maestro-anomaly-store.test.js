@@ -25,3 +25,20 @@ test('anomaly lifecycle persists and rejects unauthorized or premature transitio
  assert.deepEqual(store.list({...scope,tenantId:'other'}),[]);
  }finally{store.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('recurrences preserve identity evidence and history across closure and retesting',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-recurrence-')),filename=join(dir,'db');
+ const options={filename,authorizeTransition:()=>true,verifyEvidence:()=>true};
+ let store=openAnomalyStore(options);
+ const scope={tenantId:'t',projectId:'p'},diagnostic={...scope,runId:'r',key:'k',agent:'eclaireur',code:'UNKNOWN'},at='2026-12-31T12:00:00Z';
+ try{
+ let a=store.record(diagnostic,at);const id=a.id;
+ const move=(action,role)=>{a=store.transition(scope,id,a.version,{action,role,actor:role,evidence:'verified',at});};
+ move('diagnose','architecte');a=store.record(diagnostic,at);assert.equal(a.status,'diagnosing');assert.equal(a.lifecycle.length,1);
+ move('repair','architecte');a=store.record(diagnostic,at);assert.equal(a.status,'open');assert.equal(a.lifecycle.at(-1).action,'recurrence');
+ move('diagnose','architecte');move('repair','architecte');move('pass','eclaireur');move('approve','sentinelle');move('close','maestro');
+ const previous=a;store.close();store=openAnomalyStore(options);
+ a=store.record({...diagnostic,runId:'r2'},at);assert.equal(a.id,id);assert.equal(a.status,'open');assert.equal(a.occurrences,4);assert.equal(a.version,previous.version+1);
+ assert.deepEqual(a.lifecycle.slice(0,-1),previous.lifecycle);assert.deepEqual(a.history.slice(0,-1),previous.history);assert.equal(a.lifecycle.at(-1).from,'closed');assert.equal(a.history.at(-1).runId,'r2');assert.deepEqual(store.list(scope),[a]);
+ }finally{store.close();rmSync(dir,{recursive:true,force:true});}
+});
