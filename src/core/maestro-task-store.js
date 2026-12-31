@@ -11,6 +11,7 @@ export function openTaskStore({filename}){
  const f=lstatSync(filename);if(!f.isFile()||f.isSymbolicLink()||(f.mode&0o077))throw Error('PRIVATE_FILE_REQUIRED');
  const db=new DatabaseSync(filename);
  db.exec("PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS tasks(tenant TEXT,project TEXT,run TEXT,key TEXT,agent TEXT NOT NULL,state TEXT NOT NULL,version INTEGER NOT NULL,receipt TEXT,PRIMARY KEY(tenant,project,run,key)) STRICT; CREATE TABLE IF NOT EXISTS task_history(tenant TEXT,project TEXT,run TEXT,key TEXT,version INTEGER,decision TEXT NOT NULL,PRIMARY KEY(tenant,project,run,key,version)) STRICT;");
+ db.exec('CREATE TABLE IF NOT EXISTS task_commits(tenant TEXT,project TEXT,run TEXT,key TEXT,commit_sha TEXT NOT NULL,PRIMARY KEY(tenant,project,run,key)) STRICT;');
  const where='tenant=? AND project=? AND run=? AND key=?';
  const tx=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}};
  function read(s){const r=db.prepare('SELECT * FROM tasks WHERE '+where).get(...keys(s));return r?{tenantId:r.tenant,projectId:r.project,runId:r.run,key:r.key,agent:r.agent,state:r.state,version:r.version,receipt:r.receipt}:null;}
@@ -22,5 +23,7 @@ export function openTaskStore({filename}){
  if(d.action!=='block'&&(typeof d.receipt!=='string'||!d.receipt.trim()||['key','projectId','runId'].some(k=>d[k]!==s[k])))throw Error('INVALID_RECEIPT');
  const state=d.action==='confirm'?'completed':'reconcile';
  db.prepare('UPDATE tasks SET state=?,version=version+1,receipt=? WHERE '+where).run(state,d.receipt??null,...keys(s));log(s,v+1,d);return read(s);});}
- return Object.freeze({register,read,claim,record,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
+ function expectedCommit(s){return db.prepare('SELECT commit_sha FROM task_commits WHERE '+where).get(...keys(s))?.commit_sha??null;}
+ function bindCommit(s,sha){if(!/^[a-f0-9]{40}$/.test(sha??''))throw Error('INVALID_COMMIT');return tx(()=>{const task=read(s);if(!task||task.agent!==s.agent)throw Error('INVALID_TASK');const old=expectedCommit(s);if(old!==null){if(old!==sha)throw Error('COMMIT_CONFLICT');return old;}if(task.state!=='pending')throw Error('TASK_ALREADY_STARTED');db.prepare('INSERT INTO task_commits VALUES(?,?,?,?,?)').run(...keys(s),sha);return sha;});}
+ return Object.freeze({register,read,claim,record,bindCommit,expectedCommit,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
 }
