@@ -133,6 +133,20 @@ class LegiTest(unittest.TestCase):
             p=Path(d)/'LEGI_20260101-000000.tar.gz';create_tar(p,[('file',b'12345')])
             with patch('legi.MAX_EXPANDED',4):
                 with self.assertRaisesRegex(ValueError,'décompressée'):read_archive(p)
+    def test_nonselectable_reversed_source_state(self):
+        mort=link(C,'2026-03-01','2026-02-01','MODIFIE_MORT_NE')
+        a=parse_article(xml(C,'2026-03-01','2026-02-01','MODIFIE_MORT_NE','<p>Fictif</p>',links=mort),path(C),EVIDENCE,CID)
+        self.assertFalse(a['documentarySelectable'])
+        r=run([a]);self.assertEqual(r['counts']['nonSelectableVersions'],1);self.assertEqual(r['counts']['candidates'],0)
+    def test_nonselectable_link_does_not_discard_valid_version(self):
+        mort=link(C,'2026-03-01','2026-02-01','MODIFIE_MORT_NE')
+        a=parse_article(xml(A,OLD,MID,'MODIFIE','<p>100</p>',links=LINKS+mort),path(A),EVIDENCE,CID)
+        b=parse_article(xml(B,MID,END,'VIGUEUR','<p>90</p>',links=LINKS+mort),path(B),EVIDENCE,CID)
+        self.assertTrue(a['documentarySelectable']);self.assertFalse(a['links'][C]['documentarySelectable'])
+        self.assertEqual(run([a,b])['candidates'][0]['kind'],'TEXT_CHANGED')
+    def test_reversed_unknown_source_state_rejected(self):
+        other=link(C,'2026-03-01','2026-02-01','UNKNOWN')
+        with self.assertRaisesRegex(ValueError,'Période'):parse_article(xml(C,'2026-03-01','2026-02-01','UNKNOWN','<p>x</p>',links=other),path(C),EVIDENCE,CID)
     def test_candidate_id_stable(self):
         self.assertEqual(run(pair())['candidates'][0]['candidateId'],run(pair())['candidates'][0]['candidateId'])
     def test_download_rejects_existing_file(self):
