@@ -5,7 +5,11 @@ import {collectCandidates,reconcileRegistry,readRegistryModule,writeRegistryModu
 import {validateRegistry} from '../src/core/portfolio-registry.js';
 const head='a'.repeat(40);
 const gh='https://github.com/nicolasschirmer-lab/BaBanking';
-const prior=()=>structuredClone(portfolioRegistry);
+const prior=()=>({schemaVersion:1,revision:2,observedOn:'2026-12-31',projects:[
+ ...['ba-banking','maestro','sentinelle','arcana-quiz'].map(id=>({id,name:id,coverage:'documented',source:gh+'/issues/1',items:[{ref:'FIXTURE-001',title:'Synthetic fixture',priority:null,status:'Ouvert',source:gh+'/issues/1'}]})),
+ {id:'regula',name:'Regula',coverage:'documented',source:gh+'/pull/19',items:Array.from({length:42},(_,i)=>({ref:'REG-'+String(i+1).padStart(3,'0'),priority:'P1',title:'Fixture '+i,status:'À vérifier',source:gh+'/pull/19'}))},
+ {id:'cash-control',name:'Cash Control',coverage:'to_consolidate',source:null,items:[]}
+ ]});
 const issue=(number,body)=>({number,body,title:'Titre '+number,state:'open'});
 function bundle(){
  return {schemaVersion:1,observedOn:'2027-01-01',regula:{head,path:'regula/BACKLOG.md',text:'| REG-001 | P0 | Source | Preuve obligatoire | Prototype réalisé |\n| REG-002 | P1 | Version | À développer |\n'},maestro:{head,adrs:[{path:'docs/architecture/ADR-001-MAESTRO.md',text:'Backlog : MAE-001 registre ; MAE-002 moteur.\n'},{path:'docs/architecture/ADR-002-ATLAS-CONTROL-CENTER.md',text:'Backlog : MAE-012 historique.\n'},{path:'docs/architecture/ADR-003-HYBRID-GOVERNANCE.md',text:'MAE-020 délégation.\n'}],modules:[{path:'docs/architecture/MAESTRO-REGISTRY.md',text:'# MAE-001 — Registre\nPrototype.'}]},issues:[issue(1,'Recette'),issue(4,'- [ ] QUIZ-QR-01 : URL\n- [ ] BA-QUIZ-01 : Suivi'),issue(5,'- [ ] SNT-01 : Cartographie'),issue(7,'- [ ] AUD-001 P0 : contrôle\n- [ ] Intégrer le portefeuille dans l’interface BA Banking Assistant.'),issue(10,'- [ ] ANO-01 P1 diagramme'),issue(11,'- [ ] UX-001 Message'),issue(12,'Clavier'),issue(13,'Création'),issue(14,'Export'),issue(15,'Version')]};
@@ -22,4 +26,4 @@ test('missing ticket, nonconforming row, missing ADR and duplicate references fa
 test('reject invalid or regressive observation date and source head',()=>{for(const patch of [{observedOn:'2026-12-30'},{observedOn:'2027-02-31'},{regula:{...bundle().regula,head:'fake'}}])assert.throws(()=>reconcileRegistry(prior(),{...bundle(),...patch}));});
 test('module format purely JSON, rejects executable code or injected trailing content',()=>{const p=prior(),str=writeRegistryModule(p);assert.deepEqual(readRegistryModule(str),p);assert.throws(()=>readRegistryModule(str+'console.log(1)'));assert.throws(()=>readRegistryModule('export const portfolioRegistry = process.env;'));});
 test('source criteria optional but nonempty and missing marker validated',()=>{const p=prior();const x=p.projects.find(p=>p.id==='regula').items[0];x.criteria='';assert.throws(()=>validateRegistry(p));delete x.criteria;x.sourceMissing=true;assert.throws(()=>validateRegistry(p));});
-test('actual revision 2 source corrected, 18 acceptance criteria retained and 111 items',()=>{const p=prior(),r=p.projects.find(x=>x.id==='regula').items;assert.equal(r.filter(x=>x.criteria).length,18);assert.equal(r.find(x=>x.ref==='REG-001').status,'Prototype réalisé');assert.equal(p.projects.reduce((n,x)=>n+x.items.length,0),111);});
+test('published catalog remains valid after future automatic refreshes',()=>{assert.equal(validateRegistry(portfolioRegistry),portfolioRegistry);assert.ok(portfolioRegistry.projects.some(p=>p.id==='regula'&&p.items.some(x=>x.ref==='REG-001')));});
