@@ -34,9 +34,11 @@ export function portfolioView(db,registry){
  return registry.projects.map(p=>({...structuredClone(p),localProjectId:links.get(p.id)?.id??null,localItemCount:links.get(p.id)?.backlog.length??null}));
 }
 function prepared(db,registry,registryId){
- const rows=portfolioView(db,registry),item=rows.find(p=>p.id===registryId);
+ validateRegistry(registry);
+ const workspace=normalizeWorkspace(db),links=linkedById(workspace,registry);
+ const item=registry.projects.find(p=>p.id===registryId);
  if(!item)throw Error('Projet absent du registre.');
- return {workspace:structuredClone(normalizeWorkspace(db)),item};
+ return {workspace:structuredClone(workspace),item:{name:item.name,localProjectId:links.get(registryId)?.id??null}};
 }
 export function associateProject(db,registry,registryId,localProjectId){
  const {workspace,item}=prepared(db,registry,registryId);

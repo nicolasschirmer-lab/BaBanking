@@ -1,9 +1,9 @@
 import {normalizeQuality,touch,afterResult} from './quality-records.js';
 // Pilotage local : aucune écriture inter-projet, décision calculée à chaque lecture.
+import {isNonEmptyString as nonempty} from './validation-primitives.js';
 export const statuses=['À faire','En cours','Terminé'];
 export const results=['À exécuter','Réussi','Échec','Bloqué'];
 export const priorities=['P1','P2','P3'];
-const nonempty=v=>typeof v==='string'&&v.trim().length>0;
 const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const refPattern=/^[A-Z0-9][A-Z0-9-]{0,49}$/;
 export function validateBacklog(items){
@@ -69,3 +69,4 @@ export function createArcanaPilot(db,id){
  for(const [ref,title,criteria,dependsOn] of arcana)addItem({projects:[p]},id,{ref,title,criteria,dependsOn,priority:'P1'});
  db.projects.push(p);db.active=p.id;return p;
 }
+

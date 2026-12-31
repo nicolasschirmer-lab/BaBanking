@@ -1,7 +1,6 @@
 // Local quality records. State transitions require a project, requirement and fresh replay.
-const txt=v=>typeof v==='string'&&v.trim().length>0;
+import {isNonEmptyString as txt,isNonNegativeSafeInteger as rev} from './validation-primitives.js';
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-const rev=v=>Number.isSafeInteger(v)&&v>=0;
 const states=['Ouverte','À rejouer','Clôturée'];
 export function normalizeQuality(p){
  const revision=p.qualityRevision===undefined?0:p.qualityRevision;
@@ -13,23 +12,23 @@ export function normalizeQuality(p){
   if(!obj(a)||!txt(a.id)||ids.has(a.id)||!refs.has(a.ref)||!txt(a.title)||!['P1','P2','P3'].includes(a.priority)||!states.includes(a.status)||typeof a.correction!=='string'||typeof a.replayEvidence!=='string'||!(a.fixedAt===null||rev(a.fixedAt)&&a.fixedAt<=revision)||((a.status!=='Ouverte')&&(!txt(a.correction)||a.fixedAt===null))||(a.status==='Clôturée'&&!txt(a.replayEvidence)))throw Error('Anomalie invalide ou référence orpheline.');
   ids.add(a.id);
  }
- ids.clear();
+ const priorCampaigns=new Map();
  for(const c of campaigns){
-  if(!obj(c)||!txt(c.id)||ids.has(c.id)||c.projectId!==p.id||!['documentaire','frottement','frottement-cible','orchestration'].includes(c.kind)||!rev(c.revision)||c.revision>revision||!txt(c.date)||!Number.isFinite(Date.parse(c.date))||!Array.isArray(c.cases)||c.cases.length===0)throw Error('Campagne invalide.');
-  const caseIds=new Set();
-  for(const x of c.cases){if(!obj(x)||!txt(x.id)||caseIds.has(x.id)||!['passed','failed','blocked'].includes(x.status)||!Object.hasOwn(x,'expected')||!Object.hasOwn(x,'actual'))throw Error('Preuve de campagne invalide.');caseIds.add(x.id)}
+  if(!obj(c)||!txt(c.id)||priorCampaigns.has(c.id)||c.projectId!==p.id||!['documentaire','frottement','frottement-cible','orchestration'].includes(c.kind)||!rev(c.revision)||c.revision>revision||!txt(c.date)||!Number.isFinite(Date.parse(c.date))||!Array.isArray(c.cases)||c.cases.length===0)throw Error('Campagne invalide.');
+  const caseIds=new Set();let passedCount=0;
+  for(const x of c.cases){if(!obj(x)||!txt(x.id)||caseIds.has(x.id)||!['passed','failed','blocked'].includes(x.status)||!Object.hasOwn(x,'expected')||!Object.hasOwn(x,'actual'))throw Error('Preuve de campagne invalide.');caseIds.add(x.id);if(x.status==='passed')passedCount++;}
   if(c.kind==='frottement'&&(caseIds.size!==20||[...caseIds].some(id=>!/^TC-FROT-(00[1-9]|01[0-9]|020)$/.test(id))))throw Error('Campagne Frottement incomplète.');
   if(c.kind==='frottement-cible'&&([...caseIds].some(id=>!/^TC-FROT-(00[1-9]|01[0-9]|020)$/.test(id))))throw Error('Périmètre ciblé invalide.');
   if(c.kind==='orchestration'){
    if(!caseIds.has('ETAPE-DOC')||[...caseIds].some(id=>!['ETAPE-DOC','ETAPE-FROT'].includes(id)))throw Error('Étapes d’orchestration invalides.');
    for(const stage of c.cases){
-    const target=p.campaigns?.find(x=>x.id===stage.actual?.campaignId);
+    const prior=priorCampaigns.get(stage.actual?.campaignId),target=prior?.campaign;
     if(stage.actual?.campaignId){
-     if(!target||!ids.has(target.id)||target.projectId!==p.id||target.revision!==c.revision||target.kind!==(stage.id==='ETAPE-DOC'?'documentaire':'frottement')||stage.actual.total!==target.cases.length||stage.actual.passed!==target.cases.filter(x=>x.status==='passed').length||stage.actual.revision!==target.revision||(stage.status==='passed'&&!target.cases.every(x=>x.status==='passed'))||(stage.status==='failed'&&target.cases.every(x=>x.status==='passed')))throw Error('Preuve d’orchestration incohérente.');
+     if(!target||target.projectId!==p.id||target.revision!==c.revision||target.kind!==(stage.id==='ETAPE-DOC'?'documentaire':'frottement')||stage.actual.total!==target.cases.length||stage.actual.passed!==prior.passedCount||stage.actual.revision!==target.revision||(stage.status==='passed'&&prior.passedCount!==target.cases.length)||(stage.status==='failed'&&prior.passedCount===target.cases.length))throw Error('Preuve d’orchestration incohérente.');
     }else if(stage.status!=='blocked'||!txt(stage.actual?.error))throw Error('Preuve d’orchestration manquante.');
    }
   }
-  ids.add(c.id);
+  priorCampaigns.set(c.id,{campaign:c,passedCount});
  }
  for(const x of p.backlog)if(x.testRevision!==undefined&&(!rev(x.testRevision)||x.testRevision>revision))throw Error('Révision de recette invalide.');
  return {...p,qualityRevision:revision,anomalies,campaigns};
@@ -65,3 +64,4 @@ export function closeAfterReplay(p,id){
  if(!x||x.test.status!=='Réussi'||!txt(x.test.evidence)||!(x.testRevision>a.fixedAt))throw Error('Nouveau résultat réussi avec preuve après correction obligatoire.');
  touch(p);Object.assign(a,{status:'Clôturée',replayEvidence:x.test.evidence});
 }
+
