@@ -18,6 +18,6 @@ export function openFallbackScheduledRuntime({filename,listScopes,authorize,exec
  listScopes:async()=>eligibleEntries(await listScopes(),store),
  journal:event=>store.record({...event,eventId:randomUUID()})});
  let busy=false,closed=false;
- return Object.freeze({async cycle(args){if(closed)throw Error('RUNTIME_CLOSED');if(busy)return {status:'busy'};busy=true;const owner=randomUUID();try{if(!store.claimCycle(owner))return {status:'busy'};const result=await cycle(args);if(!store.releaseCycle(owner))throw Error('CYCLE_CLAIM_LOST');return result;}finally{busy=false;}},close(){if(busy)throw Error('RUNTIME_BUSY');if(!closed){store.close();closed=true;}}});
+ return Object.freeze({async cycle(args){if(closed)throw Error('RUNTIME_CLOSED');if(busy)return {status:'busy'};const now=args?.now;if(!Number.isSafeInteger(now)||now<0)throw Error('INVALID_TIME');busy=true;const owner=randomUUID();try{if(!store.claimCycle(owner))return {status:'busy'};const result=await cycle({now});if(!store.releaseCycle(owner))throw Error('CYCLE_CLAIM_LOST');return result;}finally{busy=false;}},close(){if(busy)throw Error('RUNTIME_BUSY');if(!closed){store.close();closed=true;}}});
  }catch(e){store.close();throw e;}
 }
