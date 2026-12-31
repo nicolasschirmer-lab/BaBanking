@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createSessionHttpHandler} from '../src/core/maestro-session-http.js';
+const origin='https://maestro.example',token='a'.repeat(64),now=100000;
+function fixture(cookie=true){const calls=[];const handler=createSessionHttpHandler({login:async a=>{calls.push(['login',a]);return {token,expiresAt:now+900000};},logout:async t=>calls.push(['logout',t]),now:()=>now,...(cookie?{cookieOrigin:origin}:{})});return {handler,calls};}
+function req(path,headers={},body){return new Request(origin+'/api/maestro/'+path,{method:'POST',headers,body});}
+test('cookie login omits bearer token from JSON',async()=>{const {handler}=fixture();const r=await handler(req('login',{origin,'content-type':'application/json'},JSON.stringify({assertion:'proof'})));assert.equal(r.status,200);assert.deepEqual(await r.json(),{expiresAt:now+900000});assert.match(r.headers.get('set-cookie'),/__Host-maestro=.*HttpOnly/);});
+test('foreign or missing origin denied before identity verification',async()=>{const {handler,calls}=fixture();for(const headers of [{origin:'https://evil.example'},{}])assert.equal((await handler(req('login',headers))).status,403);assert.deepEqual(calls,[]);});
+test('cookie logout revokes and clears cookie',async()=>{const {handler,calls}=fixture();const r=await handler(req('logout',{origin,cookie:'__Host-maestro='+token}));assert.equal(r.status,200);assert.match(r.headers.get('set-cookie'),/Max-Age=0/);assert.deepEqual(calls,[['logout',token]]);});
+test('cookie mode rejects bearer-only logout and duplicate cookies',async()=>{const {handler,calls}=fixture();for(const headers of [{origin,authorization:'Bearer '+token},{origin,cookie:'__Host-maestro='+token+'; __Host-maestro='+token}])assert.equal((await handler(req('logout',headers))).status,401);assert.deepEqual(calls,[]);});
+test('legacy bearer mode remains compatible',async()=>{const {handler,calls}=fixture(false);const r=await handler(req('login',{'content-type':'application/json'},JSON.stringify({assertion:'proof'})));assert.deepEqual(await r.json(),{token,expiresAt:now+900000});assert.equal(r.headers.get('set-cookie'),null);assert.equal((await handler(req('logout',{authorization:'Bearer '+token}))).status,200);assert.deepEqual(calls,[['login','proof'],['logout',token]]);});
