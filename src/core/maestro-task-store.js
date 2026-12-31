@@ -1,0 +1,26 @@
+import {DatabaseSync} from 'node:sqlite';
+import {isAbsolute,dirname} from 'node:path';
+import {lstatSync,existsSync,openSync,closeSync} from 'node:fs';
+const fields=['tenantId','projectId','runId','key'];
+function keys(s){if(!fields.every(k=>typeof s?.[k]==='string'&&s[k].trim()&&s[k].length<=256))throw Error('INVALID_SCOPE');return fields.map(k=>s[k]);}
+export function openTaskStore({filename}){
+ if(typeof filename!=='string'||!isAbsolute(filename))throw Error('INVALID_PATH');
+ const dir=lstatSync(dirname(filename));
+ if(!dir.isDirectory()||dir.isSymbolicLink()||(dir.mode&0o022))throw Error('PRIVATE_DIRECTORY_REQUIRED');
+ if(!existsSync(filename))closeSync(openSync(filename,'wx',0o600));
+ const f=lstatSync(filename);if(!f.isFile()||f.isSymbolicLink()||(f.mode&0o077))throw Error('PRIVATE_FILE_REQUIRED');
+ const db=new DatabaseSync(filename);
+ db.exec("PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS tasks(tenant TEXT,project TEXT,run TEXT,key TEXT,agent TEXT NOT NULL,state TEXT NOT NULL,version INTEGER NOT NULL,receipt TEXT,PRIMARY KEY(tenant,project,run,key)) STRICT; CREATE TABLE IF NOT EXISTS task_history(tenant TEXT,project TEXT,run TEXT,key TEXT,version INTEGER,decision TEXT NOT NULL,PRIMARY KEY(tenant,project,run,key,version)) STRICT;");
+ const where='tenant=? AND project=? AND run=? AND key=?';
+ const tx=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}};
+ function read(s){const r=db.prepare('SELECT * FROM tasks WHERE '+where).get(...keys(s));return r?{tenantId:r.tenant,projectId:r.project,runId:r.run,key:r.key,agent:r.agent,state:r.state,version:r.version,receipt:r.receipt}:null;}
+ function log(s,v,d){db.prepare('INSERT INTO task_history VALUES(?,?,?,?,?,?)').run(...keys(s),v,JSON.stringify(d));}
+ function register(s){if(!['architecte','eclaireur','sentinelle'].includes(s.agent))throw Error('INVALID_AGENT');return tx(()=>{db.prepare("INSERT INTO tasks VALUES(?,?,?,?,?,'pending',0,NULL)").run(...keys(s),s.agent);log(s,0,{action:'register'});return read(s);});}
+ function claim(s,v){return tx(()=>{const r=db.prepare("UPDATE tasks SET state='running',version=version+1 WHERE "+where+" AND version=? AND state='pending'").run(...keys(s),v);if(!r.changes)return false;log(s,v+1,{action:'claim'});return true;});}
+ function record(s,v,d){return tx(()=>{const old=read(s);if(!old||old.version!==v||!['running','reconcile'].includes(old.state))throw Error('STALE_RECORD');
+ if(!['confirm','request_retry','block'].includes(d?.action))throw Error('INVALID_DECISION');
+ if(d.action!=='block'&&(typeof d.receipt!=='string'||!d.receipt.trim()||['key','projectId','runId'].some(k=>d[k]!==s[k])))throw Error('INVALID_RECEIPT');
+ const state=d.action==='confirm'?'completed':'reconcile';
+ db.prepare('UPDATE tasks SET state=?,version=version+1,receipt=? WHERE '+where).run(state,d.receipt??null,...keys(s));log(s,v+1,d);return read(s);});}
+ return Object.freeze({register,read,claim,record,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
+}
