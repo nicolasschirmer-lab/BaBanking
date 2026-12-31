@@ -10,6 +10,7 @@
     "src/auth-api.service.ts",
     "src/session.service.ts",
     "src/dashboard-contract.ts",
-    "src/scoped-request.ts"
+    "src/scoped-request.ts",
+    "src/maestro-transport.ts"
   ]
 }
