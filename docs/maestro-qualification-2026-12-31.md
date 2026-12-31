@@ -57,3 +57,7 @@ Commit b7a8ee6dfc47420c1aee338dff39bfce1396767e : le rapprochement conserve cont
 
 ## Qualification intégration interface et API
 Commit testé : `8e55ef5e7300b8966f6f641399748e7d36835bda`. Régression GitHub Actions 52964024011 : 347 tests réussis, zéro échec. Playwright 52964024041 : 36 réussis, dont six Maestro (deux scénarios sur desktop, tablette et mobile Chromium). Identité et API simulées dans les tests navigateur; serveur HTTP local et SQLite couverts par la régression. GO pour le périmètre automatisé; NO-GO production : fournisseur réel, hébergement HTTPS, recette physique et workflows agents réels non qualifiés. Aucune fusion ni publication.
+
+
+## Registre opérationnel et anomalies
+Commit testé c92b673613bdcc20809b7ed1e3bdac3eba0ae32c : GitHub Actions 52965259677, 351 tests réussis, zéro échec. Quatre nouveaux tests couvrent inventaire SQLite, limite de volumétrie, API intégrée avec verdict persisté, cycle de vie des anomalies avec habilitations et preuves simulées. Couverture workflow 52965259827 réussi ; navigateur 52965259653 en cours au contrôle. GO régression ciblée uniquement. À traiter : conservation des occurrences lors de réouverture et incidents pendant traitement, raccordement diagnostics, identités et preuves réelles, frise interactive. NO-GO production.
