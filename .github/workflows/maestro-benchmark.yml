@@ -17,3 +17,5 @@ jobs:
           node-version: '24'
       - run: node scripts/benchmark-maestro-store.mjs
       - run: node scripts/benchmark-maestro-journal.mjs
+
+      - run: node scripts/benchmark-maestro-grants.mjs
