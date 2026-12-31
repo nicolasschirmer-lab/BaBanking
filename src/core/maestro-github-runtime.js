@@ -15,5 +15,10 @@ export function createGithubRuntime({token,repository,ref,fetchImpl=fetch,resolv
   if(!/^[a-f0-9]{40}$/.test(commit??''))throw Error('MISSING_EXPECTED_COMMIT');
   return collector.collect({task:target.task,expected:{repository,ref,workflowPath:'.github/workflows/'+target.workflow,commit}});
  }});
- return createGithubTransport({client,repository,ref,workflows});
+ const transport=createGithubTransport({client,repository,ref,workflows});
+ return Object.freeze({requiresExpectedCommit:true,lookup:transport.lookup,async submit(scope){
+  const commit=await resolveExpectedCommit(scope);
+  if(!/^[a-f0-9]{40}$/.test(commit??''))throw Error('MISSING_EXPECTED_COMMIT');
+  return transport.submit(scope);
+ }});
 }
