@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createSignaturePolicy} from '../src/core/maestro-signature-policy.js';
+const scope={tenantId:'t',projectId:'p'};
+test('required profile verifies evidence and scope',async()=>{const p=createSignaturePolicy({requiredProfile:'v1',profiles:{v1:(e,s)=>e.valid===true&&s.tenantId==='t'}});assert.equal(await p.verify({profile:'v1',evidence:{valid:true}},scope),true)});
+test('older profile never invoked when newer profile required',async()=>{let calls=0;const p=createSignaturePolicy({requiredProfile:'v2',profiles:{v1:()=>{calls++;return true},v2:()=>false}});assert.equal(await p.verify({profile:'v1',evidence:{}},scope),false);assert.equal(calls,0)});
+test('unknown or missing profile fails closed',async()=>{const p=createSignaturePolicy({requiredProfile:'v1',profiles:{v1:()=>true}});for(const e of [null,{}, {profile:'v3',evidence:{}},{profile:'v1'}])assert.equal(await p.verify(e,scope),false)});
+test('verifier exception and nonboolean result fail closed',async()=>{for(const verify of [()=>{throw Error('failure')},()=>1,async()=>false]){const p=createSignaturePolicy({requiredProfile:'v1',profiles:{v1:verify}});assert.equal(await p.verify({profile:'v1',evidence:{}},scope),false)}});
+test('invalid configuration rejected',()=>{for(const profiles of [{},{v1:null},{v1:()=>true,'BAD!':()=>true}])assert.throws(()=>createSignaturePolicy({requiredProfile:'v1',profiles}),/INVALID_SIGNATURE_POLICY/)});
+test('verifier cannot mutate caller evidence or scope',async()=>{const e={profile:'v1',evidence:{valid:true}},s={tenantId:'t'};const p=createSignaturePolicy({requiredProfile:'v1',profiles:{v1:(a,b)=>{a.valid=false;b.tenantId='other';return true}}});assert.equal(await p.verify(e,s),true);assert.equal(e.evidence.valid,true);assert.equal(s.tenantId,'t')});
