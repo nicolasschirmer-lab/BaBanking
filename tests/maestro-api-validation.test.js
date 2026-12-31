@@ -32,3 +32,15 @@ test('anomaly validator rejects inconsistent lifecycle and foreign scope',()=>{
  for(const invalid of [{...entry,tenantId:'b'},{...entry,assignee:'sentinelle'},{...entry,occurrences:2},{...entry,version:-1},{...entry,status:'closed',assignee:null},{...diagnosed,lifecycle:[{...transition,role:'sentinelle'}]},{...diagnosed,lifecycle:[{...transition,evidence:null}]}])assert.equal(isAnomaliesResponse({...scope,entries:[invalid]},scope),false);
  assert.equal(isAnomaliesResponse({...scope,entries:[entry,entry]},scope),false);
 });
+
+import {isSupervisionResponse,isSupervisionControlResponse} from '../src/contracts/maestro-api-validation.js';
+test('supervision and control reject malformed or foreign responses',()=>{
+ const scope={tenantId:'a',projectId:'p'},status={active:true,inFlight:false,journalHealthy:true,telemetryHealthy:false,closed:false,intervalMs:60000};
+ const telemetry=['architecte','eclaireur','sentinelle','maestro'].map(agent=>({agent,communications:0,errors:0,communicationSuccessRate:null,meanResponseMs:null,lastCommunicationAt:null}));
+ const dto={...scope,status,history:[],telemetry};
+ assert.equal(isSupervisionResponse(dto,scope),true);
+ for(const invalid of [{...dto,tenantId:'b'},{...dto,status:{...status,active:'true'}},{...dto,status:{...status,intervalMs:0}},{...dto,history:[{state:'failed',reason:'secret',at:'2026-12-31T12:00:00Z'}]},{...dto,telemetry:telemetry.slice(1)},{...dto,telemetry:[{...telemetry[0],errors:1},...telemetry.slice(1)]}])assert.equal(isSupervisionResponse(invalid,scope),false);
+ assert.equal(isSupervisionControlResponse({...scope,status,changed:true},scope),true);
+ assert.equal(isSupervisionControlResponse({...scope,status,changed:'true'},scope),false);
+ assert.equal(isSupervisionControlResponse({...scope,projectId:'other',status,changed:true},scope),false);
+});
