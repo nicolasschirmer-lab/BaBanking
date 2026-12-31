@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createOidcFlowRegistry} from '../src/core/maestro-oidc-flow.js';
+const browser='a'.repeat(43),other='b'.repeat(43);
+test('PKCE S256 challenge matches consumed verifier',()=>{const r=createOidcFlowRegistry();const f=r.begin(browser);const c=r.consume(f.state,browser);assert.equal(c.nonce,f.nonce);assert.equal(f.challengeMethod,'S256');assert.equal(f.challenge,createHash('sha256').update(c.verifier).digest('base64url'));assert.equal(f.verifier,undefined);});
+test('state cannot be replayed',()=>{const r=createOidcFlowRegistry();const f=r.begin(browser);r.consume(f.state,browser);assert.throws(()=>r.consume(f.state,browser),/UNAUTHENTICATED/);});
+test('foreign browser cannot consume legitimate flow',()=>{const r=createOidcFlowRegistry();const f=r.begin(browser);assert.throws(()=>r.consume(f.state,other),/UNAUTHENTICATED/);assert.equal(r.consume(f.state,browser).nonce,f.nonce);});
+test('expired state denied at exact deadline',()=>{let time=0;const r=createOidcFlowRegistry({now:()=>time,ttlMs:1000});const f=r.begin(browser);time=1000;assert.throws(()=>r.consume(f.state,browser),/UNAUTHENTICATED/);});
+test('capacity bounded and expired entries purged',()=>{let time=0;const r=createOidcFlowRegistry({now:()=>time,ttlMs:1000,maxPending:1});r.begin(browser);assert.throws(()=>r.begin(browser),/FLOW_CAPACITY/);time=1000;assert.ok(r.begin(browser).state);});
+test('malformed state and browser binding rejected',()=>{const r=createOidcFlowRegistry();assert.throws(()=>r.begin('bad'));assert.throws(()=>r.consume('bad',browser));assert.throws(()=>r.consume(browser,'bad'));});
+test('independent flows use distinct random values',()=>{const r=createOidcFlowRegistry();const a=r.begin(browser),b=r.begin(browser);for(const key of ['state','nonce','challenge'])assert.notEqual(a[key],b[key]);});
