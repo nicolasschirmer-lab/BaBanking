@@ -3,7 +3,7 @@ import {openFallbackRuntime} from './maestro-fallback-runtime.js';
 export function createFallbackService({security,filename,circuit,resolveTask,loadWork,maxAttempts=5}){
  if(typeof security?.resolveFallbackScope!=='function'||typeof security?.authorizeFallback!=='function'||typeof resolveTask!=='function'||typeof loadWork!=='function')throw Error('INVALID_CONFIGURATION');
  return Object.freeze({
- resolveFallbackScope:args=>security.resolveFallbackScope(args),
+ resolveFallbackScope:async args=>{const scope=await security.resolveFallbackScope({...args,action:args.action==='continue'?'reconcile':args.action});if(args.action==='continue'&&!await security.authorizeFallback({credential:args.credential,scope,action:'circuit-dispatch'}))throw Error('FORBIDDEN');return scope;},
  async executeFallback({credential,scope,action}){
  if(!['plan','reconcile','continue'].includes(action))throw Error('FORBIDDEN');
  const current=await security.resolveFallbackScope({credential,projectId:scope.projectId,runId:scope.runId,action:action==='continue'?'reconcile':action});
