@@ -23,3 +23,17 @@ test('claims are exclusive and decisions survive restart',()=>{
  assert.equal(a.claim(s,2),false);
  }finally{a?.close();b?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('store rejects a receipt from another tenant or missing tenant without changing state',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-receipt-scope-')),filename=join(dir,'db');
+ const s={tenantId:'t',projectId:'p',runId:'r',key:'k',agent:'architecte'},db=openTaskStore({filename});
+ try{
+  db.register(s);db.claim(s,0);
+  for(const action of ['confirm','request_retry'])for(const tenantId of ['other',undefined]){
+   const before=db.read(s),history=db.history(s),attempts=db.listAttempts(s);
+   assert.throws(()=>db.record(s,1,{...s,tenantId,action,receipt:'foreign'}),/INVALID_RECEIPT/);
+   assert.deepEqual(db.read(s),before);assert.deepEqual(db.history(s),history);assert.deepEqual(db.listAttempts(s),attempts);
+  }
+  assert.equal(db.record(s,1,{...s,action:'confirm',receipt:'valid'}).state,'completed');
+ }finally{db.close();rmSync(dir,{recursive:true,force:true});}
+});
