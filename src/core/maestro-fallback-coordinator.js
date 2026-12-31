@@ -2,8 +2,8 @@ import {classifyFallbackRecovery} from './maestro-fallback-recovery.js';
 import {encodeFallbackBinding} from './maestro-fallback-binding.js';
 import {selectNextWork} from './maestro-blocker-policy.js';
 // Trusted local coordinator. Dispatch must enforce its own authorization and idempotency.
-export function createFallbackCoordinator({store,authorize,dispatch,recover,maxAttempts=5}){
- if(!store||!['list','reserve','finalize'].every(k=>typeof store[k]==='function')||typeof authorize!=='function'||typeof dispatch!=='function'||!Number.isInteger(maxAttempts)||maxAttempts<1)throw Error('INVALID_CONFIGURATION');
+export function createFallbackCoordinator({store,authorize,dispatch,recover,resolveTask,maxAttempts=5}){
+ if(!store||!['list','reserve','finalize'].every(k=>typeof store[k]==='function')||typeof authorize!=='function'||typeof dispatch!=='function'||(resolveTask!==undefined&&typeof resolveTask!=='function')||!Number.isInteger(maxAttempts)||maxAttempts<1)throw Error('INVALID_CONFIGURATION');
  return Object.freeze({async reconcile(scope){
   if(await authorize(scope,'plan')!==true)throw Error('FORBIDDEN');
   const pending=store.list(scope).filter(r=>r.status==='reserved');
