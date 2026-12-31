@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 26,
+  "revision": 27,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -637,6 +637,13 @@ export const portfolioRegistry = {
           "priority": "P1",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/7e518aa91c510d0477379866b3917b75baa22ef7/docs/maestro/STD.md",
           "roadmapSprint": 2
+        },
+        {
+          "ref": "ANO-MAE-BLOCK-001",
+          "title": "Bascule productive sur blocage",
+          "priority": "P1",
+          "status": "Correction prototype — 615/615 tests dépôt ; qualification indépendante et agents réels restant",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/29"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
