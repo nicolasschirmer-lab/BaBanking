@@ -1,19 +1,12 @@
 // Durable workflow event journal. Trusted local host; no external execution.
-import {DatabaseSync} from 'node:sqlite';
+import {openPrivateDatabase,transactionRunner} from './maestro-sqlite-policy.js';
 import {createWorkflow} from './maestro-workflow.js';
 import {isAbsolute} from 'node:path';
-import {lstatSync,openSync,closeSync,existsSync} from 'node:fs';
-import {dirname} from 'node:path';
 export function openWorkflowJournal({filename,registry}){
  if(!isAbsolute(filename)||typeof registry?.can!=='function')throw Error('INVALID_CONFIG');
- const dir=lstatSync(dirname(filename));
- if(!dir.isDirectory()||dir.isSymbolicLink()||(dir.mode&0o022))throw Error('PRIVATE_DIRECTORY_REQUIRED');
- if(!existsSync(filename))closeSync(openSync(filename,'wx',0o600));
- const file=lstatSync(filename);
- if(!file.isFile()||file.isSymbolicLink()||(file.mode&0o077))throw Error('PRIVATE_FILE_REQUIRED');
- const db=new DatabaseSync(filename);
+ const db=openPrivateDatabase(filename);
  db.exec('PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; CREATE TABLE IF NOT EXISTS workflow_runs(project TEXT, run TEXT, max_repairs INTEGER NOT NULL, PRIMARY KEY(project,run)) STRICT; CREATE TABLE IF NOT EXISTS workflow_events(project TEXT, run TEXT, seq INTEGER, event_id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(project,run,seq), UNIQUE(project,run,event_id), FOREIGN KEY(project,run) REFERENCES workflow_runs(project,run)) STRICT;');
- const tx=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}};
+ const tx=transactionRunner(db);
  const historical={can:()=>true};
  function load(projectId,runId){
   const row=db.prepare('SELECT max_repairs FROM workflow_runs WHERE project=? AND run=?').get(projectId,runId);
