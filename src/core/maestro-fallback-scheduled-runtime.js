@@ -14,7 +14,7 @@ export function openFallbackScheduledRuntime({filename,listScopes,authorize,exec
  if(![listScopes,authorize,execute].every(f=>typeof f==='function'))throw Error('INVALID_CONFIGURATION');
  const store=openFallbackRetryStore(filename);
  try{
- const cycle=createFallbackScheduler({maxScopes,authorize,execute,readCursor:()=>store.readCursor(),writeCursor:position=>store.writeCursor(position),
+ const cycle=createFallbackScheduler({maxScopes,authorize,execute,readAnchor:()=>store.readAnchor(),writeAnchor:scope=>store.writeAnchor(scope),
  listScopes:async()=>eligibleEntries(await listScopes(),store),
  journal:event=>store.record({...event,eventId:randomUUID()})});
  let busy=false,closed=false;
