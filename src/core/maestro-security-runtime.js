@@ -13,6 +13,8 @@ export function openSecurityRuntime({filename,authorizeAdmin,verifyIdentity,list
  const identity=createIdentityService({verifyIdentity,findUser:users.findUser,sessions});
  const admin=createUserAdmin({users,sessions});
  const readDashboard=createDashboardAccess({sessions,findGrants:grants.findGrants,listTaskScopes,orchestrator});
- return Object.freeze({login:identity.login,logout:sessions.revoke,registerUser:users.register,setUserActive:admin.setActive,grant:grants.grant,revokeGrant:grants.revoke,auditHistory:grants.history,readDashboard,close(){try{grants.close();}finally{users.close();}}});
+ let closed=false;
+ const guard=fn=>(...args)=>{if(closed)throw Error('SECURITY_RUNTIME_CLOSED');return fn(...args);};
+ return Object.freeze({login:guard(identity.login),logout:guard(sessions.revoke),registerUser:guard(users.register),setUserActive:guard(admin.setActive),grant:guard(grants.grant),revokeGrant:guard(grants.revoke),auditHistory:guard(grants.history),readDashboard:guard(readDashboard),close(){if(closed)return;closed=true;try{grants.close();}finally{users.close();}}});
  }catch(e){try{grants?.close();}finally{users.close();}throw e;}
 }
