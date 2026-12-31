@@ -34,3 +34,25 @@ test('coordinator persists full correction cycle and never resubmits claimed wor
  assert.equal((await coordinator.advance({...scope,tenantId:'other'},e.id)).reason,'ANOMALY_NOT_FOUND');
  }finally{actions.close();anomalies.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('automatic polling completes lifecycle without manual evidence or duplicate dispatch',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-poll-')),filename=join(dir,'db'),scope={tenantId:'t',projectId:'p'},at='2026-12-31T10:00:00Z';
+ const anomalies=openAnomalyStore({filename}),actions=openAnomalyActionStore({filename,authorize:()=>true});
+ const submissions=[],receipts=new Map();let mode='pending',allowed=true;
+ const agents=Object.fromEntries(['architecte','eclaireur','sentinelle','maestro'].map(agent=>[agent,{submit:async p=>{submissions.push(p);receipts.set(p.idempotencyKey,{...p,actor:agent+'-fixture',receipt:'fixture-'+submissions.length,at,outcome:'success'});},lookup:async p=>{if(mode==='error')throw Error('network');if(mode==='pending')return null;const e=receipts.get(p.idempotencyKey);return mode==='forged'?{...e,receipt:'forged'}:e;}}]));
+ const coordinator=createAnomalyCoordinator({anomalies,actions,agents,authorize:p=>allowed||p.action!=='lookupEvidence',verify:({evidence})=>evidence.receipt.startsWith('fixture-'),verifyCompletion:()=>true});
+ try{
+ const e=anomalies.record({...scope,runId:'r',key:'k',agent:'architecte',code:'SUBMISSION_UNCERTAIN'},at);
+ for(const [i,status] of ['diagnosing','retesting','qualifying','qualified','closed'].entries()){
+ assert.equal((await coordinator.advance(scope,e.id)).action,'reconcile');
+ mode='pending';assert.equal((await coordinator.advance(scope,e.id)).reason,'AWAITING_VERIFIED_EVIDENCE');
+ mode='error';assert.equal((await coordinator.advance(scope,e.id)).reason,'EVIDENCE_LOOKUP_FAILED');
+ allowed=false;assert.equal((await coordinator.advance(scope,e.id)).reason,'FORBIDDEN');allowed=true;
+ mode='forged';assert.equal((await coordinator.advance(scope,e.id)).reason,'UNVERIFIED_EVIDENCE');
+ mode='valid';assert.equal((await coordinator.advance(scope,e.id)).entry.status,status);
+ assert.equal(submissions.length,i+1);
+ }
+ assert.equal((await coordinator.advance(scope,e.id)).reason,'CLOSED');
+ assert.equal(actions.list(scope).filter(a=>a.state==='completed').length,5);
+ }finally{actions.close();anomalies.close();rmSync(dir,{recursive:true,force:true});}
+});
