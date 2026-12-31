@@ -1,0 +1,50 @@
+# REGULA — Moteur réglementaire transversal
+Version 0.1.0 — 31/12/2026 — Prototype local, non homologué.
+
+## Vision et périmètre
+Projet autonome, réutilisable par Credit Expert, Bank Fees Control, Cash Control, Factor Optimizer, Copro Optimizer et BA Banking Assistant. Il sépare la connaissance juridique, la qualification d'une interprétation et l'exécution déterministe d'une règle. Les applications clientes restent propriétaires de leurs données et de leur présentation.
+
+Le jalon V0.1 fournit un registre en mémoire, une API JavaScript, des preuves de source avec empreinte SHA-256, des règles versionnées, des périodes d'application [début, fin), une date de connaissance, un workflow de qualification, des impacts applicatifs et un journal de décisions. Le mode d'évaluation est limité à des données synthétiques non juridiques. L'absence de règle ou une donnée non vérifiable ne vaut jamais conformité.
+
+## Exécution
+Node.js 20+ ; aucune dépendance externe.
+- `npm test` : tests unitaires et de non-régression.
+- `npm run demo` : scénario synthétique complet.
+Le module ne collecte pas de données bancaires, ne consulte pas de compte bancaire et n'effectue aucun appel réseau. Les sources officielles peuvent être référencées dans le registre mais leur évaluation est volontairement bloquée.
+
+## Circuit de gouvernance cible
+1. Regula observe une publication et identifie une évolution candidate.
+2. Maestro orchestre l'analyse d'impact (sans activer de règle).
+3. BA Assistant enregistre exigence, référence, périmètre, date d'application, PBI et cas de test associés.
+4. Architecte intègre le moteur et les adaptateurs, sans modifier la règle juridique.
+5. Éclaireur exécute les tests de limites, dates, catégories et non-régression.
+6. Sentinelle collecte preuves et verdict technique GO/NO-GO.
+7. Un référent compétent distinct valide l'interprétation réglementaire ; un déploiement contrôlé publie la version approuvée.
+8. Le moteur restitue la règle, sa version, sa source et le résultat explicable. Les cas incomplets restent indéterminés.
+
+Dans ce prototype, les noms et rôles sont des paramètres de démonstration ; ils ne constituent pas une authentification, ni une validation juridique réelle.
+
+## Démarrage métier (priorités)
+- Crédit : TAEG/TEG selon périmètre et méthode applicable, contrôle de l'usure, assurance emprunteur, crédit à la consommation et immobilier.
+- Frais : typologie, plafonds éventuels, périmètres, exemptions, conditions contractuelles et tarifs par établissement.
+- Puis affacturage, facturation électronique et délais de paiement.
+- Autres domaines par extension du catalogue, sans dupliquer l'orchestration.
+
+## Catalogue initial de sources (à connecter et qualifier)
+| Source | URL | Utilisation |
+|---|---|---|
+| Légifrance / Journal officiel | https://www.legifrance.gouv.fr/ | textes opposables, versions, dispositions transitoires |
+| Banque de France | https://www.banque-france.fr/ | paramètres officiels, publications d'usure |
+| ACPR | https://acpr.banque-france.fr/ | supervision et doctrine, selon nature du document |
+| EUR-Lex | https://eur-lex.europa.eu/ | droit de l'Union, lien avec transposition |
+| Ministère de l'Économie / DGCCRF | https://www.economie.gouv.fr/ | information officielle et actualités |
+| Service Public | https://www.service-public.gouv.fr/ | information générale et orientation |
+| CNIL | https://www.cnil.fr/ | protection des données |
+Exemples de références identifiées pour le prochain jalon : https://www.banque-france.fr/fr/node/1896646 et https://www.legifrance.gouv.fr/codes/id/LEGIARTI000053516401/ . Aucun seuil n'est extrait ni intégré automatiquement.
+Les pages pédagogiques et doctrines ne sont pas assimilées à un texte opposable. Les grilles bancaires contractuelles devront être collectées séparément : date de validité, clientèle et établissement, preuve documentaire.
+
+## Limites / NO-GO production
+Pas de collecte automatisée, de base de données durable, de registre d'identités ou contrôle d'accès, d'horodatage certifié, de mise en production, d'intégration effective à Maestro/Éclaireur/Sentinelle, ni de règle juridique activée. La liste blanche des domaines est un contrôle préliminaire, pas une preuve d'authenticité d'une publication. L'empreinte porte sur le contenu fourni et non sur les octets d'une publication récupérée indépendamment. Les cas de rétroactivité, règles transitoires complexes, abrogation, conflits de normes, exceptions et granularités temporelles nécessitent des tests et une validation indépendante. Le seuil synthétique n'est pas un taux légal. Les résultats d'illustration ne sont pas des conseils financiers ou juridiques.
+
+## Choix d'architecture
+Node ESM, aucune dépendance et aucun appel distant pour faciliter l'audit, isolation du moteur de règles, extension future par adaptateurs. Démonstration avec unités entières pour éviter les erreurs binaires ; la méthode d'arrondi propre à chaque calcul réel devra être qualifiée. Pas de modification de la production BA Assistant.
