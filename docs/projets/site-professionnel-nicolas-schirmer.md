@@ -100,3 +100,9 @@ Décision : **NON QUALIFIÉ**. V2 : neuf pages, dix-sept assertions JS réussies
 - Registre opérationnel : [BACKLOG.md](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/main/BACKLOG.md), [issue #1](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/issues/1).
 - ANO-05 : GitHub Pages à activer/vérifier ; la page des réglages renvoie HTTP 404 dans une session non connectée. ANO-03 demeure ouverte (Chromium local incomplet).
 - Sentinelle : qualification partielle seulement, aucun verdict global avant recette navigateur, contact confirmé et smoke test public. Ce suivi documentaire est versionné dans le dépôt BA Banking Assistant ; il ne constitue pas un import de données dans l'interface applicative.
+
+
+### Incrément recette navigateur — 31/12/2026
+- TC-06, TC-11, TC-13 (absence d’autoplay), TC-16 et TC-17 : [suite Chromium](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/main/tests/test_browser.py) ajoutée pour couvrir 9 pages à 360/768/1280 px, navigation mobile et historique, simulateurs et FAQ Atlas.
+- Pipeline : [exécution 52883165903](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52883165903) sur d3ea670 ; résultat à relever, non présumé acquis. Reste notamment la revue clavier/contraste, lecture et continuité audio.
+- ANO-05 : activation Pages toujours en attente d'une connexion administrateur. Les tests de CI restent indépendants de la publication.
