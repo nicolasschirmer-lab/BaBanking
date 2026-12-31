@@ -44,3 +44,6 @@ Ordre des démonstrateurs : Hedera (preuves), XRP Ledger (flux consultatifs), So
 | BC-040 | Tableau de bord multiblockchain | P2 | Statuts, coûts et finalité par réseau |
 | BC-041 | Politique de sélection par client | P1 | Isolation et liste de réseaux autorisés |
 | BC-042 | Simulation sans transaction réelle | P1 | Aucun fonds réel ni dépense; tests locaux et testnets |
+
+## Socle transverse complémentaire validé PO
+Voir [Bible architecture cible 2027](BIBLE-ARCHITECTURE-CIBLE-2027.md), ARCH-2027-001 à 015. T1 sécurité/données/API/modularité; T2 événements/IA/FinOps/observabilité/flags; T3 IaC/internationalisation/facturation simulée; T4 qualification et pilotes conditionnels. Déclinaison par produit et déduplication des PBI existantes obligatoires. Aucun engagement financier ni production.
