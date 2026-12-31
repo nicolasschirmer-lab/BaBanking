@@ -7,8 +7,8 @@ function canonical(v,depth=0){
  if(depth>32)throw Error('INVALID_RECEIPT');
  if(v===null||typeof v==='boolean'||typeof v==='string')return JSON.stringify(v);
  if(typeof v==='number'&&Number.isSafeInteger(v)&&!Object.is(v,-0))return JSON.stringify(v);
- if(Array.isArray(v)){if(Object.keys(v).length!==v.length)throw Error('INVALID_RECEIPT');return '['+v.map(x=>canonical(x,depth+1)).join(',')+']';}
- if(v&&Object.getPrototypeOf(v)===Object.prototype)return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k],depth+1)).join(',')+'}';
+ if(Array.isArray(v)){if(Object.keys(v).length!==v.length||Array.from({length:v.length},(_,i)=>i).some(i=>!Object.hasOwn(v,i)))throw Error('INVALID_RECEIPT');return '['+v.map(x=>canonical(x,depth+1)).join(',')+']';}
+ if(v&&Object.getPrototypeOf(v)===Object.prototype&&Reflect.ownKeys(v).every(k=>typeof k==='string'&&Object.getOwnPropertyDescriptor(v,k)?.enumerable&&Object.hasOwn(Object.getOwnPropertyDescriptor(v,k),'value')))return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k],depth+1)).join(',')+'}';
  throw Error('INVALID_RECEIPT');
 }
 function payload(r){
