@@ -1,0 +1,3 @@
+# MAE-011 — Indice dynamique de faisabilité
+
+Barème provisoire v1 : architecture 20 %, compétences 15 %, dette maîtrisée 15 %, couverture 20 %, dépendances 15 %, ressources 15 %. Chaque score 0–100 (100 favorable) exige une référence de preuve. Aucun score global si critère absent. Blocage critique prioritaire sur le score. Seuils provisoires 80 favorable, 60 conditionnel, sinon à risque. Ce n'est ni une probabilité de réussite ni une qualification. Évaluation pure recalculable ; collecte automatique, authenticité et fraîcheur des preuves, calibration des poids, historique et intégration restent à développer. Tests : tests/maestro-feasibility.test.js.
