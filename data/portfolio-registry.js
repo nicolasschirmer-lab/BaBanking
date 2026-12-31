@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 38,
+  "revision": 39,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -1699,6 +1699,15 @@ export const portfolioRegistry = {
           "criteria": "Simulation abonnements, quotas, usage, rapprochement",
           "status": "À préparer et exécuter",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ATL-DOC-001",
+          "title": "Qualification du bureau documentaire Atlas",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "status": "Validé PO — à réaliser",
+          "criteria": "Version et commit, intégrité, habilitations, cache hors ligne, fraîcheur, reprise et rollback; preuve indépendante.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b27d7ba91e8c32c7450cb9b1801f4d31a7240cda/docs/architecture/ATLAS-GOVERNANCE-DOCUMENTS.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -2481,6 +2490,15 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
           "roadmapSprint": 2,
           "criteria": "Livrable associé à SEC-PQC-006 ; revue et versionnement requis."
+        },
+        {
+          "ref": "ATL-DOC-001",
+          "title": "Bureau documentaire de gouvernance et synchronisation de la Bible",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "status": "Validé PO — à réaliser",
+          "criteria": "Version et commit, intégrité, habilitations, cache hors ligne, fraîcheur, reprise et rollback; preuve indépendante.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b27d7ba91e8c32c7450cb9b1801f4d31a7240cda/docs/architecture/ATLAS-GOVERNANCE-DOCUMENTS.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
