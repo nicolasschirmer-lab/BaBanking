@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+test('TC-MP-002 — isolation et persistance des besoins et diagrammes',async({page})=>{
+ await page.goto('/');
+ const create=async name=>{await page.locator('#name').fill(name);await page.locator('#create').click();};
+ const needs=page.locator('#panel textarea');
+ await create('Affacturage');
+ const template=await needs.inputValue();
+ await needs.fill('Besoins A uniquement');
+ await page.locator('#panel').getByRole('button',{name:'Sauvegarder',exact:true}).click();
+ await page.locator('#exampleNode').click();
+ await page.locator('#specDiagram').click();
+ await expect(page.locator('#specOutput')).not.toHaveValue('');
+ await create('Crédit');
+ await expect(needs).toHaveValue(template);
+ await expect(page.locator('#board g')).toHaveCount(0);
+ await expect(page.locator('#specOutput')).toHaveValue('');
+ await needs.fill('Besoins B uniquement');
+ await page.locator('#panel').getByRole('button',{name:'Sauvegarder',exact:true}).click();
+ await page.locator('#projects').selectOption({label:'Affacturage'});
+ await expect(needs).toHaveValue('Besoins A uniquement');
+ await expect(page.locator('#board g')).toHaveCount(6);
+ await page.reload();
+ await expect(needs).toHaveValue('Besoins A uniquement');
+ await page.locator('#projects').selectOption({label:'Crédit'});
+ await expect(needs).toHaveValue('Besoins B uniquement');
+ await expect(page.locator('#board g')).toHaveCount(0);
+});
