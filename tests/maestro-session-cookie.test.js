@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {sessionCookie,clearSessionCookie,readSessionCookie,allowSessionMutation} from '../src/core/maestro-session-cookie.js';
+const token='a'.repeat(64), origin='https://maestro.example';
+test('secure host-only cookie',()=>assert.equal(sessionCookie(token,900),'__Host-maestro='+token+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=900'));
+test('reject invalid token and expiry',()=>{for(const t of ['bad',token+';evil=1',null])assert.throws(()=>sessionCookie(t,900));for(const ttl of [0,3601,1.5,NaN])assert.throws(()=>sessionCookie(token,ttl));});
+test('clear cookie with identical attributes',()=>assert.equal(clearSessionCookie(),'__Host-maestro=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0'));
+test('parse exact cookie among unrelated cookies',()=>assert.equal(readSessionCookie('other=x; __Host-maestro='+token),token));
+test('reject duplicate session cookies',()=>assert.equal(readSessionCookie('__Host-maestro='+token+'; __Host-maestro='+token),null));
+test('reject malformed and oversized headers',()=>{for(const h of [null,'','__Host-maestro=bad','__Host-maestro='+token+'x','x'.repeat(8193)])assert.equal(readSessionCookie(h),null);});
+test('allow exact HTTPS origin for mutation',()=>{for(const method of ['POST','PUT','PATCH','DELETE'])assert.equal(allowSessionMutation({origin,expectedOrigin:origin,method}),true);});
+test('deny missing, foreign, opaque and lookalike origins',()=>{for(const o of [undefined,'null','https://evil.example',origin+'.evil.example','http://maestro.example'])assert.equal(allowSessionMutation({origin:o,expectedOrigin:origin,method:'POST'}),false);});
+test('deny invalid configured origins and methods',()=>{for(const o of ['http://maestro.example',origin+'/path','invalid'])assert.equal(allowSessionMutation({origin:o,expectedOrigin:o,method:'POST'}),false);assert.equal(allowSessionMutation({origin,expectedOrigin:origin,method:'GET'}),false);});
