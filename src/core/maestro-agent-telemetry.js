@@ -1,12 +1,14 @@
 const agents=new Set(['architecte','eclaireur','sentinelle','maestro']);
 export function instrumentAgentTransport({agent,transport,onEvent,clock=()=>performance.now(),now=()=>new Date().toISOString()}){
  if(!agents.has(agent)||typeof transport?.submit!=='function'||typeof transport?.lookup!=='function'||typeof onEvent!=='function')throw Error('INVALID_TELEMETRY_CONFIG');
+ let collectionFailures=0;
+ const failed=()=>{collectionFailures=Math.min(Number.MAX_SAFE_INTEGER,collectionFailures+1);};
  async function call(operation,claim){
- const start=clock();let outcome='error';
+ let start;try{start=clock();}catch{start=NaN;}let outcome='error';
  try{const result=await transport[operation](claim);outcome=operation==='lookup'&&result==null?'pending':'success';return result;}
- finally{try{const durationMs=clock()-start;const at=now();if(Number.isFinite(durationMs)&&durationMs>=0&&Number.isFinite(Date.parse(at)))await onEvent(Object.freeze({agent,operation,outcome,durationMs,at}));}catch{/* telemetry must not trigger mission replay */}}
+ finally{try{const durationMs=clock()-start;const at=now();if(Number.isFinite(durationMs)&&durationMs>=0&&Number.isFinite(Date.parse(at)))await onEvent(Object.freeze({agent,operation,outcome,durationMs,at}));else failed();}catch{failed();/* telemetry must not trigger mission replay */}}
  }
- return Object.freeze({submit:claim=>call('submit',claim),lookup:claim=>call('lookup',claim)});
+ return Object.freeze({submit:claim=>call('submit',claim),lookup:claim=>call('lookup',claim),telemetryHealth:()=>({available:collectionFailures===0,collectionFailures})});
 }
 export function summarizeAgentTelemetry(events){
  if(!Array.isArray(events)||events.length>10000)throw Error('INVALID_TELEMETRY');
