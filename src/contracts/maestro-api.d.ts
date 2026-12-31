@@ -30,3 +30,6 @@ export type AnomalyStatus = 'open' | 'diagnosing' | 'retesting' | 'qualifying' |
 export interface AnomalyOccurrenceDto { runId: string; key: string; at: string }
 export type AnomalyTransitionDto = {from: AnomalyStatus; to: AnomalyStatus; actor: string; at: string} & ({action: 'recurrence'; evidence: null} | {action: 'diagnose' | 'repair' | 'pass' | 'fail' | 'approve' | 'reject' | 'close'; role: SupervisedAgent; evidence: string});
 export interface AnomalyDto extends ScopeDto { id: string; agent: string; code: string; category: string; status: AnomalyStatus; assignee: SupervisedAgent | null; occurrences: number; firstSeen: string; lastSeen: string; history: AnomalyOccurrenceDto[]; lifecycle?: AnomalyTransitionDto[]; version: number }
+
+/** Sensitive credential: never log or persist in browser storage. */
+export interface LoginResponseDto { token: string; expiresAt: number }
