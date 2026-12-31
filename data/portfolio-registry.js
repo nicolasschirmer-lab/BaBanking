@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 34,
+  "revision": 35,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -1668,6 +1668,110 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
           "roadmapSprint": 1,
           "criteria": "Livrable associé à SEC-PQC-009 ; revue et versionnement requis."
+        },
+        {
+          "ref": "REG-CRYPTO-001",
+          "title": "MiCA, agréments PSCA et mesures transitoires",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : EUR-Lex, ESMA, AMF, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-002",
+          "title": "Stablecoins EMT/ART, réserves et remboursement",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : EUR-Lex, EBA, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-003",
+          "title": "LCB-FT, Travel Rule, sanctions et transferts",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : EUR-Lex, EBA, AMLA, GAFI, Tracfin ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-004",
+          "title": "Paiements, monnaie électronique et articulation PSD2/évolutions",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : EUR-Lex, EBA, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-005",
+          "title": "Tokenisation, instruments financiers et régime pilote DLT",
+          "priority": "P1",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : EUR-Lex, ESMA, AMF ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-006",
+          "title": "Fiscalité, déclarations, DAC8 et CARF",
+          "priority": "P1",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : DGFiP, BOFiP, EUR-Lex, OCDE ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-007",
+          "title": "Conservation, clés, ségrégation et insolvabilité",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : EUR-Lex, ESMA, AMF ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-008",
+          "title": "DORA, cybersécurité et crypto-agilité",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : EUR-Lex, autorités européennes, ANSSI, NIST ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-009",
+          "title": "DeFi, staking, lending, NFT et qualification au cas par cas",
+          "priority": "P1",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : ESMA, EBA, AMF, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-010",
+          "title": "Abus de marché, publicité et protection des clients",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : ESMA, AMF, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-011",
+          "title": "RGPD, eIDAS et preuves blockchain",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : CNIL, CEPD, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-012",
+          "title": "Veille internationale et restrictions territoriales",
+          "priority": "P1",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : FSB, BIS, IOSCO, GAFI, autorités nationales ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "REG-CRYPTO-013",
+          "title": "Analyse d’impact Nexus, Cash Control et portefeuille",
+          "priority": "P0",
+          "status": "Validé PO — collecte et qualification à réaliser",
+          "criteria": "Sources officielles : Regula, BA Assistant, Sentinelle ; dates, statut juridique, preuve et analyse d’impact revue.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
