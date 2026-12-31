@@ -18,3 +18,9 @@ Cause racine non établie : vérifier navigation, session, mocks API et erreurs 
 
 ## Requalification
 Rejouer e2e/maestro.spec.js sur les trois profils, puis suite complète. Vérifier également création de deux projets, absence de fuite de besoins entre projets, rechargement et persistance, sans effacer les données utilisateur. La capture mobile Affacturage reste une preuve partielle. NO-GO production tant que les échecs ne sont pas expliqués et corrigés. Aucun test lancé par cette intervention : résultats CI consultés uniquement. Aucun changement métier, fusion ou déploiement. Branche isolée pour éviter les conflits avec la PR active.
+
+
+## Requalification et intégration — 31/12/2026
+- Cause des 12 échecs : simulations E2E obsolètes vis-à-vis des contrats stricts de l'API (compteurs, historique de transitions, champs de sécurité et télémétrie). Les validateurs applicatifs ne sont pas modifiés.
+- Commit qualifié `78d2cfd170d29a8ff5d34ed2e1345564bdd411a9` : [Playwright 52995732082](https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52995732082) **60/60**, dont les 12 échecs initiaux résorbés et 3 nouveaux scénarios de refus de réponse invalide / périmètre client étranger. [Régression 52995732166](https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52995732166) **420/420**, 0 échec, 0 ignoré. Les journaux ont été contrôlés sur le SHA correct.
+- Correction intégrée en fast-forward dans `feature/maestro-registry` (PR #17), sans toucher main. QA-A/B/C/D : corrigées et rejouées sur les trois profils Chromium simulés. Le résultat ne constitue pas un contrôle mobile physique ni une qualification de l'identité, des communications agents ou de l'exploitation réelles. GO recette technique, NO-GO exploitation.
