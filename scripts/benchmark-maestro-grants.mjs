@@ -13,3 +13,5 @@ try{
 }finally{store.close();rmSync(dir,{recursive:true,force:true});}
 
 // Indexed schema comparison: identical workload.
+
+// Lookup-only index comparison.
