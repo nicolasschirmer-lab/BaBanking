@@ -14,7 +14,7 @@ export interface DashboardDto extends ScopeDto {
  totalTasks: number; counts: Record<Quality, number>; tasks: TaskDto[];
 }
 /** Nested payloads deliberately remain unknown until their schemas are audited. */
-export interface AnomaliesDto extends ScopeDto { entries: unknown[] }
+export interface AnomaliesDto extends ScopeDto { entries: AnomalyDto[] }
 export interface SupervisionDto extends ScopeDto {
  status: SupervisionStatusDto; history: SchedulerEventDto[]; agents?: AgentSummaryDto[]; telemetry?: AgentTelemetryDto[];
 }
@@ -25,3 +25,8 @@ export interface SupervisionStatusDto { active: boolean; inFlight: boolean; inte
 export type SchedulerEventDto = {at: string; state: 'completed'; processed: number} | {at: string; state: 'blocked'; reason: 'FORBIDDEN'} | {at: string; state: 'failed'; reason: 'SCHEDULER_TICK_FAILED'};
 export interface AgentSummaryDto { agent: SupervisedAgent; configured: boolean; availability: 'unknown'; reserved: number; claimed: number; completed: number; lastMissionAt: string | null }
 export interface AgentTelemetryDto { agent: SupervisedAgent; communications: number; errors: number; communicationSuccessRate: number | null; meanResponseMs: number | null; lastCommunicationAt: string | null }
+
+export type AnomalyStatus = 'open' | 'diagnosing' | 'retesting' | 'qualifying' | 'qualified' | 'closed';
+export interface AnomalyOccurrenceDto { runId: string; key: string; at: string }
+export type AnomalyTransitionDto = {from: AnomalyStatus; to: AnomalyStatus; actor: string; at: string} & ({action: 'recurrence'; evidence: null} | {action: 'diagnose' | 'repair' | 'pass' | 'fail' | 'approve' | 'reject' | 'close'; role: SupervisedAgent; evidence: string});
+export interface AnomalyDto extends ScopeDto { id: string; agent: string; code: string; category: string; status: AnomalyStatus; assignee: SupervisedAgent | null; occurrences: number; firstSeen: string; lastSeen: string; history: AnomalyOccurrenceDto[]; lifecycle?: AnomalyTransitionDto[]; version: number }
