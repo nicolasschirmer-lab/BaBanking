@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 17,
+  "revision": 18,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -795,6 +795,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-007",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -1141,6 +1151,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-008",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -1238,6 +1258,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-009",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/4"
@@ -1271,6 +1301,16 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-010",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
         }
       ],
@@ -1306,6 +1346,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-011",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1339,6 +1389,16 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-012",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
         }
       ],
@@ -1374,6 +1434,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-013",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1408,6 +1478,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-014",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -1441,6 +1521,16 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-015",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
         }
       ],
@@ -1579,6 +1669,16 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "TECH-ANG-016",
+          "title": "Migration frontend Angular / TypeScript",
+          "priority": "P2",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+          "roadmapSprint": 6,
+          "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
         }
       ],
