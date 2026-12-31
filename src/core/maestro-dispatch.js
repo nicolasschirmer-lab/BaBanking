@@ -1,7 +1,9 @@
+import {classifyMaestroError} from './maestro-error-policy.js';
 import {TASK_SCOPE_FIELDS,validTaskScope,taskScopeKey} from './maestro-task-scope.js';
 // Dispatch via injected transport. No live credentials or endpoints.
-export function createDispatcher({manager,store,transports,authorize,requireExpectedCommit=false}){
+export function createDispatcher({manager,store,transports,authorize,requireExpectedCommit=false,onDiagnostic}){
  if(typeof manager?.advance!=='function'||typeof store?.read!=='function'||typeof authorize!=='function')throw Error('INVALID_DISPATCHER');
+ async function report(scope,agent,error){if(typeof onDiagnostic!=='function')return;try{await onDiagnostic({...Object.fromEntries(TASK_SCOPE_FIELDS.map(k=>[k,scope[k]])),agent,...classifyMaestroError(error)});}catch{/* Diagnostics cannot authorize a retry or alter task state. */}}
  return Object.freeze({async dispatch(scope){
   const task=await store.read(scope);
   if(!task||!validTaskScope(scope)||!TASK_SCOPE_FIELDS.every(k=>task[k]===scope[k]))throw Error('INVALID_SCOPE');
@@ -19,6 +21,6 @@ export function createDispatcher({manager,store,transports,authorize,requireExpe
    if(await authorize({...scope,agent:task.agent,action:'dispatch'})!==true)return {action:'reconcile',reason:'PERMISSION_CHANGED'};
    await transport.submit(request);
    return {action:'reconcile',reason:'SUBMISSION_ATTEMPTED'};
-  }catch{return {action:'reconcile',reason:'SUBMISSION_UNCERTAIN'};}
+  }catch(error){await report(scope,task.agent,error);return {action:'reconcile',reason:'SUBMISSION_UNCERTAIN'};}
  }});
 }
