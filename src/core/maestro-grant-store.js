@@ -6,7 +6,7 @@ export function openGrantStore({filename,authorize,now=Date.now}){
  db.exec('CREATE TABLE IF NOT EXISTS grants (id TEXT PRIMARY KEY, userId TEXT NOT NULL, tenantId TEXT NOT NULL, projectId TEXT NOT NULL, payload TEXT NOT NULL, revoked INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS grant_audit (seq INTEGER PRIMARY KEY, id TEXT NOT NULL, actor TEXT NOT NULL, operation TEXT NOT NULL, at INTEGER NOT NULL)');
  db.exec('CREATE INDEX IF NOT EXISTS grants_active_scope ON grants(userId,tenantId,projectId) WHERE revoked=0; DROP INDEX IF EXISTS grants_audit_scope; DROP INDEX IF EXISTS grant_audit_grant_seq');
  function normalize(g){
- if(!g||!['userId','tenantId','projectId'].every(k=>valid(g[k]))||!['dashboard:read','task:read','anomaly:read'].includes(g.action))throw Error('INVALID_GRANT');
+ if(!g||!['userId','tenantId','projectId'].every(k=>valid(g[k]))||!['dashboard:read','task:read','anomaly:read','supervision:read','supervision:control'].includes(g.action))throw Error('INVALID_GRANT');
  const result={userId:g.userId,tenantId:g.tenantId,projectId:g.projectId,action:g.action};
  if(g.action==='task:read'){if(!valid(g.runId)||!valid(g.key)||!['architecte','eclaireur','sentinelle'].includes(g.agent))throw Error('INVALID_GRANT');Object.assign(result,{runId:g.runId,key:g.key,agent:g.agent});}
  return result;
