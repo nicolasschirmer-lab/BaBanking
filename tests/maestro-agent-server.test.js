@@ -26,3 +26,26 @@ test('local HTTPS mission server authenticates, executes once and returns signed
  await runtime.close();runtime=null;await start();assert.equal((await post('/submit')).status,202);assert.equal((await post('/lookup')).body.receipt,'test-proof');assert.equal(calls,1);
  }finally{if(runtime)await runtime.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+import {openAnomalyStore} from '../src/core/maestro-anomaly-store.js';
+import {createAnomalyRuntime} from '../src/core/maestro-anomaly-runtime.js';
+test('Maestro drives four local TLS agents through signed anomaly lifecycle',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-multi-agent-')),servers=[],scope={tenantId:'t',projectId:'p'},filename=join(dir,'maestro.db');let runtime,store,timer;
+ try{
+ const keyPath=join(dir,'tls.key'),certPath=join(dir,'tls.crt');
+ execFileSync('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-keyout',keyPath,'-out',certPath,'-days','1','-subj','/CN=localhost','-addext','subjectAltName=DNS:localhost'],{stdio:'ignore'});
+ const tls={key:readFileSync(keyPath),cert:readFileSync(certPath)},publicKeys={},agentConfig={},calls=[];
+ for(const [agent,ops] of Object.entries({architecte:['diagnose','repair'],eclaireur:['retest'],sentinelle:['qualify'],maestro:['close']})){
+ const pair=generateKeyPairSync('ed25519'),token=agent.padEnd(64,'x');publicKeys[agent]=pair.publicKey.export({format:'pem',type:'spki'});
+ const server=createAgentServer({filename:join(dir,agent+'.db'),agent,actor:agent+'-test',token,tls,privateKey:pair.privateKey.export({format:'pem',type:'pkcs8'}),authorize:()=>true,handlers:Object.fromEntries(ops.map(op=>[op,async c=>{calls.push(op);return {outcome:'success',receipt:'proof-'+c.expectedVersion};}]))});servers.push(server);
+ await new Promise((resolve,reject)=>{server.server.once('error',reject);server.server.listen(0,'127.0.0.1',resolve);});agentConfig[agent]={baseUrl:'https://localhost:'+server.server.address().port,token};
+ }
+ const verify=createEvidenceVerifier({publicKeys}),verified=new Set();
+ const fetchImpl=(url,options)=>new Promise((resolve,reject)=>{const req=request({hostname:'127.0.0.1',servername:'localhost',port:url.port,path:url.pathname,method:options.method,ca:tls.cert,headers:options.headers,signal:options.signal},res=>{const chunks=[];res.on('data',c=>chunks.push(c));res.on('end',()=>resolve(new Response([202,204].includes(res.statusCode)?null:Buffer.concat(chunks),{status:res.statusCode})));});req.on('error',reject);req.end(options.body);});
+ store=openAnomalyStore({filename});store.record({...scope,runId:'r',key:'k',agent:'architecte',code:'SUBMISSION_UNCERTAIN'},'2026-12-31T10:00:00Z');
+ runtime=createAnomalyRuntime({filename,scope,agentConfig,fetchImpl,authorize:()=>true,verify:({evidence})=>{if(!verify(evidence))return false;verified.add(evidence.receipt);return true;},verifyCompletion:({command})=>verified.has(command.evidence),schedule:fn=>{timer=fn;return 1},cancel:()=>{timer=null}});
+ runtime.start();
+ for(let i=0;i<30&&store.list(scope)[0].status!=='closed';i++){const fn=timer;timer=null;fn();for(let j=0;j<500&&runtime.status().inFlight;j++)await new Promise(r=>setTimeout(r,5));assert.equal(runtime.status().inFlight,false);}
+ assert.equal(store.list(scope)[0].status,'closed');assert.deepEqual(calls,['diagnose','repair','retest','qualify','close']);assert.equal(verified.size,5);
+ }finally{if(runtime){runtime.stop();runtime.close();}for(const server of servers)await server.close();store?.close();rmSync(dir,{recursive:true,force:true});}
+});
