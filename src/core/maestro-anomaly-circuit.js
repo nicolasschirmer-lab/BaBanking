@@ -161,6 +161,9 @@ export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock
   await permitted(r,'assignment');
   const receipt=durable&&r.state==='inflight'?await store.readReceipt({...scope,taskKey:r.task.key}):null;
   await permitted(r,'assignment');
+  // Re-read after asynchronous authorization and receipt lookup. Never present a stale claim as actionable.
+  const latest=await store.read(scope);
+  if(latest.version!==rec.version||(latest.project.qualityRevision??0)!==(rec.project.qualityRevision??0))return 'MANUAL_STALE_CLAIM';
   return classifyRecovery({run:r,receipt,version:rec.version,projectRevision:rec.project.qualityRevision??0});
  }
  async function reconcile(scope){
