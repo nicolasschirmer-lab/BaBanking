@@ -11,9 +11,11 @@ export function createAgentMissionExecutor({agent,actor,store,handlers,authorize
  if(await authorize({action:'execute',claim:c})!==true)return {state:'uncertain',reason:'AUTHORIZATION_CHANGED'};
  const result=await handlers[c.operation](c);
  if(!result||!['success','failure'].includes(result.outcome)||typeof result.receipt!=='string'||!result.receipt.trim())throw Error('INVALID_RESULT');
+ if(await authorize({action:'complete',claim:c})!==true)return {state:'uncertain',reason:'AUTHORIZATION_CHANGED'};
  const evidence=Object.freeze({...c,actor,receipt:result.receipt,outcome:result.outcome,at:now()});
  const signature=await signEvidence(evidence);
  if(typeof signature!=='string'||!signature.trim()||signature.length>8192)throw Error('INVALID_SIGNATURE');
+ if(await authorize({action:'complete',claim:c})!==true)return {state:'uncertain',reason:'AUTHORIZATION_CHANGED'};
  if(!store.complete(c,{...evidence,signature}))return {state:'uncertain',reason:'COMPLETION_NOT_RECORDED'};
  return {state:'completed',outcome:result.outcome};
  }catch{return {state:'uncertain',reason:'EXECUTION_OR_EVIDENCE_UNCERTAIN'};}

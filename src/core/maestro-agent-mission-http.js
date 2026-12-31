@@ -16,7 +16,7 @@ export function createAgentMissionHandler({store,token,authorize=()=>false}){
  const operation=req.url==='/submit'?'submit':'lookup';
  if(await authorize({operation,claim})!==true)return send(403,{error:'FORBIDDEN'});
  if(operation==='submit'){store.reserve(claim);return send(202);}
- const result=store.lookup(claim);return result?.state==='completed'&&result.evidence?send(200,result.evidence):send(204);
+ const result=store.lookup(claim);if(await authorize({operation,claim})!==true)return send(403,{error:'FORBIDDEN'});return result?.state==='completed'&&result.evidence?send(200,result.evidence):send(204);
  }catch(e){if(res.headersSent){res.end();return;}const code=e?.message;return code==='FORBIDDEN'?send(403,{error:'FORBIDDEN'}):code==='INVALID_MISSION'?send(400,{error:'INVALID_MISSION'}):send(500,{error:'INTERNAL_ERROR'});}
  };
 }

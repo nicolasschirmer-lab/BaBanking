@@ -6,7 +6,7 @@ export function createAnomalyAgentAdapter({agent,transport,authorize=()=>false})
  return Object.freeze({action:'claimed',tenantId:claim.tenantId,projectId:claim.projectId,anomalyId:claim.anomalyId,expectedVersion:claim.expectedVersion,operation:claim.operation,agent,idempotencyKey:claim.idempotencyKey});
  }
  return Object.freeze({
- async submit(claim){const c=validate(claim);if(authorize({...c,action:'submit'})!==true)throw Error('FORBIDDEN');await transport.submit(c);},
- async lookup(claim){const c=validate(claim);if(authorize({...c,action:'lookup'})!==true)throw Error('FORBIDDEN');const evidence=await transport.lookup(c);if(evidence==null)return null;if(!['tenantId','projectId','anomalyId','expectedVersion','operation','agent','idempotencyKey'].every(k=>evidence[k]===c[k]))throw Error('EVIDENCE_SCOPE_MISMATCH');return Object.freeze({...evidence});}
+ async submit(claim){const c=validate(claim);if(authorize({...c,action:'submit'})!==true)throw Error('FORBIDDEN');await transport.submit(c);if(authorize({...c,action:'submit'})!==true)throw Error('AUTHORIZATION_CHANGED');},
+ async lookup(claim){const c=validate(claim);if(authorize({...c,action:'lookup'})!==true)throw Error('FORBIDDEN');const evidence=await transport.lookup(c);if(authorize({...c,action:'lookup'})!==true)throw Error('FORBIDDEN');if(evidence==null)return null;if(!['tenantId','projectId','anomalyId','expectedVersion','operation','agent','idempotencyKey'].every(k=>evidence[k]===c[k]))throw Error('EVIDENCE_SCOPE_MISMATCH');return Object.freeze({...evidence});}
  });
 }
