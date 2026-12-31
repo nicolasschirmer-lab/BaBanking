@@ -16,8 +16,8 @@ export function openMaestroApplication({filename,authorizeAdmin,authorizeEngine,
  const engine=createMaestroOrchestrator({store,authorize:authorizeEngine,token,repository,ref,fetchImpl,onDiagnostic:persistDiagnostic});
  // Dashboard gateway checks authenticated principal and every task grant before this read-only engine call.
  const reader=createMaestroOrchestrator({store,authorize:({action})=>action==='read',token,repository,ref,fetchImpl});
- security=openSecurityRuntime({filename,authorizeAdmin,verifyIdentity,listTaskScopes:store.listTaskScopes,listAnomalies:anomalies.list,orchestrator:{status:reader.status},sessionOptions});
  if(anomalyAutomation)automation=createAnomalyRuntime({...anomalyAutomation,filename});
+ security=openSecurityRuntime({filename,authorizeAdmin,verifyIdentity,listTaskScopes:store.listTaskScopes,listAnomalies:anomalies.list,orchestrator:{status:reader.status},sessionOptions,supervision:automation?{runtime:automation,scope:anomalyAutomation.scope}:undefined});
  const server=createMaestroApiServer(security);
  let closed=false;
  return Object.freeze({server,security,engine,automation,async close(){
