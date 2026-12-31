@@ -8,7 +8,7 @@ export function createDispatcher({manager,store,transports,authorize,requireExpe
   const transport=Object.hasOwn(transports??{},task.agent)?transports[task.agent]:null;
   if(typeof transport?.submit!=='function')return {action:'block',reason:'TRANSPORT_UNAVAILABLE'};
   if(await authorize({...scope,agent:task.agent,action:'dispatch'})!==true)return {action:'block',reason:'FORBIDDEN'};
-  if(requireExpectedCommit&&(!store.expectedCommit||!/^[a-f0-9]{40}$/.test(await store.expectedCommit(scope)??'')))return {action:'block',reason:'MISSING_EXPECTED_COMMIT'};
+  if((requireExpectedCommit||transport.requiresExpectedCommit===true)&&(!store.expectedCommit||!/^[a-f0-9]{40}$/.test(await store.expectedCommit(scope)??'')))return {action:'block',reason:'MISSING_EXPECTED_COMMIT'};
   const claim=await manager.advance(scope);
   if(claim.action!=='claimed')return claim;
   const current=await store.read(scope);
