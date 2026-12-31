@@ -1,0 +1,28 @@
+import {createAnomalyCoordinator} from './maestro-anomaly-coordinator.js';
+import {createAnomalyMonitor} from './maestro-anomaly-monitor.js';
+import {createAnomalyScheduler} from './maestro-anomaly-scheduler.js';
+import {openAnomalyStore} from './maestro-anomaly-store.js';
+import {openAnomalyActionStore} from './maestro-anomaly-action-store.js';
+import {openSchedulerStore} from './maestro-scheduler-store.js';
+export function createAnomalyRuntime({filename,scope,agents,authorize=()=>false,verify,verifyCompletion,intervalMs=60000,maxActions=50}){
+ if(!scope||!['tenantId','projectId'].every(k=>typeof scope[k]==='string'&&scope[k].trim()&&scope[k].length<=256))throw Error('INVALID_SCOPE');
+ const s=Object.freeze({tenantId:scope.tenantId,projectId:scope.projectId});
+ let closed=false,anomalies,actions,journal,scheduler,journalHealthy=true;
+ const allowed=p=>!closed&&authorize({...p,...s})===true;
+ try{
+ anomalies=openAnomalyStore({filename});
+ actions=openAnomalyActionStore({filename,authorize:allowed});
+ journal=openSchedulerStore({filename,authorize:allowed});
+ const coordinator=createAnomalyCoordinator({anomalies,actions,agents,authorize:allowed,verify,verifyCompletion});
+ const monitor=createAnomalyMonitor({anomalies,coordinator,listScopes:()=>[s],authorize:allowed,maxActions});
+ scheduler=createAnomalyScheduler({monitor,intervalMs,authorize:p=>allowed({...p,action:'scheduler:'+p.action})&&(p.action!=='tick'||journalHealthy),onEvent:event=>{try{journal.record(s,event);}catch{journalHealthy=false;}}});
+ return Object.freeze({
+ start:()=>!closed&&journalHealthy&&scheduler.start(),
+ stop:()=>!closed&&scheduler.stop(),
+ status:()=>({...scheduler.status(),journalHealthy,closed}),
+ history:options=>{if(closed)throw Error('RUNTIME_CLOSED');return journal.list(s,options);},
+ acceptEvidence:(id,evidence)=>{if(closed)throw Error('RUNTIME_CLOSED');return coordinator.acceptEvidence(s,id,evidence);},
+ close:()=>{if(closed)return;if(scheduler.status().active||scheduler.status().inFlight)throw Error('STOP_SCHEDULER_FIRST');closed=true;journal.close();actions.close();anomalies.close();}
+ });
+ }catch(e){journal?.close();actions?.close();anomalies?.close();throw e;}
+}
