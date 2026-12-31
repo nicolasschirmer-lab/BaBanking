@@ -1,2 +1,6 @@
 # Audit intermédiaire SEC-PQC-002/004
 CI 53035831809, commit 69af28feade09363f436c1b1df70e8845c6e81fa : 646/646 tests Node du dépôt, zéro échec; tests 593–595 réussis. Signature Ed25519 des résultats structurés et profil obligatoire testés avec clés réelles et transports simulés. Limites : normalisation JSON spécifique non standardisée, limites de ressources à renforcer avant sérialisation, validation stricte des objets à compléter, absence de transport distant qualifié, de gestion opérationnelle des clés et de profil PQC. Préconisation : adopter une sérialisation standard revue et bornée, puis qualifier la chaîne réelle. Pas de certification, pas de fusion, pas de déploiement. Recette navigateur en cours lors du relevé. Sentinelle indépendante restante.
+
+## Incrément de durcissement des tableaux
+
+Code 1c4d013857c3509da5aa41b90c3276fae64a9623, tests 1fb96ae767671747d7978a25044fd3a463ab074f. CI régression 53038752961 terminée avec succès; navigateur 53038752888 en cours au relevé. Rejet des tableaux exotiques, propriétés cachées et symboles, lecture des descripteurs sans invocation des accesseurs d'index. Nombre exact de tests non vérifié. Limites restantes : enveloppe externe, objets Proxy, bornes avant parsing réseau, sérialisation standard, transports et clés opérationnels. Qualification indépendante non acquise.
