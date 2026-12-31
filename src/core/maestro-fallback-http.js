@@ -3,7 +3,7 @@ const valid=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(x);
 export function createFallbackHttpHandler({resolveScope,execute,onDenied=()=>{}}={}){
  if(typeof resolveScope!=='function'||typeof execute!=='function')throw Error('INVALID_HANDLER');
  return async request=>{
- const url=new URL(request.url),action=url.pathname==='/api/maestro/fallback/step'?'plan':url.pathname==='/api/maestro/fallback/reconcile'?'reconcile':null;
+ const url=new URL(request.url),action=url.pathname==='/api/maestro/fallback/step'?'plan':url.pathname==='/api/maestro/fallback/reconcile'?'reconcile':url.pathname==='/api/maestro/fallback/continue'?'continue':null;
  const reply=auditedReply('fallback:'+ (action??'unknown'),onDenied);
  if(!action)return reply(404,{error:'NOT_FOUND'});
  if(request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
