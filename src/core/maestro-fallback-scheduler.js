@@ -1,5 +1,6 @@
+import {fallbackScopeKey,orderFallbackScan} from './maestro-fallback-scan-order.js';
 // One bounded cycle; host owns scheduling, durable state, credentials and evidence.
-export function createFallbackScheduler({listScopes,authorize,execute,journal,maxScopes=20,readCursor,writeCursor}){
+export function createFallbackScheduler({listScopes,authorize,execute,journal,maxScopes=20,readCursor,writeCursor,readAnchor,writeAnchor}){
  if(![listScopes,authorize,execute,journal].every(f=>typeof f==='function')||!Number.isSafeInteger(maxScopes)||maxScopes<1||maxScopes>100)throw Error('INVALID_CONFIGURATION');
  let busy=false,cursor=0;
  return async function cycle({now}){
@@ -7,19 +8,20 @@ export function createFallbackScheduler({listScopes,authorize,execute,journal,ma
  if(busy)return {status:'busy'};
  busy=true;
  try{
- const scopes=await listScopes();
+ let scopes=await listScopes();
  if(!Array.isArray(scopes))throw Error('INVALID_SCOPES');
  const seen=new Set();let checked=0;
- const saved=readCursor?await readCursor():cursor;
+ const anchored=typeof readAnchor==='function'&&typeof writeAnchor==='function';
+ if(anchored)scopes=orderFallbackScan(scopes,await readAnchor()).map(x=>x.entry);
+ const saved=anchored?0:readCursor?await readCursor():cursor;
  if(!Number.isSafeInteger(saved)||saved<0)throw Error('INVALID_CURSOR');
  const start=scopes.length?saved%scopes.length:0;
  for(let offset=0;offset<scopes.length;offset++){
  const index=(start+offset)%scopes.length;const entry=scopes[index];
  const scope=entry?.scope;
- if(![scope?.tenantId,scope?.projectId,scope?.runId].every(v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(v)))throw Error('INVALID_SCOPE');
- const canonical=JSON.stringify([scope.tenantId,scope.projectId,scope.runId]);
+ const canonical=fallbackScopeKey(scope);
  if(seen.has(canonical))continue;seen.add(canonical);
- if(checked>=maxScopes)break;checked++;cursor=(index+1)%scopes.length;if(writeCursor)await writeCursor(cursor);
+ if(checked>=maxScopes)break;checked++;cursor=(index+1)%scopes.length;if(anchored)await writeAnchor(scope);else if(writeCursor)await writeCursor(cursor);
  if(entry.retryAt!=null&&(!Number.isSafeInteger(entry.retryAt)||entry.retryAt>now))continue;
  const action=entry.pending===true?'continue':'plan';
  let allowed;
