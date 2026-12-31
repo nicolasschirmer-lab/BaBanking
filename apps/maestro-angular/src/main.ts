@@ -1,6 +1,7 @@
+import {SessionService} from './session.service';
 import {RecoveryComponent} from './recovery.component';
-import {Component,provideZonelessChangeDetection} from '@angular/core';
+import {Component,inject,provideZonelessChangeDetection} from '@angular/core';
 import {bootstrapApplication} from '@angular/platform-browser';
-@Component({selector:'maestro-root',standalone:true,imports:[RecoveryComponent],template:'<main><h1>Maestro Control Center</h1><p>Socle Angular — prototype non connecté.</p><maestro-recovery></maestro-recovery></main>'})
-class MaestroRoot {}
+@Component({selector:'maestro-root',standalone:true,imports:[RecoveryComponent],template:'<main><h1>Maestro Control Center</h1><p>Socle Angular — prototype non connecté.</p><p>{{sessions.session() ? "Session active" : "Non connecté"}}</p><maestro-recovery [tenantId]="sessions.session()?.tenantId ?? &quot;&quot;" [projectId]="sessions.session()?.projectId ?? &quot;&quot;" [credential]="sessions.session()?.credential ?? &quot;&quot;"></maestro-recovery></main>'})
+class MaestroRoot { readonly sessions=inject(SessionService); }
 bootstrapApplication(MaestroRoot,{providers:[provideZonelessChangeDetection()]}).catch(console.error);
