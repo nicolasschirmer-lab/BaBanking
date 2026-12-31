@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaultRegistry} from '../src/core/maestro-registry.js';
+import {buildDashboard} from '../src/core/maestro-dashboard.js';
+import {createTelemetry} from '../src/core/maestro-telemetry.js';
+test('registry, monitoring and dashboard remain separate: heartbeat never grants execution permission',()=>{
+ const scope={tenantId:'demo-tenant',projectId:'demo-project'};
+ const registry=defaultRegistry(),agents=registry.list();
+ let now=1000;
+ const telemetry=createTelemetry({...scope,componentIds:agents.map(a=>a.id),clock:()=>now,staleAfterMs:100});
+ telemetry.heartbeat({...scope,componentId:'eclaireur',sequence:1,health:'healthy'});
+ telemetry.recordRun({...scope,componentId:'eclaireur',sequence:2,outcome:'failure',durationMs:120});
+ telemetry.heartbeat({...scope,componentId:'sentinelle',sequence:1,health:'degraded'});
+ assert.equal(telemetry.snapshot(scope).counts.healthy,1);
+ assert.equal(telemetry.snapshot(scope).counts.degraded,1);
+ assert.equal(telemetry.snapshot(scope).counts.unknown,2);
+ assert.equal(registry.can('eclaireur','test','test:execute'),false);
+ const dashboard=buildDashboard({...scope,agents:registry.list(),runs:[]});
+ assert.ok(dashboard.agents.every(a=>a.available===false));
+ assert.equal(dashboard.qualificationRate,null);
+ now=1100;
+ assert.equal(telemetry.snapshot(scope).counts.stale,2);
+ assert.equal(registry.can('eclaireur','test','test:execute'),false);
+});
