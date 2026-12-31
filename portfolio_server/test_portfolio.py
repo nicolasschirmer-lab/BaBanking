@@ -44,6 +44,15 @@ class StorageTests(unittest.TestCase):
   for change in [lambda x:x.update(schemaVersion=True),lambda x:x['projects'][0]['items'][0].update(source='javascript:alert(1)'),lambda x:x.update(revision=True),lambda x:x.update(observedOn='2026-02-31'),lambda x:x['projects'][0]['items'][0].update(private='secret')]:
    x=catalog();change(x)
    with self.assertRaises(Invalid):validate_registry(x)
+ def test_governance_metadata_roundtrip_and_rejection(self):
+  x=catalog();item=x['projects'][0]['items'][0]
+  item.update(roadmapSprint=2,owner='Architecte',auditAcceptance='Recette validée',evidence='https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/123',technicalRecommendation={'title':'Design System','priority':'P1','roadmapSprint':3,'criteria':'Tests visuels','source':URL})
+  self.store.import_registry('a',x,SHA,0)
+  self.assertEqual(self.store.get('a')['registry'],x)
+  for patch in [{'roadmapSprint':True},{'owner':''},{'auditAcceptance':[]},{'evidence':'https://evil.example/123'},{'technicalRecommendation':{'title':'incomplet'}},{'technicalRecommendation':dict(item['technicalRecommendation'],source='javascript:alert(1)')}]:
+   bad=copy.deepcopy(x);bad['projects'][0]['items'][0].update(patch)
+   with self.assertRaises(Invalid):validate_registry(bad)
+  self.assertEqual(self.store.get('a')['registry'],x)
  def test_duplicate_refs_and_projects(self):
   for change in [lambda x:x['projects'].append(x['projects'][0]),lambda x:x['projects'][0]['items'].append(x['projects'][0]['items'][0])]:
    x=catalog();change(x)
