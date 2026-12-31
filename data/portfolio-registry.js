@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 33,
+  "revision": 34,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -425,6 +425,86 @@ export const portfolioRegistry = {
           "status": "Validé PO — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Testnet, Mirror Node, HCS, finalité et reprise; aucun fonds réel"
+        },
+        {
+          "ref": "BC-033",
+          "title": "Moteur de sélection des réseaux",
+          "priority": "P1",
+          "criteria": "Recommandation explicable selon politique client, sans transfert automatique",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-034",
+          "title": "Benchmark multiréseau",
+          "priority": "P1",
+          "criteria": "Mesures reproductibles coût, latence, finalité et disponibilité",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-035",
+          "title": "Estimation préalable des frais",
+          "priority": "P1",
+          "criteria": "Coût total estimé et refus si plafond dépassé",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-036",
+          "title": "Matrice de conformité par réseau",
+          "priority": "P0",
+          "criteria": "Refus par défaut des usages non autorisés; validation juridique externe",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-037",
+          "title": "Gestion des indisponibilités",
+          "priority": "P1",
+          "criteria": "Reprise bornée sans double transaction ni changement de réseau implicite",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-038",
+          "title": "Abstraction des SDK",
+          "priority": "P1",
+          "criteria": "Contrats communs et tests par adaptateur",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-039",
+          "title": "Vérification indépendante des preuves",
+          "priority": "P1",
+          "criteria": "Vérification hors producteur et refus des preuves altérées",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-040",
+          "title": "Tableau de bord multiblockchain",
+          "priority": "P2",
+          "criteria": "Statuts, coûts et finalité par réseau",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-041",
+          "title": "Politique de sélection par client",
+          "priority": "P1",
+          "criteria": "Isolation et liste de réseaux autorisés",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "BC-042",
+          "title": "Simulation sans transaction réelle",
+          "priority": "P1",
+          "criteria": "Aucun fonds réel ni dépense; tests locaux et testnets",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
