@@ -25,9 +25,21 @@ export function createSessionHttpHandler({login,logout,onDenied=()=>{},cookieOri
    if(typeof body?.assertion!=='string'||!body.assertion.trim()||body.assertion.length>16384)return reply(400,{error:'INVALID_REQUEST'});
    const session=await login(body.assertion);
    if(!cookieOrigin)return reply(200,session);
-   const ttl=Math.floor((session.expiresAt-now())/1000);
-   const cookie=sessionCookie(session.token,ttl);
-   const response=reply(200,{expiresAt:session.expiresAt});response.headers.set('Set-Cookie',cookie);return response;
+   const token=session?.token,expiresAt=session?.expiresAt;
+   const previous=readSessionCookie(request.headers.get('cookie'));
+   const cookieForTime=()=>{const time=now();if(!Number.isSafeInteger(time)||time<0||!Number.isSafeInteger(expiresAt))throw Error('INVALID_SESSION_COOKIE');return sessionCookie(token,Math.floor((expiresAt-time)/1000));};
+   try{
+    let cookie=cookieForTime();
+    if(previous){
+     if(previous===token)throw Error('SESSION_NOT_ROTATED');
+     await logout(previous);
+     cookie=cookieForTime();
+    }
+    const response=reply(200,{expiresAt});response.headers.set('Set-Cookie',cookie);return response;
+   }catch(error){
+    if(typeof token==='string'&&/^[a-f0-9]{64}$/.test(token)){try{await logout(token);}catch{/* No cookie or token is delivered on failure. */}}
+    throw error;
+   }
   }catch(e){return e?.message==='UNAUTHENTICATED'?reply(401,{error:'UNAUTHENTICATED'}):reply(500,{error:'INTERNAL_ERROR'});}
  };
 }
