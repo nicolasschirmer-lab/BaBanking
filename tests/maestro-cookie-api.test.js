@@ -35,4 +35,9 @@ test('fallback routes inherit cookie authentication and CSRF protection',async t
  assert.equal((await post('fallback/step?projectId=a&runId=r',{cookie,origin})).status,200);
  assert.equal((await post('fallback/reconcile?projectId=a&runId=r',{cookie,origin})).status,200);
  assert.equal(calls,2);
+ assert.equal((await post('fallback/continue?projectId=a&runId=r',{cookie,origin:'https://evil.example'})).status,403);
+ assert.equal((await post('fallback/continue?projectId=b&runId=r',{cookie,origin})).status,403);
+ assert.equal(calls,2);
+ assert.equal((await post('fallback/continue?projectId=a&runId=r',{cookie,origin})).status,200);
+ assert.equal(calls,3);
 });
