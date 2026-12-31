@@ -2,8 +2,10 @@ import {createServer} from 'node:http';
 import {Readable} from 'node:stream';
 import {createSessionHttpHandler} from './maestro-session-http.js';
 import {createDashboardHttpHandler} from './maestro-dashboard-http.js';
-export function createMaestroApiServer({login,logout,readDashboard}){
+import {createAnomalyHttpHandler} from './maestro-anomaly-http.js';
+export function createMaestroApiServer({login,logout,readDashboard,readAnomalies}){
  const session=createSessionHttpHandler({login,logout}),dashboard=createDashboardHttpHandler({readDashboard});
+ const anomalies=readAnomalies?createAnomalyHttpHandler({readAnomalies}):null;
  return createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:5000},async(req,res)=>{
   try{
    if(typeof req.url!=='string'||!req.url.startsWith('/')||req.url.startsWith('//'))throw Error('INVALID_URL');
@@ -12,7 +14,7 @@ export function createMaestroApiServer({login,logout,readDashboard}){
    const options={method:req.method,headers};
    const isSession=['/api/maestro/login','/api/maestro/logout'].includes(url.pathname);
    if(isSession&&req.method==='POST'&&url.pathname.endsWith('/login')){options.body=Readable.toWeb(req);options.duplex='half';}
-   const response=await (isSession?session:dashboard)(new Request(url,options));
+   const response=await (isSession?session:url.pathname==='/api/maestro/anomalies'&&anomalies?anomalies:dashboard)(new Request(url,options));
    res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));
   }catch{
    if(!res.headersSent)res.writeHead(500,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
