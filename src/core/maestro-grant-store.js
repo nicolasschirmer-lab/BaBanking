@@ -67,12 +67,25 @@ export function openGrantStore({filename,authorize,now=Date.now,isPrincipalActiv
   return db.prepare('SELECT seq,actor,operation,payload,expiresAt,at FROM delegation_audit WHERE tenantId=? AND projectId=? AND seq>? ORDER BY seq LIMIT ?').all(scope.tenantId,scope.projectId,after,limit).map(r=>({seq:r.seq,actor:r.actor,operation:r.operation,at:r.at,expiresAt:r.expiresAt,grant:JSON.parse(r.payload)}));
  }
  return Object.freeze({delegate,revokeDelegation,delegationHistory,grant:(actor,g)=>change(actor,g,'grant'),revoke:(actor,g)=>change(actor,g,'revoke'),
- findGrants(s){if(!s||!['userId','tenantId','projectId'].every(k=>valid(s[k])))throw Error('INVALID_SCOPE');const direct=db.prepare('SELECT payload FROM grants WHERE userId=? AND tenantId=? AND projectId=? AND revoked=0').all(s.userId,s.tenantId,s.projectId).map(r=>JSON.parse(r.payload));
- if(isPrincipalActive({id:s.userId,tenantId:s.tenantId})!==true)return direct;
- const delegated=db.prepare('SELECT d.payload,d.delegatorId FROM delegated_grants d JOIN grants p ON p.id=d.parentId WHERE d.userId=? AND d.tenantId=? AND d.projectId=? AND d.revoked=0 AND p.revoked=0 AND d.expiresAt>?').all(s.userId,s.tenantId,s.projectId,clock());
- const unique=new Map(direct.map(g=>[JSON.stringify(g),g]));
- for(const row of delegated){if(isPrincipalActive({id:row.delegatorId,tenantId:s.tenantId})!==true)continue;const g=normalize(JSON.parse(row.payload));unique.set(JSON.stringify(g),g);}
- return [...unique.values()];},
+ findGrants(input){
+  if(!input||!['userId','tenantId','projectId'].every(k=>valid(input[k])))throw Error('INVALID_SCOPE');
+  const s=Object.freeze({userId:input.userId,tenantId:input.tenantId,projectId:input.projectId});
+  const direct=()=>db.prepare('SELECT payload FROM grants WHERE userId=? AND tenantId=? AND projectId=? AND revoked=0').all(s.userId,s.tenantId,s.projectId).map(r=>JSON.parse(r.payload));
+  const recipient=()=>isPrincipalActive({id:s.userId,tenantId:s.tenantId})===true;
+  if(!recipient())return direct();
+  const delegated=()=>db.prepare('SELECT d.id,d.payload,d.delegatorId FROM delegated_grants d JOIN grants p ON p.id=d.parentId WHERE d.userId=? AND d.tenantId=? AND d.projectId=? AND d.revoked=0 AND p.revoked=0 AND d.expiresAt>?').all(s.userId,s.tenantId,s.projectId,clock());
+  const candidates=delegated(),approved=new Set(),principals=new Map();
+  for(const row of candidates){
+   if(!principals.has(row.delegatorId))principals.set(row.delegatorId,isPrincipalActive({id:row.delegatorId,tenantId:s.tenantId})===true);
+   if(principals.get(row.delegatorId))approved.add(row.id);
+  }
+  if(!approved.size||!recipient())return direct();
+  // Re-read after identity callbacks; an expired/revoked snapshot never grants access.
+  const current=delegated();
+  const unique=new Map(direct().map(g=>[JSON.stringify(g),g]));
+  for(const row of current){if(!approved.has(row.id))continue;const g=normalize(JSON.parse(row.payload));unique.set(JSON.stringify(g),g);}
+  return [...unique.values()];
+ },
  history(actor,scope,{after=0,limit=100}={}){
  if(!valid(actor)||!scope||!valid(scope.tenantId)||!valid(scope.projectId)||!Number.isSafeInteger(after)||after<0||!Number.isSafeInteger(limit)||limit<1||limit>500)throw Error('INVALID_SCOPE');
  if(authorize({actor,tenantId:scope.tenantId,projectId:scope.projectId,operation:'audit:read'})!==true)throw Error('FORBIDDEN');
