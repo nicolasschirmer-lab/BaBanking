@@ -26,3 +26,6 @@ L'entrée index.html charge app.js et editor.js, stockage ba-v2 (docs). Les modu
 editor.js rechargeait le diagramme mais conservait le texte des spécifications, les champs sélectionnés et le mode de liaison. Réinitialisation de ces états lors du changement. Test E2E Banque A → Projet B → Banque A.
 ## QA-007 — garde de qualification
 Backlog projet : refus des doublons locaux, références orphelines, cycles et collections invalides ; garde suite vide, preuve obligatoire pour un test réussi, qualification recalculée après changement. Aucun GO sur simple absence d'échec. La preuve reste déclarative et ne constitue pas un contrôle indépendant.
+
+## QA-008 — clôture sans rejeu et preuve obsolète
+Une anomalie doit passer Ouverte → À rejouer → Clôturée, avec correction non vide et résultat déclaré réussi postérieur à la correction. Un échec rouvre une anomalie clôturée ou à rejouer ; un échec/bloqué crée une anomalie automatique unique par exigence. Les campagnes restent historisées, mais deviennent obsolètes après changement de révision. Contrôles Node et navigateur ajoutés.

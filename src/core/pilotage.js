@@ -1,3 +1,4 @@
+import {normalizeQuality,touch,afterResult} from './quality-records.js';
 // Pilotage local : aucune écriture inter-projet, décision calculée à chaque lecture.
 export const statuses=['À faire','En cours','Terminé'];
 export const results=['À exécuter','Réussi','Échec','Bloqué'];
@@ -24,25 +25,25 @@ export function normalizeWorkspace(raw){
   if(!record(p)||!nonempty(p.id)||!nonempty(p.name)||!record(p.docs)||seen.has(p.id))throw Error('Projet invalide ou identifiant en double.');
   seen.add(p.id);const items=p.backlog===undefined?[]:p.backlog;
   validateBacklog(items);
-  return {...p,backlog:items};
+  return normalizeQuality({...p,backlog:items});
  });
  return {...raw,projects,active:seen.has(raw.active)?raw.active:null};
 }
 export function findProject(db,id){const p=db.projects.find(p=>p.id===id);if(!p)throw Error('Projet introuvable.');return p}
 export function makeProject(name,id){
  if(!nonempty(name)||!nonempty(id))throw Error('Nom ou identifiant manquant.');
- return {id,name:name.trim(),docs:{},backlog:[]};
+ return {id,name:name.trim(),docs:{},backlog:[],qualityRevision:0,anomalies:[],campaigns:[]};
 }
 export function addItem(db,id,input){
  const p=findProject(db,id);
  const item={ref:input.ref,title:input.title,criteria:input.criteria,priority:input.priority,dependsOn:input.dependsOn,status:'À faire',test:{status:'À exécuter',evidence:''}};
- const next=[...p.backlog,item];validateBacklog(next);p.backlog=next;return item;
+ const next=[...p.backlog,item];validateBacklog(next);touch(p);p.backlog=next;return item;
 }
 export function updateItem(db,id,ref,status,testStatus,evidence){
  const p=findProject(db,id);
  if(!p.backlog.some(x=>x.ref===ref))throw Error('Exigence introuvable.');
  const next=p.backlog.map(x=>x.ref===ref?{...x,status,test:{status:testStatus,evidence}}:x);
- validateBacklog(next);p.backlog=next;
+ validateBacklog(next);const revision=touch(p);p.backlog=next.map(x=>x.ref===ref?{...x,testRevision:revision}:x);afterResult(p,ref,testStatus);
 }
 export function qualify(items){
  try{validateBacklog(items)}catch(e){return {qualified:false,total:0,done:0,passed:0,failed:0,blocked:0,reason:e.message}}

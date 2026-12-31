@@ -1,4 +1,6 @@
-import {addItem,updateItem,qualify,createArcanaPilot,statuses,results,priorities} from './src/core/pilotage.js';
+import {reportAnomaly,markFixed,closeAfterReplay} from './src/core/quality-records.js';
+import {projectDecision,campaignState,campaignResult,runDocumentaryCampaign,runSimulationCampaign} from './src/core/sentinelle.js';
+import {addItem,updateItem,createArcanaPilot,statuses,results,priorities} from './src/core/pilotage.js';
 const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
 function button(txt,fn){const n=el('button',txt);n.type='button';n.onclick=fn;return n}
 function field(parent,label,name,opts,value=''){
@@ -13,8 +15,9 @@ export function renderPilotage(host,db,project,commit,selectProject,newId){
  dashboard.append(el('h3','Tous les projets'));
  if(!db.projects.length)dashboard.append(el('p','Aucun projet enregistré.'));
  for(const p of db.projects){
-  const q=qualify(p.backlog),card=el('article');
+  const q=projectDecision(p),card=el('article');
   card.className='pilot-card';card.append(el('h4',p.name),el('p',q.done+' / '+q.total+' exigences terminées · '+q.passed+' / '+q.total+' tests réussis'),el('p',(q.qualified?'GO documentaire':'NO GO')+' — '+q.reason));
+  card.append(el('p','Anomalies ouvertes : '+q.openAnomalies+' · Campagne documentaire : '+campaignState(p,'documentaire')));
   const open=button('Ouvrir '+p.name,()=>selectProject(p.id));open.disabled=project?.id===p.id;card.append(open);dashboard.append(card);
  }
  host.append(dashboard);
@@ -39,4 +42,44 @@ export function renderPilotage(host,db,project,commit,selectProject,newId){
   const b=el('button','Enregistrer le résultat');b.type='submit';f.append(b);
   f.onsubmit=e=>{e.preventDefault();safe(()=>{updateItem(db,project.id,x.ref,state.value,result.value,evidence.value.trim());commit()})};host.append(f);
  }
+ renderQuality(host,project,commit,newId,feedback);
+}
+function renderQuality(host,p,commit,newId,feedback){
+ const safe=fn=>{try{fn()}catch(e){feedback.textContent=e.message}};
+ const anomalies=el('section');anomalies.className='pilot-card';anomalies.append(el('h3','Registre des anomalies — '+p.name));
+ if(p.backlog.length){
+  const form=el('form');form.className='pilot-card';
+  const ref=field(form,'Exigence concernée','anomalyRef',p.backlog.map(x=>x.ref),p.backlog[0].ref);
+  const title=field(form,'Description de l’anomalie','anomalyTitle',null);title.required=true;
+  const priority=field(form,'Sévérité','anomalyPriority',priorities,'P1');
+  const submit=el('button','Déclarer une anomalie');submit.type='submit';form.append(submit);
+  form.onsubmit=e=>{e.preventDefault();safe(()=>{reportAnomaly(p,{id:newId(),ref:ref.value,title:title.value.trim(),priority:priority.value});commit()})};anomalies.append(form);
+ }
+ if(!p.anomalies.length)anomalies.append(el('p','Aucune anomalie enregistrée.'));
+ for(const a of p.anomalies){
+  const card=el('article');card.className='pilot-card';card.dataset.anomaly=a.id;
+  card.append(el('h4',a.ref+' — '+a.title),el('p',a.priority+' · '+a.status));
+  if(a.correction)card.append(el('p','Correction : '+a.correction));
+  if(a.replayEvidence)card.append(el('p','Preuve de rejeu déclarée : '+a.replayEvidence));
+  if(a.status==='Ouverte'){
+   const correction=field(card,'Correction réalisée','correction',null);
+   card.append(button('Marquer corrigée',()=>safe(()=>{markFixed(p,a.id,correction.value);commit()})));
+  }else if(a.status==='À rejouer')card.append(button('Clôturer après rejeu',()=>safe(()=>{closeAfterReplay(p,a.id);commit()})));
+  anomalies.append(card);
+ }
+ host.append(anomalies);
+ const campaigns=el('section');campaigns.className='pilot-card';campaigns.append(el('h3','Campagnes et preuves'),
+  el('p','La campagne documentaire contrôle le périmètre, les résultats déclarés et les anomalies. Elle ne teste pas le logiciel métier. La campagne Frottement exécute 20 simulations bancaires illustratives, sans modifier la qualification documentaire.'));
+ campaigns.append(el('p','Documentaire : '+campaignState(p,'documentaire')),button('Exécuter la campagne documentaire',()=>safe(()=>{runDocumentaryCampaign(p,newId());commit()})));
+ const sim=button('Exécuter les simulations Frottement',async()=>{sim.disabled=true;try{await runSimulationCampaign(p,newId());commit()}catch(e){feedback.textContent=e.message;sim.disabled=false}});
+ campaigns.append(el('p','Frottement : '+campaignState(p,'frottement')),sim);
+ if(!p.campaigns.length)campaigns.append(el('p','Aucune campagne exécutée.'));
+ for(const c of [...p.campaigns].reverse()){
+  const d=el('details');d.className='pilot-card';d.dataset.campaign=c.kind;
+  const r=campaignResult(c);d.append(el('summary',c.kind+' · '+r.passed+'/'+r.total+' · '+c.date+(c.revision!==p.qualityRevision?' · historique / à rejouer':'')));
+  for(const x of c.cases)d.append(el('p',x.id+' — '+x.status+' | attendu : '+JSON.stringify(x.expected)+' | obtenu : '+JSON.stringify(x.actual)+(x.error?' | erreur : '+x.error:'')));
+  campaigns.append(d);
+ }
+ host.append(campaigns);
+
 }
