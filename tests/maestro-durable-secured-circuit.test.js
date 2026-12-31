@@ -20,7 +20,7 @@ test('secured remote repair persists in SQLite and reopening does not repeat rep
  const store=open();store.register({...scope,project:project()});
  const agents={},signers={};for(const role of ['architecte','eclaireur','sentinelle']){const k=generateKeyPairSync('ed25519');agents[role]={url:'https://'+role+'.example/tasks',token:'test-'+role,publicKey:k.publicKey.export({type:'spki',format:'pem'})};signers[role]=createTaskReceiptSigner({role,privateKey:k.privateKey.export({type:'pkcs8',format:'pem'})});}
  const registry=defaultRegistry();for(const role of Object.keys(roles))registry.setAvailable(role,true);
- const calls=[];const config={agents,registry,authorize:()=>true,clock:()=>time,resolveGrant:({subjectId,tenantId,projectId,action})=>({subjectId,tenantId,projectId,actions:[action],expiresAt:time+100000,level:'supervised',remainingBudgetCents:0}),fetchImpl:async(url,opts)=>{
+ const calls=[];const config={agents,registry,authorize:()=>true,clock:()=>time,resolveGrant:({subjectId,tenantId,projectId,action})=>({subjectId,tenantId,projectId,actions:[action],revoked:false,expiresAt:time+100000,level:'supervised',remainingBudgetCents:0}),fetchImpl:async(url,opts)=>{
  const task=JSON.parse(opts.body);const role=Object.keys(agents).find(k=>agents[k].url===url);calls.push(role);const {tenantId,projectId,runId,taskKey,subjectId}=task;
  if(role==='architecte')return Response.json(signers[role]({tenantId,projectId,runId,taskKey,subjectId,role,phase:'repair',result:{taskKey,baseCommit:task.baseCommit,commit:'2'.repeat(40),branch:task.branch,diffHash:'d'.repeat(64),recoveryHash:'e'.repeat(64),isolated:true,recoveryVerified:true,contractsPreserved:true,externalActions:false,correction:'Fixed'}}));
  throw Error('simulated unavailable agent');
