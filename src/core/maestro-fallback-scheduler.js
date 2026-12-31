@@ -1,0 +1,32 @@
+// One bounded cycle; host owns scheduling, durable state, credentials and evidence.
+export function createFallbackScheduler({listScopes,authorize,execute,journal,maxScopes=20}){
+ if(![listScopes,authorize,execute,journal].every(f=>typeof f==='function')||!Number.isSafeInteger(maxScopes)||maxScopes<1||maxScopes>100)throw Error('INVALID_CONFIGURATION');
+ let busy=false;
+ return async function cycle({now}){
+ if(!Number.isSafeInteger(now)||now<0)throw Error('INVALID_TIME');
+ if(busy)return {status:'busy'};
+ busy=true;
+ try{
+ const scopes=await listScopes();
+ if(!Array.isArray(scopes))throw Error('INVALID_SCOPES');
+ const seen=new Set();let checked=0;
+ for(const entry of scopes){
+ const scope=entry?.scope;
+ if(![scope?.tenantId,scope?.projectId,scope?.runId].every(v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(v)))throw Error('INVALID_SCOPE');
+ const key=JSON.stringify(scope);const canonical=JSON.stringify([scope.tenantId,scope.projectId,scope.runId]);
+ if(seen.has(canonical))continue;seen.add(canonical);
+ if(checked>=maxScopes)break;checked++;
+ if(entry.retryAt!=null&&(!Number.isSafeInteger(entry.retryAt)||entry.retryAt>now))continue;
+ const action=entry.pending===true?'continue':'plan';
+ if(await authorize(scope,action)!==true)continue;
+ let result;
+ try{result=await execute({scope,action});}catch{await journal({scope,action,status:'execution-unavailable',now});continue;}
+ const status=result?.status;
+ if(!['completed','failed','reconciliation-required','nothing-pending','no-accessible-work','budget-exhausted'].includes(status))throw Error('INVALID_STATUS');
+ await journal({scope,action,status,now});
+ if(status==='completed')return {status:'productive',checked};
+ }
+ return {status:'cycle-exhausted',checked};
+ }finally{busy=false;}
+ };
+}
