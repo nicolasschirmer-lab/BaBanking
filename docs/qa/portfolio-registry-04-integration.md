@@ -26,3 +26,10 @@ Après démarrage local de l'API avec droits privés, définir uniquement côté
 - Trois sessions HTTP locales, identité différente, chacune révision 2, 11 projets et 111 PBI; revalidation 304 effective. Serveur éteint après recette. Test d'un jeton Atlas incorrect: refus 401 sur jeu isolé.
 - 73 tests Node locaux + 36 tests Python locaux (dont 13 nouveaux), tous réussis. Ces chiffres couvrent les fichiers matérialisés, pas une CI distante ni une qualification navigateur.
 - GO recette technique locale pour synchronisation/transport. NO-GO livraison publique: passerelle authentifiée, stockage permanent, orchestration de sync, intégration UI, CI et E2E restent à qualifier. Le planificateur Git existant n'assure pas encore la synchronisation SQLite.
+
+## Qualification navigateur — registre V24, 31/12/2026
+- Site professionnel : 34 éléments documentés, sources Git immuables, rattachement local et absence de qualification implicite vérifiés sur desktop, tablette et mobile (run 52989397562).
+- Campagne initiale : 60/69 ; neuf assertions obsolètes sur les messages de validation crédit et affacturage. Correction des assertions, sans modification des règles de calcul.
+- Commit qualifié : 4f386b9f7f9652727ab4941cee753040f5a5dc9f. Non-régression : [PASS](https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52989684947). Navigateur : [69/69 PASS](https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52989684966).
+- IQC : taux de réussite navigateur 86,96 % → 100 % (+13,04 points), indicateur de recette uniquement. UX, sécurité, performance et maintenabilité non mesurées exhaustivement ; aucun IQC composite certifié. La correction des assertions ne constitue pas une amélioration mesurée de la fiabilité du produit.
+- GO technique du périmètre navigateur testé ; NO-GO publication et exploitation SQLite permanente. Aucun merge ni déploiement.
