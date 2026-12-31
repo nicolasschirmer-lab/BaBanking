@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 3,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -176,175 +176,182 @@ export const portfolioRegistry = {
           "title": "registre agents",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-REGISTRY.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-REGISTRY.md"
         },
         {
           "ref": "MAE-002",
           "title": "moteur",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-WORKFLOW.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-WORKFLOW.md"
         },
         {
           "ref": "MAE-003",
           "title": "contrats",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-MESSAGE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-MESSAGE.md"
         },
         {
           "ref": "MAE-004",
           "title": "reprises",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-RETRY.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-RETRY.md"
         },
         {
           "ref": "MAE-005",
           "title": "historique",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-AUDIT.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-AUDIT.md"
         },
         {
           "ref": "MAE-006",
           "title": "permissions",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-PERMISSIONS.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-PERMISSIONS.md"
         },
         {
           "ref": "MAE-007",
           "title": "supervision",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-DASHBOARD.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-DASHBOARD.md"
         },
         {
           "ref": "MAE-008",
           "title": "capitalisation",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-KNOWLEDGE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-KNOWLEDGE.md"
         },
         {
           "ref": "MAE-009",
           "title": "budgets",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-BUDGET.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-BUDGET.md"
         },
         {
           "ref": "MAE-010",
           "title": "API autonome",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-API.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-API.md"
         },
         {
           "ref": "MAE-011",
           "title": "indice de faisabilité fondé sur preuves et données manquantes explicites",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-FEASIBILITY.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-FEASIBILITY.md"
         },
         {
           "ref": "MAE-012",
           "title": "historique permanent",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-HISTORY.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-HISTORY.md"
         },
         {
           "ref": "MAE-013",
           "title": "console multiclient",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-CONSOLE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-CONSOLE.md"
         },
         {
           "ref": "MAE-014",
           "title": "inventaire",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-INVENTORY.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-INVENTORY.md"
         },
         {
           "ref": "MAE-015",
           "title": "déploiement distant signé et autorisé",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-ROLLOUT.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-ROLLOUT.md"
         },
         {
           "ref": "MAE-016",
           "title": "rollback",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-ROLLBACK.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-ROLLBACK.md"
         },
         {
           "ref": "MAE-017",
           "title": "télémétrie minimale",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-TELEMETRY.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-TELEMETRY.md"
         },
         {
           "ref": "MAE-018",
           "title": "licences",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-LICENSE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-LICENSE.md"
         },
         {
           "ref": "MAE-019",
           "title": "intégration Atlas",
           "priority": null,
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/MAESTRO-ATLAS.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-ATLAS.md"
         },
         {
           "ref": "MAE-020",
           "title": "délégation granulaire",
           "priority": null,
           "status": "À développer (besoin documenté)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-021",
           "title": "portail client",
           "priority": null,
           "status": "À développer (besoin documenté)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-022",
           "title": "budgets et quotas",
           "priority": null,
           "status": "À développer (besoin documenté)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-023",
           "title": "capitalisation réutilisable",
           "priority": null,
           "status": "À développer (besoin documenté)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-024",
           "title": "autonomie selon risque",
           "priority": null,
           "status": "À développer (besoin documenté)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
         },
         {
           "ref": "MAE-025",
           "title": "audit des délégations",
           "priority": null,
           "status": "À développer (besoin documenté)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/0cf1215e7c27ed9b5da1aab9f08062822a96bcec/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
+        },
+        {
+          "ref": "MAE-026",
+          "title": "Gestion technique autonome et refactoring contrôlé",
+          "priority": null,
+          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/5e3e96781b770d7d98ea75539652a122551c4b3b/docs/architecture/MAESTRO-REFACTOR.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
