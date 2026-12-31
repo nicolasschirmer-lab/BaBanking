@@ -1,8 +1,9 @@
+import {TASK_SCOPE_FIELDS,validTaskScope} from './maestro-task-scope.js';
 import {DatabaseSync} from 'node:sqlite';
 import {isAbsolute,dirname} from 'node:path';
 import {lstatSync,existsSync,openSync,closeSync} from 'node:fs';
-const fields=['tenantId','projectId','runId','key'];
-function keys(s){if(!fields.every(k=>typeof s?.[k]==='string'&&s[k].trim()&&s[k].length<=256))throw Error('INVALID_SCOPE');return fields.map(k=>s[k]);}
+const fields=TASK_SCOPE_FIELDS;
+function keys(s){if(!validTaskScope(s,{maxLength:256}))throw Error('INVALID_SCOPE');return fields.map(k=>s[k]);}
 export function openTaskStore({filename}){
  if(typeof filename!=='string'||!isAbsolute(filename))throw Error('INVALID_PATH');
  const dir=lstatSync(dirname(filename));
