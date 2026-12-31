@@ -1,3 +1,4 @@
+import {requestMaestro} from './maestro-api-client.js';
 import {isSupervisionResponse,isSupervisionControlResponse} from '../contracts/maestro-api-validation.js';
 export async function loadMaestroSupervision({root,tenantId,projectId,credential,fetchImpl=globalThis.fetch,signal}){
  const doc=root.ownerDocument;
@@ -5,10 +6,7 @@ export async function loadMaestroSupervision({root,tenantId,projectId,credential
  const message=(text,role='status')=>{const p=make('p',text);p.setAttribute('role',role);root.replaceChildren(p);};
  if(!projectId||!tenantId||!credential){message('Connectez-vous et sélectionnez un projet.');return;}
  const request=async(command)=>{
- const response=await fetchImpl('/api/maestro/supervision'+(command?'/'+command:'')+'?'+new URLSearchParams({projectId}),{method:command?'POST':'GET',headers:{Authorization:'Bearer '+credential},cache:'no-store',redirect:'error',signal});
- if(response.status===401||response.status===403)throw Error('FORBIDDEN');
- if(!response.ok)throw Error('UNAVAILABLE');
- const data=await response.json();
+ const data=await requestMaestro({endpoint:command?'supervision/'+command:'supervision',projectId,credential,fetchImpl,signal});
  if(!(command?isSupervisionControlResponse:isSupervisionResponse)(data,{tenantId,projectId}))throw Error('SCOPE');
  return data;
  };
