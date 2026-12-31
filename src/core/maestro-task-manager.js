@@ -1,3 +1,4 @@
+import {TASK_SCOPE_FIELDS,validTaskScope} from './maestro-task-scope.js';
 import {planTaskRecovery} from './maestro-task-recovery.js';
 import {reconcileTask} from './maestro-task-reconciliation.js';
 const roles=new Set(['architecte','eclaireur','sentinelle']);
@@ -5,7 +6,7 @@ export function createTaskManager({store,adapters,authorize}){
  if(typeof store?.read!=='function'||typeof store?.claim!=='function'||typeof store?.record!=='function'||typeof authorize!=='function')throw Error('INVALID_MANAGER');
  return Object.freeze({async advance(scope){
   const task=await store.read(scope);
-  if(!task||!['key','projectId','runId','tenantId'].every(k=>typeof scope?.[k]==='string'&&scope[k].trim()&&task[k]===scope[k])||!roles.has(task.agent))throw Error('INVALID_SCOPE');
+  if(!task||!validTaskScope(scope)||!TASK_SCOPE_FIELDS.every(k=>task[k]===scope[k])||!roles.has(task.agent))throw Error('INVALID_SCOPE');
   const decision=planTaskRecovery([task])[0];
   if(decision.action==='skip')return decision;
   if(await authorize({...scope,agent:task.agent,action:decision.action})!==true)return {action:'block',reason:'FORBIDDEN'};
