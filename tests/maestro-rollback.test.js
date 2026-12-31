@@ -22,3 +22,6 @@ test('reject skipped, repeated, stale or cross-tenant receipts',()=>{for(const r
 test('cannot advance past pending or failed restoration',()=>{for(const status of ['pending','failed'])assert.throws(()=>planRollback({...base(),restorations:[receipt('b',status),receipt('a')]}));});
 test('revalidation of next restoration authorization',()=>{const x=base();x.deployments[0].approval.revoked=true;assert.equal(planRollback({...x,restorations:[receipt()]}).reason,'ROLLBACK_NOT_AUTHORIZED');});
 test('does not mutate inputs',()=>{const x=base(),copy=structuredClone(x);planRollback(x);assert.deepEqual(x,copy);});
+
+test('invalid backup blocks every target and preserves input state',()=>{for(const backup of [null,{}, {id:'b-b',verified:true}]){const x=base();x.deployments[1].backup=backup;const copy=structuredClone(x);const result=planRollback(x);assert.equal(result.state,'blocked');assert.equal(result.reason,'BACKUP_NOT_VERIFIED');assert.deepEqual(result.targets,[]);assert.deepEqual(x,copy);}});
+test('revoked approval cannot produce a restoration target',()=>{const x=change('approval',{revoked:true});const copy=structuredClone(x);const result=planRollback(x);assert.equal(result.state,'blocked');assert.deepEqual(result.targets,[]);assert.deepEqual(x,copy);});
