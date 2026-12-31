@@ -10,3 +10,5 @@ test('no work returns retry date',()=>assert.deepEqual(run({attempted:['audit']}
 test('resolved blocker allows resumption',()=>assert.equal(run({blockers:[{id:'node',resolved:true}]}).id,'angular'));
 test('attempt budget stops loop',()=>assert.equal(run({attempted:['audit'],maxAttempts:1}).status,'budget-exhausted'));
 test('duplicate blockers do not prevent unrelated work',()=>assert.equal(run({blockers:[{id:'node'},{id:'node'}]}).id,'audit'));
+
+test('directly blocked work is excluded even when marked ready',()=>{const items=[{id:'blocked',authorized:true,ready:true,priority:1,dependencies:[]},{id:'alternative',authorized:true,ready:true,priority:2,dependencies:[]}];assert.deepEqual(selectNextWork({items,blockers:[{id:'blocked',resolved:false}],now:1}),{status:'selected',id:'alternative'});});
