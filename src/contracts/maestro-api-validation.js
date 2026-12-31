@@ -50,7 +50,7 @@ const statusValid=s=>!!s&&['active','inFlight','journalHealthy','telemetryHealth
 const agentNames=['architecte','eclaireur','sentinelle','maestro'];
 const agentRows=(rows,check)=>Array.isArray(rows)&&rows.length===4&&new Set(rows.map(r=>r?.agent)).size===4&&rows.every(r=>r&&agentNames.includes(r.agent)&&check(r));
 export function isSupervisionResponse(v,s){
- return scoped(v,s)&&statusValid(v.status)&&Array.isArray(v.history)&&v.history.length<=100&&v.history.every(e=>e&&dateString(e.at)&&(e.state==='completed'?natural(e.processed):e.state==='blocked'?e.reason==='FORBIDDEN':e.state==='failed'&&e.reason==='SCHEDULER_TICK_FAILED'))&&
+ return scoped(v,s)&&statusValid(v.status)&&(v.securityAuditAvailable===undefined||typeof v.securityAuditAvailable==='boolean')&&Array.isArray(v.history)&&v.history.length<=100&&v.history.every(e=>e&&dateString(e.at)&&(e.state==='completed'?natural(e.processed):e.state==='blocked'?e.reason==='FORBIDDEN':e.state==='failed'&&e.reason==='SCHEDULER_TICK_FAILED'))&&
  (v.agents===undefined||agentRows(v.agents,r=>typeof r.configured==='boolean'&&r.availability==='unknown'&&[r.reserved,r.claimed,r.completed].every(natural)&&(r.lastMissionAt===null||dateString(r.lastMissionAt))))&&
  (v.telemetry===undefined||agentRows(v.telemetry,r=>natural(r.communications)&&natural(r.errors)&&r.errors<=r.communications&&(r.communications===0?r.communicationSuccessRate===null&&r.meanResponseMs===null&&r.lastCommunicationAt===null:r.communicationSuccessRate===(r.communications-r.errors)/r.communications&&Number.isFinite(r.meanResponseMs)&&r.meanResponseMs>=0&&dateString(r.lastCommunicationAt))));
 }
