@@ -1,3 +1,4 @@
+import {requestMaestro} from './maestro-api-client.js';
 import {isDashboardResponse} from '../contracts/maestro-api-validation.js';
 import {renderMaestroDashboard} from './maestro-dashboard-view.js';
 export async function loadMaestroDashboard({root,tenantId,projectId,credential,fetchImpl=globalThis.fetch,signal}){
@@ -6,13 +7,9 @@ export async function loadMaestroDashboard({root,tenantId,projectId,credential,f
  if(!credential||!tenantId){message('Connectez-vous pour accéder à la supervision Maestro.');return;}
  message('Chargement de la supervision Maestro…');
  try{
- const response=await fetchImpl('/api/maestro/dashboard?'+new URLSearchParams({projectId}),{headers:{Authorization:'Bearer '+credential},cache:'no-store',redirect:'error',signal});
- if(signal?.aborted)return;
- if(response.status===401||response.status===403){message('Accès à Maestro refusé. Vérifiez vos droits ou reconnectez-vous.','alert');return;}
- if(!response.ok)throw Error('UNAVAILABLE');
- const data=await response.json();
+ const data=await requestMaestro({endpoint:'dashboard',projectId,credential,fetchImpl,signal});
  if(signal?.aborted)return;
  if(!isDashboardResponse(data,{tenantId,projectId}))throw Error('SCOPE');
  renderMaestroDashboard(root,{tenantId,projectId,tasks:data.tasks.map(t=>({...t,tenantId,projectId}))});
- }catch{if(!signal?.aborted)message('La supervision Maestro est momentanément indisponible.','alert');}
+ }catch(e){if(!signal?.aborted)message(e.message==='FORBIDDEN'?'Accès à Maestro refusé. Vérifiez vos droits ou reconnectez-vous.':'La supervision Maestro est momentanément indisponible.','alert');}
 }
