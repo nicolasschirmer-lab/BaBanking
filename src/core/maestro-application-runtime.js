@@ -7,7 +7,12 @@ export function openMaestroApplication({filename,authorizeAdmin,authorizeEngine,
  const store=openTaskStore({filename});let security,anomalies;
  try{
  anomalies=openAnomalyStore({filename});
- const engine=createMaestroOrchestrator({store,authorize:authorizeEngine,token,repository,ref,fetchImpl,onDiagnostic});
+ const persistDiagnostic=async diagnostic=>{
+  const entry=anomalies.record(diagnostic,new Date().toISOString());
+  if(typeof onDiagnostic==='function')await onDiagnostic(diagnostic);
+  return entry;
+ };
+ const engine=createMaestroOrchestrator({store,authorize:authorizeEngine,token,repository,ref,fetchImpl,onDiagnostic:persistDiagnostic});
  // Dashboard gateway checks authenticated principal and every task grant before this read-only engine call.
  const reader=createMaestroOrchestrator({store,authorize:({action})=>action==='read',token,repository,ref,fetchImpl});
  security=openSecurityRuntime({filename,authorizeAdmin,verifyIdentity,listTaskScopes:store.listTaskScopes,listAnomalies:anomalies.list,orchestrator:{status:reader.status},sessionOptions});
@@ -18,5 +23,5 @@ export function openMaestroApplication({filename,authorizeAdmin,authorizeEngine,
  try{if(server.listening)await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
  finally{try{security.close();}finally{try{anomalies?.close();}finally{store.close();}}}
  }});
- }catch(e){try{security?.close();}finally{store.close();}throw e;}
+ }catch(e){try{security?.close();}finally{try{anomalies?.close();}finally{store.close();}}throw e;}
 }
