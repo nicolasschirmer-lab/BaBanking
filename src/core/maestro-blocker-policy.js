@@ -7,7 +7,7 @@ export function selectNextWork({items, blockers, attempted = [], now, maxAttempt
   if (seen.size >= maxAttempts) return {status:'budget-exhausted'};
   const blocked = new Set(blockers.filter(b => b && b.resolved !== true).map(b => b.id));
   const candidates = items.filter(i => i && typeof i.id === 'string' &&
-    i.authorized === true && i.ready === true && !seen.has(i.id) &&
+    i.authorized === true && i.ready === true && !seen.has(i.id) && !blocked.has(i.id) &&
     Array.isArray(i.dependencies) && i.dependencies.every(d => !blocked.has(d)));
   candidates.sort((a,b) => (Number.isFinite(a.priority)?a.priority:Infinity) -
     (Number.isFinite(b.priority)?b.priority:Infinity) || a.id.localeCompare(b.id));
