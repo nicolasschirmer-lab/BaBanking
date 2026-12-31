@@ -12,7 +12,7 @@ export function createGithubTransport({client,repository,ref,workflows}){
   async submit(s){
    const t=target(s);
    if(s.idempotencyKey!==JSON.stringify([s.tenantId,s.projectId,s.runId,s.key]))throw Error('INVALID_IDEMPOTENCY_KEY');
-   await client.dispatch({repository,ref,workflow:t.workflow,inputs:{maestro_task:JSON.stringify(t.task)}});
+   await client.dispatch({repository,ref,workflow:t.workflow,inputs:{maestro_task:JSON.stringify({...t.task,...(s.expectedCommit?{expectedCommit:s.expectedCommit}:{})})}});
   },
   async lookup(s){return client.lookupReceipt(target(s));}
  });
