@@ -11,3 +11,5 @@ try{
  const start=performance.now();for(let i=0;i<1000;i++)fn(i);const totalMs=performance.now()-start;console.log(JSON.stringify({name,rows:2000,operations:1000,totalMs,msPerOperation:totalMs/1000}));
  }
 }finally{store.close();rmSync(dir,{recursive:true,force:true});}
+
+// Indexed schema comparison: identical workload.
