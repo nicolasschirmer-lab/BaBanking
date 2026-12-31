@@ -3,7 +3,7 @@ export function renderMaestroDashboard(root,context){
  const doc=root.ownerDocument;
  const node=(tag,value)=>{const e=doc.createElement(tag);e.textContent=value;return e;};
  const section=doc.createElement('section');
- section.append(node('h2','Supervision Maestro'));
+ section.append(node('h3','Suivi des tâches'));
  try{
  const d=buildTaskDashboard(context);
  const summary=doc.createElement('p');summary.setAttribute('role','status');
