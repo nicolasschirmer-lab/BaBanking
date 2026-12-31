@@ -21,3 +21,11 @@ test('runtime denies access before reading backlog',async t=>{
  try{await assert.rejects(runtime.step(scope),/FORBIDDEN/);}finally{runtime.close();}
 });
 test('runtime requires a trusted resolver',t=>assert.throws(()=>openFallbackRuntime({filename:fixture(t),authorize:()=>true,loadWork:()=>work}),/INVALID_CONFIGURATION/));
+
+test('runtime continuation after reopen uses durable original binding and does not repeat completed work',async t=>{
+ const filename=fixture(t);let target='original',steps=0,resumes=0,state='replay',allowed=true;
+ const options={filename,authorize:(s,a)=>a!=='circuit-dispatch'||allowed,loadWork:()=>work,resolveTask:task=>({...task,itemId:task.id,runId:target}),circuit:{step:s=>{steps++;assert.equal(s.runId,'original');return {...s,state};},get:s=>{assert.equal(s.runId,'original');return {...s,state,decision};},resume:s=>{assert.equal(s.runId,'original');resumes++;state='closed';}}};
+ let runtime=openFallbackRuntime(options);try{assert.equal((await runtime.step(scope)).status,'reconciliation-required');}finally{runtime.close();}
+ target='changed';allowed=false;runtime=openFallbackRuntime(options);
+ try{await assert.rejects(runtime.continuePending(scope),/FORBIDDEN/);assert.equal(resumes,0);allowed=true;assert.equal((await runtime.continuePending(scope)).status,'completed');assert.equal((await runtime.continuePending(scope)).status,'nothing-pending');assert.equal(steps,1);assert.equal(resumes,1);}finally{runtime.close();}
+});
