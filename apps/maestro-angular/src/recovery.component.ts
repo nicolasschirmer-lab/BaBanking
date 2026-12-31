@@ -1,0 +1,26 @@
+import {Component,OnDestroy,input,signal,inject,effect} from '@angular/core';
+import {MaestroApiService,RecoveryStatus} from './maestro-api.service';
+@Component({selector:'maestro-recovery',standalone:true,template:`
+<section><h2>Diagnostic de reprise</h2>
+<label for="run">Identifiant du traitement</label>
+<input id="run" #run (input)="clear()" />
+<button type="button" [disabled]="!credential() || busy()" (click)="inspect(run.value)">Consulter le diagnostic</button>
+<p role="status" aria-live="polite">{{message()}}</p>
+<p>Ce diagnostic ne constitue pas une autorisation d’exécution.</p></section>`})
+export class RecoveryComponent implements OnDestroy {
+ readonly tenantId=input('');readonly projectId=input('');readonly credential=input('');
+ readonly busy=signal(false);readonly message=signal('');
+ private readonly api=inject(MaestroApiService);private controller?:AbortController;
+ constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}
+ clear(){this.controller?.abort();this.controller=undefined;this.busy.set(false);this.message.set('');}
+ ngOnDestroy(){this.clear();}
+ async inspect(runId:string){
+  this.clear();if(!runId.trim()){this.message.set('Renseignez un identifiant.');return;}
+  const controller=new AbortController();this.controller=controller;this.busy.set(true);
+  try{const result=await this.api.recovery({tenantId:this.tenantId(),projectId:this.projectId(),runId:runId.trim()},this.credential(),controller.signal);
+   if(!controller.signal.aborted)this.message.set(this.describe(result.status));
+  }catch(e){if(!controller.signal.aborted)this.message.set(e instanceof Error&&e.message==='FORBIDDEN'?'Accès refusé.':'Diagnostic indisponible.');}
+  finally{if(this.controller===controller)this.busy.set(false);}
+ }
+ private describe(status:RecoveryStatus):string{return ({TERMINAL:'Traitement terminé.',READY_FOR_AUTHORIZED_STEP:'Traitement prêt pour une étape autorisée.',RECONCILE_WITH_AUTHORIZATION:'Preuve disponible : réconciliation sous autorisation.',MANUAL_UNKNOWN_OUTCOME:'Résultat non confirmé. Ne relancez pas la tâche.',MANUAL_STALE_CLAIM:'Dossier modifié : vérification nécessaire.',MANUAL_RECEIPT_MISMATCH:'Preuve incohérente. Ne relancez pas la tâche.',INVALID:'Diagnostic indisponible.'})[status];}
+}
