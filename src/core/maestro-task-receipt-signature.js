@@ -1,0 +1,27 @@
+import {createPrivateKey,createPublicKey,sign,verify} from 'node:crypto';
+const fields=['tenantId','projectId','runId','taskKey','subjectId','role','phase'];
+const roles={repair:'architecte',replay:'eclaireur',qualification:'sentinelle'};
+const profile='task-ed25519-v1';
+// Deterministic JSON subset; reject non-JSON values and ambiguous numeric values.
+function canonical(v,depth=0){
+ if(depth>32)throw Error('INVALID_RECEIPT');
+ if(v===null||typeof v==='boolean'||typeof v==='string')return JSON.stringify(v);
+ if(typeof v==='number'&&Number.isSafeInteger(v)&&!Object.is(v,-0))return JSON.stringify(v);
+ if(Array.isArray(v)){if(Object.keys(v).length!==v.length)throw Error('INVALID_RECEIPT');return '['+v.map(x=>canonical(x,depth+1)).join(',')+']';}
+ if(v&&Object.getPrototypeOf(v)===Object.prototype)return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k],depth+1)).join(',')+'}';
+ throw Error('INVALID_RECEIPT');
+}
+function payload(r){
+ if(!r||r.profile!==profile||!fields.every(k=>typeof r[k]==='string'&&r[k].length>0&&r[k].length<=512)||roles[r.phase]!==r.role||r.result?.taskKey!==r.taskKey||Object.keys(r).some(k=>![...fields,'profile','result','signature'].includes(k)))throw Error('INVALID_RECEIPT');
+ const bytes=Buffer.from(canonical([profile,...fields.map(k=>r[k]),r.result]));
+ if(bytes.length>262144)throw Error('INVALID_RECEIPT');return bytes;
+}
+export function createTaskReceiptSigner({role,privateKey}){
+ const key=createPrivateKey(privateKey);if(!Object.values(roles).includes(role)||key.asymmetricKeyType!=='ed25519')throw Error('INVALID_KEY');
+ return r=>{if(r.role!==role)throw Error('INVALID_ROLE');const receipt={...r,profile};return {...receipt,signature:sign(null,payload(receipt),key).toString('base64url')};};
+}
+export function createTaskReceiptVerifier({publicKeys}){
+ const keys=new Map(),seen=new Set();
+ for(const [role,pem] of Object.entries(publicKeys)){const key=createPublicKey(pem);const fingerprint=key.export({type:'spki',format:'der'}).toString('base64');if(!Object.values(roles).includes(role)||key.asymmetricKeyType!=='ed25519'||seen.has(fingerprint))throw Error('INVALID_KEY');seen.add(fingerprint);keys.set(role,key);}
+ return (r,s)=>{try{if(!s||!fields.every(k=>r[k]===s[k])||typeof r.signature!=='string'||!/^[A-Za-z0-9_-]{86}$/.test(r.signature))return false;const sig=Buffer.from(r.signature,'base64url');return sig.length===64&&sig.toString('base64url')===r.signature&&keys.has(r.role)&&verify(null,payload(r),keys.get(r.role),sig);}catch{return false;}};
+}
