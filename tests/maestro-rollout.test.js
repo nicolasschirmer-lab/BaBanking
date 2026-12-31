@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planRollout} from '../src/core/maestro-rollout.js';
+const i={tenantId:'t',id:'a',version:'1',platform:'linux',authorized:true,recoveryVerified:true};
+const base={tenantId:'t',pilotId:'a',release:{id:'rel',version:'2',fromVersions:['1'],platforms:['linux'],signatureVerified:true,qualified:true},installations:[i,{...i,id:'b'}]};
+const result={tenantId:'t',releaseId:'rel',installationId:'a',status:'passed'};
+test('pilot then progressive rollout then complete',()=>{assert.deepEqual(planRollout(base).targets,['a']);assert.deepEqual(planRollout({...base,results:[result]}).targets,['b']);assert.equal(planRollout({...base,results:[result,{...result,installationId:'b'}]}).state,'complete');});
+test('failed or pending pilot stops rollout',()=>{assert.equal(planRollout({...base,results:[{...result,status:'failed'}]}).state,'blocked');assert.equal(planRollout({...base,results:[{...result,status:'pending'}]}).state,'waiting');});
+test('reject unverified release and unauthorized or incompatible pilot',()=>{assert.equal(planRollout({...base,release:{...base.release,signatureVerified:false}}).state,'blocked');for(const patch of [{authorized:false},{recoveryVerified:false},{platform:'other'}])assert.equal(planRollout({...base,installations:[{...i,...patch}]}).state,'blocked');});
+test('reject cross tenant, wrong release and pilot bypass',()=>{assert.throws(()=>planRollout({...base,installations:[{...i,tenantId:'other'}]}));assert.throws(()=>planRollout({...base,results:[{...result,releaseId:'other'}]}));assert.throws(()=>planRollout({...base,results:[{...result,installationId:'b'}]}));});
