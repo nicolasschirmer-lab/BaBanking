@@ -1,8 +1,8 @@
 // MAE-016 — pure, fail-closed rollback planning. No remote execution.
 const valid=v=>typeof v==='string'&&v.trim().length>0&&v.length<=256;
 const block=(reason,installationId)=>({state:'blocked',reason,targets:[],...(installationId?{installationId}:{})});
-export function planRollback({tenantId,releaseId,incidentId,haltConfirmed,deployments,restorations=[]}={}){
- if(![tenantId,releaseId,incidentId].every(valid)||!Array.isArray(deployments)||!deployments.length||!Array.isArray(restorations))throw Error('Contexte de restauration invalide.');
+export function planRollback({tenantId,releaseId,incidentId,nowMs,haltConfirmed,deployments,restorations=[]}={}){
+ if(![tenantId,releaseId,incidentId].every(valid)||!Number.isSafeInteger(nowMs)||nowMs<0||!Array.isArray(deployments)||!deployments.length||!Array.isArray(restorations))throw Error('Contexte de restauration invalide.');
  if(haltConfirmed!==true)return block('ROLLOUT_NOT_HALTED');
  const ids=new Set(),attempts=new Set();
  for(const d of deployments){
@@ -30,7 +30,7 @@ export function planRollback({tenantId,releaseId,incidentId,haltConfirmed,deploy
  if(!d)return {state:'complete',targets:[],restoredCount:restorations.length};
  const b=d.backup,a=d.approval;
  if(!b||b.tenantId!==tenantId||b.installationId!==d.installationId||b.attemptId!==d.attemptId||b.version!==d.beforeVersion||!valid(b.id)||!valid(b.evidenceRef)||b.verified!==true||b.recoveryTested!==true)return block('BACKUP_NOT_VERIFIED',d.installationId);
- if(!a||a.tenantId!==tenantId||a.installationId!==d.installationId||a.incidentId!==incidentId||a.releaseId!==releaseId||a.backupId!==b.id||a.authorized!==true||a.revoked!==false||!valid(a.evidenceRef)||!valid(a.approverId)||!valid(a.qualifierId)||!valid(a.operatorId)||new Set([a.approverId,a.qualifierId,a.operatorId]).size!==3||a.independentlyQualified!==true)return block('ROLLBACK_NOT_AUTHORIZED',d.installationId);
+ if(!a||a.tenantId!==tenantId||a.installationId!==d.installationId||a.incidentId!==incidentId||a.releaseId!==releaseId||a.backupId!==b.id||a.authorized!==true||a.revoked!==false||!Number.isSafeInteger(a.expiresAt)||nowMs>=a.expiresAt||!valid(a.evidenceRef)||!valid(a.approverId)||!valid(a.qualifierId)||!valid(a.operatorId)||new Set([a.approverId,a.qualifierId,a.operatorId]).size!==3||a.independentlyQualified!==true)return block('ROLLBACK_NOT_AUTHORIZED',d.installationId);
  // Only a recommendation. Before execution, revalidate all evidence, backup,
  // fresh installation state, permissions, revocation and cost on the server.
  return {state:'ready_for_review',targets:[{installationId:d.installationId,attemptId:d.attemptId,restoreVersion:d.beforeVersion,backupId:b.id}],remaining:reverse.length-restorations.length};
