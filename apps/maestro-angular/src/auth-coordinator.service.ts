@@ -1,6 +1,6 @@
 import {Injectable,inject} from '@angular/core';
-import {AuthApiService} from './auth-api.service';
-import {SessionService} from './session.service';
+import {AuthApiService} from './auth-api.service.js';
+import {SessionService} from './session.service.js';
 export type ResolveAuthorizedScope=(token:string,signal:AbortSignal)=>Promise<{tenantId:string;projectId:string}>;
 @Injectable({providedIn:'root'})
 export class AuthCoordinatorService {
