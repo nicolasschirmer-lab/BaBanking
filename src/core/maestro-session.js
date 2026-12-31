@@ -21,6 +21,9 @@ export function createSessionRegistry({now=Date.now,ttlMs=900000,maxSessions=100
    if(isActive(s.principal)!==true){sessions.delete(key);return null;}
    return s.principal;
   },
+  revokePrincipal({id,tenantId}){
+   let count=0;for(const [key,s] of sessions)if(s.principal.id===id&&s.principal.tenantId===tenantId){sessions.delete(key);count++;}return count;
+  },
   revoke(token){return valid(token)&&sessions.delete(digest(token));}
  });
 }
