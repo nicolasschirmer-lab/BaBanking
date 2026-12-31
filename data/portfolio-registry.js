@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 27,
+  "revision": 28,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -643,7 +643,9 @@ export const portfolioRegistry = {
           "title": "Bascule productive sur blocage",
           "priority": "P1",
           "status": "Correction prototype — 615/615 tests dépôt ; qualification indépendante et agents réels restant",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/29"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/29",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53032424781",
+          "auditAcceptance": "615/615 tests dépôt ; agents et identités réels, reprise opérationnelle et qualification indépendante Sentinelle restant."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
