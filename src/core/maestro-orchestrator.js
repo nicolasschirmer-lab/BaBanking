@@ -39,6 +39,14 @@ export function createMaestroOrchestrator({store,authorize,token,repository,ref,
    const {scope,task}=await existing(s,'advance');
    return task.state==='pending'?dispatcher.dispatch(scope):manager.advance(scope);
   },
+  async authorizeRetry(s,{actor,expectedVersion}={}){
+   if(typeof actor!=='string'||!actor.trim()||actor.length>256||!Number.isSafeInteger(expectedVersion)||expectedVersion<0)throw Error('INVALID_RETRY_REQUEST');
+   const {scope,task}=await existing(s,'retry');
+   if(task.version!==expectedVersion||task.state!=='reconcile')throw Error('STALE_RETRY');
+   if(typeof store.authorizeRetry!=='function')throw Error('RETRY_UNAVAILABLE');
+   if(await authorize({...scope,actor,action:'authorize_retry',receipt:task.receipt})!==true)throw Error('FORBIDDEN');
+   return store.authorizeRetry(scope,expectedVersion,{actor,authorize:current=>current.version===expectedVersion&&current.agent===scope.agent&&current.receipt===task.receipt});
+  },
   async status(s){
    const {scope,task}=await existing(s,'read');
    const history=await store.history(scope);
