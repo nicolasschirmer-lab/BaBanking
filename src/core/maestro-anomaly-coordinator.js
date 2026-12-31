@@ -10,7 +10,17 @@ export function createAnomalyCoordinator({anomalies,actions,agents,authorize=()=
  const plan=planAnomalyAction(entry);
  if(plan.action!=='plan')return plan;
  const existing=actions.list(scope).find(a=>a.anomalyId===id&&a.expectedVersion===plan.expectedVersion&&a.operation===plan.operation);
- if(existing?.state==='claimed')return {action:'reconcile',reason:'AWAITING_VERIFIED_EVIDENCE',idempotencyKey:plan.idempotencyKey};
+ if(existing?.state==='claimed'){
+ const pending={action:'reconcile',reason:'AWAITING_VERIFIED_EVIDENCE',idempotencyKey:plan.idempotencyKey};
+ const agent=Object.hasOwn(agents,plan.agent)?agents[plan.agent]:null;
+ if(typeof agent?.lookup!=='function')return pending;
+ const claim=Object.freeze({...plan,action:'claimed'});
+ if(authorize({...claim,action:'lookupEvidence'})!==true)return {action:'block',reason:'FORBIDDEN'};
+ let evidence;
+ try{evidence=await agent.lookup(claim);}catch{return {...pending,reason:'EVIDENCE_LOOKUP_FAILED'};}
+ if(evidence==null)return pending;
+ return acceptEvidence(scope,id,evidence);
+ }
  if(existing?.state==='reserved')return executor.execute(plan);
  const reservation=actions.reserve(entry);
  return reservation.action==='reserved'?executor.execute(reservation):reservation;
