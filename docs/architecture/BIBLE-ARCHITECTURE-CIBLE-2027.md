@@ -22,3 +22,6 @@ Validation PO des 15 préconisations Tech Lead. Socle transverse, application pr
 
 ## Projection 2027
 T1 : socle sécurité, modularité, données, contrats, fiabilisation Regula, pilotes finance conditionnés aux preuves. T2 : événements, IA, FinOps, observabilité, flags, Angular et recherche Regula. T3 : IaC, internationalisation, facturation simulée, API Regula et Nexus testnet. T4 : qualification indépendante, charge, reprise, pilotes et décision de commercialisation. Dates indicatives, dépendantes des ressources, accès, validation métier et financement. Chaque PBI exige DCT/ADR selon besoin, exigences, tests, preuves, anomalies, rollback et décision Sentinelle. Rapprocher les PBI RT, TECH-MAE, TECH-REG et SEC-PQC existantes sans double comptage.
+
+## Archivage transverse validé PO
+ATL-DOC-013 : appliquer la [politique d’archivage Atlas](ATLAS-ARCHIVING-POLICY.md), versions historiques non destructives, baselines, restauration, rétention et qualification Sentinelle. Lot 3 2027, conception des contrats de conservation dès le socle documentaire. Aucun effacement automatique avant validation.
