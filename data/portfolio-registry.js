@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 31,
+  "revision": 32,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -297,6 +297,126 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
           "roadmapSprint": 5,
           "criteria": "Livrable associé à SEC-PQC-010 ; revue et versionnement requis."
+        },
+        {
+          "ref": "RT-001",
+          "title": "Angular/TypeScript progressif",
+          "priority": "P1",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Build strict et recette responsive"
+        },
+        {
+          "ref": "RT-002",
+          "title": "Architecture modulaire mutualisée",
+          "priority": "P0",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Contrats et isolation des modules"
+        },
+        {
+          "ref": "RT-003",
+          "title": "API et contrats d'interfaces",
+          "priority": "P0",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Tests de contrats et refus des entrées invalides"
+        },
+        {
+          "ref": "RT-004",
+          "title": "Persistance transactionnelle PostgreSQL serveur",
+          "priority": "P0",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Reprise, concurrence et restauration testées"
+        },
+        {
+          "ref": "RT-005",
+          "title": "Autonomie contrôlée Maestro",
+          "priority": "P0",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Agents réels, reprise et habilitations qualifiées"
+        },
+        {
+          "ref": "RT-006",
+          "title": "Qualification indépendante Sentinelle",
+          "priority": "P0",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Preuves indépendantes et refus des qualifications sans tests"
+        },
+        {
+          "ref": "RT-007",
+          "title": "Recette Éclaireur",
+          "priority": "P1",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Scénarios navigateur et mobile"
+        },
+        {
+          "ref": "RT-008",
+          "title": "Dette technique Architecte",
+          "priority": "P1",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Audit et non-régression"
+        },
+        {
+          "ref": "RT-009",
+          "title": "Supervision Atlas",
+          "priority": "P1",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Déploiement autorisé et rollback testé"
+        },
+        {
+          "ref": "RT-010",
+          "title": "OIDC MFA cloisonnement",
+          "priority": "P0",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Identités réelles et tests intertenant"
+        },
+        {
+          "ref": "RT-011",
+          "title": "Crypto-agilité post-quantique",
+          "priority": "P1",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Profils et rotation qualifiés"
+        },
+        {
+          "ref": "RT-012",
+          "title": "Nexus interopérabilité blockchain",
+          "priority": "P1",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Solana Devnet et XRPL Testnet, lecture et preuves, sans fonds réels"
+        },
+        {
+          "ref": "RT-013",
+          "title": "Conformité Regula",
+          "priority": "P0",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Sources versionnées et validation humaine"
+        },
+        {
+          "ref": "RT-014",
+          "title": "CI/CD Docker observabilité",
+          "priority": "P0",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Build reproductible, métriques et restauration"
+        },
+        {
+          "ref": "RT-015",
+          "title": "Design System accessibilité UX",
+          "priority": "P1",
+          "status": "Validé PO — déclinaison et qualification à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "criteria": "Recette accessibilité et parcours mobiles"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
