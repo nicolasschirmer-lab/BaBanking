@@ -12,3 +12,13 @@ test('identity service issues sessions only for verified active mapped users',as
  }
  for(const assertion of ['',null,'invalid','x'.repeat(16385)])await assert.rejects(service.login(assertion),/UNAUTHENTICATED/);
 });
+
+test('verified identity is fixed before asynchronous mapping',async()=>{
+ const sessions=createSessionRegistry(),identity={issuer:'trusted',subject:'subject'};
+ const service=createIdentityService({sessions,verifyIdentity:async()=>identity,findUser:async s=>{
+  assert.deepEqual(s,{issuer:'trusted',subject:'subject'});
+  identity.subject='other';
+  return {issuer:'trusted',subject:'other',id:'other',tenantId:'other',active:true};
+ }});
+ await assert.rejects(service.login('valid'),/UNAUTHENTICATED/);
+});
