@@ -118,3 +118,19 @@ test('recovery status without receipt requires manual investigation',async t=>{
  assert.equal(await c.circuit.recoveryStatus(scope),'MANUAL_UNKNOWN_OUTCOME');
  assert.deepEqual(store.read(scope),before);assert.deepEqual(c.calls,[]);
 });
+
+test('competing write during receipt lookup invalidates recovery diagnostic',async t=>{
+ const f=setup(t);await fixture(f.store).circuit.start(input);f.store.close();crash(f.filename,'repair');
+ const store=f.open(),before=store.read(scope);
+ let reads=0;
+ const wrapped={...store,readReceipt:async args=>{
+  const receipt=store.readReceipt(args);
+  reads++;
+  store.compareAndSwap({...scope,expectedVersion:before.version,project:before.project,runs:before.runs});
+  return receipt;
+ }};
+ const c=fixture(wrapped);
+ assert.equal(await c.circuit.recoveryStatus(scope),'MANUAL_STALE_CLAIM');
+ assert.equal(reads,1);assert.deepEqual(c.calls,[]);
+ assert.equal(store.read(scope).version,before.version+1);
+});
