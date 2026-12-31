@@ -7,7 +7,7 @@ import {createDashboardHttpHandler} from './maestro-dashboard-http.js';
 import {createAnomalyHttpHandler} from './maestro-anomaly-http.js';
 export function createMaestroApiServer({login,logout,readDashboard,readAnomalies,readSupervision,controlSupervision,onAccessDenied=()=>{}}){
  const audit=event=>{const record={...event,eventId:randomUUID(),timestamp:new Date().toISOString()};return Promise.resolve(onAccessDenied(record)).catch(()=>{});};
- const session=createSessionHttpHandler({login,logout}),dashboard=createDashboardHttpHandler({readDashboard,onDenied:audit});
+ const session=createSessionHttpHandler({login,logout,onDenied:audit}),dashboard=createDashboardHttpHandler({readDashboard,onDenied:audit});
  const anomalies=readAnomalies?createAnomalyHttpHandler({readAnomalies,onDenied:audit}):null;
  const supervision=readSupervision&&controlSupervision?createSupervisionHttpHandler({readSupervision,controlSupervision,onDenied:audit}):null;
  return createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:5000},async(req,res)=>{
