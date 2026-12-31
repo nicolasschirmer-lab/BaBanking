@@ -1,0 +1,29 @@
+name: Maestro Angular build
+on:
+  push:
+    branches: [feature/maestro-angular-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/maestro-angular
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maestro-angular-build
+          path: |
+            apps/maestro-angular/dist/
+            apps/maestro-angular/package-lock.json
+          if-no-files-found: error
+          retention-days: 14
