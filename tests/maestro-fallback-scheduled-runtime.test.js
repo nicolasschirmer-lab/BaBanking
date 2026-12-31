@@ -14,3 +14,13 @@ test('scheduler persists retry delay and suspension across restart and switches 
  let runtime=openFallbackScheduledRuntime(options);try{assert.equal((await runtime.cycle({now:1})).status,'productive');assert.deepEqual(calls,['a','b','c']);}finally{runtime.close();}
  runtime=openFallbackScheduledRuntime(options);try{calls.length=0;assert.equal((await runtime.cycle({now:2})).status,'productive');assert.deepEqual(calls,['c']);calls.length=0;available=true;assert.equal((await runtime.cycle({now:60001})).status,'productive');assert.deepEqual(calls,['a']);}finally{runtime.close();}
 });
+
+test('invalid cycle input must not leave a durable lock or block a valid retry',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'invalid-cycle-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const filename=join(dir,'db'),calls=[];
+ const opts={filename,listScopes:()=>[entry('a')],authorize:()=>true,execute:({scope})=>{calls.push(scope.projectId);return {status:'completed'};}};
+ let runtime=openFallbackScheduledRuntime(opts);
+ try{for(const args of [undefined,null,{}, {now:-1},{now:NaN},{now:1.5}])await assert.rejects(runtime.cycle(args),/INVALID_TIME/);}finally{runtime.close();}
+ runtime=openFallbackScheduledRuntime(opts);
+ try{assert.deepEqual(await runtime.cycle({now:1}),{status:'productive',checked:1});assert.deepEqual(calls,['a']);}finally{runtime.close();}
+});
