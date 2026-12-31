@@ -50,3 +50,25 @@ test('real HTTP server routes recovery and rejects unauthorized requests',async(
  assert.deepEqual(denials.map(e=>e.status),[401,403]);
  }finally{if(server.listening)await new Promise(resolve=>server.close(resolve));}
 });
+
+test('recovery HTTP uses persisted users and scoped grants with session logout',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-recovery-api-')),calls=[];
+ const runtime=openSecurityRuntime({filename:join(dir,'db'),authorizeAdmin:()=>true,verifyIdentity:async a=>a==='verified'?{issuer:'trusted',subject:'u'}:null,listTaskScopes:async()=>[],orchestrator:{status:async()=>assert.fail('unexpected task')},recoveryCircuit:{recoveryStatus:async scope=>{calls.push(scope);return 'MANUAL_UNKNOWN_OUTCOME';}}});
+ const server=createMaestroApiServer(runtime);
+ try{
+ runtime.registerUser('admin',{issuer:'trusted',subject:'u',id:'u',tenantId:'t'});
+ server.listen(0,'127.0.0.1');await once(server,'listening');
+ const base='http://127.0.0.1:'+server.address().port+'/api/maestro/';
+ const login=await fetch(base+'login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({assertion:'verified'})});
+ assert.equal(login.status,200);const {token}=await login.json(),headers={authorization:'Bearer '+token};
+ const recovery=(projectId='p')=>fetch(base+'recovery?'+new URLSearchParams({projectId,runId:'r'}),{headers});
+ assert.equal((await recovery()).status,403);
+ runtime.grant('admin',{userId:'u',tenantId:'t',projectId:'p',action:'anomaly:read'});
+ assert.equal((await recovery('other')).status,403);
+ const result=await recovery();assert.equal(result.status,200);
+ assert.deepEqual(await result.json(),{tenantId:'t',projectId:'p',runId:'r',status:'MANUAL_UNKNOWN_OUTCOME'});
+ assert.deepEqual(calls,[{tenantId:'t',projectId:'p',runId:'r'}]);
+ assert.equal((await fetch(base+'logout',{method:'POST',headers})).status,200);
+ assert.equal((await recovery()).status,401);
+ }finally{if(server.listening)await new Promise(resolve=>server.close(resolve));runtime.close();rmSync(dir,{recursive:true,force:true});}
+});
