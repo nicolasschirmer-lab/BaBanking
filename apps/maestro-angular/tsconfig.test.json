@@ -14,6 +14,7 @@
     "src/maestro-transport.ts",
     "src/user-messages.ts",
     "src/cookie-session-transport.ts",
-    "src/maestro-api.service.ts"
+    "src/maestro-api.service.ts",
+    "src/cookie-project-context.ts"
   ]
 }
