@@ -1,10 +1,11 @@
+import {validSecurityIdentifier} from './maestro-security-policy.js';
 import {buildTaskDashboard} from './maestro-dashboard.js';
 export function createDashboardGateway({authenticate,authorize,listTaskScopes,orchestrator}){
  if([authenticate,authorize,listTaskScopes,orchestrator?.status].some(f=>typeof f!=='function'))throw Error('INVALID_GATEWAY');
  return async function readDashboard({credential,projectId}={}){
   const principal=await authenticate(credential);
   if(!principal||typeof principal.tenantId!=='string'||!principal.tenantId.trim()||typeof principal.id!=='string'||!principal.id.trim())throw Error('UNAUTHENTICATED');
-  if(typeof projectId!=='string'||!projectId.trim()||projectId.length>256)throw Error('INVALID_PROJECT');
+  if(!validSecurityIdentifier(projectId))throw Error('INVALID_PROJECT');
   const scope={tenantId:principal.tenantId,projectId};
   if(await authorize({principal,...scope,action:'dashboard:read'})!==true)throw Error('FORBIDDEN');
   const tasks=await listTaskScopes(scope);
