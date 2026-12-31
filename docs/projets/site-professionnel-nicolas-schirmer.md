@@ -86,7 +86,7 @@ URL Pages attendue : https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
 - ANO-01 (résolue) : initialisation GitHub désormais effectuée ; code présent sur main, preuve commit a545eeba9db7824a0c9f039b1b0c0b290e5efadf.
 - ANO-02 (ouverte) : lien de démonstration Copro Optimizer non confirmé ; contact LinkedIn utilisé à la place.
 
-- ANO-03 (ouverte) : navigateur local Chromium incomplet, recette visuelle à réaliser dans un navigateur opérationnel.
+- ANO-03 (partiellement résolue) : Chromium opérationnel en CI (4/4 tests navigateur) ; revue visuelle, clavier, contraste et audio encore à faire.
 - ANO-04 (résolue pour lecture du dépôt) : fichiers et exécutions CI visibles via le connecteur. Réglages Pages non accessibles sans session administrateur.
 
 ## Sentinelle
@@ -104,5 +104,5 @@ Décision : **NON QUALIFIÉ**. V2 : neuf pages, dix-sept assertions JS réussies
 
 ### Incrément recette navigateur — 31/12/2026
 - TC-06, TC-11, TC-13 (absence d’autoplay), TC-16 et TC-17 : [suite Chromium](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/main/tests/test_browser.py) ajoutée pour couvrir 9 pages à 360/768/1280 px, navigation mobile et historique, simulateurs et FAQ Atlas.
-- Pipeline : [exécution 52883165903](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52883165903) sur d3ea670 ; tests Node (5/5) et Python (3/3) réussis ; installation Chromium échouée (Ubuntu 26.04 incompatible avec Playwright 1.51). Le correctif CI fixe Ubuntu 24.04 ; [relance 52883241532](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52883241532) sur aa71858 : résultat à relever, non présumé acquis. Reste notamment la revue clavier/contraste, lecture et continuité audio.
+- Pipeline : [exécution 52883165903](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52883165903) sur d3ea670 ; tests Node (5/5) et Python (3/3) réussis ; installation Chromium échouée (Ubuntu 26.04 incompatible avec Playwright 1.51). Le correctif CI fixe Ubuntu 24.04 ; [relance 52883241532](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52883241532) sur aa71858 : **SUCCESS**, 4/4 tests navigateur exécutés et réussis (Atlas, calculs, navigation mobile/historique, 27 contrôles page/largeur). Total : 12/12 tests. Anomalie CI résolue. Reste notamment la revue clavier/contraste, lecture et continuité audio.
 - ANO-05 : activation Pages toujours en attente d'une connexion administrateur. Les tests de CI restent indépendants de la publication.
