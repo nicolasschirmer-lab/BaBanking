@@ -167,7 +167,7 @@ export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock
    if(e?.message!=='STALE_RECORD')throw e;
    // A concurrent finalizer may already have consumed this receipt. Never overwrite its decision.
    const latest=await store.read(scope),current=locate(latest,scope);
-   if(current.state==='inflight'&&current.task?.key===r.task.key)throw Error('CLAIM_NOT_CURRENT');
+   if(current.state==='inflight'&&current.task?.key===r.task.key)throw e;
    return clone(current);
   }
  }
