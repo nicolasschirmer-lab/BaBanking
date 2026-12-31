@@ -1,8 +1,8 @@
 import {decodeFallbackBinding} from './maestro-fallback-binding.js';
-// Trusted resolver maps a backlog item to an existing circuit run.
+// Uses the persisted circuit binding.
 // One step only; nonterminal or uncertain outcomes require reconciliation.
-export function createFallbackCircuitAdapter({circuit,resolveTask,authorize}){
- if(typeof circuit?.step!=='function'||typeof resolveTask!=='function'||typeof authorize!=='function')throw Error('INVALID_CONFIGURATION');
+export function createFallbackCircuitAdapter({circuit,authorize}){
+ if(typeof circuit?.step!=='function'||typeof authorize!=='function')throw Error('INVALID_CONFIGURATION');
  return async function dispatch(task,evidence){
   const target=decodeFallbackBinding(task,evidence);
   if(!target||target.tenantId!==task.tenantId||target.projectId!==task.projectId||target.itemId!==task.id||typeof target.runId!=='string'||!target.runId.trim())throw Error('INVALID_TARGET');
