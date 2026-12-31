@@ -1,8 +1,8 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 41,
-  "observedOn": "2026-12-31",
+  "revision": 42,
+  "observedOn": "2027-01-01",
   "projects": [
     {
       "id": "ba-banking",
@@ -604,6 +604,46 @@ export const portfolioRegistry = {
           "criteria": "Simulation abonnements, quotas, usage, rapprochement",
           "status": "Validé PO — déclinaison transverse à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "FED-BL-001",
+          "title": "Référentiel des dépôts et branches de backlog",
+          "priority": "P0",
+          "status": "À réaliser — besoin validé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/64c5bb0b51c89a05c9edee4db84981ed61c06e4d/docs/architecture/ADR-PORTFOLIO-FEDERATED-BACKLOG.md",
+          "criteria": "Recenser les sources, distinguer migration et production"
+        },
+        {
+          "ref": "FED-BL-002",
+          "title": "Collecteur de backlogs indépendants",
+          "priority": "P0",
+          "status": "À réaliser — besoin validé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/64c5bb0b51c89a05c9edee4db84981ed61c06e4d/docs/architecture/ADR-PORTFOLIO-FEDERATED-BACKLOG.md",
+          "criteria": "Collecter à un commit immuable et valider identité et schéma"
+        },
+        {
+          "ref": "FED-BL-003",
+          "title": "Réconciliation et protection des données",
+          "priority": "P0",
+          "status": "À réaliser — besoin validé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/64c5bb0b51c89a05c9edee4db84981ed61c06e4d/docs/architecture/ADR-PORTFOLIO-FEDERATED-BACKLOG.md",
+          "criteria": "Idempotence, rejet doublons et régressions, conservation des preuves et dernier état valide"
+        },
+        {
+          "ref": "FED-BL-004",
+          "title": "Qualification Sentinelle du flux fédéré",
+          "priority": "P0",
+          "status": "À réaliser — besoin validé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/64c5bb0b51c89a05c9edee4db84981ed61c06e4d/docs/architecture/ADR-PORTFOLIO-FEDERATED-BACKLOG.md",
+          "criteria": "Tests positifs, négatifs et non-régression, preuves indépendantes"
+        },
+        {
+          "ref": "FED-BL-005",
+          "title": "Bascule de la synchronisation quotidienne",
+          "priority": "P1",
+          "status": "À réaliser — besoin validé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/64c5bb0b51c89a05c9edee4db84981ed61c06e4d/docs/architecture/ADR-PORTFOLIO-FEDERATED-BACKLOG.md",
+          "criteria": "Activer après qualification, rapport et PR sans fusion automatique"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
