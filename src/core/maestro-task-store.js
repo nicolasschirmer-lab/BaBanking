@@ -17,7 +17,7 @@ export function openTaskStore({filename}){
  function claim(s,v){return tx(()=>{const r=db.prepare("UPDATE tasks SET state='running',version=version+1 WHERE "+where+" AND version=? AND state='pending'").run(...keys(s),v);if(!r.changes)return false;db.prepare("INSERT INTO task_attempts VALUES(?,?,?,?,?,?,'claimed',NULL)").run(...keys(s),v+1,new Date().toISOString());log(s,v+1,{action:'claim'});return true;});}
  function record(s,v,d){return tx(()=>{const old=read(s);if(!old||old.version!==v||!['running','reconcile'].includes(old.state))throw Error('STALE_RECORD');
  if(!['confirm','request_retry','block'].includes(d?.action))throw Error('INVALID_DECISION');
- if(d.action!=='block'&&(typeof d.receipt!=='string'||!d.receipt.trim()||['key','projectId','runId'].some(k=>d[k]!==s[k])))throw Error('INVALID_RECEIPT');
+ if(d.action!=='block'&&(typeof d.receipt!=='string'||!d.receipt.trim()||TASK_SCOPE_FIELDS.some(k=>d[k]!==s[k])))throw Error('INVALID_RECEIPT');
  const state=d.action==='confirm'?'completed':'reconcile';
  db.prepare('UPDATE tasks SET state=?,version=version+1,receipt=? WHERE '+where).run(state,d.receipt??null,...keys(s));db.prepare('UPDATE task_attempts SET state=?,receipt=? WHERE '+where+' AND attempt=(SELECT MAX(attempt) FROM task_attempts WHERE '+where+')').run(d.action,d.receipt??null,...keys(s),...keys(s));log(s,v+1,d);return read(s);});}
  function authorizeRetry(s,v,{actor,authorize}={}){
