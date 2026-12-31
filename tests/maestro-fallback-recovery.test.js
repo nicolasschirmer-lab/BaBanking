@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {classifyFallbackRecovery as classify} from '../src/core/maestro-fallback-recovery.js';
+const scope={projectId:'p',runId:'r'};
+const record=(id,status,extra={})=>({...scope,id,status,...extra});
+test('unresolved reservation requires reconciliation',()=>assert.deepEqual(classify({...scope,records:[record('a','reserved')]}),{status:'reconciliation-required',attempted:['a'],pending:['a']}));
+test('terminal records preserve attempted ids',()=>assert.deepEqual(classify({...scope,records:[record('a','failed'),record('b','completed')]}),{status:'planning-allowed',attempted:['a','b'],pending:[]}));
+test('foreign scope is rejected',()=>assert.throws(()=>classify({...scope,records:[record('a','completed',{runId:'foreign'})]})));
+test('duplicate reservations are rejected',()=>assert.throws(()=>classify({...scope,records:[record('a','reserved'),record('a','completed')]})));
+test('unknown state is rejected',()=>assert.throws(()=>classify({...scope,records:[record('a','unknown')]})));
