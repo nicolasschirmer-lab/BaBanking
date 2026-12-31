@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 35,
+  "revision": 36,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -1294,6 +1294,141 @@ export const portfolioRegistry = {
           "status": "Validé PO — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Vérification indépendante des preuves, isolation, erreurs et frais"
+        },
+        {
+          "ref": "TC-TECH-REG-001",
+          "title": "Qualification Migration progressive PostgreSQL",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Preuves indépendantes : Migration rejouable SQLite, parité, rollback, isolation",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-TECH-REG-002",
+          "title": "Qualification Archivage original compatible S3",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Preuves indépendantes : Empreintes, provenance, droits de réutilisation, rétention",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-TECH-REG-003",
+          "title": "Qualification Versionnement bitemporel",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Preuves indépendantes : Dates effectives et connaissance, tests historiques",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-TECH-REG-004",
+          "title": "Qualification Recherche hybride PostgreSQL FTS et pgvector",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Preuves indépendantes : Benchmark pertinence, citations, filtres temporels",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-TECH-REG-005",
+          "title": "Qualification Assistant RAG réglementaire",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Preuves indépendantes : Citations vérifiables, abstention, protection injection, coûts",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-TECH-REG-006",
+          "title": "Qualification Graphe de dépendances réglementaires",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Preuves indépendantes : Liens versionnés et analyse impact explicable",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-TECH-REG-007",
+          "title": "Qualification Sauvegarde et restauration",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Preuves indépendantes : Restauration testée, chiffrement, objectifs RPO/RTO",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-TECH-REG-008",
+          "title": "Qualification Ancrage facultatif Nexus",
+          "priority": "P2",
+          "roadmapSprint": 3,
+          "criteria": "Preuves indépendantes : Simulation sans frais, confidentialité, preuve indépendante",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-REG-COM-001",
+          "title": "Qualification Recherche réglementaire intelligente",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Preuves indépendantes : Recherche par concept, juridiction, date, article",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-REG-COM-002",
+          "title": "Qualification Chat réglementaire spécialisé",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Preuves indépendantes : Réponses sourcées, limites explicites, revue métier",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-REG-COM-003",
+          "title": "Qualification Veille personnalisée",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Preuves indépendantes : Filtres client, alertes dédupliquées, fraîcheur",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-REG-COM-004",
+          "title": "Qualification Comparateur réglementaire",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Preuves indépendantes : Diff avant/après, dates, exceptions, revue",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-REG-COM-005",
+          "title": "Qualification Contrôle automatisé de conformité",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "criteria": "Preuves indépendantes : Règles approuvées uniquement, tests frontières, indéterminé",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-REG-COM-006",
+          "title": "Qualification Analyse impact SI et intégration agents",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Preuves indépendantes : Candidats BA, traçabilité Maestro, qualification Sentinelle",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-REG-COM-007",
+          "title": "Qualification API Regulatory Data as a Service",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Preuves indépendantes : API versionnée, quotas, isolation, licences, pilote",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -1772,6 +1907,141 @@ export const portfolioRegistry = {
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : Regula, BA Assistant, Sentinelle ; dates, statut juridique, preuve et analyse d’impact revue.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+        },
+        {
+          "ref": "TECH-REG-001",
+          "title": "Migration progressive PostgreSQL",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Migration rejouable SQLite, parité, rollback, isolation",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TECH-REG-002",
+          "title": "Archivage original compatible S3",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Empreintes, provenance, droits de réutilisation, rétention",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TECH-REG-003",
+          "title": "Versionnement bitemporel",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Dates effectives et connaissance, tests historiques",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TECH-REG-004",
+          "title": "Recherche hybride PostgreSQL FTS et pgvector",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Benchmark pertinence, citations, filtres temporels",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TECH-REG-005",
+          "title": "Assistant RAG réglementaire",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Citations vérifiables, abstention, protection injection, coûts",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TECH-REG-006",
+          "title": "Graphe de dépendances réglementaires",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Liens versionnés et analyse impact explicable",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TECH-REG-007",
+          "title": "Sauvegarde et restauration",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Restauration testée, chiffrement, objectifs RPO/RTO",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TECH-REG-008",
+          "title": "Ancrage facultatif Nexus",
+          "priority": "P2",
+          "roadmapSprint": 3,
+          "criteria": "Simulation sans frais, confidentialité, preuve indépendante",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "REG-COM-001",
+          "title": "Recherche réglementaire intelligente",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Recherche par concept, juridiction, date, article",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "REG-COM-002",
+          "title": "Chat réglementaire spécialisé",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Réponses sourcées, limites explicites, revue métier",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "REG-COM-003",
+          "title": "Veille personnalisée",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Filtres client, alertes dédupliquées, fraîcheur",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "REG-COM-004",
+          "title": "Comparateur réglementaire",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Diff avant/après, dates, exceptions, revue",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "REG-COM-005",
+          "title": "Contrôle automatisé de conformité",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "criteria": "Règles approuvées uniquement, tests frontières, indéterminé",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "REG-COM-006",
+          "title": "Analyse impact SI et intégration agents",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Candidats BA, traçabilité Maestro, qualification Sentinelle",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "REG-COM-007",
+          "title": "API Regulatory Data as a Service",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "API versionnée, quotas, isolation, licences, pilote",
+          "status": "Validé PO — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
