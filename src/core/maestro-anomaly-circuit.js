@@ -121,7 +121,12 @@ export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock
   if(phase==='repair'){assert(r.attempts<r.maxAttempts,'ATTEMPTS_EXHAUSTED');r.attempts++;}
   r.task={key:[r.tenantId,r.projectId,r.runId,phase,r.attempts].join('/'),phase,claimVersion:rec.version+1,projectRevision:rec.project.qualityRevision??0};
   r.state='inflight';journal(r,phase,'DISPATCHED',now());
-  rec=await save(scope,rec);r=locate(rec,scope);
+  try{rec=await save(scope,rec);}catch(e){
+   if(e?.message!=='STALE_RECORD')throw e;
+   // Another writer won the claim. Return its current state; never dispatch from this stale attempt.
+   return clone(locate(await store.read(scope),scope));
+  }
+  r=locate(rec,scope);
   const a=findAnomaly(rec.project,r);
   const task=clone({taskKey:r.task.key,tenantId:r.tenantId,projectId:r.projectId,runId:r.runId,anomalyId:r.anomalyId,ref:a.ref,title:a.title,attempt:r.attempts,baseCommit:r.baseCommit,branch:r.branch,expectedSuiteHash:r.suiteHash,proposal:r.proposal,replay:r.replay,subjectId:r.roles[rules[phase][0]]});
   if(durable){
