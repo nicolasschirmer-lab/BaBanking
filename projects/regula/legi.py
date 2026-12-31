@@ -27,6 +27,8 @@ ARCHIVE_RE = re.compile(r'LEGI_(\d{8}-\d{6})\.tar\.gz\Z')
 ARTICLE_RE = re.compile(r'LEGIARTI\d{12}\Z')
 CID_RE = re.compile(r'LEGITEXT\d{12}\Z')
 VERSION_INFINITY = '2999-01-01'
+# Explicit source status observed in DILA data; retained but never selectable.
+NON_SELECTABLE_STATES = {'MODIFIE_MORT_NE'}
 MAX_COMPRESSED = 32 * 1024**2
 MAX_EXPANDED = 256 * 1024**2
 MAX_MEMBERS = 100_000
@@ -133,13 +135,15 @@ def parse_article(raw,path,evidence,expected_cid):
     number=meta.findtext('NUM') or ''
     state=meta.findtext('ETAT') or ''
     start=date(meta.findtext('DATE_DEBUT'));end=date(meta.findtext('DATE_FIN'))
-    require(number.strip() and state.strip() and start<end,'Période ou métadonnées incohérentes')
+    selectable=state not in NON_SELECTABLE_STATES
+    require(number.strip() and state.strip() and (start<end or not selectable),'Période ou métadonnées incohérentes')
     links={}
     for n in root.findall('VERSIONS/VERSION/LIEN_ART'):
         linkid=n.get('id','')
         require(ARTICLE_RE.fullmatch(linkid) and n.get('origine')=='LEGI','Lien de version non LEGI')
         entry={'id':linkid,'start':date(n.get('debut')),'end':date(n.get('fin')),'number':n.get('num',''),'state':n.get('etat','')}
-        require(entry['start']<entry['end'],'Période du lien invalide')
+        entry['documentarySelectable']=entry['state'] not in NON_SELECTABLE_STATES
+        require(entry['start']<entry['end'] or not entry['documentarySelectable'],'Période du lien invalide')
         require(linkid not in links or links[linkid]==entry,'Lien de version contradictoire')
         links[linkid]=entry
     own=links.get(aid)
@@ -155,7 +159,7 @@ def parse_article(raw,path,evidence,expected_cid):
         if re.fullmatch(r'(?:JORFTEXT|LEGITEXT)\d{12}',ref):
             references.append({'textId':ref,'type':n.get('typelien',''),'direction':n.get('sens',''),'signatureDateRaw':n.get('datesignatexte','')})
     return {'id':aid,'cid':cid,'number':number,'state':state,'start':start,'end':end,'links':links,'body':body,
-            'textDigest':sha(body.encode()),'xmlDigest':sha(raw),'archive':evidence,'path':path,
+            'textDigest':sha(body.encode()),'xmlDigest':sha(raw),'archive':evidence,'path':path,'documentarySelectable':selectable,
             'references':references,'officialUrl':'https://www.legifrance.gouv.fr/codes/article_lc/'+aid}
 
 def read_archive(path,receipt=None):
@@ -195,7 +199,7 @@ def semantic_key(a):
     return (a['cid'],a['number'],a['start'],a['end'],a['state'],a['textDigest'],json.dumps(a['links'],sort_keys=True,ensure_ascii=False))
 
 def article_summary(a):
-    return {k:a[k] for k in ('id','cid','number','start','end','state','textDigest','xmlDigest','archive','path','officialUrl','references')}
+    return {k:a[k] for k in ('id','cid','number','start','end','state','textDigest','xmlDigest','archive','path','officialUrl','references','documentarySelectable')}
 
 def text_diff(a,b):
     line_diff=difflib.unified_diff(a.splitlines(),b.splitlines(),fromfile='version précédente',tofile='version candidate',n=2,lineterm='')
@@ -233,20 +237,22 @@ def analyze(batches,from_day,to_day):
                 else: duplicates+=1
                 continue
             versions[a['id']]=a
-    candidates=[]
+    candidates=[]; non_selectable=[]
     in_window=lambda d:from_day<=d<=to_day and d!=VERSION_INFINITY
     for aid,a in sorted(versions.items()):
         if aid in conflicts:
             if in_window(a['start']) or any(in_window(x['start']) for x in conflicts[aid]):
                 candidates.append(candidate(a,None,'VERSION_CONFLICT','Même identifiant LEGI avec contenu, période ou filiation divergents ; aucune version arbitrée.',conflicts=[article_summary(x) for x in conflicts[aid]]))
             continue
+        if not a['documentarySelectable']:
+            non_selectable.append({'article':article_summary(a),'reason':'SOURCE_STATE_NON_SELECTABLE','legalApplicabilityConfirmed':False});continue
         if not in_window(a['start']):continue
-        predecessors=[l for l in a['links'].values() if l['id']!=aid and l['end']==a['start']]
+        predecessors=[l for l in a['links'].values() if l['id']!=aid and l['end']==a['start'] and l['documentarySelectable']]
         if len(predecessors)!=1:
             kind='AMBIGUOUS_LINEAGE' if predecessors else 'NO_PREDECESSOR_LINK'
             candidates.append(candidate(a,None,kind,'Filiation non démontrée ; ne pas inférer création ou abrogation.'));continue
         link=predecessors[0];prior=link['id'];prev=versions.get(prior)
-        if not prev or prior in conflicts:
+        if not prev or prior in conflicts or not prev['documentarySelectable']:
             candidates.append(candidate(a,None,'PREDECESSOR_UNAVAILABLE','Version précédente absente du delta ou conflictuelle ; comparaison bloquée.',prior));continue
         back=prev['links'].get(aid)
         if prev['cid']!=a['cid'] or prev['start']!=link['start'] or prev['end']!=a['start'] or prev['number']!=link['number'] or prev['state']!=link['state'] or not back or (back['start'],back['end'],back['number'],back['state'])!=(a['start'],a['end'],a['number'],a['state']):
@@ -256,8 +262,8 @@ def analyze(batches,from_day,to_day):
     return {'schemaVersion':1,'notice':'Delta LEGI partiel : aucune détection exhaustive ni validation juridique. Les dates sont issues des métadonnées consolidées, pas du Journal officiel.',
             'window':{'from':from_day,'to':to_day},'batches':[{'evidence':b['evidence'],'members':b['members'],'expandedBytes':b['expandedBytes'],'articlesAccepted':len(b['articles']),'errors':b['errors'],'removalRecords':len(b['deletions'])} for b in batches],
             'counts':{'uniqueVersions':len(versions),'duplicateVersions':duplicates,'conflictingIds':len(conflicts),'candidates':len(candidates),'byKind':dict(collections.Counter(x['kind'] for x in candidates)),
-                      'versionsByCode':{cid:sum(a['cid']==cid for a in versions.values()) for cid in SCOPES},'emptyScope':not versions},
-            'candidates':candidates,'removals':[d for b in batches for d in b['deletions']]}
+                      'versionsByCode':{cid:sum(a['cid']==cid for a in versions.values()) for cid in SCOPES},'emptyScope':not versions,'nonSelectableVersions':len(non_selectable)},
+            'candidates':candidates,'nonSelectableVersions':non_selectable,'removals':[d for b in batches for d in b['deletions']]}
 
 def save_new(path,report):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
