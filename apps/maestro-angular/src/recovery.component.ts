@@ -1,3 +1,4 @@
+import type {MaestroReadCredential} from './maestro-transport';
 import {connectionRequired,moduleMessages,requestError} from './user-messages';
 import {ScopedRequest} from './scoped-request';
 import {Component,OnDestroy,input,signal,inject,effect} from '@angular/core';
@@ -10,7 +11,7 @@ import {MaestroApiService,RecoveryStatus} from './maestro-api.service';
 <p role="status" aria-live="polite">{{message()}}</p>
 <p>Ce diagnostic ne constitue pas une autorisation d’exécution.</p></section>`})
 export class RecoveryComponent implements OnDestroy {
- readonly tenantId=input('');readonly projectId=input('');readonly credential=input('');
+ readonly tenantId=input('');readonly projectId=input('');readonly credential=input<MaestroReadCredential|null>(null);
  readonly busy=signal(false);readonly message=signal('');
  private readonly api=inject(MaestroApiService);private readonly requests=new ScopedRequest();
  constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}

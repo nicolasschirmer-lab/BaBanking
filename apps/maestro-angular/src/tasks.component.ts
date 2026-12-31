@@ -1,3 +1,4 @@
+import type {MaestroReadCredential} from './maestro-transport';
 import {connectionRequired,moduleMessages,requestError} from './user-messages';
 import {ScopedRequest} from './scoped-request';
 import {Component,input,signal,computed,effect,inject,OnDestroy} from '@angular/core';
@@ -22,7 +23,7 @@ import {DashboardResponse} from './dashboard-contract';
 }
 </section>`})
 export class TasksComponent implements OnDestroy {
- readonly tenantId=input('');readonly projectId=input('');readonly credential=input('');
+ readonly tenantId=input('');readonly projectId=input('');readonly credential=input<MaestroReadCredential|null>(null);
  readonly data=signal<DashboardResponse|null>(null);readonly busy=signal(false);
  readonly message=signal(connectionRequired);
  readonly filter=signal('');

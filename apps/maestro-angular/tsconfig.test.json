@@ -16,6 +16,7 @@
     "src/cookie-session-transport.ts",
     "src/maestro-api.service.ts",
     "src/cookie-project-context.ts",
-    "src/cookie-auth-coordinator.service.ts"
+    "src/cookie-auth-coordinator.service.ts",
+    "src/ui-session.ts"
   ]
 }
