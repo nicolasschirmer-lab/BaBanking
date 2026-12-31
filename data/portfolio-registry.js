@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 20,
+  "revision": 21,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -1723,6 +1723,144 @@ export const portfolioRegistry = {
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
+    },
+    {
+      "id": "site-professionnel",
+      "name": "Site professionnel Nicolas Schirmer",
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "PRO-ANG-01",
+          "title": "Socle Angular 22",
+          "priority": "P1",
+          "status": "Build validé ; lockfile restant",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 1,
+          "criteria": "Build reproductible",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-ANG-02",
+          "title": "Design System commun",
+          "priority": "P1",
+          "status": "Partiel",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 2,
+          "criteria": "Parité visuelle, accessibilité",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-ANG-03",
+          "title": "Neuf pages",
+          "priority": "P1",
+          "status": "9 routes validées ; accueil complet et anciens liens restants",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 3,
+          "criteria": "Parité complète",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-ANG-04",
+          "title": "Atlas, audio et calculateurs",
+          "priority": "P1",
+          "status": "Atlas et calculateurs validés ; audio restant",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 4,
+          "criteria": "Non-régression",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-ANG-05",
+          "title": "SEO et SSG",
+          "priority": "P1",
+          "status": "SSG et descriptions validés ; canonical/sitemap restants",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 5,
+          "criteria": "9 pages indexables après autorisation",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-ANG-06",
+          "title": "Qualification IQC",
+          "priority": "P1",
+          "status": "50 contrôles réussis ; IQC non mesuré",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 6,
+          "criteria": "Recette mobile/desktop et IQC",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-ANG-07",
+          "title": "Sécurité Angular 22",
+          "priority": "P1",
+          "status": "GO candidat : 0 vulnérabilité npm",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52988363304",
+          "roadmapSprint": 1,
+          "criteria": "Audit global/runtime et tests",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-ANG-08",
+          "title": "Reproductibilité",
+          "priority": "P1",
+          "status": "À faire",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 1,
+          "criteria": "Lockfile et npm ci",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-ANG-09",
+          "title": "Publication Pages",
+          "priority": "P1",
+          "status": "Bloqué / NO-GO",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 6,
+          "criteria": "Préfixe, HTTP 200, autorisation",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-07",
+          "title": "Contact professionnel",
+          "priority": "P1",
+          "status": "À confirmer",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 3,
+          "criteria": "LinkedIn exact",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-11",
+          "title": "CV public",
+          "priority": "P2",
+          "status": "À faire",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 3,
+          "criteria": "PDF autorisé",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "PRO-12",
+          "title": "Search Console",
+          "priority": "P2",
+          "status": "À faire",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 5,
+          "criteria": "Accès propriétaire",
+          "owner": "Architecte"
+        },
+        {
+          "ref": "WEB-67",
+          "title": "Pertinence Atlas",
+          "priority": "P2",
+          "status": "À faire",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "roadmapSprint": 4,
+          "criteria": "Corpus représentatif",
+          "owner": "Architecte"
+        }
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/QUALIFICATION.md"
     }
   ]
 };
