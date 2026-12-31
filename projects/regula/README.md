@@ -1,5 +1,5 @@
 # REGULA — Moteur réglementaire transversal
-Version 0.3.0 — 31/12/2026 — Prototype non homologué.
+Version 0.4.0 — 31/12/2026 — Prototype non homologué.
 
 ## Vision et périmètre
 Projet autonome, réutilisable par Credit Expert, Bank Fees Control, Cash Control, Factor Optimizer, Copro Optimizer et BA Banking Assistant. Il sépare la connaissance juridique, la qualification d'une interprétation et l'exécution déterministe d'une règle. Les applications clientes restent propriétaires de leurs données et de leur présentation.
@@ -12,10 +12,13 @@ Six cibles officielles documentées, collecte HTTPS avec bornes et requêtes con
 ## V0.3 — Différentiel LEGI
 Import structuré des deltas XML ouverts DILA, filiation des versions, comparaison textuelle, candidats d’impact et brouillons de recette. Voir [DIFF_LEGI.md](DIFF_LEGI.md) et [rapport de qualification V0.3](QUALIFICATION_V03.md). L’API PISTE n’est pas nécessaire pour importer ces archives, mais le JORF et la validation juridique restent à traiter.
 
+## V0.4 — Corpus réglementaire persistant
+Base SQLite privée : archives DILA brutes, observations versionnées, dates documentaires et date de connaissance, recherche et historique, dédoublonnage, conflit/quarantaine, rapport cumulé, vérification et sauvegarde. Voir [CORPUS.md](CORPUS.md). Le corpus est documentaire et partiel ; stockage du moteur de règles validées et revue juridique restent distincts.
+
 ## Exécution
 Node.js 20+ ; aucune dépendance externe.
 - `npm test` : tests JavaScript du noyau et de veille.
-- `npm run test:all` : suite complète, avec Python 3.10+ pour le différentiel LEGI.
+- `npm run test:all` : suite complète, avec Python 3.10+ pour le différentiel LEGI et le corpus.
 - `npm run demo` : scénario synthétique complet.
 Le moteur de calcul ne collecte aucune donnée bancaire et n’effectue aucun appel réseau. Le module de veille séparé peut consulter des pages publiques officielles, si le réseau de déploiement l’autorise. L’évaluation des règles officielles reste bloquée.
 
