@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 39,
+  "revision": 40,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -1708,6 +1708,15 @@ export const portfolioRegistry = {
           "status": "Validé PO — à réaliser",
           "criteria": "Version et commit, intégrité, habilitations, cache hors ligne, fraîcheur, reprise et rollback; preuve indépendante.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b27d7ba91e8c32c7450cb9b1801f4d31a7240cda/docs/architecture/ATLAS-GOVERNANCE-DOCUMENTS.md"
+        },
+        {
+          "ref": "TC-ATL-DOC-013",
+          "title": "Qualification indépendante de la politique d’archivage",
+          "priority": "P0",
+          "roadmapSprint": 3,
+          "status": "Validé PO — à réaliser",
+          "criteria": "Historique sans écrasement, empreintes, isolation, déduplication, restauration par nouvelle version, baselines reproductibles, rétention et purge autorisée.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/f125a3c0c1e29e1eab33b55afa00830cced4cb8d/docs/architecture/ATLAS-ARCHIVING-POLICY.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -2499,6 +2508,15 @@ export const portfolioRegistry = {
           "status": "Validé PO — à réaliser",
           "criteria": "Version et commit, intégrité, habilitations, cache hors ligne, fraîcheur, reprise et rollback; preuve indépendante.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b27d7ba91e8c32c7450cb9b1801f4d31a7240cda/docs/architecture/ATLAS-GOVERNANCE-DOCUMENTS.md"
+        },
+        {
+          "ref": "ATL-DOC-013",
+          "title": "Archivage non destructif, restauration et baselines documentaires",
+          "priority": "P0",
+          "roadmapSprint": 3,
+          "status": "Validé PO — à réaliser",
+          "criteria": "Historique sans écrasement, empreintes, isolation, déduplication, restauration par nouvelle version, baselines reproductibles, rétention et purge autorisée.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/f125a3c0c1e29e1eab33b55afa00830cced4cb8d/docs/architecture/ATLAS-ARCHIVING-POLICY.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
