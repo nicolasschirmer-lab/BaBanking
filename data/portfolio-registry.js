@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 37,
+  "revision": 38,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -513,7 +513,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Tests inter-tenant, isolation données, quotas",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-002",
@@ -522,7 +522,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Contrats versionnés, tests compatibilité",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-003",
@@ -531,7 +531,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Ports/adaptateurs, dépendances contrôlées",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-004",
@@ -540,7 +540,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Outbox, idempotence, reprise, ordre explicite",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-005",
@@ -549,7 +549,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Identité réelle, révocation, isolation",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-006",
@@ -558,7 +558,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Rotation, accès minimal, absence secrets journaux",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-007",
@@ -567,7 +567,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Adaptateurs, confidentialité, budgets, évaluation",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-008",
@@ -576,7 +576,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Mesures par tenant, plafonds, alertes",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-009",
@@ -585,7 +585,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Traces, métriques, journaux corrélés sans données sensibles",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-010",
@@ -594,7 +594,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Provenance versionnée jusqu'à décision et preuve",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-011",
@@ -603,7 +603,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Classification, rétention, droits, qualité",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-012",
@@ -612,7 +612,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Environnements reproductibles, rollback",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-013",
@@ -621,7 +621,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Activation par tenant, audit, retrait sûr",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-014",
@@ -630,7 +630,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Locales, devises, juridictions, accessibilité",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "ARCH-2027-015",
@@ -639,7 +639,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Simulation abonnements, quotas, usage, rapprochement",
           "status": "Validé PO — déclinaison transverse à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -1437,7 +1437,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Preuves indépendantes : Migration rejouable SQLite, parité, rollback, isolation",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-TECH-REG-002",
@@ -1446,7 +1446,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Preuves indépendantes : Empreintes, provenance, droits de réutilisation, rétention",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-TECH-REG-003",
@@ -1455,7 +1455,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Preuves indépendantes : Dates effectives et connaissance, tests historiques",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-TECH-REG-004",
@@ -1464,7 +1464,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Preuves indépendantes : Benchmark pertinence, citations, filtres temporels",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-TECH-REG-005",
@@ -1473,7 +1473,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Preuves indépendantes : Citations vérifiables, abstention, protection injection, coûts",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-TECH-REG-006",
@@ -1482,7 +1482,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Preuves indépendantes : Liens versionnés et analyse impact explicable",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-TECH-REG-007",
@@ -1491,7 +1491,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Preuves indépendantes : Restauration testée, chiffrement, objectifs RPO/RTO",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-TECH-REG-008",
@@ -1500,7 +1500,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Preuves indépendantes : Simulation sans frais, confidentialité, preuve indépendante",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-REG-COM-001",
@@ -1509,7 +1509,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Preuves indépendantes : Recherche par concept, juridiction, date, article",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-REG-COM-002",
@@ -1518,7 +1518,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Preuves indépendantes : Réponses sourcées, limites explicites, revue métier",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-REG-COM-003",
@@ -1527,7 +1527,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Preuves indépendantes : Filtres client, alertes dédupliquées, fraîcheur",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-REG-COM-004",
@@ -1536,7 +1536,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Preuves indépendantes : Diff avant/après, dates, exceptions, revue",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-REG-COM-005",
@@ -1545,7 +1545,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Preuves indépendantes : Règles approuvées uniquement, tests frontières, indéterminé",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-REG-COM-006",
@@ -1554,7 +1554,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Preuves indépendantes : Candidats BA, traçabilité Maestro, qualification Sentinelle",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-REG-COM-007",
@@ -1563,7 +1563,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Preuves indépendantes : API versionnée, quotas, isolation, licences, pilote",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TC-ARCH-2027-001",
@@ -1572,7 +1572,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Tests inter-tenant, isolation données, quotas",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-002",
@@ -1581,7 +1581,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Contrats versionnés, tests compatibilité",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-003",
@@ -1590,7 +1590,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Ports/adaptateurs, dépendances contrôlées",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-004",
@@ -1599,7 +1599,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Outbox, idempotence, reprise, ordre explicite",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-005",
@@ -1608,7 +1608,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Identité réelle, révocation, isolation",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-006",
@@ -1617,7 +1617,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Rotation, accès minimal, absence secrets journaux",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-007",
@@ -1626,7 +1626,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Adaptateurs, confidentialité, budgets, évaluation",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-008",
@@ -1635,7 +1635,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Mesures par tenant, plafonds, alertes",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-009",
@@ -1644,7 +1644,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Traces, métriques, journaux corrélés sans données sensibles",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-010",
@@ -1653,7 +1653,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Provenance versionnée jusqu'à décision et preuve",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-011",
@@ -1662,7 +1662,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Classification, rétention, droits, qualité",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-012",
@@ -1671,7 +1671,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Environnements reproductibles, rollback",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-013",
@@ -1680,7 +1680,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Activation par tenant, audit, retrait sûr",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-014",
@@ -1689,7 +1689,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Locales, devises, juridictions, accessibilité",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         },
         {
           "ref": "TC-ARCH-2027-015",
@@ -1698,7 +1698,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Simulation abonnements, quotas, usage, rapprochement",
           "status": "À préparer et exécuter",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1a98659f1f0ee788495a6ed90397451a99c9546/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -2080,7 +2080,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : EUR-Lex, ESMA, AMF, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-002",
@@ -2088,7 +2088,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : EUR-Lex, EBA, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-003",
@@ -2096,7 +2096,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : EUR-Lex, EBA, AMLA, GAFI, Tracfin ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-004",
@@ -2104,7 +2104,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : EUR-Lex, EBA, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-005",
@@ -2112,7 +2112,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : EUR-Lex, ESMA, AMF ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-006",
@@ -2120,7 +2120,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : DGFiP, BOFiP, EUR-Lex, OCDE ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-007",
@@ -2128,7 +2128,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : EUR-Lex, ESMA, AMF ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-008",
@@ -2136,7 +2136,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : EUR-Lex, autorités européennes, ANSSI, NIST ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-009",
@@ -2144,7 +2144,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : ESMA, EBA, AMF, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-010",
@@ -2152,7 +2152,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : ESMA, AMF, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-011",
@@ -2160,7 +2160,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : CNIL, CEPD, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-012",
@@ -2168,7 +2168,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : FSB, BIS, IOSCO, GAFI, autorités nationales ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "REG-CRYPTO-013",
@@ -2176,7 +2176,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Validé PO — collecte et qualification à réaliser",
           "criteria": "Sources officielles : Regula, BA Assistant, Sentinelle ; dates, statut juridique, preuve et analyse d’impact revue.",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-CRYPTO-WATCH.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
         },
         {
           "ref": "TECH-REG-001",
@@ -2185,7 +2185,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Migration rejouable SQLite, parité, rollback, isolation",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TECH-REG-002",
@@ -2194,7 +2194,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Empreintes, provenance, droits de réutilisation, rétention",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TECH-REG-003",
@@ -2203,7 +2203,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Dates effectives et connaissance, tests historiques",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TECH-REG-004",
@@ -2212,7 +2212,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Benchmark pertinence, citations, filtres temporels",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TECH-REG-005",
@@ -2221,7 +2221,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Citations vérifiables, abstention, protection injection, coûts",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TECH-REG-006",
@@ -2230,7 +2230,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Liens versionnés et analyse impact explicable",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TECH-REG-007",
@@ -2239,7 +2239,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Restauration testée, chiffrement, objectifs RPO/RTO",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "TECH-REG-008",
@@ -2248,7 +2248,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Simulation sans frais, confidentialité, preuve indépendante",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "REG-COM-001",
@@ -2257,7 +2257,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Recherche par concept, juridiction, date, article",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "REG-COM-002",
@@ -2266,7 +2266,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Réponses sourcées, limites explicites, revue métier",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "REG-COM-003",
@@ -2275,7 +2275,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Filtres client, alertes dédupliquées, fraîcheur",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "REG-COM-004",
@@ -2284,7 +2284,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Diff avant/après, dates, exceptions, revue",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "REG-COM-005",
@@ -2293,7 +2293,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "criteria": "Règles approuvées uniquement, tests frontières, indéterminé",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "REG-COM-006",
@@ -2302,7 +2302,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "Candidats BA, traçabilité Maestro, qualification Sentinelle",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         },
         {
           "ref": "REG-COM-007",
@@ -2311,7 +2311,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "criteria": "API versionnée, quotas, isolation, licences, pilote",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
