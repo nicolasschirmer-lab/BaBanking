@@ -72,3 +72,24 @@ test('recovery HTTP uses persisted users and scoped grants with session logout',
  assert.equal((await recovery()).status,401);
  }finally{if(server.listening)await new Promise(resolve=>server.close(resolve));runtime.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('cookie session rotation on real loopback HTTP invalidates the previous session',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-cookie-rotation-')),origin='https://maestro.example';
+ const runtime=openSecurityRuntime({filename:join(dir,'db'),authorizeAdmin:()=>true,verifyIdentity:async()=>({issuer:'trusted',subject:'u'}),listTaskScopes:async()=>[],orchestrator:{status:async()=>assert.fail('unexpected task')}});
+ const server=createMaestroApiServer({...runtime,cookieOrigin:origin});
+ try{
+  runtime.registerUser('admin',{issuer:'trusted',subject:'u',id:'u',tenantId:'t'});
+  runtime.grant('admin',{userId:'u',tenantId:'t',projectId:'p',action:'dashboard:read'});
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const base='http://127.0.0.1:'+server.address().port+'/api/maestro/';
+  const login=async cookie=>{
+   const r=await fetch(base+'login',{method:'POST',headers:{origin,'content-type':'application/json',...(cookie?{cookie}:{})},body:'{"assertion":"verified"}'});
+   assert.equal(r.status,200);assert.equal(Object.hasOwn(await r.json(),'token'),false);return r.headers.get('set-cookie').split(';')[0];
+  };
+  const old=await login(),dashboard=cookie=>fetch(base+'dashboard?projectId=p',{headers:{cookie}});
+  assert.equal((await dashboard(old)).status,200);
+  const fresh=await login(old);assert.notEqual(fresh,old);assert.equal((await dashboard(old)).status,401);assert.equal((await dashboard(fresh)).status,200);
+  assert.equal((await fetch(base+'logout',{method:'POST',headers:{origin:'https://evil.example',cookie:fresh}})).status,403);
+  assert.equal((await dashboard(fresh)).status,200);
+ }finally{if(server.listening)await new Promise(resolve=>server.close(resolve));runtime.close();rmSync(dir,{recursive:true,force:true});}
+});
