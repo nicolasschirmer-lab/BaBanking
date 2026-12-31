@@ -1,3 +1,4 @@
+import {createFallbackAccess} from './maestro-fallback-access.js';
 import {createRecoveryAccess} from './maestro-recovery-access.js';
 import {createSupervisionAccess} from './maestro-supervision-access.js';
 import {openUserStore} from './maestro-user-store.js';
@@ -22,6 +23,7 @@ export function openSecurityRuntime({filename,authorizeAdmin,verifyIdentity,list
  const supervisor=supervision?createSupervisionAccess({...supervision,sessions,findGrants:grants.findGrants}):null;
  let closed=false;
  const guard=fn=>(...args)=>{if(closed)throw Error('SECURITY_RUNTIME_CLOSED');return fn(...args);};
- return Object.freeze({login:guard(identity.login),logout:guard(sessions.revoke),registerUser:guard(users.register),setUserActive:guard(admin.setActive),grant:guard(grants.grant),revokeGrant:guard(grants.revoke),delegateGrant:guard(grants.delegate),revokeDelegation:guard(grants.revokeDelegation),delegationHistory:guard(grants.delegationHistory),auditHistory:guard(grants.history),readDashboard:guard(readDashboard),...(readAnomalies?{readAnomalies:guard(readAnomalies)}:{}),...(resolveRecoveryScope?{resolveRecoveryScope:guard(resolveRecoveryScope),readRecovery:guard(scope=>recoveryCircuit.recoveryStatus(scope))}:{}),...(supervisor?{readSupervision:guard(supervisor.read),controlSupervision:guard(supervisor.control)}:{}),close(){if(closed)return;closed=true;try{grants.close();}finally{users.close();}}});
+ const authorizeFallback=async ({credential,scope,action,target})=>createFallbackAccess({sessions,findGrants:grants.findGrants,credential})(scope,action,target);
+ return Object.freeze({authorizeFallback:guard(authorizeFallback),login:guard(identity.login),logout:guard(sessions.revoke),registerUser:guard(users.register),setUserActive:guard(admin.setActive),grant:guard(grants.grant),revokeGrant:guard(grants.revoke),delegateGrant:guard(grants.delegate),revokeDelegation:guard(grants.revokeDelegation),delegationHistory:guard(grants.delegationHistory),auditHistory:guard(grants.history),readDashboard:guard(readDashboard),...(readAnomalies?{readAnomalies:guard(readAnomalies)}:{}),...(resolveRecoveryScope?{resolveRecoveryScope:guard(resolveRecoveryScope),readRecovery:guard(scope=>recoveryCircuit.recoveryStatus(scope))}:{}),...(supervisor?{readSupervision:guard(supervisor.read),controlSupervision:guard(supervisor.control)}:{}),close(){if(closed)return;closed=true;try{grants.close();}finally{users.close();}}});
  }catch(e){try{grants?.close();}finally{users.close();}throw e;}
 }
