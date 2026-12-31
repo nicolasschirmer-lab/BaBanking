@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildConsole} from '../src/core/maestro-console.js';
+const grant={subjectId:'admin',tenantId:'t',permission:'technical_summary',revoked:false,expiresAt:100};
+const client={tenantId:'t',label:'Client A',status:'online',installations:1,blockedRuns:0,spentCents:10,limitCents:100,secret:'private'};
+const base={principal:{subjectId:'admin',central:true},grants:[grant],clients:[client],nowMs:1};
+test('only authorized technical summaries visible',()=>{const r=buildConsole({...base,clients:[client,{...client,tenantId:'other'}]});assert.equal(r.visibleClients,1);assert.equal(r.clients[0].secret,undefined);});
+test('revoked expired and wrong subject grants excluded',()=>{for(const patch of [{revoked:true},{expiresAt:1},{subjectId:'other'}])assert.equal(buildConsole({...base,grants:[{...grant,...patch}]}).visibleClients,0);});
+test('attention flags and empty scope',()=>{assert.equal(buildConsole({...base,clients:[{...client,blockedRuns:1}]}).attentionClients,1);assert.equal(buildConsole({...base,grants:[]}).attentionClients,0);});
+test('reject noncentral principal duplicate and invalid summaries',()=>{assert.throws(()=>buildConsole({...base,principal:{subjectId:'admin',central:false}}));assert.throws(()=>buildConsole({...base,clients:[client,client]}));assert.throws(()=>buildConsole({...base,clients:[{...client,spentCents:-1}]}));});
