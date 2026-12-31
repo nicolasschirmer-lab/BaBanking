@@ -1,0 +1,18 @@
+{
+  "name": "@regula/engine",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.mjs",
+    "watch": "node watch-cli.mjs",
+    "test:legi": "python3 -m unittest -v test_legi.py",
+    "test:all": "npm test && npm run test:legi && npm run test:corpus && npm run test:sync",
+    "test:corpus": "python3 -m unittest -v test_corpus.py",
+    "test:sync": "python3 -m unittest -v test_sync.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
