@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 10,
+  "revision": 11,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -205,10 +205,12 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-002",
           "title": "moteur",
-          "priority": null,
+          "priority": "P0",
           "status": "Orchestrateur et serveur API testés ; exécution agents réelle restante",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-WORKFLOW.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 1,
+          "auditAcceptance": "Exécuter un cycle réel agent avec preuve, sans double soumission."
         },
         {
           "ref": "MAE-003",
@@ -220,10 +222,12 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-004",
           "title": "reprises",
-          "priority": null,
+          "priority": "P0",
           "status": "Reprise et rapprochement testés ; autorisation de relance restante",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-RETRY.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 1,
+          "auditAcceptance": "Autorisation explicite de relance et reprise après interruption."
         },
         {
           "ref": "MAE-005",
@@ -236,18 +240,22 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-006",
           "title": "permissions",
-          "priority": null,
+          "priority": "P0",
           "status": "Identité simulée, sessions et habilitations SQLite qualifiées ; fournisseur réel restant",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-PERMISSIONS.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 2,
+          "auditAcceptance": "Fournisseur identité réel, révocation et expiration vérifiées."
         },
         {
           "ref": "MAE-007",
           "title": "supervision",
-          "priority": null,
+          "priority": "P1",
           "status": "Supervision intégrée et qualifiée sur trois formats Chromium ; données réelles restantes",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-DASHBOARD.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 4,
+          "auditAcceptance": "Supervision réelle, alertes et données persistées."
         },
         {
           "ref": "MAE-008",
@@ -266,10 +274,12 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-010",
           "title": "API autonome",
-          "priority": null,
+          "priority": "P0",
           "status": "API HTTP connexion, déconnexion et supervision qualifiée localement ; hébergement restant",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-API.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 3,
+          "auditAcceptance": "Hébergement API HTTPS et configuration opérationnelle."
         },
         {
           "ref": "MAE-011",
@@ -288,10 +298,12 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-013",
           "title": "console multiclient",
-          "priority": null,
+          "priority": "P0",
           "status": "Console intégrée au menu BA ; isolation et identité opérationnelles à qualifier",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-CONSOLE.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 2,
+          "auditAcceptance": "Tester isolation multiclient de bout en bout."
         },
         {
           "ref": "MAE-014",
@@ -303,23 +315,29 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-015",
           "title": "déploiement distant signé et autorisé",
-          "priority": null,
+          "priority": "P0",
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ROLLOUT.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ROLLOUT.md",
+          "roadmapSprint": 3,
+          "auditAcceptance": "Déploiement autorisé et reproductible."
         },
         {
           "ref": "MAE-016",
           "title": "rollback",
-          "priority": null,
+          "priority": "P0",
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ROLLBACK.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ROLLBACK.md",
+          "roadmapSprint": 3,
+          "auditAcceptance": "Rollback testé avec preuve de restauration."
         },
         {
           "ref": "MAE-017",
           "title": "télémétrie minimale",
-          "priority": null,
+          "priority": "P1",
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-TELEMETRY.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-TELEMETRY.md",
+          "roadmapSprint": 4,
+          "auditAcceptance": "Alertes, métriques, incidents et absence de fuite de secrets."
         },
         {
           "ref": "MAE-018",
@@ -338,17 +356,21 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-020",
           "title": "délégation granulaire",
-          "priority": null,
+          "priority": "P0",
           "status": "Habilitations granulaires et révocation testées ; délégation métier complète restante",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 2,
+          "auditAcceptance": "Délégation minimale et gestion des secrets."
         },
         {
           "ref": "MAE-021",
           "title": "portail client",
-          "priority": null,
+          "priority": "P1",
           "status": "À développer (besoin documenté)",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/ADR-003-HYBRID-GOVERNANCE.md",
+          "roadmapSprint": 5,
+          "auditAcceptance": "Recette métier, accessibilité et finition responsive."
         },
         {
           "ref": "MAE-022",
@@ -381,10 +403,12 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-026",
           "title": "Gestion technique autonome et refactoring contrôlé",
-          "priority": null,
+          "priority": "P1",
           "status": "Refactoring ciblé et optimisation SQLite qualifiés ; régression globale 347/347",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-REFACTOR.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 4,
+          "auditAcceptance": "Mesures de charge, concurrence, latence et non-régression."
         },
         {
           "ref": "MAE-027",
@@ -396,18 +420,22 @@ export const portfolioRegistry = {
         {
           "ref": "MAE-028",
           "title": "Circuit de traitement des anomalies",
-          "priority": "P1",
-          "status": "Moteur de transitions et persistance développés ; frise interactive à développer et qualifier",
+          "priority": "P0",
+          "status": "Frise, API, diagnostics et récidives développés ; régression réussie, qualification intégrée et navigateur à confirmer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ANOMALY-CIRCUIT.md",
           "criteria": "Pour chaque anomalie : frise interactive des six étapes, étape actuelle et agent responsable, dates et historique complet des transitions, preuves et décisions consultables, retours en correction visibles sans perte d'historique, respect des habilitations, affichage responsive ordinateur/tablette/smartphone, tests de parcours nominal et de rejet par Éclaireur et qualification Sentinelle.",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/869103c519353c9373aae51899d976f065d77ba4/src/core/maestro-anomaly-store.js"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/869103c519353c9373aae51899d976f065d77ba4/src/core/maestro-anomaly-store.js",
+          "roadmapSprint": 1,
+          "auditAcceptance": "Frise et récidives développées ; qualifier navigateur et chaîne réelle diagnostic-correction-recette."
         },
         {
           "ref": "MAE-029",
           "title": "Persistance et reprise contrôlée du traitement des anomalies",
-          "priority": null,
+          "priority": "P0",
           "status": "Documentation de prototype présente ; qualification à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ANOMALY-PERSISTENCE.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ANOMALY-PERSISTENCE.md",
+          "roadmapSprint": 1,
+          "auditAcceptance": "Reprise du traitement après interruption et conservation des preuves."
         },
         {
           "ref": "AUD-MAESTRO-1",
@@ -416,16 +444,20 @@ export const portfolioRegistry = {
           "status": "Persistance, reprise et association au commit implémentées et testées ; intégration opérationnelle restante",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Reprise idempotente après interruption",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 1,
+          "auditAcceptance": "Qualifier reprise durable sur exécution réelle."
         },
         {
           "ref": "AUD-MAESTRO-2",
           "title": "Connecteurs agents réels",
-          "priority": "P1",
+          "priority": "P0",
           "status": "Transport et collecte GitHub testés en simulation ; agents réels non qualifiés",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Circuit complet avec preuves et identités distinctes",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 1,
+          "auditAcceptance": "Connecteurs agents réels, preuves vérifiées et cycle de correction autonome borné."
         },
         {
           "ref": "AUD-MAESTRO-3",
@@ -434,7 +466,36 @@ export const portfolioRegistry = {
           "status": "Permissions et révocation testées ; rollback opérationnel et identité réelle non qualifiés",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Refus des autorisations expirées et sauvegardes non vérifiées",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 2,
+          "auditAcceptance": "Qualifier identité réelle, permissions et rollback avant bêta."
+        },
+        {
+          "ref": "MAE-030",
+          "title": "Sauvegarde et restauration vérifiées",
+          "priority": "P0",
+          "status": "À développer — audit technique",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/maestro-registry/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 3,
+          "auditAcceptance": "Sauvegarde cohérente SQLite, restauration sur environnement isolé, intégrité et objectifs RPO/RTO documentés."
+        },
+        {
+          "ref": "MAE-031",
+          "title": "Qualification opérationnelle de bout en bout",
+          "priority": "P0",
+          "status": "À développer — audit technique",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/maestro-registry/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 4,
+          "auditAcceptance": "Identité réelle, agents réels, API et interface, preuves, incidents et reprise ; rapport Sentinelle."
+        },
+        {
+          "ref": "MAE-032",
+          "title": "Préparation et critères de sortie bêta privée",
+          "priority": "P1",
+          "status": "À développer — audit technique",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/maestro-registry/docs/maestro-qualification-2026-12-31.md",
+          "roadmapSprint": 5,
+          "auditAcceptance": "Documentation utilisateur, support, recette métier, risques résiduels et Go/No-Go explicite."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
