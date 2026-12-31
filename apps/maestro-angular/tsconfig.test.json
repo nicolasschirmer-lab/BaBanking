@@ -9,6 +9,7 @@
     "src/auth-coordinator.service.ts",
     "src/auth-api.service.ts",
     "src/session.service.ts",
-    "src/dashboard-contract.ts"
+    "src/dashboard-contract.ts",
+    "src/scoped-request.ts"
   ]
 }
