@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 23,
+  "revision": 24,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -527,7 +527,7 @@ export const portfolioRegistry = {
           "title": "Sauvegarde et restauration vérifiées",
           "priority": "P0",
           "status": "À développer — audit technique",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/maestro-registry/docs/maestro-qualification-2026-12-31.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/e807d832b9a0d553c24e41d5a786a5f0fa1a7d1b/docs/maestro-qualification-2026-12-31.md",
           "roadmapSprint": 3,
           "auditAcceptance": "Sauvegarde cohérente SQLite, restauration sur environnement isolé, intégrité et objectifs RPO/RTO documentés."
         },
@@ -536,7 +536,7 @@ export const portfolioRegistry = {
           "title": "Qualification opérationnelle de bout en bout",
           "priority": "P0",
           "status": "À développer — audit technique",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/maestro-registry/docs/maestro-qualification-2026-12-31.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/e807d832b9a0d553c24e41d5a786a5f0fa1a7d1b/docs/maestro-qualification-2026-12-31.md",
           "roadmapSprint": 4,
           "auditAcceptance": "Identité réelle, agents réels, API et interface, preuves, incidents et reprise ; rapport Sentinelle."
         },
@@ -545,7 +545,7 @@ export const portfolioRegistry = {
           "title": "Préparation et critères de sortie bêta privée",
           "priority": "P1",
           "status": "À développer — audit technique",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/maestro-registry/docs/maestro-qualification-2026-12-31.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/e807d832b9a0d553c24e41d5a786a5f0fa1a7d1b/docs/maestro-qualification-2026-12-31.md",
           "roadmapSprint": 5,
           "auditAcceptance": "Documentation utilisateur, support, recette métier, risques résiduels et Go/No-Go explicite."
         },
