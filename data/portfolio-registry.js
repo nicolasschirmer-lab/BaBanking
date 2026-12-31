@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 12,
+  "revision": 13,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -659,6 +659,36 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Go/No-Go versionné et traçable"
+        },
+        {
+          "ref": "UX-QUAL-001",
+          "title": "Référentiel qualité UX transversal",
+          "criteria": "Définir parcours de référence, temps de chargement, durée de tâche, clics, erreurs, accessibilité et satisfaction; seuils après mesure initiale.",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/23",
+          "roadmapSprint": 4,
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "UX-QUAL-002",
+          "title": "Qualification UX et performance multiplateforme",
+          "criteria": "Mesurer sur desktop, tablette et mobile; clavier, contrastes, lecteur écran, performance; comparer avant/après migration.",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/23",
+          "roadmapSprint": 4,
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "UX-QUAL-003",
+          "title": "Suivi de la valeur client et maintenance",
+          "criteria": "Mesurer délais de résolution, fréquence des régressions et satisfaction avec collecte proportionnée et consentement si nécessaire.",
+          "priority": "P1",
+          "status": "À cadrer / développer",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/23",
+          "roadmapSprint": 4,
+          "owner": "Sentinelle"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
