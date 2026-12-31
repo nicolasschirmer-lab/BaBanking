@@ -23,3 +23,5 @@ test('security runtime integrates identity, grants, audit and session revocation
  runtime.logout(fresh.token);await assert.rejects(runtime.readDashboard({...args,credential:fresh.token}),/UNAUTHENTICATED/);
  }finally{runtime.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('runtime shutdown is idempotent and rejects subsequent operations',()=>{const dir=mkdtempSync(join(tmpdir(),'maestro-close-'));try{const r=openSecurityRuntime({filename:join(dir,'db'),authorizeAdmin:()=>true,verifyIdentity:async()=>null,listTaskScopes:async()=>[],orchestrator:{status:async()=>null}});r.close();r.close();for(const f of [r.login,r.logout,r.registerUser,r.setUserActive,r.grant,r.revokeGrant,r.auditHistory,r.readDashboard])assert.throws(()=>f(),/SECURITY_RUNTIME_CLOSED/);}finally{rmSync(dir,{recursive:true,force:true});}});
