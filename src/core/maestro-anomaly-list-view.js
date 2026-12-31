@@ -7,7 +7,7 @@ export function renderAnomalyList(root,{tenantId,projectId,entries}){
  root.replaceChildren(make('h2','Registre des anomalies'));
  const statuses=[['','Tous les statuts'],['open','Ouverte'],['diagnosing','En diagnostic'],['retesting','En recette'],['qualifying','En qualification'],['qualified','Qualifiée'],['closed','Clôturée']];
  const agents=[['','Tous les responsables'],['architecte','Architecte'],['eclaireur','Éclaireur'],['sentinelle','Sentinelle'],['maestro','Maestro']];
- function filter(label,options){const wrapper=make('label',label+' '),select=make('select');for(const [value,name] of options){const option=make('option',name);option.value=value;select.append(option);}wrapper.append(select);root.append(wrapper);return select;}
+ function filter(label,options){const wrapper=make('label',label+' '),select=make('select');select.setAttribute('aria-label',label);for(const [value,name] of options){const option=make('option',name);option.value=value;select.append(option);}wrapper.append(select);root.append(wrapper);return select;}
  const status=filter('Statut',statuses),agent=filter('Responsable',agents),list=make('div'),detail=make('section');
  root.append(list,detail);
  let selected=null;
