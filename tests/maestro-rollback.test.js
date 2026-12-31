@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planRollback} from '../src/core/maestro-rollback.js';
+const installation={tenantId:'t',id:'i',version:'2',platform:'linux',authorized:true,busy:false};
+const backup={tenantId:'t',installationId:'i',id:'b',version:'1',platform:'linux',integrityVerified:true,restoreTested:true};
+const approval={tenantId:'t',installationId:'i',backupId:'b',currentVersion:'2',approved:true,revoked:false,expiresAt:100,authorId:'a',qualifierId:'q',qualified:true};
+const base={tenantId:'t',installation,backup,approval,nowMs:1};
+test('valid preflight is simulation only',()=>assert.deepEqual(planRollback(base),{state:'simulation_only',tenantId:'t',installationId:'i',backupId:'b',fromVersion:'2',toVersion:'1'}));
+test('deny cross tenant or installation',()=>{for(const key of ['installation','backup','approval'])assert.equal(planRollback({...base,[key]:{...base[key],tenantId:'other'}}).state,'blocked');assert.equal(planRollback({...base,backup:{...backup,installationId:'other'}}).state,'blocked');});
+test('deny stale approval, revocation and self qualification',()=>{for(const patch of [{expiresAt:1},{revoked:true},{qualifierId:'a'},{approved:false},{currentVersion:'3'},{backupId:'other'}])assert.equal(planRollback({...base,approval:{...approval,...patch}}).state,'blocked');});
+test('deny untested backup, invalid integrity, incompatible platform and busy installation',()=>{for(const patch of [{restoreTested:false},{integrityVerified:false},{platform:'other'},{version:'2'}])assert.equal(planRollback({...base,backup:{...backup,...patch}}).state,'blocked');assert.equal(planRollback({...base,installation:{...installation,busy:true}}).state,'blocked');});
+test('missing evidence fails closed',()=>assert.equal(planRollback({}).state,'blocked'));
