@@ -5,12 +5,12 @@ export function createFallbackService({security,filename,circuit,resolveTask,loa
  return Object.freeze({
  resolveFallbackScope:args=>security.resolveFallbackScope(args),
  async executeFallback({credential,scope,action}){
- if(!['plan','reconcile'].includes(action))throw Error('FORBIDDEN');
- const current=await security.resolveFallbackScope({credential,projectId:scope.projectId,runId:scope.runId,action});
+ if(!['plan','reconcile','continue'].includes(action))throw Error('FORBIDDEN');
+ const current=await security.resolveFallbackScope({credential,projectId:scope.projectId,runId:scope.runId,action:action==='continue'?'reconcile':action});
  if(current.tenantId!==scope.tenantId||current.projectId!==scope.projectId||current.runId!==scope.runId)throw Error('FORBIDDEN');
  const authorize=(s,a,target)=>security.authorizeFallback({credential,scope:s,action:a,target});
  const runtime=openFallbackRuntime({filename,circuit,resolveTask,loadWork,authorize,maxAttempts});
- try{return await (action==='plan'?runtime.step(current):runtime.reconcile(current));}finally{runtime.close();}
+ try{return await (action==='plan'?runtime.step(current):action==='continue'?runtime.continuePending(current):runtime.reconcile(current));}finally{runtime.close();}
  }
  });
 }
