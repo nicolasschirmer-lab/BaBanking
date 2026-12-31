@@ -24,3 +24,12 @@ test('ARCANA pilot reused, unverified products not assigned invented backlog',as
  await expect(page.locator('[data-registry-project=arcana-quiz]')).toContainText('Espace local rattaché');const catalog=await page.evaluate(async()=> (await import('./data/portfolio-registry.js')).portfolioRegistry);const cash=catalog.projects.find(p=>p.id==='cash-control');await expect(page.locator('[data-registry-project=cash-control]')).toContainText(cash.items.length?cash.items.length+' éléments documentés':'Backlog à consolider');
  await page.locator('[data-registry-project=cash-control]').getByRole('button',{name:'Créer l’espace — Cash Control'}).click();await expect(page.locator('form[data-ref]')).toHaveCount(0);await expect(page.locator('#projects option')).toHaveCount(3);
 });
+
+test('professional site catalog exposes pinned evidence and does not fabricate local qualification',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await portfolio(page);
+ const card=page.locator('[data-registry-project=site-professionnel]');await expect(card).toHaveCount(1);await card.locator('summary').click();
+ const catalog=await page.evaluate(async()=> (await import('./data/portfolio-registry.js')).portfolioRegistry);const project=catalog.projects.find(p=>p.id==='site-professionnel');
+ await expect(card.locator('[data-central-ref]')).toHaveCount(project.items.length);expect(project.items.length).toBeGreaterThanOrEqual(34);
+ for(const ref of ['PRO-ANG-07','ANG-ANO-02','ANO-05']){const item=card.locator('[data-central-ref="'+ref+'"]');await expect(item).toHaveCount(1);await expect(item.locator('a')).toHaveAttribute('href',/^https:\/\/github\.com\/nicolasschirmer-lab\/nicolas-schirmer-pro\/blob\/[0-9a-f]{40}\//);}
+ await card.getByRole('button',{name:'Créer l’espace — Site professionnel Nicolas Schirmer'}).click();await expect(page.locator('[data-central-backlog=site-professionnel]')).toHaveCount(1);await expect(page.locator('form[data-ref]')).toHaveCount(0);await expect(page.locator('.pilot-dashboard')).toContainText('NO GO');expect(errors).toEqual([]);
+});
