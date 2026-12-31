@@ -1,8 +1,8 @@
-import {jsonReply,readProjectId} from './maestro-http-primitives.js';
+import {auditedReply,readProjectId} from './maestro-http-primitives.js';
 export function createAnomalyHttpHandler({readAnomalies,onDenied=()=>{}}){
  if(typeof readAnomalies!=='function')throw Error('INVALID_HANDLER');
  return async function handle(request){
-  const reply=(status,data)=>{if(status===401||status===403){try{onDenied({operation:'anomaly:read',status,reason:data.error});}catch{ /* Audit failure must not grant access. */ }}return jsonReply(status,data);};
+  const reply=auditedReply('anomaly:read',onDenied);
   const url=new URL(request.url);
   if(url.pathname!=='/api/maestro/anomalies')return reply(404,{error:'NOT_FOUND'});
   if(request.method!=='GET')return reply(405,{error:'METHOD_NOT_ALLOWED'});
