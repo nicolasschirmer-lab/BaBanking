@@ -4,6 +4,7 @@ export function openGrantStore({filename,authorize,now=Date.now}){
  if(typeof authorize!=='function')throw Error('INVALID_AUTHORIZATION');
  const db=openPrivateDatabase(filename),tx=transactionRunner(db);
  db.exec('CREATE TABLE IF NOT EXISTS grants (id TEXT PRIMARY KEY, userId TEXT NOT NULL, tenantId TEXT NOT NULL, projectId TEXT NOT NULL, payload TEXT NOT NULL, revoked INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS grant_audit (seq INTEGER PRIMARY KEY, id TEXT NOT NULL, actor TEXT NOT NULL, operation TEXT NOT NULL, at INTEGER NOT NULL)');
+ db.exec('CREATE INDEX IF NOT EXISTS grants_active_scope ON grants(userId,tenantId,projectId) WHERE revoked=0; CREATE INDEX IF NOT EXISTS grants_audit_scope ON grants(tenantId,projectId,id); CREATE INDEX IF NOT EXISTS grant_audit_grant_seq ON grant_audit(id,seq)');
  function normalize(g){
  if(!g||!['userId','tenantId','projectId'].every(k=>valid(g[k]))||!['dashboard:read','task:read'].includes(g.action))throw Error('INVALID_GRANT');
  const result={userId:g.userId,tenantId:g.tenantId,projectId:g.projectId,action:g.action};
