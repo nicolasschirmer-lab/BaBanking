@@ -1,5 +1,7 @@
+import {orchestrate,qualityJournal} from './src/core/orchestrator.js';
+import {frottementCaseIds} from './src/core/frottement-runner.js';
 import {reportAnomaly,markFixed,closeAfterReplay} from './src/core/quality-records.js';
-import {projectDecision,campaignState,campaignResult,runDocumentaryCampaign,runSimulationCampaign} from './src/core/sentinelle.js';
+import {projectDecision,campaignState,campaignResult,runDocumentaryCampaign,runSimulationCampaign,runTargetedSimulation} from './src/core/sentinelle.js';
 import {addItem,updateItem,createArcanaPilot,statuses,results,priorities} from './src/core/pilotage.js';
 const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
 function button(txt,fn){const n=el('button',txt);n.type='button';n.onclick=fn;return n}
@@ -43,6 +45,7 @@ export function renderPilotage(host,db,project,commit,selectProject,newId){
   f.onsubmit=e=>{e.preventDefault();safe(()=>{updateItem(db,project.id,x.ref,state.value,result.value,evidence.value.trim());commit()})};host.append(f);
  }
  renderQuality(host,project,commit,newId,feedback);
+ renderOrchestrator(host,project,commit,newId,feedback);
 }
 function renderQuality(host,p,commit,newId,feedback){
  const safe=fn=>{try{fn()}catch(e){feedback.textContent=e.message}};
@@ -82,4 +85,28 @@ function renderQuality(host,p,commit,newId,feedback){
  }
  host.append(campaigns);
 
+}
+
+function renderOrchestrator(host,p,commit,newId,feedback){
+ const section=el('section');section.className='pilot-card';section.append(el('h3','Orchestrateur Sentinelle'),
+ el('p','Exécution enchaînée sur demande ; aucune tâche en arrière-plan, correction automatique ou mise en production.'));
+ const run=async(btn,fn)=>{btn.disabled=true;try{await fn();commit()}catch(e){feedback.textContent=e.message;btn.disabled=false}};
+ const doc=button('Orchestrer les contrôles documentaires',()=>run(doc,()=>orchestrate(p,newId(),false)));
+ const full=button('Orchestrer documentaire et Frottement',()=>run(full,()=>orchestrate(p,newId(),true)));
+ section.append(doc,full,el('p','Dernière orchestration : '+campaignState(p,'orchestration')));
+ const journal=qualityJournal(p);
+ const options=[...frottementCaseIds];const target=field(section,'Cas Frottement à rejouer','targetCase',options,journal.debt.find(d=>d.status==='À investiguer')?.caseId??options[0]);
+ const replay=button('Rejouer le cas sélectionné',()=>run(replay,()=>runTargetedSimulation(p,newId(),[target.value])));
+ section.append(replay,el('p','Un rejeu ciblé réussi ne qualifie pas la campagne complète.'));
+ const log=el('div');log.dataset.qualityJournal='true';log.append(el('h3','Journal des régressions'));
+ if(!journal.events.length)log.append(el('p','Aucune transition de résultat détectée.'));
+ for(const e of [...journal.events].reverse())log.append(el('p',e.type+' · '+e.domain+' · '+e.caseId+' · '+e.date+' · '+e.from+' → '+e.to));
+ section.append(log);
+ const debt=el('div');debt.dataset.technicalDebt='true';debt.append(el('h3','Dette technique et pistes de correction'));
+ const open=journal.debt.filter(d=>d.status==='À investiguer').length;
+ debt.append(el('p',open+' écart(s) de simulation à investiguer ; '+journal.debt.length+' cas historisé(s).'));
+ for(const d of journal.debt){const c=el('article');c.className='pilot-card';c.append(el('h4',d.caseId+' — '+d.status+(d.stale?' (historique)':'')),el('p',d.suggestion),el('p','Dernière preuve : '+d.last));debt.append(c)}
+ for(const d of journal.documentaryFailures)debt.append(el('p','Écart documentaire '+d.caseId+' : '+d.suggestion));
+ debt.append(el('p','Dette d’architecture connue (audit de l’incrément 01) : convergence des modules historiques avec le stockage actif ; à traiter séparément.'));
+ section.append(debt);host.append(section);
 }

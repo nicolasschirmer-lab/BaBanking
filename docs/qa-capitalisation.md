@@ -29,3 +29,6 @@ Backlog projet : refus des doublons locaux, références orphelines, cycles et c
 
 ## QA-008 — clôture sans rejeu et preuve obsolète
 Une anomalie doit passer Ouverte → À rejouer → Clôturée, avec correction non vide et résultat déclaré réussi postérieur à la correction. Un échec rouvre une anomalie clôturée ou à rejouer ; un échec/bloqué crée une anomalie automatique unique par exigence. Les campagnes restent historisées, mais deviennent obsolètes après changement de révision. Contrôles Node et navigateur ajoutés.
+
+## QA-009 — rejeu partiel et qualification globale
+Un rejeu ciblé exécute uniquement les identifiants explicitement sélectionnés. Il n'est jamais assimilé à une campagne Frottement complète. Un échec ciblé postérieur à une campagne complète réussie impose son rejeu intégral, même si le cas ciblé est ensuite réussi. L'orchestration refuse une preuve sans campagne liée ou de révision différente ; un changement concurrent bloque le résultat combiné. Tests Node et E2E ajoutés.
