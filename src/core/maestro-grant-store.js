@@ -25,5 +25,10 @@ export function openGrantStore({filename,authorize,now=Date.now}){
  }
  return Object.freeze({grant:(actor,g)=>change(actor,g,'grant'),revoke:(actor,g)=>change(actor,g,'revoke'),
  findGrants(s){if(!s||!['userId','tenantId','projectId'].every(k=>valid(s[k])))throw Error('INVALID_SCOPE');return db.prepare('SELECT payload FROM grants WHERE userId=? AND tenantId=? AND projectId=? AND revoked=0').all(s.userId,s.tenantId,s.projectId).map(r=>JSON.parse(r.payload));},
+ history(actor,scope,{after=0,limit=100}={}){
+ if(!valid(actor)||!scope||!valid(scope.tenantId)||!valid(scope.projectId)||!Number.isSafeInteger(after)||after<0||!Number.isSafeInteger(limit)||limit<1||limit>500)throw Error('INVALID_SCOPE');
+ if(authorize({actor,tenantId:scope.tenantId,projectId:scope.projectId,operation:'audit:read'})!==true)throw Error('FORBIDDEN');
+ return db.prepare('SELECT a.seq,a.actor,a.operation,a.at,g.payload FROM grant_audit a JOIN grants g ON a.id=g.id WHERE g.tenantId=? AND g.projectId=? AND a.seq>? ORDER BY a.seq LIMIT ?').all(scope.tenantId,scope.projectId,after,limit).map(r=>({seq:r.seq,actor:r.actor,operation:r.operation,at:r.at,grant:JSON.parse(r.payload)}));
+ },
  close:()=>db.close()});
 }
