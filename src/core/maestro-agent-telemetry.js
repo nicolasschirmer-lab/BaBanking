@@ -1,8 +1,8 @@
 const agents=new Set(['architecte','eclaireur','sentinelle','maestro']);
-export function instrumentAgentTransport({agent,transport,onEvent,clock=()=>performance.now(),now=()=>new Date().toISOString()}){
+export function instrumentAgentTransport({agent,transport,onEvent,onFailure=()=>{},clock=()=>performance.now(),now=()=>new Date().toISOString()}){
  if(!agents.has(agent)||typeof transport?.submit!=='function'||typeof transport?.lookup!=='function'||typeof onEvent!=='function')throw Error('INVALID_TELEMETRY_CONFIG');
  let collectionFailures=0;
- const failed=()=>{collectionFailures=Math.min(Number.MAX_SAFE_INTEGER,collectionFailures+1);};
+ const failed=()=>{collectionFailures=Math.min(Number.MAX_SAFE_INTEGER,collectionFailures+1);try{onFailure();}catch{/* preserve mission */}};
  async function call(operation,claim){
  let start;try{start=clock();}catch{start=NaN;}let outcome='error';
  try{const result=await transport[operation](claim);outcome=operation==='lookup'&&result==null?'pending':'success';return result;}
