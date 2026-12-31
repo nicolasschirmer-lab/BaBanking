@@ -1,6 +1,5 @@
 import type {MaestroReadCredential} from './maestro-transport';
-import {connectionRequired,moduleMessages,requestError} from './user-messages';
-import {ScopedRequest} from './scoped-request';
+import {ScopedReadState} from './scoped-read-state';
 import {Component,input,signal,computed,effect,inject,OnDestroy} from '@angular/core';
 import {MaestroApiService} from './maestro-api.service';
 import {AnomalyResponse,AnomalyStatus} from './anomaly-contract';
@@ -24,21 +23,16 @@ const labels:Record<AnomalyStatus,string>={open:'Ouverte',diagnosing:'Diagnostic
 </section>`})
 export class AnomaliesComponent implements OnDestroy{
  readonly tenantId=input('');readonly projectId=input('');readonly credential=input<MaestroReadCredential|null>(null);
- readonly data=signal<AnomalyResponse|null>(null);readonly busy=signal(false);readonly message=signal(connectionRequired);
+ private readonly readState=new ScopedReadState<AnomalyResponse>(()=>({tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}),'anomalies');
+ readonly data=this.readState.data;readonly busy=this.readState.busy;readonly message=this.readState.message;
  readonly filter=signal('');readonly labels=labels;readonly statuses=Object.keys(labels) as AnomalyStatus[];
  readonly visible=computed(()=>this.data()?.entries.filter(a=>!this.filter()||a.status===this.filter())??[]);
- private readonly api=inject(MaestroApiService);private readonly requests=new ScopedRequest();
- constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}
- private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set(this.tenantId() && this.projectId() && this.credential() ? moduleMessages.anomalies.idle : connectionRequired);}
+ private readonly api=inject(MaestroApiService);
+ constructor(){effect(()=>this.clear());}
+ private clear(){this.readState.reset();this.filter.set('');}
  ngOnDestroy(){this.clear();}
  async load(){
-  this.clear();const scope={tenantId:this.tenantId(),projectId:this.projectId()},credential=this.credential();
-  if(!scope.tenantId||!scope.projectId||!credential){this.message.set(connectionRequired);return;}
-  const controller=this.requests.begin();this.busy.set(true);this.message.set(moduleMessages.anomalies.loading);
-  try{const data=await this.api.anomalies(scope,credential,controller.signal);
-   if(!this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))return;
-   this.data.set(data);this.message.set(moduleMessages.anomalies.success);
-  }catch(e){if(this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))this.message.set(requestError(e,'anomalies'));}
-  finally{if(this.requests.finish(controller)){this.busy.set(false);}}
+  this.filter.set('');
+  await this.readState.read((scope,signal)=>this.api.anomalies(scope,scope.credential,signal));
  }
 }
