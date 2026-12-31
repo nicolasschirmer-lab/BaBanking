@@ -19,6 +19,6 @@ export function createGithubRuntime({token,repository,ref,fetchImpl=fetch,resolv
  return Object.freeze({requiresExpectedCommit:true,lookup:transport.lookup,async submit(scope){
   const commit=await resolveExpectedCommit(scope);
   if(!/^[a-f0-9]{40}$/.test(commit??''))throw Error('MISSING_EXPECTED_COMMIT');
-  return transport.submit(scope);
+  return transport.submit({...scope,expectedCommit:commit});
  }});
 }
