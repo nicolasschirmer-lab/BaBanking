@@ -1,0 +1,42 @@
+import {addItem,updateItem,qualify,createArcanaPilot,statuses,results,priorities} from './src/core/pilotage.js';
+const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
+function button(txt,fn){const n=el('button',txt);n.type='button';n.onclick=fn;return n}
+function field(parent,label,name,opts,value=''){
+ const l=el('label',label),n=el(opts?'select':'input');n.name=name;
+ if(opts)for(const o of opts)n.add(new Option(o,o));
+ n.value=value;l.append(n);parent.append(l);return n;
+}
+export function renderPilotage(host,db,project,commit,selectProject,newId){
+ const note=el('p','Qualification documentaire locale : résultats déclarés manuellement, sans preuve indépendante ni autorisation de mise en production.');
+ host.append(note);
+ const dashboard=el('div');dashboard.className='pilot-dashboard';
+ dashboard.append(el('h3','Tous les projets'));
+ if(!db.projects.length)dashboard.append(el('p','Aucun projet enregistré.'));
+ for(const p of db.projects){
+  const q=qualify(p.backlog),card=el('article');
+  card.className='pilot-card';card.append(el('h4',p.name),el('p',q.done+' / '+q.total+' exigences terminées · '+q.passed+' / '+q.total+' tests réussis'),el('p',(q.qualified?'GO documentaire':'NO GO')+' — '+q.reason));
+  const open=button('Ouvrir '+p.name,()=>selectProject(p.id));open.disabled=project?.id===p.id;card.append(open);dashboard.append(card);
+ }
+ host.append(dashboard);
+ const feedback=el('p');feedback.setAttribute('role','status');host.append(feedback);
+ const safe=fn=>{try{fn()}catch(e){feedback.textContent=e.message}};
+ const pilot=button('Créer le pilote ARCANA Quiz',()=>safe(()=>{createArcanaPilot(db,newId());commit(true)}));pilot.disabled=db.projects.some(p=>p.pilot==='ARCANA-QUIZ-001');host.append(pilot);
+ if(!project){host.append(el('p','Sélectionnez un projet pour gérer son backlog.'));return}
+ host.append(el('h3','Backlog — '+project.name));
+ const form=el('form');form.className='pilot-card';
+ const ref=field(form,'Référence','ref',null);ref.required=true;
+ const title=field(form,'User story / exigence','title',null);title.required=true;
+ const criteria=field(form,'Critère d’acceptation','criteria',null);criteria.required=true;
+ const priority=field(form,'Priorité','priority',priorities,'P1');
+ const deps=field(form,'Dépendances (références séparées par une virgule)','dependsOn',null);
+ const submit=el('button','Ajouter l’exigence');submit.type='submit';form.append(submit);
+ form.onsubmit=e=>{e.preventDefault();safe(()=>{addItem(db,project.id,{ref:ref.value.trim(),title:title.value.trim(),criteria:criteria.value.trim(),priority:priority.value,dependsOn:deps.value.split(',').map(s=>s.trim()).filter(Boolean)});commit()})};
+ host.append(form);
+ for(const x of project.backlog){
+  const f=el('form');f.className='pilot-card';f.dataset.ref=x.ref;
+  f.append(el('h4',x.ref+' — '+x.title),el('p',x.priority+' · Critère : '+x.criteria),el('p','Dépendances : '+(x.dependsOn.join(', ')||'Aucune')));
+  const state=field(f,'Statut exigence','status',statuses,x.status),result=field(f,'Résultat du test','testStatus',results,x.test.status),evidence=field(f,'Preuve / résultat constaté','evidence',null,x.test.evidence);
+  const b=el('button','Enregistrer le résultat');b.type='submit';f.append(b);
+  f.onsubmit=e=>{e.preventDefault();safe(()=>{updateItem(db,project.id,x.ref,state.value,result.value,evidence.value.trim());commit()})};host.append(f);
+ }
+}
