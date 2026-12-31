@@ -1,6 +1,4 @@
-import {bindSupervisionControls} from './maestro-supervision-controls.js';
-import {renderSupervisionJournal} from './maestro-supervision-journal-view.js';
-import {renderAgentTelemetry} from './maestro-agent-telemetry-view.js';
+import {renderSupervisionView} from './maestro-supervision-view.js';
 import {requestMaestro} from './maestro-api-client.js';
 import {isSupervisionResponse,isSupervisionControlResponse} from '../contracts/maestro-api-validation.js';
 export async function loadMaestroSupervision({root,tenantId,projectId,credential,fetchImpl=globalThis.fetch,signal}){
@@ -15,14 +13,7 @@ export async function loadMaestroSupervision({root,tenantId,projectId,credential
  };
  async function refresh(notice=''){
  const data=await request();if(signal?.aborted)return;
- const heading=make('h3','Maestro Control Center'),state=make('p',data.status.active?'Surveillance active':'Surveillance arrêtée'),journal=make('p',data.status.journalHealthy?'Journal disponible':'Journal indisponible — surveillance bloquée'),frequency=make('p','Intervalle : '+data.status.intervalMs/1000+' s'),feedback=make('p',notice);
- state.setAttribute('role','status');feedback.setAttribute('role','status');
- const start=make('button','Démarrer la surveillance'),stop=make('button','Arrêter la surveillance');
- start.type=stop.type='button';start.disabled=data.status.active||data.status.inFlight||!data.status.journalHealthy;stop.disabled=!data.status.active;
- root.replaceChildren(heading,state,journal,frequency,start,stop,feedback);
- renderSupervisionJournal(root,data);
- renderAgentTelemetry(root,data);
- bindSupervisionControls({start,stop,feedback,signal,request,refresh});
+ renderSupervisionView(root,data,{notice,signal,request,refresh});
  }
  message('Chargement de la supervision…');
  try{await refresh();}catch(e){if(!signal?.aborted)message(e.message==='FORBIDDEN'?'Accès à la supervision refusé.':'Supervision momentanément indisponible.','alert');}
