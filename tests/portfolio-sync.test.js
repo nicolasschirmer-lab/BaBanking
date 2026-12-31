@@ -27,3 +27,9 @@ test('reject invalid or regressive observation date and source head',()=>{for(co
 test('module format purely JSON, rejects executable code or injected trailing content',()=>{const p=prior(),str=writeRegistryModule(p);assert.deepEqual(readRegistryModule(str),p);assert.throws(()=>readRegistryModule(str+'console.log(1)'));assert.throws(()=>readRegistryModule('export const portfolioRegistry = process.env;'));});
 test('source criteria optional but nonempty and missing marker validated',()=>{const p=prior();const x=p.projects.find(p=>p.id==='regula').items[0];x.criteria='';assert.throws(()=>validateRegistry(p));delete x.criteria;x.sourceMissing=true;assert.throws(()=>validateRegistry(p));});
 test('published catalog remains valid after future automatic refreshes',()=>{assert.equal(validateRegistry(portfolioRegistry),portfolioRegistry);assert.ok(portfolioRegistry.projects.some(p=>p.id==='regula'&&p.items.some(x=>x.ref==='REG-001')));});
+
+test('refresh preserves roadmap metadata and external professional project',()=>{
+ const p=prior(),entry=p.projects.find(x=>x.id==='regula').items[0];entry.roadmapSprint=2;entry.owner='Architecte';
+ const external=structuredClone(portfolioRegistry.projects.find(x=>x.id==='site-professionnel'));p.projects.push(external);
+ const a=reconcileRegistry(p,bundle());const item=a.registry.projects.find(x=>x.id==='regula').items[0];assert.equal(item.roadmapSprint,2);assert.equal(item.owner,'Architecte');assert.equal(item.title,'Source');assert.deepEqual(a.registry.projects.at(-1),external);assert.ok(a.report.unmanaged.includes('site-professionnel'));assert.equal(reconcileRegistry(a.registry,bundle()).report.status,'UNCHANGED');
+});
