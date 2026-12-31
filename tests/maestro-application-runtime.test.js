@@ -47,3 +47,20 @@ test('uncertain dispatch persists a diagnostic visible only with anomaly grant',
  assert.equal(JSON.stringify(data).includes('fixture network failure'),false);
  }finally{await app.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('application automation is opt-in and shares durable diagnostic storage',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-app-auto-')),filename=join(dir,'db'),commit='a'.repeat(40);
+ const task={tenantId:'t',projectId:'p',runId:'r',key:'k',agent:'architecte'};
+ const store=openTaskStore({filename});try{store.register(task);store.bindCommit(task,commit);}finally{store.close();}
+ let timer,calls=0;
+ const app=openMaestroApplication({filename,authorizeAdmin:()=>true,authorizeEngine:()=>true,verifyIdentity:async()=>({issuer:'trusted',subject:'u'}),token:'fixture',repository:'owner/repo',ref:'feature/maestro',fetchImpl:async()=>{throw Error('fixture');},anomalyAutomation:{scope:{tenantId:'t',projectId:'p'},authorize:()=>true,agents:{architecte:{submit:async()=>{calls++}}},schedule:fn=>{timer=fn;return 1},cancel:()=>{timer=null}}});
+ try{
+ assert.equal(app.automation.status().active,false);
+ assert.equal((await app.engine.advance(task)).reason,'SUBMISSION_UNCERTAIN');
+ assert.equal(calls,0);assert.equal(app.automation.start(),true);
+ await assert.rejects(app.close(),/STOP_SCHEDULER_FIRST/);
+ const fn=timer;timer=null;fn();for(let i=0;i<30;i++)await Promise.resolve();
+ assert.equal(calls,1);assert.equal(app.automation.history()[0].processed,1);
+ assert.equal(app.automation.stop(),true);assert.equal(timer,null);
+ }finally{if(app.automation.status().active)app.automation.stop();await app.close();rmSync(dir,{recursive:true,force:true});}
+});
