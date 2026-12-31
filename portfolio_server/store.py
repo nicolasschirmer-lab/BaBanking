@@ -54,11 +54,18 @@ def validate_registry(x):
             raise Invalid("Projet invalide")
         ids.add(p['id']); refs=set()
         for i in p['items']:
-            if not exact(i,('ref','title','priority','status','source'),('criteria','sourceMissing','lastSourceStatus','roadmapSprint','owner')) or not isinstance(i['ref'],str) or not REF.fullmatch(i['ref']) or i['ref'] in refs or not text(i['title'],1000) or not text(i['status'],300) or i['priority'] not in (None,'P0','P1','P2','P3') or not source(i['source']):
+            if not exact(i,('ref','title','priority','status','source'),('criteria','sourceMissing','lastSourceStatus','roadmapSprint','owner','evidence','auditAcceptance','technicalRecommendation')) or not isinstance(i['ref'],str) or not REF.fullmatch(i['ref']) or i['ref'] in refs or not text(i['title'],1000) or not text(i['status'],300) or i['priority'] not in (None,'P0','P1','P2','P3') or not source(i['source']):
                 raise Invalid("Élément de backlog invalide")
             if 'criteria' in i and not text(i['criteria'],1000): raise Invalid("Critère invalide")
             if 'sourceMissing' in i and (i['sourceMissing'] is not True or not text(i.get('lastSourceStatus'),300)):raise Invalid("Absence source invalide")
             if 'lastSourceStatus' in i and i.get('sourceMissing') is not True:raise Invalid("Dernier état sans absence")
+            if 'roadmapSprint' in i and not integer(i['roadmapSprint'],1): raise Invalid("Sprint invalide")
+            if 'owner' in i and not text(i['owner'],100): raise Invalid("Responsable invalide")
+            if 'auditAcceptance' in i and not text(i['auditAcceptance'],1000): raise Invalid("Critère audit invalide")
+            if 'evidence' in i and not (source(i['evidence']) or isinstance(i['evidence'],str) and re.fullmatch(r"https://github\.com/nicolasschirmer-lab/(?:BaBanking|nicolas-schirmer-pro)/actions/runs/\d+",i['evidence'])): raise Invalid("Preuve invalide")
+            if 'technicalRecommendation' in i:
+                r=i['technicalRecommendation']
+                if not exact(r,('title','priority','roadmapSprint','criteria','source')) or not text(r['title'],1000) or r['priority'] not in ('P0','P1','P2','P3') or not integer(r['roadmapSprint'],1) or not text(r['criteria'],1000) or not source(r['source']): raise Invalid("Préconisation invalide")
             refs.add(i['ref'])
     return x
 def no_duplicates(pairs):
