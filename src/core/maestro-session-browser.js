@@ -1,4 +1,4 @@
-import {isLoginResponse} from '../contracts/maestro-api-validation.js';
+import {isLoginResponse,isLogoutResponse} from '../contracts/maestro-api-validation.js';
 export function createBrowserSession({fetchImpl=globalThis.fetch,now=Date.now}={}){
  let session=null,revision=0;
  function current(){if(session&&session.expiresAt<=now())session=null;return session;}
@@ -16,6 +16,7 @@ export function createBrowserSession({fetchImpl=globalThis.fetch,now=Date.now}={
   if(!previous)return;
   const response=await fetchImpl('/api/maestro/logout',{method:'POST',headers:{authorization:'Bearer '+previous.token},cache:'no-store',redirect:'error',credentials:'same-origin'});
   if(!response.ok)throw Error('LOGOUT_UNCONFIRMED');
+  try{if(!isLogoutResponse(await response.json()))throw Error('INVALID_ACK');}catch{throw Error('LOGOUT_UNCONFIRMED');}
  }
  return Object.freeze({login,logout,credential:()=>current()?.token??null,isAuthenticated:()=>!!current()});
 }
