@@ -1,3 +1,4 @@
+import {bindSupervisionControls} from './maestro-supervision-controls.js';
 import {renderSupervisionJournal} from './maestro-supervision-journal-view.js';
 import {renderAgentTelemetry} from './maestro-agent-telemetry-view.js';
 import {requestMaestro} from './maestro-api-client.js';
@@ -21,12 +22,7 @@ export async function loadMaestroSupervision({root,tenantId,projectId,credential
  root.replaceChildren(heading,state,journal,frequency,start,stop,feedback);
  renderSupervisionJournal(root,data);
  renderAgentTelemetry(root,data);
- for(const [button,command] of [[start,'start'],[stop,'stop']])button.addEventListener('click',async()=>{
- if(signal?.aborted||button.disabled)return;
- start.disabled=stop.disabled=true;
- try{const result=await request(command);if(signal?.aborted)return;await refresh(result.changed?(command==='start'?'Surveillance démarrée.':'Arrêt demandé. Le cycle engagé peut se terminer.'):'Aucun changement effectué.');}
- catch(e){if(!signal?.aborted){feedback.textContent=e.message==='FORBIDDEN'?'Vous ne disposez pas des droits de pilotage.':'Commande non confirmée. Actualisez avant de réessayer.';feedback.setAttribute('role','alert');}}
- });
+ bindSupervisionControls({start,stop,feedback,signal,request,refresh});
  }
  message('Chargement de la supervision…');
  try{await refresh();}catch(e){if(!signal?.aborted)message(e.message==='FORBIDDEN'?'Accès à la supervision refusé.':'Supervision momentanément indisponible.','alert');}
