@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generateKeyPairSync} from 'node:crypto';
+import {createTaskReceiptSigner,createTaskReceiptVerifier} from '../src/core/maestro-task-receipt-signature.js';
+import {createSecuredCircuitBridge} from '../src/core/maestro-secured-circuit-bridge.js';
+function keys(){const k=generateKeyPairSync('ed25519');return {privateKey:k.privateKey.export({type:'pkcs8',format:'pem'}),publicKey:k.publicKey.export({type:'spki',format:'pem'})}}
+function fixture(){const k=keys();const scope={tenantId:'t',projectId:'p',runId:'r',taskKey:'t/p/r/repair/1',subjectId:'s',role:'architecte',phase:'repair'};const signer=createTaskReceiptSigner({role:'architecte',privateKey:k.privateKey});const verify=createTaskReceiptVerifier({publicKeys:{architecte:k.publicKey}});return {scope,signer,verify,receipt:signer({...scope,result:{taskKey:scope.taskKey,commit:'abc',counts:{passed:4,failed:0}}}),k}}
+test('real task receipt signature validates',()=>{const f=fixture();assert.equal(f.verify(f.receipt,f.scope),true)});
+test('nested result alteration rejected',()=>{const f=fixture();f.receipt.result.counts.failed=1;assert.equal(f.verify(f.receipt,f.scope),false)});
+test('foreign run and role rejected',()=>{const f=fixture();assert.equal(f.verify(f.receipt,{...f.scope,runId:'other'}),false);assert.equal(f.verify(f.receipt,{...f.scope,role:'sentinelle'}),false)});
+test('shared keys rejected',()=>{const f=fixture();assert.throws(()=>createTaskReceiptVerifier({publicKeys:{architecte:f.k.publicKey,sentinelle:f.k.publicKey}}),/INVALID_KEY/)});
+test('canonical object order preserves signature',()=>{const f=fixture();f.receipt.result.counts={failed:0,passed:4};assert.equal(f.verify(f.receipt,f.scope),true)});
+test('real signature through secured bridge',async()=>{const f=fixture();const transport={execute:async()=>f.receipt};const b=createSecuredCircuitBridge({transports:{architecte:transport,eclaireur:transport,sentinelle:transport},authorize:()=>true,profiles:{'task-ed25519-v1':f.verify},requiredProfile:'task-ed25519-v1'});assert.deepEqual(await b.repair({...f.scope,attempt:1}),f.receipt.result);f.receipt.result.commit='tampered';await assert.rejects(b.repair({...f.scope,attempt:1}),/INVALID_RECEIPT/)});
