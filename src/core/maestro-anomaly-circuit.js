@@ -159,7 +159,13 @@ export function createAnomalyCircuit({store,registry,resolveGrant,adapters,clock
    r.state='blocked';journal(r,phase,'RESULT_REFUSED_OR_ADAPTER_FAILED',now());
    return clone(locate(await save(scope,rec),scope));
   }
-  return clone(locate(await save(scope,working),scope));
+  try{return clone(locate(await save(scope,working),scope));}catch(e){
+   if(e?.message!=='STALE_RECORD')throw e;
+   // A concurrent finalizer may already have consumed this receipt. Never overwrite its decision.
+   const latest=await store.read(scope),current=locate(latest,scope);
+   if(current.state==='inflight'&&current.task?.key===r.task.key)throw Error('CLAIM_NOT_CURRENT');
+   return clone(current);
+  }
  }
  async function recoveryStatus(scope){
   const rec=await store.read(scope),r=locate(rec,scope);
