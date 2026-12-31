@@ -1,16 +1,19 @@
 # REGULA — Moteur réglementaire transversal
-Version 0.1.0 — 31/12/2026 — Prototype local, non homologué.
+Version 0.2.0 — 31/12/2026 — Prototype non homologué.
 
 ## Vision et périmètre
 Projet autonome, réutilisable par Credit Expert, Bank Fees Control, Cash Control, Factor Optimizer, Copro Optimizer et BA Banking Assistant. Il sépare la connaissance juridique, la qualification d'une interprétation et l'exécution déterministe d'une règle. Les applications clientes restent propriétaires de leurs données et de leur présentation.
 
 Le jalon V0.1 fournit un registre en mémoire, une API JavaScript, des preuves de source avec empreinte SHA-256, des règles versionnées, des périodes d'application [début, fin), une date de connaissance, un workflow de qualification, des impacts applicatifs et un journal de décisions. Le mode d'évaluation est limité à des données synthétiques non juridiques. L'absence de règle ou une donnée non vérifiable ne vaut jamais conformité.
 
+## V0.2 — Veille documentaire
+Six cibles officielles documentées, collecte HTTPS avec bornes et requêtes conditionnelles, empreintes SHA-256 des octets, comparaison avec le dernier succès, journal persistant, signalement de changements candidats et d’erreurs, contrôle de fraîcheur. Voir [VEILLE.md](VEILLE.md). La veille n’active jamais une règle.
+
 ## Exécution
 Node.js 20+ ; aucune dépendance externe.
 - `npm test` : tests unitaires et de non-régression.
 - `npm run demo` : scénario synthétique complet.
-Le module ne collecte pas de données bancaires, ne consulte pas de compte bancaire et n'effectue aucun appel réseau. Les sources officielles peuvent être référencées dans le registre mais leur évaluation est volontairement bloquée.
+Le moteur de calcul ne collecte aucune donnée bancaire et n’effectue aucun appel réseau. Le module de veille séparé peut consulter des pages publiques officielles, si le réseau de déploiement l’autorise. L’évaluation des règles officielles reste bloquée.
 
 ## Circuit de gouvernance cible
 1. Regula observe une publication et identifie une évolution candidate.
@@ -44,7 +47,7 @@ Exemples de références identifiées pour le prochain jalon : https://www.banqu
 Les pages pédagogiques et doctrines ne sont pas assimilées à un texte opposable. Les grilles bancaires contractuelles devront être collectées séparément : date de validité, clientèle et établissement, preuve documentaire.
 
 ## Limites / NO-GO production
-Pas de collecte automatisée, de base de données durable, de registre d'identités ou contrôle d'accès, d'horodatage certifié, de mise en production, d'intégration effective à Maestro/Éclaireur/Sentinelle, ni de règle juridique activée. La liste blanche des domaines est un contrôle préliminaire, pas une preuve d'authenticité d'une publication. L'empreinte porte sur le contenu fourni et non sur les octets d'une publication récupérée indépendamment. Les cas de rétroactivité, règles transitoires complexes, abrogation, conflits de normes, exceptions et granularités temporelles nécessitent des tests et une validation indépendante. Le seuil synthétique n'est pas un taux légal. Les résultats d'illustration ne sont pas des conseils financiers ou juridiques.
+Pas de planificateur actif, de stockage durable du registre de règles (seul le journal de veille est persistant localement), de registre d’identités ou contrôle d’accès, d'horodatage certifié, de mise en production, d'intégration effective à Maestro/Éclaireur/Sentinelle, ni de règle juridique activée. La liste blanche des domaines est un contrôle préliminaire, pas une preuve d'authenticité d'une publication. L'empreinte porte sur le contenu fourni et non sur les octets d'une publication récupérée indépendamment. Les cas de rétroactivité, règles transitoires complexes, abrogation, conflits de normes, exceptions et granularités temporelles nécessitent des tests et une validation indépendante. Le seuil synthétique n'est pas un taux légal. Les résultats d'illustration ne sont pas des conseils financiers ou juridiques.
 
 ## Choix d'architecture
 Node ESM, aucune dépendance et aucun appel distant pour faciliter l'audit, isolation du moteur de règles, extension future par adaptateurs. Démonstration avec unités entières pour éviter les erreurs binaires ; la méthode d'arrondi propre à chaque calcul réel devra être qualifiée. Pas de modification de la production BA Assistant.
