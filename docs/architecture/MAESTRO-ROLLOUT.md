@@ -1,0 +1,3 @@
+# MAE-015 — Planification de déploiement distant
+
+Planificateur pur par tenant et release, pilote obligatoire puis une cible à la fois, arrêt sur échec, attente sur résultat en cours. Autorisation, restauration, compatibilité plateforme/version, signature et qualification déclarées obligatoires. Les preuves doivent être vérifiées côté serveur ; aucun téléchargement, exécution distante, vérification cryptographique réelle, état persistant ou verrouillage. Le plan utilise un instantané immuable des installations initiales ; la revalidation des droits et de l'état réel avant chaque exécution reste obligatoire. Les installations inéligibles sont exclues, complete signifie uniquement fin du périmètre éligible. Tests : tests/maestro-rollout.test.js.
