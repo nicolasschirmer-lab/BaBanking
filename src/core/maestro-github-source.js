@@ -1,9 +1,10 @@
+import {validRepository,validToken,githubTimeout,githubHeaders} from './maestro-github-policy.js';
 // Archive reader is injected; it must safely extract only maestro-receipt.json.
 export function createGithubSource({token,repository,fetchImpl=fetch,readArchive}){
- if(typeof token!=='string'||!token.trim()||/[\r\n]/.test(token)||typeof repository!=='string'||!repository.match(/^[\w.-]+\/[\w.-]+$/)||repository.split('/').some(x=>x==='.'||x==='..')||typeof readArchive!=='function')throw Error('INVALID_SOURCE');
+ if(!validToken(token)||!validRepository(repository)||typeof readArchive!=='function')throw Error('INVALID_SOURCE');
  const base='https://api.github.com/repos/'+repository;
  async function get(path){
-  const r=await fetchImpl(base+path,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},redirect:'error',signal:AbortSignal.timeout(15000)});
+  const r=await fetchImpl(base+path,{headers:githubHeaders(token),redirect:'error',signal:githubTimeout()});
   if(r.status!==200)throw Error('GITHUB_READ_FAILED');
   return r.json();
  }
