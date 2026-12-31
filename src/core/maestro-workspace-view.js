@@ -1,3 +1,4 @@
+import {loadMaestroSupervision} from './maestro-supervision-browser.js';
 import {renderMaestroLogin} from './maestro-login-view.js';
 import {loadMaestroDashboard} from './maestro-dashboard-browser.js';
 import {loadMaestroAnomalies} from './maestro-anomaly-browser.js';
@@ -9,13 +10,13 @@ export function mountMaestroWorkspace(root,{session,requestIdentity,tenantId,pro
   if(disposed)return;controller?.abort();
   if(!session.isAuthenticated()){renderMaestroLogin(root,{session,requestIdentity,onAuthenticated:render});return;}
   const heading=make('h2','Supervision Maestro'),logout=make('button','Se déconnecter'),refresh=make('button','Actualiser'),status=make('p',''),panel=make('section','');
-  const tasks=make('button','Tâches'),anomalies=make('button','Anomalies');
-  logout.type=refresh.type=tasks.type=anomalies.type='button';status.setAttribute('role','status');
-  root.replaceChildren(heading,logout,refresh,tasks,anomalies,status,panel);
-  const load=()=>{controller?.abort();controller=new AbortController();tasks.setAttribute('aria-pressed',String(active==='tasks'));anomalies.setAttribute('aria-pressed',String(active==='anomalies'));return (active==='tasks'?loadMaestroDashboard:loadMaestroAnomalies)({root:panel,tenantId,projectId,credential:session.credential(),fetchImpl,signal:controller.signal});};
-  for(const [button,tab] of [[tasks,'tasks'],[anomalies,'anomalies']])button.addEventListener('click',()=>{if(disposed)return;if(!session.isAuthenticated()){render();return;}active=tab;void load();});
+  const tasks=make('button','Tâches'),anomalies=make('button','Anomalies'),supervision=make('button','Pilotage');
+  logout.type=refresh.type=tasks.type=anomalies.type=supervision.type='button';status.setAttribute('role','status');
+  root.replaceChildren(heading,logout,refresh,tasks,anomalies,supervision,status,panel);
+  const load=()=>{controller?.abort();controller=new AbortController();tasks.setAttribute('aria-pressed',String(active==='tasks'));anomalies.setAttribute('aria-pressed',String(active==='anomalies'));supervision.setAttribute('aria-pressed',String(active==='supervision'));return (active==='tasks'?loadMaestroDashboard:active==='anomalies'?loadMaestroAnomalies:loadMaestroSupervision)({root:panel,tenantId,projectId,credential:session.credential(),fetchImpl,signal:controller.signal});};
+  for(const [button,tab] of [[tasks,'tasks'],[anomalies,'anomalies'],[supervision,'supervision']])button.addEventListener('click',()=>{if(disposed)return;if(!session.isAuthenticated()){render();return;}active=tab;void load();});
   refresh.addEventListener('click',()=>{if(!disposed){if(!session.isAuthenticated())render();else void load();}});
-  logout.addEventListener('click',async()=>{if(disposed)return;logout.disabled=true;refresh.disabled=true;tasks.disabled=true;anomalies.disabled=true;active='tasks';controller?.abort();panel.replaceChildren();try{await session.logout();if(!disposed)render();}catch{if(!disposed){render();const warning=make('p','Session locale fermée. Déconnexion serveur non confirmée.');warning.setAttribute('role','alert');root.append(warning);}}});
+  logout.addEventListener('click',async()=>{if(disposed)return;logout.disabled=true;refresh.disabled=true;tasks.disabled=true;anomalies.disabled=true;supervision.disabled=true;active='tasks';controller?.abort();panel.replaceChildren();try{await session.logout();if(!disposed)render();}catch{if(!disposed){render();const warning=make('p','Session locale fermée. Déconnexion serveur non confirmée.');warning.setAttribute('role','alert');root.append(warning);}}});
   void load();
  }
  render();
