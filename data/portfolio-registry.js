@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 24,
+  "revision": 25,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -1743,8 +1743,8 @@ export const portfolioRegistry = {
           "ref": "PRO-ANG-02",
           "title": "Design System commun",
           "priority": "P1",
-          "status": "Partiel",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "status": "Responsive validé ; parité visuelle et contraste restants",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "roadmapSprint": 2,
           "criteria": "Parité visuelle, accessibilité",
           "owner": "Architecte"
@@ -1763,8 +1763,8 @@ export const portfolioRegistry = {
           "ref": "PRO-ANG-04",
           "title": "Atlas, audio et calculateurs",
           "priority": "P1",
-          "status": "Atlas et calculateurs validés ; audio restant",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "status": "Atlas, calculateurs et intégrité audio validés ; lecture réelle à tester",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "roadmapSprint": 4,
           "criteria": "Non-régression",
           "owner": "Architecte"
@@ -1773,8 +1773,8 @@ export const portfolioRegistry = {
           "ref": "PRO-ANG-05",
           "title": "SEO et SSG",
           "priority": "P1",
-          "status": "SSG et descriptions validés ; canonical/sitemap restants",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "status": "Canonical, sitemap, robots et SSG validés en preview",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "roadmapSprint": 5,
           "criteria": "9 pages indexables après autorisation",
           "owner": "Architecte"
@@ -1783,8 +1783,8 @@ export const portfolioRegistry = {
           "ref": "PRO-ANG-06",
           "title": "Qualification IQC",
           "priority": "P1",
-          "status": "50 contrôles réussis ; IQC non mesuré",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "status": "Recettes SEO, responsive et Atlas enrichi réussies ; IQC non mesuré",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "roadmapSprint": 6,
           "criteria": "Recette mobile/desktop et IQC",
           "owner": "Architecte"
@@ -1907,19 +1907,19 @@ export const portfolioRegistry = {
         {
           "ref": "PRO-06",
           "title": "Référencement",
-          "status": "Partiel",
+          "status": "SEO technique validé en preview ; indexation non autorisée",
           "criteria": "Canonical et sitemap",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "owner": "Architecte"
         },
         {
           "ref": "PRO-08",
           "title": "Mobile et desktop",
-          "status": "Partiel",
+          "status": "27 configurations responsive validées ; clavier et contraste à compléter",
           "criteria": "Clavier contraste audio",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "owner": "Architecte"
         },
         {
@@ -1934,10 +1934,10 @@ export const portfolioRegistry = {
         {
           "ref": "PRO-10",
           "title": "CI",
-          "status": "GO candidat",
+          "status": "CI Angular réussie ; pipeline historique isolé",
           "criteria": "Non-régression",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "owner": "Architecte"
         },
         {
@@ -1970,19 +1970,19 @@ export const portfolioRegistry = {
         {
           "ref": "WEB-64",
           "title": "Confidentialité Atlas",
-          "status": "Contrôle à compléter",
+          "status": "Refus des données privées testé ; absence de transmission à vérifier",
           "criteria": "Aucune transmission",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "owner": "Architecte"
         },
         {
           "ref": "WEB-66",
           "title": "Recette Atlas",
-          "status": "Partiel",
+          "status": "Matching, confidentialité et navigation testés avec succès",
           "criteria": "Corpus et navigation",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
           "owner": "Architecte"
         },
         {
