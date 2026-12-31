@@ -31,3 +31,6 @@ GO technique limité au périmètre simulé testé. NO-GO opérationnel : workfl
 
 ## Mesures de performance
 Run réussi https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52958364344, commit 8d68cedf45044eb5e99df4d7ef2d4d891d2733b6. 1000 opérations par scénario, Node 24, Ubuntu CI. Moyennes ms : register 1.551055, read 0.026869, claim 0.962853, history 0.038114 ; journal 0/1/2 événements : 0.055141/0.067818/0.068065. Aucun objectif SLA défini ; pas de comparaison avant/après ni mesure de concurrence, mémoire ou historique long. Décision : conserver la durabilité SQLite et différer les optimisations non justifiées. Qualification opérationnelle toujours NO-GO.
+
+## Couverture mesurée
+Commit 039edf468069c01aba3dc8d378403de0bf6fec6b : 301/301 tests, zéro échec/ignoré (run 52958562362). Couverture Maestro run 52958562459 : lignes 99.65%, branches 90.83%, fonctions 99.09%. Cibles globales atteintes. Branches prioritaires : runtime 44.44%, source 52.94%, dispatch 56.67%, collector 61.54%, store 74.42%. Couverture des scénarios critiques non démontrée ; navigateur non confirmé. GO non-régression, NO-GO opérationnel maintenu.
