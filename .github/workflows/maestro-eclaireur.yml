@@ -21,7 +21,7 @@ jobs:
         env:
           TASK: ${{ inputs.maestro_task }}
         run: |
-          node -e 'const t=JSON.parse(process.env.TASK); if(t.agent!=="eclaireur"||!["tenantId","projectId","runId","key"].every(k=>typeof t[k]==="string"&&t[k].trim()))process.exit(1)'
+          node -e 'const t=JSON.parse(process.env.TASK); if(t.expectedCommit!==process.env.GITHUB_SHA||t.agent!=="eclaireur"||!["tenantId","projectId","runId","key"].every(k=>typeof t[k]==="string"&&t[k].trim()))process.exit(1)'
       - name: Run controls
         id: controls
         run: |
