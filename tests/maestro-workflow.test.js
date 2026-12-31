@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaultRegistry} from '../src/core/maestro-registry.js';
+import {createWorkflow} from '../src/core/maestro-workflow.js';
+function setup(maxRepairs=3){const registry=defaultRegistry();for(const a of registry.list())registry.setAvailable(a.id,true);const w=createWorkflow({projectId:'p1',runId:'r1',registry,maxRepairs});let i=0;const send=(actor,event,extra={})=>w.transition({projectId:'p1',runId:'r1',eventId:String(++i),actor,event,evidence:'proof',...extra});return {w,send,registry};}
+test('qualification only after testing',()=>{const {send,w}=setup();assert.throws(()=>send('sentinelle','approve'));send('maestro','start');send('eclaireur','pass');assert.equal(send('sentinelle','approve').state,'qualified');assert.throws(()=>send('maestro','start'));assert.equal(w.snapshot().history.length,3);});
+test('repair requires new tests and bounded retries',()=>{const {send}=setup(1);send('maestro','start');send('eclaireur','fail');send('architecte','fixed');assert.throws(()=>send('sentinelle','approve'));assert.equal(send('eclaireur','fail').state,'blocked');});
+test('wrong actor, project, missing evidence and unavailable agent rejected',()=>{const {send,registry,w}=setup();assert.throws(()=>send('architecte','start'));assert.throws(()=>send('maestro','start',{projectId:'p2'}));assert.throws(()=>send('maestro','start',{evidence:''}));registry.setAvailable('maestro',false);assert.throws(()=>send('maestro','start'));assert.equal(w.snapshot().history.length,0);});
+test('duplicate events and external snapshot mutation rejected',()=>{const {send,w}=setup();const s=send('maestro','start',{eventId:'same'});s.history.length=0;assert.throws(()=>send('eclaireur','pass',{eventId:'same'}));assert.equal(w.snapshot().history.length,1);});
