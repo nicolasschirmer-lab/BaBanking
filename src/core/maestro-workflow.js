@@ -1,0 +1,25 @@
+// MAE-002 — deterministic workflow; no external execution.
+const rules={
+ pending:{start:['maestro','orchestrate','workflow:coordinate','testing']},
+ testing:{pass:['eclaireur','test','test:execute','qualification'],fail:['eclaireur','test','test:execute','repair']},
+ repair:{fixed:['architecte','repair','code:propose','testing']},
+ qualification:{approve:['sentinelle','qualify','qualification:decide','qualified'],reject:['sentinelle','qualify','qualification:decide','repair']}
+};
+const valid=v=>typeof v==='string'&&v.trim().length>0;
+export function createWorkflow({projectId,runId,registry,maxRepairs=3}){
+ if(!valid(projectId)||!valid(runId)||typeof registry?.can!=='function'||!Number.isInteger(maxRepairs)||maxRepairs<0)throw Error('Configuration invalide.');
+ let state='pending',repairs=0;const history=[],seen=new Set();
+ function snapshot(){return structuredClone({projectId,runId,state,repairs,history});}
+ function transition({eventId,actor,event,evidence,projectId:targetProject,runId:targetRun}){
+  if(targetProject!==projectId||targetRun!==runId||!valid(eventId)||!valid(evidence))throw Error('Contexte ou preuve invalide.');
+  if(seen.has(eventId))throw Error('Événement déjà traité.');
+  const rule=Object.hasOwn(rules,state)&&Object.hasOwn(rules[state],event)?rules[state][event]:null;
+  if(!rule||actor!==rule[0]||!registry.can(actor,rule[1],rule[2]))throw Error('Transition non autorisée.');
+  let next=rule[3];
+  if(next==='repair'&&repairs>=maxRepairs)next='blocked';
+  if(event==='fixed')repairs++;
+  history.push({eventId,actor,event,evidence,from:state,to:next});seen.add(eventId);state=next;
+  return snapshot();
+ }
+ return Object.freeze({snapshot,transition});
+}
