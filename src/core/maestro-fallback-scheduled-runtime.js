@@ -5,7 +5,7 @@ export function openFallbackScheduledRuntime({filename,listScopes,authorize,exec
  if(![listScopes,authorize,execute].every(f=>typeof f==='function'))throw Error('INVALID_CONFIGURATION');
  const store=openFallbackRetryStore(filename);
  try{
- const cycle=createFallbackScheduler({maxScopes,authorize,execute,
+ const cycle=createFallbackScheduler({maxScopes,authorize,execute,readCursor:()=>store.readCursor(),writeCursor:position=>store.writeCursor(position),
  listScopes:async()=>{const entries=await listScopes();if(!Array.isArray(entries))throw Error('INVALID_SCOPES');return entries.flatMap(entry=>{const state=store.read(entry.scope);if(state?.suspended)return [];return [{...entry,retryAt:Math.max(entry.retryAt??0,state?.retryAt??0),lastAttemptAt:state?.lastAt??-1}];}).sort((a,b)=>a.lastAttemptAt-b.lastAttemptAt);},
  journal:event=>store.record({...event,eventId:randomUUID()})});
  let busy=false,closed=false;
