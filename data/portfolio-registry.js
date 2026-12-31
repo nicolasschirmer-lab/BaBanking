@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 18,
+  "revision": 19,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -597,6 +597,46 @@ export const portfolioRegistry = {
           "roadmapSprint": 4,
           "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "DOC-MAE-DTC",
+          "title": "Dossier de conception technique",
+          "status": "Index disponible — consolidation et qualification à réaliser",
+          "priority": "P1",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/DTC.md",
+          "roadmapSprint": 2
+        },
+        {
+          "ref": "DOC-MAE-SFG",
+          "title": "Spécifications fonctionnelles générales",
+          "status": "Index disponible — consolidation et qualification à réaliser",
+          "priority": "P1",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/SFG.md",
+          "roadmapSprint": 2
+        },
+        {
+          "ref": "DOC-MAE-SFD",
+          "title": "Spécifications fonctionnelles détaillées",
+          "status": "Index disponible — consolidation et qualification à réaliser",
+          "priority": "P1",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/SFD.md",
+          "roadmapSprint": 2
+        },
+        {
+          "ref": "DOC-MAE-STG",
+          "title": "Spécifications techniques générales",
+          "status": "Index disponible — consolidation et qualification à réaliser",
+          "priority": "P1",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/STG.md",
+          "roadmapSprint": 2
+        },
+        {
+          "ref": "DOC-MAE-STD",
+          "title": "Spécifications techniques détaillées",
+          "status": "Index disponible — consolidation et qualification à réaliser",
+          "priority": "P1",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/STD.md",
+          "roadmapSprint": 2
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
