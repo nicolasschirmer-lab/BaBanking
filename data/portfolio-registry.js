@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 22,
+  "revision": 23,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -1734,7 +1734,7 @@ export const portfolioRegistry = {
           "title": "Socle Angular 22",
           "priority": "P1",
           "status": "Build validé ; lockfile restant",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 1,
           "criteria": "Build reproductible",
           "owner": "Architecte"
@@ -1744,7 +1744,7 @@ export const portfolioRegistry = {
           "title": "Design System commun",
           "priority": "P1",
           "status": "Partiel",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 2,
           "criteria": "Parité visuelle, accessibilité",
           "owner": "Architecte"
@@ -1754,7 +1754,7 @@ export const portfolioRegistry = {
           "title": "Neuf pages",
           "priority": "P1",
           "status": "9 routes validées ; accueil complet et anciens liens restants",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 3,
           "criteria": "Parité complète",
           "owner": "Architecte"
@@ -1764,7 +1764,7 @@ export const portfolioRegistry = {
           "title": "Atlas, audio et calculateurs",
           "priority": "P1",
           "status": "Atlas et calculateurs validés ; audio restant",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 4,
           "criteria": "Non-régression",
           "owner": "Architecte"
@@ -1774,7 +1774,7 @@ export const portfolioRegistry = {
           "title": "SEO et SSG",
           "priority": "P1",
           "status": "SSG et descriptions validés ; canonical/sitemap restants",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 5,
           "criteria": "9 pages indexables après autorisation",
           "owner": "Architecte"
@@ -1784,7 +1784,7 @@ export const portfolioRegistry = {
           "title": "Qualification IQC",
           "priority": "P1",
           "status": "50 contrôles réussis ; IQC non mesuré",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 6,
           "criteria": "Recette mobile/desktop et IQC",
           "owner": "Architecte"
@@ -1794,7 +1794,7 @@ export const portfolioRegistry = {
           "title": "Sécurité Angular 22",
           "priority": "P1",
           "status": "GO candidat : 0 vulnérabilité npm",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52988363304",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md",
           "roadmapSprint": 1,
           "criteria": "Audit global/runtime et tests",
           "owner": "Architecte"
@@ -1804,7 +1804,7 @@ export const portfolioRegistry = {
           "title": "Reproductibilité",
           "priority": "P1",
           "status": "À faire",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 1,
           "criteria": "Lockfile et npm ci",
           "owner": "Architecte"
@@ -1814,7 +1814,7 @@ export const portfolioRegistry = {
           "title": "Publication Pages",
           "priority": "P1",
           "status": "Bloqué / NO-GO",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 6,
           "criteria": "Préfixe, HTTP 200, autorisation",
           "owner": "Architecte"
@@ -1824,7 +1824,7 @@ export const portfolioRegistry = {
           "title": "Contact professionnel",
           "priority": "P1",
           "status": "À confirmer",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 3,
           "criteria": "LinkedIn exact",
           "owner": "Architecte"
@@ -1834,7 +1834,7 @@ export const portfolioRegistry = {
           "title": "CV public",
           "priority": "P2",
           "status": "À faire",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 3,
           "criteria": "PDF autorisé",
           "owner": "Architecte"
@@ -1844,7 +1844,7 @@ export const portfolioRegistry = {
           "title": "Search Console",
           "priority": "P2",
           "status": "À faire",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 5,
           "criteria": "Accès propriétaire",
           "owner": "Architecte"
@@ -1854,7 +1854,7 @@ export const portfolioRegistry = {
           "title": "Pertinence Atlas",
           "priority": "P2",
           "status": "À faire",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "roadmapSprint": 4,
           "criteria": "Corpus représentatif",
           "owner": "Architecte"
@@ -1865,7 +1865,7 @@ export const portfolioRegistry = {
           "status": "Partiel",
           "criteria": "Accueil complet",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1874,7 +1874,7 @@ export const portfolioRegistry = {
           "status": "Routes validées",
           "criteria": "Parité contenu",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1883,7 +1883,7 @@ export const portfolioRegistry = {
           "status": "Partiel",
           "criteria": "Prototypes identifiés",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1892,7 +1892,7 @@ export const portfolioRegistry = {
           "status": "GO périmètre testé",
           "criteria": "Financement et DSO",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1901,7 +1901,7 @@ export const portfolioRegistry = {
           "status": "GO périmètre testé",
           "criteria": "FAQ locale",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1910,7 +1910,7 @@ export const portfolioRegistry = {
           "status": "Partiel",
           "criteria": "Canonical et sitemap",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1919,7 +1919,7 @@ export const portfolioRegistry = {
           "status": "Partiel",
           "criteria": "Clavier contraste audio",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1928,7 +1928,7 @@ export const portfolioRegistry = {
           "status": "Bloqué",
           "criteria": "HTTP 200",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1937,7 +1937,7 @@ export const portfolioRegistry = {
           "status": "GO candidat",
           "criteria": "Non-régression",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1946,7 +1946,7 @@ export const portfolioRegistry = {
           "status": "Registre intégré ; UI non testée",
           "criteria": "Affichage réel",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1955,7 +1955,7 @@ export const portfolioRegistry = {
           "status": "GO scénario testé",
           "criteria": "Limite 6000",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1964,7 +1964,7 @@ export const portfolioRegistry = {
           "status": "Partiel",
           "criteria": "Preuves et inconnues",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1973,7 +1973,7 @@ export const portfolioRegistry = {
           "status": "Contrôle à compléter",
           "criteria": "Aucune transmission",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1982,7 +1982,7 @@ export const portfolioRegistry = {
           "status": "Partiel",
           "criteria": "Corpus et navigation",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -1991,7 +1991,7 @@ export const portfolioRegistry = {
           "status": "Ouverte bloquante",
           "criteria": "Configuration Pages",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/QUALIFICATION.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md",
           "owner": "Architecte"
         },
         {
@@ -2000,7 +2000,7 @@ export const portfolioRegistry = {
           "status": "Corrigée",
           "criteria": "Run réussi",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/QUALIFICATION.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md",
           "owner": "Architecte"
         },
         {
@@ -2009,7 +2009,7 @@ export const portfolioRegistry = {
           "status": "Corrigée sur candidat",
           "criteria": "0 signalement ; lockfile restant",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/QUALIFICATION.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md",
           "owner": "Architecte"
         },
         {
@@ -2018,7 +2018,7 @@ export const portfolioRegistry = {
           "status": "Ouverte",
           "criteria": "URL exacte",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -2027,7 +2027,7 @@ export const portfolioRegistry = {
           "status": "Ouverte",
           "criteria": "Recette approfondie",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -2036,7 +2036,7 @@ export const portfolioRegistry = {
           "status": "Ouverte",
           "criteria": "Publication et indexation distinctes",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         },
         {
@@ -2045,11 +2045,11 @@ export const portfolioRegistry = {
           "status": "À surveiller",
           "criteria": "Prototype non déployé",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/BACKLOG.md",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
           "owner": "Architecte"
         }
       ],
-      "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/feature/angular-22-security/QUALIFICATION.md"
+      "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md"
     }
   ]
 };
