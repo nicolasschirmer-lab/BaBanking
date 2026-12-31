@@ -1,0 +1,5 @@
+# MAE-016 — Précontrôle de restauration
+
+31/12/2026 — branche isolée issue de 4f14d48d3675299558a5257cbd10500ae3d39ba3. PR 17 inchangée. CI PR du socle vérifiée : 52898045074 et 52898045041, succès. Backlog : ADR-002/004, MAE-016.
+
+Prototype pur : simulation uniquement, refus par défaut, périmètre tenant/installation, sauvegarde et version courante liées à l'approbation, expiration/révocation, qualification indépendante déclarée, intégrité et restauration testée déclarées, plateforme et disponibilité. Aucun accès disque ou distant, aucune restauration réelle. Les entrées doivent être résolues et authentifiées côté serveur ; signature, verrouillage, revalidation atomique, journalisation et exécution restent à intégrer. Ne constitue pas une autorisation d'exécution. Tests : tests/maestro-rollback.test.js, cinq cas unitaires, non exécutés au moment de ce journal. Qualification Sentinelle en attente. Mobile V3 : isolation et persistance non démontrées. Aucun déploiement ni fusion. Prochaine étape : exécuter CI, vérifier les preuves et intégrer la politique MAE-006 avant toute exécution réelle.
