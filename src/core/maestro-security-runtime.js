@@ -10,7 +10,7 @@ export function openSecurityRuntime({filename,authorizeAdmin,verifyIdentity,list
  const users=openUserStore({filename,authorize:authorizeAdmin});
  let grants;
  try{
- grants=openGrantStore({filename,authorize:authorizeAdmin});
+ grants=openGrantStore({filename,authorize:authorizeAdmin,isPrincipalActive:users.isActive});
  const sessions=createSessionRegistry({...sessionOptions,isActive:users.isActive});
  const identity=createIdentityService({verifyIdentity,findUser:users.findUser,sessions});
  const admin=createUserAdmin({users,sessions});
@@ -19,6 +19,6 @@ export function openSecurityRuntime({filename,authorizeAdmin,verifyIdentity,list
  const supervisor=supervision?createSupervisionAccess({...supervision,sessions,findGrants:grants.findGrants}):null;
  let closed=false;
  const guard=fn=>(...args)=>{if(closed)throw Error('SECURITY_RUNTIME_CLOSED');return fn(...args);};
- return Object.freeze({login:guard(identity.login),logout:guard(sessions.revoke),registerUser:guard(users.register),setUserActive:guard(admin.setActive),grant:guard(grants.grant),revokeGrant:guard(grants.revoke),auditHistory:guard(grants.history),readDashboard:guard(readDashboard),...(readAnomalies?{readAnomalies:guard(readAnomalies)}:{}),...(supervisor?{readSupervision:guard(supervisor.read),controlSupervision:guard(supervisor.control)}:{}),close(){if(closed)return;closed=true;try{grants.close();}finally{users.close();}}});
+ return Object.freeze({login:guard(identity.login),logout:guard(sessions.revoke),registerUser:guard(users.register),setUserActive:guard(admin.setActive),grant:guard(grants.grant),revokeGrant:guard(grants.revoke),delegateGrant:guard(grants.delegate),revokeDelegation:guard(grants.revokeDelegation),delegationHistory:guard(grants.delegationHistory),auditHistory:guard(grants.history),readDashboard:guard(readDashboard),...(readAnomalies?{readAnomalies:guard(readAnomalies)}:{}),...(supervisor?{readSupervision:guard(supervisor.read),controlSupervision:guard(supervisor.control)}:{}),close(){if(closed)return;closed=true;try{grants.close();}finally{users.close();}}});
  }catch(e){try{grants?.close();}finally{users.close();}throw e;}
 }
