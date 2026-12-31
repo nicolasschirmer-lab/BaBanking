@@ -7,7 +7,7 @@ export async function reconcileTask({task,lookup,verify}){
   const evidence=await lookup(scope);
   if(!evidence||evidence.key!==scope.key||evidence.projectId!==scope.projectId||evidence.runId!==scope.runId||typeof evidence.receipt!=='string'||!evidence.receipt.trim())return blocked('MISSING_OR_MISMATCHED_EVIDENCE');
   if(await verify(structuredClone(evidence),scope)!==true)return blocked('UNVERIFIED_EVIDENCE');
-  if(evidence.outcome==='completed')return {...scope,action:'confirm',receipt:evidence.receipt};
+  if(evidence.outcome==='completed')return {...scope,action:'confirm',receipt:evidence.receipt,...(['success','failure'].includes(evidence.controlResult)?{controlResult:evidence.controlResult}: {})};
   if(evidence.outcome==='not_executed'&&evidence.final===true)return {...scope,action:'request_retry',receipt:evidence.receipt};
   return blocked('UNCERTAIN_OUTCOME');
  }catch{return blocked('RECONCILIATION_FAILED');}
