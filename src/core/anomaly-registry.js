@@ -186,3 +186,18 @@ export function buildAnomalyPortfolio(projects,asOfMs=Date.now()){
  }
  return {asOfMs,counts,projects:summaries,rows};
 }
+
+// Record a fresh replay without changing the delivery status or other requirement fields.
+// A failure uses the existing automatic reopening/detection mechanism.
+export function recordRequirementReplay(p,id,result,meta){
+ const anomaly=validateAnomalies(p).find(a=>a.id===id);
+ if(!anomaly||anomaly.status!=='À rejouer'||!result||!['Réussi','Échec','Bloqué'].includes(result.status)||!txt(result.evidence))throw Error('Rejeu ou preuve invalide.');
+ if(p.backlog.filter(x=>x.ref===anomaly.ref).length!==1)throw Error('Référence de rejeu ambiguë.');
+ const who=context(meta,'eclaireur');
+ const draft={...p},revision=touch(draft);
+ draft.backlog=p.backlog.map(x=>x.ref===anomaly.ref?{...x,test:{status:result.status,evidence:result.evidence.trim()},testRevision:revision}:x);
+ afterResult(draft,anomaly.ref,result.status,who);
+ validateAnomalies(draft);
+ p.qualityRevision=draft.qualityRevision;p.backlog=draft.backlog;p.anomalies=draft.anomalies;
+ return revision;
+}
