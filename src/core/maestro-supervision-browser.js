@@ -21,6 +21,7 @@ export async function loadMaestroSupervision({root,tenantId,projectId,credential
  const history=make('ul','');
  for(const e of data.history){const label=e.state==='completed'?'Cycle terminé — '+e.processed+' anomalies examinées':e.state==='blocked'?'Cycle bloqué':'Cycle en échec';history.append(make('li',String(e.at)+' — '+label));}
  root.replaceChildren(heading,state,journal,frequency,start,stop,feedback,make('h4','Derniers cycles'),history);
+ if(data.securityAuditAvailable!==undefined){const audit=make('p',data.securityAuditAvailable?'Journal de sécurité : disponible':'Journal de sécurité : dégradé — traçabilité potentiellement incomplète.');audit.setAttribute('role',data.securityAuditAvailable?'status':'alert');root.append(audit);}
  if(data.agents!==undefined){
  const names={architecte:'Architecte',eclaireur:'Éclaireur',sentinelle:'Sentinelle',maestro:'Maestro'};
  const panel=make('section','');panel.append(make('h4','Supervision des agents'));
