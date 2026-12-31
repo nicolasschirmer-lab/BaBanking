@@ -39,7 +39,7 @@ export class TasksComponent implements OnDestroy {
   try{const data=await this.api.dashboard(scope,credential,controller.signal);
    if(!this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))return;
    this.data.set(data);this.message.set(moduleMessages.tasks.success);
-  }catch(e){if(this.requests.owns(controller))this.message.set(requestError(e,'tasks'));}
+  }catch(e){if(this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))this.message.set(requestError(e,'tasks'));}
   finally{if(this.requests.finish(controller)){this.busy.set(false);}}
  }
 }

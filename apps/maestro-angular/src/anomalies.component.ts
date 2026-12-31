@@ -37,7 +37,7 @@ export class AnomaliesComponent implements OnDestroy{
   try{const data=await this.api.anomalies(scope,credential,controller.signal);
    if(!this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))return;
    this.data.set(data);this.message.set(moduleMessages.anomalies.success);
-  }catch(e){if(this.requests.owns(controller))this.message.set(requestError(e,'anomalies'));}
+  }catch(e){if(this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))this.message.set(requestError(e,'anomalies'));}
   finally{if(this.requests.finish(controller)){this.busy.set(false);}}
  }
 }

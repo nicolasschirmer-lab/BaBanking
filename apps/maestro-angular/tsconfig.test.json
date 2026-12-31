@@ -13,6 +13,7 @@
     "src/scoped-request.ts",
     "src/maestro-transport.ts",
     "src/user-messages.ts",
-    "src/cookie-session-transport.ts"
+    "src/cookie-session-transport.ts",
+    "src/maestro-api.service.ts"
   ]
 }

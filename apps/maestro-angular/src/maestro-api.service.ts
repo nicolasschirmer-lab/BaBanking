@@ -1,6 +1,6 @@
-import {readMaestro} from './maestro-transport';
-import {isAnomalyResponse,AnomalyScope,AnomalyResponse} from './anomaly-contract';
-import {isDashboardResponse,DashboardScope,DashboardResponse} from './dashboard-contract';
+import {readMaestro} from './maestro-transport.js';
+import {isAnomalyResponse,AnomalyScope,AnomalyResponse} from './anomaly-contract.js';
+import {isDashboardResponse,DashboardScope,DashboardResponse} from './dashboard-contract.js';
 import {Injectable} from '@angular/core';
 const statuses=['TERMINAL','READY_FOR_AUTHORIZED_STEP','RECONCILE_WITH_AUTHORIZATION','MANUAL_UNKNOWN_OUTCOME','MANUAL_STALE_CLAIM','MANUAL_RECEIPT_MISMATCH','INVALID'] as const;
 export type RecoveryStatus=typeof statuses[number];
@@ -9,21 +9,24 @@ export interface RecoveryResponse extends RecoveryScope {status:RecoveryStatus}
 @Injectable({providedIn:'root'})
 export class MaestroApiService {
  async anomalies(scope:AnomalyScope,credential:string,signal?:AbortSignal):Promise<AnomalyResponse>{
-  const data=await readMaestro('anomalies',scope,credential,signal);
+  const initial={tenantId:scope.tenantId,projectId:scope.projectId};
+  const data=await readMaestro('anomalies',initial,credential,signal);
   signal?.throwIfAborted();
-  if(!isAnomalyResponse(data,scope))throw Error('SCOPE');
+  if(!isAnomalyResponse(data,initial))throw Error('SCOPE');
   return data;
  }
  async dashboard(scope:DashboardScope,credential:string,signal?:AbortSignal):Promise<DashboardResponse>{
-  const data=await readMaestro('dashboard',scope,credential,signal);
+  const initial={tenantId:scope.tenantId,projectId:scope.projectId};
+  const data=await readMaestro('dashboard',initial,credential,signal);
   signal?.throwIfAborted();
-  if(!isDashboardResponse(data,scope))throw Error('SCOPE');
+  if(!isDashboardResponse(data,initial))throw Error('SCOPE');
   return data;
  }
  async recovery(scope:RecoveryScope,credential:string,signal?:AbortSignal):Promise<RecoveryResponse>{
-  const data=await readMaestro('recovery',scope,credential,signal,scope.runId) as RecoveryResponse;
+  const initial={tenantId:scope.tenantId,projectId:scope.projectId,runId:scope.runId};
+  const data=await readMaestro('recovery',initial,credential,signal,initial.runId) as RecoveryResponse;
   signal?.throwIfAborted();
-  if(!data||data.tenantId!==scope.tenantId||data.projectId!==scope.projectId||data.runId!==scope.runId||!statuses.includes(data.status))throw Error('SCOPE');
+  if(!data||data.tenantId!==initial.tenantId||data.projectId!==initial.projectId||data.runId!==initial.runId||!statuses.includes(data.status))throw Error('SCOPE');
   return data;
  }
 }

@@ -1,9 +1,17 @@
 # Maestro Angular — TECH-MAE-007
-Workspace isolé, issu de ed3006e. Le package racine et le frontend existant restent inchangés.
-## Préparation
-Vérifier la version Node utilisée en CI, la matrice officielle Angular/Node/TypeScript et choisir une version supportée. Générer ensuite le workspace Angular autonome avec lockfile et build reproductible.
-## Incrément initial
-Shell, navigation, adaptateur session, service HTTP typé, composant Reprise en lecture seule. Réutiliser les contrats API et ne pas déplacer les moteurs métier.
-## Critères d'acceptation
-Build reproductible, tests unitaires, parité des parcours, annulation des lectures obsolètes, isolation tenant/projet, aucun secret embarqué, accessibilité clavier, recette mobile et non-régression de l'existant.
-Pas de déploiement, fusion ni dépendance installée à ce stade. Version Angular à déterminer après audit de compatibilité.
+Workspace Angular 21 / TypeScript 5.9, Node.js 24 LTS, indépendant du frontend historique. Sur `feature/maestro-convergence`, les dépendances npm sont verrouillées.
+
+## Exécution locale
+Depuis `apps/maestro-angular` avec Node.js 24 :
+```sh
+npm ci --no-audit --no-fund
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+Le workflow `Maestro Angular build` exécute ces contrôles sur la branche de convergence. Les rapports et le build sont archivés par GitHub Actions. Le serveur Playwright est local et sert uniquement le bundle compilé.
+
+## Périmètre et limites
+Shell, diagnostic de reprise, tâches, anomalies, adaptateurs session et contrats API typés. L'interface de production, le fournisseur d'identité réel et la composition cookie HttpOnly ne sont pas raccordés. Aucun traitement métier n'est exécuté par le shell. Les réponses annulées ou hors contexte sont rejetées. Les contrôles UI sont complémentaires aux contrôles d'autorisation serveur. Les tests navigateur actuels couvrent le shell non authentifié sur desktop et mobile émulé, pas l'intégralité des parcours authentifiés.
+Consulter `../../docs/qa/MAESTRO-ANGULAR-BROWSER-QUALIFICATION.md` pour les preuves et limites. Pas de déploiement, fusion ni qualification opérationnelle.
