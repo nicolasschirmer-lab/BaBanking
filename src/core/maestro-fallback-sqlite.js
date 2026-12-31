@@ -17,12 +17,12 @@ export function openFallbackStore(filename){
  db.exec('PRAGMA busy_timeout=5000; PRAGMA trusted_schema=OFF; PRAGMA synchronous=FULL;');
  if(fresh)db.exec("BEGIN IMMEDIATE; PRAGMA application_id=1296123190; PRAGMA user_version=1; CREATE TABLE reservations(tenant TEXT NOT NULL,project TEXT NOT NULL,run TEXT NOT NULL,id TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('reserved','completed','failed')),evidence TEXT NOT NULL,PRIMARY KEY(tenant,project,run,id)) STRICT; COMMIT;");
  if(db.prepare('PRAGMA application_id').get().application_id!==1296123190||db.prepare('PRAGMA user_version').get().user_version!==1)throw Error('UNKNOWN_DATABASE');
- const insert=db.prepare("INSERT INTO reservations SELECT ?,?,?,?,'reserved',? WHERE NOT EXISTS (SELECT 1 FROM reservations WHERE tenant=? AND project=? AND run=? AND status='reserved') ON CONFLICT DO NOTHING");
+ const insert=db.prepare("INSERT INTO reservations SELECT ?,?,?,?,'reserved',? WHERE NOT EXISTS (SELECT 1 FROM reservations WHERE tenant=? AND project=? AND run=? AND status='reserved') AND (SELECT COUNT(*) FROM reservations WHERE tenant=? AND project=? AND run=?) < ? ON CONFLICT DO NOTHING");
  const finish=db.prepare("UPDATE reservations SET status=?,evidence=? WHERE tenant=? AND project=? AND run=? AND id=? AND status='reserved'");
  const list=db.prepare('SELECT id,status,evidence FROM reservations WHERE tenant=? AND project=? AND run=? ORDER BY id');
  const check=(id,evidence)=>{if(!valid(id)||typeof evidence!=='string'||!evidence.trim()||evidence.length>4096)throw Error('INVALID_RECORD');};
  return Object.freeze({
- reserve(s,id,evidence){check(id,evidence);return insert.run(...scope(s),id,evidence,...scope(s)).changes===1;},
+ reserve(s,id,evidence,maxAttempts=5){check(id,evidence);if(!Number.isSafeInteger(maxAttempts)||maxAttempts<1)throw Error('INVALID_BUDGET');return insert.run(...scope(s),id,evidence,...scope(s),...scope(s),maxAttempts).changes===1;},
  finalize(s,id,status,evidence){check(id,evidence);if(!['completed','failed'].includes(status))throw Error('INVALID_STATUS');return finish.run(status,evidence,...scope(s),id).changes===1;},
  list(s){return list.all(...scope(s)).map(r=>({...r,tenantId:s.tenantId,projectId:s.projectId,runId:s.runId}));},
  close(){db.close();}
