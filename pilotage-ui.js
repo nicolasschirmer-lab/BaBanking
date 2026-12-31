@@ -1,3 +1,4 @@
+import {renderCentralBacklog} from './portfolio-ui.js';
 import {orchestrate,qualityJournal} from './src/core/orchestrator.js';
 import {frottementCaseIds} from './src/core/frottement-runner.js';
 import {reportAnomaly,markFixed,closeAfterReplay} from './src/core/quality-records.js';
@@ -27,6 +28,7 @@ export function renderPilotage(host,db,project,commit,selectProject,newId){
  const safe=fn=>{try{fn()}catch(e){feedback.textContent=e.message}};
  const pilot=button('Créer le pilote ARCANA Quiz',()=>safe(()=>{createArcanaPilot(db,newId());commit(true)}));pilot.disabled=db.projects.some(p=>p.pilot==='ARCANA-QUIZ-001');host.append(pilot);
  if(!project){host.append(el('p','Sélectionnez un projet pour gérer son backlog.'));return}
+ renderCentralBacklog(host,project);
  host.append(el('h3','Backlog — '+project.name));
  const form=el('form');form.className='pilot-card';
  const ref=field(form,'Référence','ref',null);ref.required=true;
@@ -110,3 +112,4 @@ function renderOrchestrator(host,p,commit,newId,feedback){
  debt.append(el('p','Dette d’architecture connue (audit de l’incrément 01) : convergence des modules historiques avec le stockage actif ; à traiter séparément.'));
  section.append(debt);host.append(section);
 }
+
