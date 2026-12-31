@@ -38,3 +38,19 @@ test('Maestro anomaly tab filters and displays return-to-diagnosis evidence',asy
  await expect(page.getByText('Aucune anomalie correspondant aux filtres.')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+test('Maestro displays actionable legacy anomaly guidance without horizontal overflow',async({page})=>{
+ await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
+ await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
+ await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));
+ await page.route('**/api/maestro/anomalies?*',r=>{
+ const projectId=new URL(r.request().url()).searchParams.get('projectId');
+ return r.fulfill({json:{tenantId:'t',projectId,entries:[{id:'a',tenantId:'t',projectId,code:'LEGACY_ATTEMPT_UNVERIFIED',status:'open',assignee:'architecte',occurrences:2,firstSeen:'2026-12-31',lifecycle:[]}]}});
+ });
+ await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();
+ await page.getByRole('button',{name:'Anomalies',exact:true}).click();
+ await page.getByRole('button',{name:/Historique d’exécution incomplet/}).click();
+ await expect(page.getByText('Maestro bloque la reprise pour éviter une double exécution.',{exact:true})).toBeVisible();
+ await expect(page.getByText('Action recommandée : Faire vérifier les preuves d’exécution par Architecte.',{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
