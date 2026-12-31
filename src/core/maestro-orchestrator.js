@@ -1,3 +1,4 @@
+import {classifyMaestroError} from './maestro-error-policy.js';
 import {createGithubRuntime} from './maestro-github-runtime.js';
 import {createAgentAdapter} from './maestro-agent-adapter.js';
 import {createTaskManager} from './maestro-task-manager.js';
@@ -37,7 +38,12 @@ export function createMaestroOrchestrator({store,authorize,token,repository,ref,
   },
   async advance(s){
    const {scope,task}=await existing(s,'advance');
-   return task.state==='pending'?dispatcher.dispatch(scope):manager.advance(scope);
+   const result=await (task.state==='pending'?dispatcher.dispatch(scope):manager.advance(scope));
+   if(result.reason==='LEGACY_ATTEMPT_UNVERIFIED'&&typeof onDiagnostic==='function'){
+    try{await onDiagnostic({...scope,...classifyMaestroError(result.reason)});}
+    catch{return {...result,diagnosticRecorded:false};}
+   }
+   return result;
   },
   async authorizeRetry(s,{actor,expectedVersion}={}){
    if(typeof actor!=='string'||!actor.trim()||actor.length>256||!Number.isSafeInteger(expectedVersion)||expectedVersion<0)throw Error('INVALID_RETRY_REQUEST');
