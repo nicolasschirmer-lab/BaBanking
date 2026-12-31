@@ -1,3 +1,5 @@
+import {openAgentTelemetryStore} from './maestro-agent-telemetry-store.js';
+import {summarizeAgentTelemetry} from './maestro-agent-telemetry.js';
 import {buildAgentSupervision} from './maestro-agent-supervision.js';
 import {createAnomalyAgentRuntime} from './maestro-anomaly-agent-runtime.js';
 import {createAnomalyCoordinator} from './maestro-anomaly-coordinator.js';
@@ -9,12 +11,13 @@ import {openSchedulerStore} from './maestro-scheduler-store.js';
 export function createAnomalyRuntime({filename,scope,agents,agentConfig,fetchImpl,authorize=()=>false,verify,verifyCompletion,intervalMs=60000,maxActions=50,schedule,cancel,now}){
  if(!scope||!['tenantId','projectId'].every(k=>typeof scope[k]==='string'&&scope[k].trim()&&scope[k].length<=256))throw Error('INVALID_SCOPE');
  const s=Object.freeze({tenantId:scope.tenantId,projectId:scope.projectId});
- let closed=false,anomalies,actions,journal,scheduler,journalHealthy=true;
+ let closed=false,anomalies,actions,journal,scheduler,telemetry,telemetryHealthy=true,journalHealthy=true;
  const allowed=p=>!closed&&authorize({...p,...s})===true;
  if(agentConfig!==undefined&&agents!==undefined)throw Error('AMBIGUOUS_AGENT_CONFIG');
  if(agentConfig!==undefined&&(typeof verify!=='function'||typeof verifyCompletion!=='function'))throw Error('EVIDENCE_VERIFIERS_REQUIRED');
- const configuredAgents=agentConfig!==undefined?createAnomalyAgentRuntime({config:agentConfig,authorize:allowed,fetchImpl}):agents;
  try{
+ telemetry=openAgentTelemetryStore({filename,authorize:allowed});
+ const configuredAgents=agentConfig!==undefined?createAnomalyAgentRuntime({config:agentConfig,authorize:allowed,fetchImpl,onEvent:event=>{try{telemetry.record(s,event);}catch{telemetryHealthy=false;}}}):agents;
  anomalies=openAnomalyStore({filename});
  actions=openAnomalyActionStore({filename,authorize:allowed});
  journal=openSchedulerStore({filename,authorize:allowed});
@@ -24,11 +27,12 @@ export function createAnomalyRuntime({filename,scope,agents,agentConfig,fetchImp
  return Object.freeze({
  start:()=>!closed&&journalHealthy&&scheduler.start(),
  stop:()=>!closed&&scheduler.stop(),
- status:()=>({...scheduler.status(),journalHealthy,closed}),
+ status:()=>({...scheduler.status(),journalHealthy,telemetryHealthy,closed}),
  agentSummary:()=>{if(!allowed({action:'supervision:agents'}))throw Error('FORBIDDEN');return buildAgentSupervision({configuredAgents:configuredAgents??{},actions:actions.list(s)});},
+ telemetrySummary:()=>{if(!allowed({action:'supervision:agents'}))throw Error('FORBIDDEN');return summarizeAgentTelemetry(telemetry.list(s));},
  history:options=>{if(closed)throw Error('RUNTIME_CLOSED');return journal.list(s,options);},
  acceptEvidence:(id,evidence)=>{if(closed)throw Error('RUNTIME_CLOSED');return coordinator.acceptEvidence(s,id,evidence);},
- close:()=>{if(closed)return;if(scheduler.status().active||scheduler.status().inFlight)throw Error('STOP_SCHEDULER_FIRST');closed=true;journal.close();actions.close();anomalies.close();}
+ close:()=>{if(closed)return;if(scheduler.status().active||scheduler.status().inFlight)throw Error('STOP_SCHEDULER_FIRST');closed=true;telemetry.close();journal.close();actions.close();anomalies.close();}
  });
- }catch(e){journal?.close();actions?.close();anomalies?.close();throw e;}
+ }catch(e){telemetry?.close();journal?.close();actions?.close();anomalies?.close();throw e;}
 }
