@@ -4,7 +4,7 @@ import {createAnomalyScheduler} from './maestro-anomaly-scheduler.js';
 import {openAnomalyStore} from './maestro-anomaly-store.js';
 import {openAnomalyActionStore} from './maestro-anomaly-action-store.js';
 import {openSchedulerStore} from './maestro-scheduler-store.js';
-export function createAnomalyRuntime({filename,scope,agents,authorize=()=>false,verify,verifyCompletion,intervalMs=60000,maxActions=50}){
+export function createAnomalyRuntime({filename,scope,agents,authorize=()=>false,verify,verifyCompletion,intervalMs=60000,maxActions=50,schedule,cancel,now}){
  if(!scope||!['tenantId','projectId'].every(k=>typeof scope[k]==='string'&&scope[k].trim()&&scope[k].length<=256))throw Error('INVALID_SCOPE');
  const s=Object.freeze({tenantId:scope.tenantId,projectId:scope.projectId});
  let closed=false,anomalies,actions,journal,scheduler,journalHealthy=true;
@@ -15,7 +15,7 @@ export function createAnomalyRuntime({filename,scope,agents,authorize=()=>false,
  journal=openSchedulerStore({filename,authorize:allowed});
  const coordinator=createAnomalyCoordinator({anomalies,actions,agents,authorize:allowed,verify,verifyCompletion});
  const monitor=createAnomalyMonitor({anomalies,coordinator,listScopes:()=>[s],authorize:allowed,maxActions});
- scheduler=createAnomalyScheduler({monitor,intervalMs,authorize:p=>allowed({...p,action:'scheduler:'+p.action})&&(p.action!=='tick'||journalHealthy),onEvent:event=>{try{journal.record(s,event);}catch{journalHealthy=false;}}});
+ scheduler=createAnomalyScheduler({monitor,intervalMs,schedule,cancel,now,authorize:p=>allowed({...p,action:'scheduler:'+p.action})&&(p.action!=='tick'||journalHealthy),onEvent:event=>{try{journal.record(s,event);}catch{journalHealthy=false;}}});
  return Object.freeze({
  start:()=>!closed&&journalHealthy&&scheduler.start(),
  stop:()=>!closed&&scheduler.stop(),
