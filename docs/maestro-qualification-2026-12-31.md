@@ -34,3 +34,6 @@ Run réussi https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/529583
 
 ## Couverture mesurée
 Commit 039edf468069c01aba3dc8d378403de0bf6fec6b : 301/301 tests, zéro échec/ignoré (run 52958562362). Couverture Maestro run 52958562459 : lignes 99.65%, branches 90.83%, fonctions 99.09%. Cibles globales atteintes. Branches prioritaires : runtime 44.44%, source 52.94%, dispatch 56.67%, collector 61.54%, store 74.42%. Couverture des scénarios critiques non démontrée ; navigateur non confirmé. GO non-régression, NO-GO opérationnel maintenu.
+
+## Clôture de la campagne ciblée de refactoring
+Commit 80c927a4ab65ef1c8a7f65f390277de9989de2e1 : 311/311 tests réussis, run 52958893811. Couverture run 52958893845 : lignes 99.72%, fonctions 99.09%, branches 93.41%. Branches runtime 100%, source 96.77%, dispatch 90.91%, collector 100%, store 92%. Les cinq cibles individuelles sont atteintes. GO pour la campagne ciblée et la non-régression unitaire ; qualification opérationnelle NO-GO (exécution réelle, concurrence, navigateur à confirmer, intégration et registre central restant à synchroniser). Aucun déploiement.
