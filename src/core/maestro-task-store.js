@@ -34,6 +34,7 @@ export function openTaskStore({filename}){
  return read(s);
  });
  }
+ function currentAttempt(s){return db.prepare('SELECT MAX(attempt) AS attempt FROM task_attempts WHERE '+where).get(...keys(s))?.attempt??null;}
  function listAttempts(s){return db.prepare('SELECT attempt,claimed_at AS claimedAt,state,receipt FROM task_attempts WHERE '+where+' ORDER BY attempt').all(...keys(s));}
  function expectedCommit(s){return db.prepare('SELECT commit_sha FROM task_commits WHERE '+where).get(...keys(s))?.commit_sha??null;}
  function bindCommit(s,sha){if(!/^[a-f0-9]{40}$/.test(sha??''))throw Error('INVALID_COMMIT');return tx(()=>{const task=read(s);if(!task||task.agent!==s.agent)throw Error('INVALID_TASK');const old=expectedCommit(s);if(old!==null){if(old!==sha)throw Error('COMMIT_CONFLICT');return old;}if(task.state!=='pending')throw Error('TASK_ALREADY_STARTED');db.prepare('INSERT INTO task_commits VALUES(?,?,?,?,?)').run(...keys(s),sha);return sha;});}
@@ -43,5 +44,5 @@ export function openTaskStore({filename}){
  if(rows.length>1000)throw Error('TASK_SCOPE_LIMIT');
  return rows.map(r=>({tenantId:r.tenant,projectId:r.project,runId:r.run,key:r.key,agent:r.agent}));
  }
- return Object.freeze({register,read,claim,record,authorizeRetry,listAttempts,bindCommit,expectedCommit,listTaskScopes,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
+ return Object.freeze({register,read,claim,record,authorizeRetry,currentAttempt,listAttempts,bindCommit,expectedCommit,listTaskScopes,history:s=>db.prepare('SELECT version,decision FROM task_history WHERE '+where+' ORDER BY version').all(...keys(s)).map(r=>({version:r.version,decision:JSON.parse(r.decision)})),close:()=>db.close()});
 }
