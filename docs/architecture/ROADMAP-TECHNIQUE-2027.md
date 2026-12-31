@@ -50,3 +50,6 @@ Voir [Bible architecture cible 2027](BIBLE-ARCHITECTURE-CIBLE-2027.md), ARCH-202
 
 ## Archivage transverse validé PO
 ATL-DOC-013 : appliquer la [politique d’archivage Atlas](ATLAS-ARCHIVING-POLICY.md), versions historiques non destructives, baselines, restauration, rétention et qualification Sentinelle. Lot 3 2027, conception des contrats de conservation dès le socle documentaire. Aucun effacement automatique avant validation.
+
+## Arbitrage portefeuille validé PO
+La [priorisation 2027](PORTFOLIO-PRIORITIES-2027.md) introduit CITADEL, NOVA, MERCURE et ARGOS comme composants autonomes mutualisés. Elle remplace la répartition indicative antérieure des efforts et avance les MVP au T1, sans bloquer les pilotes commerciaux. Réutiliser les PBI ARCH existantes.
