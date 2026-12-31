@@ -83,3 +83,18 @@ test('Maestro Control Center starts and stops with explicit feedback and handles
  expect(commands).toBe(2);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+test('Maestro displays measured agent telemetry and distinguishes missing measurements',async({page})=>{
+ await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
+ await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
+ await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));
+ const names=['architecte','eclaireur','sentinelle','maestro'];
+ await page.route('**/api/maestro/supervision?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),status:{active:false,inFlight:false,journalHealthy:true,telemetryHealthy:false,intervalMs:60000},history:[],agents:names.map(agent=>({agent,configured:agent==='architecte',availability:'unknown',reserved:0,claimed:0,completed:0,lastMissionAt:null})),telemetry:names.map(agent=>({agent,communications:agent==='architecte'?4:0,errors:agent==='architecte'?1:0,meanResponseMs:agent==='architecte'?120:null,communicationSuccessRate:agent==='architecte'?.75:null,lastCommunicationAt:agent==='architecte'?'2026-12-31T10:00:00Z':null}))}}));
+ await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();await page.getByRole('button',{name:'Pilotage',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Supervision des agents'})).toBeVisible();
+ await expect(page.getByText('Réussite des communications : 75.0 %',{exact:true})).toBeVisible();
+ await expect(page.getByText('Temps moyen : 120.0 ms',{exact:true})).toBeVisible();
+ await expect(page.getByText('Temps moyen : Non mesuré',{exact:true})).toHaveCount(3);
+ await expect(page.getByText('Télémétrie dégradée — mesures potentiellement incomplètes.')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
