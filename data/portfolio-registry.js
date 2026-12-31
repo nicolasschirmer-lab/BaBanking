@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 19,
+  "revision": 20,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -601,41 +601,41 @@ export const portfolioRegistry = {
         {
           "ref": "DOC-MAE-DTC",
           "title": "Dossier de conception technique",
-          "status": "Index disponible — consolidation et qualification à réaliser",
+          "status": "Actualisé pour incrément API sprint 2 — consolidation exhaustive restante",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/DTC.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/7e518aa91c510d0477379866b3917b75baa22ef7/docs/maestro/DTC.md",
           "roadmapSprint": 2
         },
         {
           "ref": "DOC-MAE-SFG",
           "title": "Spécifications fonctionnelles générales",
-          "status": "Index disponible — consolidation et qualification à réaliser",
+          "status": "Actualisé pour incrément API sprint 2 — consolidation exhaustive restante",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/SFG.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/7e518aa91c510d0477379866b3917b75baa22ef7/docs/maestro/SFG.md",
           "roadmapSprint": 2
         },
         {
           "ref": "DOC-MAE-SFD",
           "title": "Spécifications fonctionnelles détaillées",
-          "status": "Index disponible — consolidation et qualification à réaliser",
+          "status": "Actualisé pour incrément API sprint 2 — consolidation exhaustive restante",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/SFD.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/7e518aa91c510d0477379866b3917b75baa22ef7/docs/maestro/SFD.md",
           "roadmapSprint": 2
         },
         {
           "ref": "DOC-MAE-STG",
           "title": "Spécifications techniques générales",
-          "status": "Index disponible — consolidation et qualification à réaliser",
+          "status": "Actualisé pour incrément API sprint 2 — consolidation exhaustive restante",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/STG.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/7e518aa91c510d0477379866b3917b75baa22ef7/docs/maestro/STG.md",
           "roadmapSprint": 2
         },
         {
           "ref": "DOC-MAE-STD",
           "title": "Spécifications techniques détaillées",
-          "status": "Index disponible — consolidation et qualification à réaliser",
+          "status": "Actualisé pour incrément API sprint 2 — consolidation exhaustive restante",
           "priority": "P1",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/50c3f96f3fc34d2c29a0aaedb6bd14ddc8be424f/docs/maestro/STD.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/7e518aa91c510d0477379866b3917b75baa22ef7/docs/maestro/STD.md",
           "roadmapSprint": 2
         }
       ],
