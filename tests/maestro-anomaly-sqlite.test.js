@@ -144,3 +144,15 @@ test('two coordinators sharing SQLite cannot dispatch the same repair twice',asy
  assert.equal(f.store.read(scope).runs[0].state,'replay');
  assert.equal(f.store.verify().receipts,1);
 });
+
+test('simultaneous reconciliation consumes a persisted repair receipt once',async t=>{
+ const f=setup(t);await fixture(f.store).circuit.start(input);f.store.close();crash(f.filename,'repair');
+ const store=f.open(),a=fixture(store),b=fixture(store),before=store.read(scope);
+ const results=await Promise.all([a.circuit.reconcile(scope),b.circuit.reconcile(scope)]);
+ assert.ok(results.every(x=>x.state==='replay'));
+ const after=store.read(scope);
+ assert.equal(after.version,before.version+1);
+ assert.equal(after.runs[0].history.filter(x=>x.event==='RECOVERED_RECEIPT').length,1);
+ assert.deepEqual([...a.calls,...b.calls],[]);
+ assert.equal(store.verify().receipts,1);
+});
