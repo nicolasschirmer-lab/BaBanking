@@ -47,3 +47,6 @@ Ordre des démonstrateurs : Hedera (preuves), XRP Ledger (flux consultatifs), So
 
 ## Socle transverse complémentaire validé PO
 Voir [Bible architecture cible 2027](BIBLE-ARCHITECTURE-CIBLE-2027.md), ARCH-2027-001 à 015. T1 sécurité/données/API/modularité; T2 événements/IA/FinOps/observabilité/flags; T3 IaC/internationalisation/facturation simulée; T4 qualification et pilotes conditionnels. Déclinaison par produit et déduplication des PBI existantes obligatoires. Aucun engagement financier ni production.
+
+## Archivage transverse validé PO
+ATL-DOC-013 : appliquer la [politique d’archivage Atlas](ATLAS-ARCHIVING-POLICY.md), versions historiques non destructives, baselines, restauration, rétention et qualification Sentinelle. Lot 3 2027, conception des contrats de conservation dès le socle documentaire. Aucun effacement automatique avant validation.
