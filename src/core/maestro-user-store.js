@@ -10,6 +10,7 @@ export function openUserStore({filename,authorize}){
  return row?{...row,active:row.active===1}:null;
  }
  return Object.freeze({findUser,
+ isActive({id,tenantId}){if(!valid(id)||!valid(tenantId))return false;return db.prepare('SELECT active FROM maestro_users WHERE id=? AND tenantId=?').get(id,tenantId)?.active===1;},
  register(actor,u){
  if(!valid(actor)||!u||!['issuer','subject','id','tenantId'].every(k=>valid(u[k])))throw Error('INVALID_USER');
  if(authorize({actor,tenantId:u.tenantId,operation:'user:register'})!==true)throw Error('FORBIDDEN');
