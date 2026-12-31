@@ -1,7 +1,7 @@
 # REGULA — Backlog, exigences et qualification
 Projet : REGULA | Responsable technique : Architecte | Pilotage cible : BA Assistant | Assurance qualité cible : Sentinelle
 
-| ID | Priorité | Exigence / PBI | Critère d'acceptation | État V0.3 |
+| ID | Priorité | Exigence / PBI | Critère d'acceptation | État V0.4 |
 |---|---|---|---|---|
 | REG-001 | P0 | Référencer une source et figer son contenu | ID unique, date, nature, URI, empreinte et rejet hors liste | Prototype réalisé |
 | REG-002 | P0 | Versionner les règles | Mutation interdite, dates effectives, coexistence historique et remplacement explicite | Prototype réalisé |
@@ -59,9 +59,22 @@ GO démonstration technique uniquement si suite verte ; NO-GO production. Aucun 
 |---|---|---|---|
 | REG-024 | P0 | Import sécurisé DILA LEGI et rapprochement des versions | Prototype testé réel |
 | REG-025 | P0 | Rattachement des actes JORF, preuve de publication, dispositions transitoires et exceptions | À développer |
-| REG-026 | P0 | Fonds de référence et suivi chronologique des deltas : manifestes, historique des versions, fraîcheur et rejouabilité | À développer |
+| REG-026 | P0 | Fonds de référence et suivi chronologique des deltas : manifestes, historique des versions, fraîcheur et rejouabilité | Partiel : SQLite, historique et rejeu des deltas importés ; fonds de référence à constituer |
 | REG-027 | P0 | File de revue durable, qualification des conflits, recodifications, fins/abrogations et suppressions de données | À développer |
 | REG-028 | P1 | Export des brouillons d'exigences/tests à BA Assistant et événements Maestro ; routage métier fin | Candidats JSON prêts, intégration à réaliser |
 
 ## Qualification locale V0.3
 77/77 tests locaux (49 JS + 28 Python). Recette DILA réelle : 83 versions, 5 différences rapprochées sur un delta dans une fenêtre historique/future explicite. Voir [QUALIFICATION_V03.md](QUALIFICATION_V03.md). GO démonstration documentaire uniquement ; NO-GO production réglementaire.
+
+## Nouveaux PBI V0.4
+| ID | Priorité | Objet | État |
+|---|---|---|---|
+| REG-029 | P0 | Schéma versionné et import transactionnel des archives/observations | Prototype réalisé |
+| REG-030 | P0 | Consultation à une date documentaire et une date de connaissance, historique et preuve | Prototype réalisé |
+| REG-031 | P0 | Détection des conflits d'archives/version, rapprochements cumulés sans activation | Prototype réalisé |
+| REG-032 | P0 | Vérification intégrité et sauvegarde/restauration SQLite | Prototype réalisé |
+| REG-033 | P0 | Automatisation des manifestes/deltas, contrôle des lacunes, stratégie de chargement initial, rétention | À développer |
+| REG-034 | P1 | API et revue métier durable, intégration BA/agents et habilitations | À développer |
+
+## Qualification locale V0.4
+110 tests locaux réussis (49 JS + 31 LEGI + 30 corpus). Trois deltas cumulés, 166 versions dont une explicitement non sélectionnable, dix différences textuelles à revoir, aucune erreur de parsing après correction. GO prototype documentaire et persistance ; NO-GO production réglementaire.
