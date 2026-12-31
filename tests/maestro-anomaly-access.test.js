@@ -17,3 +17,5 @@ test('anomaly HTTP access requires explicit scoped grant and rejects foreign rec
  entries=[{...scope,tenantId:'foreign'}];assert.equal((await request()).status,500);
  grants[0].revoked=true;assert.equal((await request()).status,403);
 });
+
+test('foreign tenant grant and forged query cannot expose anomalies or trigger writes',async()=>{let reads=0;const readAnomalies=createAnomalyAccess({sessions:{authenticate:()=>({id:'u',tenantId:'a'})},findGrants:()=>[{tenantId:'b',projectId:'shared',userId:'u',action:'anomaly:read'}],listAnomalies:()=>{reads++;return [{id:'foreign-secret'}];}});const handle=createAnomalyHttpHandler({readAnomalies});for(const method of ['GET','POST','PUT','PATCH','DELETE']){const r=await handle(new Request('https://example.test/api/maestro/anomalies?projectId=shared&tenantId=b',{method,headers:{Authorization:'Bearer valid'}}));assert.equal(r.status,method==='GET'?403:405);assert.equal((await r.text()).includes('foreign-secret'),false);}assert.equal(reads,0);});
