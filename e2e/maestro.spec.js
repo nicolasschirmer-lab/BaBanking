@@ -54,3 +54,32 @@ test('Maestro displays actionable legacy anomaly guidance without horizontal ove
  await expect(page.getByText('Action recommandée : Faire vérifier les preuves d’exécution par Architecte.',{exact:true})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+test('Maestro Control Center starts and stops with explicit feedback and handles denied control',async({page})=>{
+ await page.addInitScript(()=>{globalThis.maestroIdentityConfig={tenantId:'t',requestIdentity:async()=> 'test-assertion'};});
+ await page.route('**/api/maestro/login',r=>r.fulfill({json:{token:'a'.repeat(64),expiresAt:Date.now()+60000}}));
+ await page.route('**/api/maestro/dashboard?*',r=>r.fulfill({json:{tenantId:'t',projectId:new URL(r.request().url()).searchParams.get('projectId'),tasks:[]}}));
+ let active=false,deny=false,commands=0;
+ await page.route('**/api/maestro/supervision**',r=>{
+ const url=new URL(r.request().url()),command=url.pathname.split('/').pop();
+ if(command!=='supervision'){
+ if(deny)return r.fulfill({status:403,json:{error:'FORBIDDEN'}});
+ expect(r.request().method()).toBe('POST');commands++;active=command==='start';
+ }
+ return r.fulfill({json:{tenantId:'t',projectId:url.searchParams.get('projectId'),changed:true,status:{active,inFlight:false,journalHealthy:true,intervalMs:60000},history:[{at:'2026-12-31T10:00:00Z',state:'completed',processed:3}]}});
+ });
+ await page.goto('/');await project(page);await page.getByRole('button',{name:'Connexion sécurisée'}).click();
+ await page.getByRole('button',{name:'Pilotage',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Maestro Control Center'})).toBeVisible();
+ await expect(page.getByText('Surveillance arrêtée',{exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Arrêter la surveillance'})).toBeDisabled();
+ await page.getByRole('button',{name:'Démarrer la surveillance'}).click();
+ await expect(page.getByText('Surveillance démarrée.',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Arrêter la surveillance'}).click();
+ await expect(page.getByText('Arrêt demandé. Le cycle engagé peut se terminer.',{exact:true})).toBeVisible();
+ await expect(page.getByText(/3 anomalies examinées/)).toBeVisible();
+ deny=true;await page.getByRole('button',{name:'Démarrer la surveillance'}).click();
+ await expect(page.getByText('Vous ne disposez pas des droits de pilotage.',{exact:true})).toBeVisible();
+ expect(commands).toBe(2);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
