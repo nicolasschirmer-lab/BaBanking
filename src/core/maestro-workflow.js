@@ -1,5 +1,6 @@
 // MAE-002 — deterministic workflow; no external execution.
 import {isNonEmptyString as valid} from './validation-primitives.js';
+import {selectNextWork} from './maestro-blocker-policy.js';
 const rules={
  pending:{start:['maestro','orchestrate','workflow:coordinate','testing']},
  testing:{pass:['eclaireur','test','test:execute','qualification'],fail:['eclaireur','test','test:execute','repair']},
@@ -21,6 +22,13 @@ export function createWorkflow({projectId,runId,registry,maxRepairs=3}){
   history.push({eventId,actor,event,evidence,from:state,to:next});seen.add(eventId);state=next;
   return snapshot();
  }
- return Object.freeze({snapshot,transition});
+ function planFallback({actor,eventId,evidence,items,blockers,attempted,now,maxAttempts}){
+  if(state!=='blocked'||actor!=='maestro'||!registry.can(actor,'orchestrate','workflow:coordinate')||!valid(eventId)||!valid(evidence)||seen.has(eventId))throw Error('Bascule non autorisée.');
+  const decision=selectNextWork({items,blockers,attempted,now,maxAttempts});
+  history.push({eventId,actor,event:'fallback-planned',evidence,from:state,to:state,decision:structuredClone(decision)});
+  seen.add(eventId);
+  return structuredClone(decision);
+ }
+ return Object.freeze({snapshot,transition,planFallback});
 }
 
