@@ -1,3 +1,4 @@
+import {renderSupervisionJournal} from './maestro-supervision-journal-view.js';
 import {renderAgentTelemetry} from './maestro-agent-telemetry-view.js';
 import {requestMaestro} from './maestro-api-client.js';
 import {isSupervisionResponse,isSupervisionControlResponse} from '../contracts/maestro-api-validation.js';
@@ -17,10 +18,8 @@ export async function loadMaestroSupervision({root,tenantId,projectId,credential
  state.setAttribute('role','status');feedback.setAttribute('role','status');
  const start=make('button','Démarrer la surveillance'),stop=make('button','Arrêter la surveillance');
  start.type=stop.type='button';start.disabled=data.status.active||data.status.inFlight||!data.status.journalHealthy;stop.disabled=!data.status.active;
- const history=make('ul','');
- for(const e of data.history){const label=e.state==='completed'?'Cycle terminé — '+e.processed+' anomalies examinées':e.state==='blocked'?'Cycle bloqué':'Cycle en échec';history.append(make('li',String(e.at)+' — '+label));}
- root.replaceChildren(heading,state,journal,frequency,start,stop,feedback,make('h4','Derniers cycles'),history);
- if(data.securityAuditAvailable!==undefined){const audit=make('p',data.securityAuditAvailable?'Journal de sécurité : disponible':'Journal de sécurité : dégradé — traçabilité potentiellement incomplète.');audit.setAttribute('role',data.securityAuditAvailable?'status':'alert');root.append(audit);}
+ root.replaceChildren(heading,state,journal,frequency,start,stop,feedback);
+ renderSupervisionJournal(root,data);
  renderAgentTelemetry(root,data);
  for(const [button,command] of [[start,'start'],[stop,'stop']])button.addEventListener('click',async()=>{
  if(signal?.aborted||button.disabled)return;
