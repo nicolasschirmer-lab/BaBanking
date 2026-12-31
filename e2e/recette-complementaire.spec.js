@@ -24,7 +24,7 @@ test('Crédit : contrôle des paramètres', async ({page}) => {
   await page.locator('#nav').getByRole('button',{name:'Crédit',exact:true}).click();
   await page.locator('#cap').fill('-1');
   await page.locator('#calc').click();
-  await expect(page.locator('#out')).toHaveText('Paramètres invalides');
+  await expect(page.locator('#out')).toHaveText('Simulation impossible : Vérifiez les frais et l’assurance.');
   await page.locator('#cap').fill('200000');
   await page.locator('#calc').click();
   await expect(page.locator('#out')).toContainText('TAEG indicatif');
@@ -35,7 +35,7 @@ test('Affacturage : financement et rejet', async ({page}) => {
   await expect(page.locator('#out')).toContainText('9000.00');
   await page.locator('#advance').fill('101');
   await page.locator('#calc').click();
-  await expect(page.locator('#out')).toHaveText('Paramètres invalides');
+  await expect(page.locator('#out')).toHaveText('Simulation impossible : Montants, taux, durée ou base annuelle invalides.');
 });
 test('Absence de débordement horizontal', async ({page}) => {
   for (const name of ['Besoins','Modélisation','Crédit','Affacturage','Recette','Référentiel','Livrables']) {
