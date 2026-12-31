@@ -47,3 +47,6 @@ Une instruction de suppression issue du delta est signalée à part : elle n'est
 
 ## Architecture
 Python standard pour la lecture sûre des archives et XML ; JSON structuré pour le futur adaptateur Maestro, sans dépendance d'exécution externe ou contrat API encore branché. Le noyau Node existant reste inchangé. Le rapport est un artefact local, pas une écriture dans BA Assistant ; aucune ordonnance automatique ou révision de règle de production.
+
+## Correctif de robustesse introduit avec V0.4
+L'état source exactement observé `MODIFIE_MORT_NE` est conservé mais rendu non sélectionnable, y compris pour une période inversée. Les liens qui le référencent restent documentaires ; ils ne sont pas utilisés comme prédécesseurs. Les autres incohérences de période restent rejetées. Le différentiel restitue séparément les versions non sélectionnables, sans interprétation juridique.
