@@ -1,12 +1,14 @@
 {
   "name": "@regula/engine",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
     "demo": "node demo.mjs",
-    "watch": "node watch-cli.mjs"
+    "watch": "node watch-cli.mjs",
+    "test:legi": "python3 -m unittest -v test_legi.py",
+    "test:all": "npm test && npm run test:legi"
   },
   "engines": {
     "node": ">=20"
