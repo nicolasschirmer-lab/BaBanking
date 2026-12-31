@@ -18,3 +18,5 @@ test('session registry rejects invalid configuration and principals',()=>{
  assert.throws(()=>createSessionRegistry({ttlMs:0}),/INVALID_SESSION_CONFIG/);
  assert.throws(()=>createSessionRegistry().issue({id:'u'}),/INVALID_PRINCIPAL/);
 });
+
+test('inactive principal cannot receive a session',()=>{const r=createSessionRegistry({isActive:()=>false});assert.throws(()=>r.issue({id:'u',tenantId:'t'}),/UNAUTHENTICATED/);});
