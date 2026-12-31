@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 36,
+  "revision": 37,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -505,6 +505,141 @@ export const portfolioRegistry = {
           "criteria": "Aucun fonds réel ni dépense; tests locaux et testnets",
           "status": "Validé PO — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-001",
+          "title": "Multi-tenant et isolation",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Tests inter-tenant, isolation données, quotas",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-002",
+          "title": "API First et OpenAPI",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Contrats versionnés, tests compatibilité",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-003",
+          "title": "Architecture modulaire hexagonale",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Ports/adaptateurs, dépendances contrôlées",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-004",
+          "title": "Événements et files durables",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Outbox, idempotence, reprise, ordre explicite",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-005",
+          "title": "IAM central OIDC SSO MFA",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Identité réelle, révocation, isolation",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-006",
+          "title": "Gestion des secrets",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Rotation, accès minimal, absence secrets journaux",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-007",
+          "title": "AI Gateway multi-fournisseurs",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Adaptateurs, confidentialité, budgets, évaluation",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-008",
+          "title": "FinOps et coûts unitaires",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Mesures par tenant, plafonds, alertes",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-009",
+          "title": "Observabilité OpenTelemetry",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Traces, métriques, journaux corrélés sans données sensibles",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-010",
+          "title": "Data lineage",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Provenance versionnée jusqu'à décision et preuve",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-011",
+          "title": "Data governance",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Classification, rétention, droits, qualité",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-012",
+          "title": "Infrastructure as Code",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Environnements reproductibles, rollback",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-013",
+          "title": "Feature flags",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Activation par tenant, audit, retrait sûr",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-014",
+          "title": "Internationalisation",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Locales, devises, juridictions, accessibilité",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "ARCH-2027-015",
+          "title": "Facturation SaaS",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Simulation abonnements, quotas, usage, rapprochement",
+          "status": "Validé PO — déclinaison transverse à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -1429,6 +1564,141 @@ export const portfolioRegistry = {
           "criteria": "Preuves indépendantes : API versionnée, quotas, isolation, licences, pilote",
           "status": "À préparer et exécuter",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-001",
+          "title": "Qualification Multi-tenant et isolation",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Tests inter-tenant, isolation données, quotas",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-002",
+          "title": "Qualification API First et OpenAPI",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Contrats versionnés, tests compatibilité",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-003",
+          "title": "Qualification Architecture modulaire hexagonale",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Ports/adaptateurs, dépendances contrôlées",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-004",
+          "title": "Qualification Événements et files durables",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Outbox, idempotence, reprise, ordre explicite",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-005",
+          "title": "Qualification IAM central OIDC SSO MFA",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Identité réelle, révocation, isolation",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-006",
+          "title": "Qualification Gestion des secrets",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Rotation, accès minimal, absence secrets journaux",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-007",
+          "title": "Qualification AI Gateway multi-fournisseurs",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Adaptateurs, confidentialité, budgets, évaluation",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-008",
+          "title": "Qualification FinOps et coûts unitaires",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Mesures par tenant, plafonds, alertes",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-009",
+          "title": "Qualification Observabilité OpenTelemetry",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Traces, métriques, journaux corrélés sans données sensibles",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-010",
+          "title": "Qualification Data lineage",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Provenance versionnée jusqu'à décision et preuve",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-011",
+          "title": "Qualification Data governance",
+          "priority": "P0",
+          "roadmapSprint": 1,
+          "criteria": "Classification, rétention, droits, qualité",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-012",
+          "title": "Qualification Infrastructure as Code",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Environnements reproductibles, rollback",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-013",
+          "title": "Qualification Feature flags",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "criteria": "Activation par tenant, audit, retrait sûr",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-014",
+          "title": "Qualification Internationalisation",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Locales, devises, juridictions, accessibilité",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
+        },
+        {
+          "ref": "TC-ARCH-2027-015",
+          "title": "Qualification Facturation SaaS",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "criteria": "Simulation abonnements, quotas, usage, rapprochement",
+          "status": "À préparer et exécuter",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/BIBLE-ARCHITECTURE-CIBLE-2027.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
