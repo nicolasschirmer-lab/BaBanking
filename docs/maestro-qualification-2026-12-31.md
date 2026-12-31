@@ -37,3 +37,6 @@ Commit 039edf468069c01aba3dc8d378403de0bf6fec6b : 301/301 tests, zéro échec/ig
 
 ## Clôture de la campagne ciblée de refactoring
 Commit 80c927a4ab65ef1c8a7f65f390277de9989de2e1 : 311/311 tests réussis, run 52958893811. Couverture run 52958893845 : lignes 99.72%, fonctions 99.09%, branches 93.41%. Branches runtime 100%, source 96.77%, dispatch 90.91%, collector 100%, store 92%. Les cinq cibles individuelles sont atteintes. GO pour la campagne ciblée et la non-régression unitaire ; qualification opérationnelle NO-GO (exécution réelle, concurrence, navigateur à confirmer, intégration et registre central restant à synchroniser). Aucun déploiement.
+
+## Reprise fonctionnelle — état documentaire
+Commit b7a8ee6dfc47420c1aee338dff39bfce1396767e : le rapprochement conserve controlResult (success/failure) dans la décision confirm lorsque la preuve vérifiée le fournit. La fin d'exécution ne constitue pas un GO qualité. En absence de verdict, qualification indéterminée. Tests spécifiques, restitution tableau de bord, assemblage du runtime avec le stockage et autorisations restent à réaliser. Le GO de la campagne précédente ne qualifie pas ce nouveau commit. NO-GO opérationnel maintenu.
