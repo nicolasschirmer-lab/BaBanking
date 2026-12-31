@@ -8,7 +8,7 @@ function canonical(v,depth=0,budget={nodes:0,chars:0}){
  if(typeof v==='string'){budget.chars+=v.length;if(budget.chars>262144)throw Error('INVALID_RECEIPT');return JSON.stringify(v);}
  if(v===null||typeof v==='boolean')return JSON.stringify(v);
  if(typeof v==='number'&&Number.isSafeInteger(v)&&!Object.is(v,-0))return JSON.stringify(v);
- if(Array.isArray(v)){if(v.length>16384||Object.keys(v).length!==v.length||Array.from({length:v.length},(_,i)=>i).some(i=>!Object.hasOwn(v,i)))throw Error('INVALID_RECEIPT');return '['+v.map(x=>canonical(x,depth+1,budget)).join(',')+']';}
+ if(Array.isArray(v)){if(Object.getPrototypeOf(v)!==Array.prototype||v.length>16384||Reflect.ownKeys(v).length!==v.length+1)throw Error('INVALID_RECEIPT');const parts=[];for(let i=0;i<v.length;i++){const d=Object.getOwnPropertyDescriptor(v,String(i));if(!d?.enumerable||!Object.hasOwn(d,'value'))throw Error('INVALID_RECEIPT');parts.push(canonical(d.value,depth+1,budget));}return '['+parts.join(',')+']';}
  if(v&&Object.getPrototypeOf(v)===Object.prototype&&Reflect.ownKeys(v).every(k=>typeof k==='string'&&Object.getOwnPropertyDescriptor(v,k)?.enumerable&&Object.hasOwn(Object.getOwnPropertyDescriptor(v,k),'value')))return '{'+Object.keys(v).sort().map(k=>canonical(k,depth+1,budget)+':'+canonical(v[k],depth+1,budget)).join(',')+'}';
  throw Error('INVALID_RECEIPT');
 }
