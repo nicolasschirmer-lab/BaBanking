@@ -43,10 +43,10 @@ export function openGrantStore({filename,authorize,now=Date.now,isPrincipalActiv
   return {g,parentId:JSON.stringify(parent),id:payload,payload,delegatorId:input.delegatorId};
  }
  function delegate(actor,input){
-  const {g,parentId,id,payload,delegatorId}=delegationInput(input);
-  if(!valid(actor)||authorize({actor,...g,delegatorId,operation:'delegate'})!==true)throw Error('FORBIDDEN');
+  const {g,parentId,id,payload,delegatorId}=delegationInput(input),expiresAt=input.expiresAt;
+  if(!valid(actor)||authorize({actor,...g,delegatorId,expiresAt,operation:'delegate'})!==true)throw Error('FORBIDDEN');
   return tx(()=>{
-   const at=clock(),expiresAt=input.expiresAt;
+   const at=clock();
    if(!Number.isSafeInteger(expiresAt)||expiresAt<=at||expiresAt-at>MAX_DELEGATION_MS)throw Error('INVALID_EXPIRY');
    if(isPrincipalActive({id:delegatorId,tenantId:g.tenantId})!==true||isPrincipalActive({id:g.userId,tenantId:g.tenantId})!==true||!db.prepare('SELECT 1 FROM grants WHERE id=? AND revoked=0').get(parentId))throw Error('FORBIDDEN');
    const old=db.prepare('SELECT * FROM delegated_grants WHERE id=?').get(id);
