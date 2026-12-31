@@ -2,7 +2,7 @@ import {openPrivateDatabase,transactionRunner} from './maestro-sqlite-policy.js'
 export function openAiBudgetStore({filename,authorize=()=>false}){
  const db=openPrivateDatabase(filename),tx=transactionRunner(db);
  db.exec("CREATE TABLE IF NOT EXISTS ai_budgets(tenant TEXT,project TEXT,period TEXT,ceiling INTEGER NOT NULL CHECK(ceiling>=0),PRIMARY KEY(tenant,project,period)) STRICT; CREATE TABLE IF NOT EXISTS ai_reservations(tenant TEXT,project TEXT,period TEXT,id TEXT,amount INTEGER NOT NULL CHECK(amount>0),actual INTEGER,state TEXT NOT NULL,PRIMARY KEY(tenant,project,period,id)) STRICT;");
- function guard(s,action){if(!s||![s.tenantId,s.projectId].every(v=>typeof v==='string'&&v.trim()&&v.length<=256)||!/^\\d{4}-(0[1-9]|1[0-2])$/.test(s.period)||authorize({...s,action})!==true)throw Error('FORBIDDEN');return [s.tenantId,s.projectId,s.period];}
+ function guard(s,action){if(!s||![s.tenantId,s.projectId].every(v=>typeof v==='string'&&v.trim()&&v.length<=256)||typeof s.period!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(s.period)||authorize({...s,action})!==true)throw Error('FORBIDDEN');return [s.tenantId,s.projectId,s.period];}
  const money=n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000000000;
  function usage(k){return db.prepare("SELECT COALESCE(SUM(CASE WHEN state='settled' THEN actual ELSE amount END),0) AS total FROM ai_reservations WHERE tenant=? AND project=? AND period=?").get(...k).total;}
  return Object.freeze({
