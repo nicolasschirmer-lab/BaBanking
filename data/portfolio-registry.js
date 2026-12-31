@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 15,
+  "revision": 16,
   "observedOn": "2026-12-31",
   "projects": [
     {
@@ -243,9 +243,9 @@ export const portfolioRegistry = {
           "ref": "MAE-002",
           "title": "moteur",
           "priority": "P0",
-          "status": "Orchestrateur et serveur API testés ; exécution agents réelle restante",
+          "status": "Orchestration et collecte automatique qualifiées en simulation ; cycle réel restant",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-WORKFLOW.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c63ae0e187e9b9d5105fa3265af2669dfcdcf51d/docs/maestro-qualification-2026-12-31.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52976655738",
           "roadmapSprint": 1,
           "auditAcceptance": "Exécuter un cycle réel agent avec preuve, sans double soumission."
         },
@@ -260,9 +260,9 @@ export const portfolioRegistry = {
           "ref": "MAE-004",
           "title": "reprises",
           "priority": "P0",
-          "status": "Reprise et rapprochement testés ; autorisation de relance restante",
+          "status": "Autorisation explicite, tentatives et reprise SQLite qualifiées en simulation ; preuve réelle de non-exécution restante",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-RETRY.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52976655738",
           "roadmapSprint": 1,
           "auditAcceptance": "Autorisation explicite de relance et reprise après interruption."
         },
@@ -472,10 +472,10 @@ export const portfolioRegistry = {
           "ref": "MAE-028",
           "title": "Circuit de traitement des anomalies",
           "priority": "P0",
-          "status": "Frise, API, diagnostics et récidives développés ; régression réussie, qualification intégrée et navigateur à confirmer",
+          "status": "Circuit autonome, frise et récidives qualifiés en simulation ; cycle réel restant",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ANOMALY-CIRCUIT.md",
           "criteria": "Pour chaque anomalie : frise interactive des six étapes, étape actuelle et agent responsable, dates et historique complet des transitions, preuves et décisions consultables, retours en correction visibles sans perte d'historique, respect des habilitations, affichage responsive ordinateur/tablette/smartphone, tests de parcours nominal et de rejet par Éclaireur et qualification Sentinelle.",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/869103c519353c9373aae51899d976f065d77ba4/src/core/maestro-anomaly-store.js",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52976655738",
           "roadmapSprint": 1,
           "auditAcceptance": "Frise et récidives développées ; qualifier navigateur et chaîne réelle diagnostic-correction-recette."
         },
@@ -483,19 +483,20 @@ export const portfolioRegistry = {
           "ref": "MAE-029",
           "title": "Persistance et reprise contrôlée du traitement des anomalies",
           "priority": "P0",
-          "status": "Documentation de prototype présente ; qualification à vérifier",
+          "status": "Persistance, reprise après redémarrage et preuves qualifiées en simulation",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/9ba5603f2e231f36a8b59dfff912ce7f75a0c219/docs/architecture/MAESTRO-ANOMALY-PERSISTENCE.md",
           "roadmapSprint": 1,
-          "auditAcceptance": "Reprise du traitement après interruption et conservation des preuves."
+          "auditAcceptance": "Reprise du traitement après interruption et conservation des preuves.",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52976655738"
         },
         {
           "ref": "AUD-MAESTRO-1",
           "title": "Exécution durable des workflows",
           "priority": "P0",
-          "status": "Persistance, reprise et association au commit implémentées et testées ; intégration opérationnelle restante",
+          "status": "Reprise durable et idempotence qualifiées en simulation ; exécution réelle restante",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Reprise idempotente après interruption",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52976655738",
           "roadmapSprint": 1,
           "auditAcceptance": "Qualifier reprise durable sur exécution réelle."
         },
@@ -503,10 +504,10 @@ export const portfolioRegistry = {
           "ref": "AUD-MAESTRO-2",
           "title": "Connecteurs agents réels",
           "priority": "P0",
-          "status": "Transport et collecte GitHub testés en simulation ; agents réels non qualifiés",
+          "status": "Transport HTTPS, collecte et télémétrie qualifiés en simulation ; endpoints et preuves réels non qualifiés",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Circuit complet avec preuves et identités distinctes",
-          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/blob/26ef7707d017bd47ecffa8f83fe71af432371959/docs/maestro-qualification-2026-12-31.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/52976655738",
           "roadmapSprint": 1,
           "auditAcceptance": "Connecteurs agents réels, preuves vérifiées et cycle de correction autonome borné."
         },
