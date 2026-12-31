@@ -1,3 +1,4 @@
+import {anomalyMessage} from './maestro-anomaly-messages.js';
 import {renderAnomalyTimeline} from './maestro-anomaly-view.js';
 export function renderAnomalyList(root,{tenantId,projectId,entries}){
  if(!tenantId||!projectId||!Array.isArray(entries)||entries.some(e=>e.tenantId!==tenantId||e.projectId!==projectId))throw Error('INVALID_ANOMALY_SCOPE');
@@ -16,10 +17,11 @@ export function renderAnomalyList(root,{tenantId,projectId,entries}){
  detail.replaceChildren();
  if(!visible.some(e=>e.id===selected))selected=null;
  for(const e of visible){
- const button=make('button',e.code+' — '+(statuses.find(s=>s[0]===e.status)?.[1]??e.status)+' — '+e.occurrences+' occurrence(s)');
+ const message=anomalyMessage(e.code);
+ const button=make('button',message.title+' — '+e.code+' — '+(statuses.find(s=>s[0]===e.status)?.[1]??e.status)+' — '+e.occurrences+' occurrence(s)');
  button.type='button';button.style.display='block';button.style.maxWidth='100%';button.style.whiteSpace='normal';button.style.overflowWrap='anywhere';button.setAttribute('aria-pressed',String(selected===e.id));
  button.addEventListener('click',()=>{selected=e.id;refresh();});list.append(button);
- if(selected===e.id)renderAnomalyTimeline(detail,e);
+ if(selected===e.id){renderAnomalyTimeline(detail,e);detail.append(make('p',message.description),make('p','Action recommandée : '+message.action));}
  }
  if(!visible.length)list.append(make('p','Aucune anomalie correspondant aux filtres.'));
  }
