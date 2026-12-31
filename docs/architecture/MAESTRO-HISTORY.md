@@ -1,0 +1,3 @@
+# MAE-012 — Historique durable local
+
+Prototype Node.js JSONL append-only, fsync après écriture, relecture et contrôle des séquences et doublons au redémarrage, périmètre tenant/projet. Un seul écrivain et chemin de fichier fourni par un administrateur de confiance ; aucun accès client direct. Pas de verrouillage multiprocessus, chiffrement, preuve cryptographique, sauvegarde, rétention, authentification ni stockage central partagé. Un journal tronqué bloque la reprise ; procédure de récupération à définir. Ce prototype ne remplace pas MAE-005 et doit être intégré via un adaptateur commun avant production. Tests : tests/maestro-history.test.js.
