@@ -139,8 +139,7 @@ test('two coordinators sharing SQLite cannot dispatch the same repair twice',asy
  const f=setup(t),a=fixture(f.store),b=fixture(f.store);
  await a.circuit.start(input);
  const results=await Promise.allSettled([a.circuit.step(scope),b.circuit.step(scope)]);
- assert.ok(results.some(x=>x.status==='fulfilled'));
- for(const x of results.filter(x=>x.status==='rejected'))assert.match(x.reason.message,/STALE_RECORD/);
+ assert.ok(results.every(x=>x.status==='fulfilled'));
  assert.equal([...a.calls,...b.calls].filter(x=>x==='repair').length,1);
  assert.equal(f.store.read(scope).runs[0].state,'replay');
  assert.equal(f.store.verify().receipts,1);
