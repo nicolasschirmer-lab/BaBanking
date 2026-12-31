@@ -1,0 +1,22 @@
+import {createServer} from 'node:http';
+import {Readable} from 'node:stream';
+import {createSessionHttpHandler} from './maestro-session-http.js';
+import {createDashboardHttpHandler} from './maestro-dashboard-http.js';
+export function createMaestroApiServer({login,logout,readDashboard}){
+ const session=createSessionHttpHandler({login,logout}),dashboard=createDashboardHttpHandler({readDashboard});
+ return createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:5000},async(req,res)=>{
+  try{
+   if(typeof req.url!=='string'||!req.url.startsWith('/')||req.url.startsWith('//'))throw Error('INVALID_URL');
+   const url=new URL('http://localhost'+req.url),headers=new Headers();
+   for(const name of ['authorization','content-type'])if(typeof req.headers[name]==='string')headers.set(name,req.headers[name]);
+   const options={method:req.method,headers};
+   const isSession=['/api/maestro/login','/api/maestro/logout'].includes(url.pathname);
+   if(isSession&&req.method==='POST'&&url.pathname.endsWith('/login')){options.body=Readable.toWeb(req);options.duplex='half';}
+   const response=await (isSession?session:dashboard)(new Request(url,options));
+   res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));
+  }catch{
+   if(!res.headersSent)res.writeHead(500,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+   res.end('{"error":"INTERNAL_ERROR"}');
+  }
+ });
+}
