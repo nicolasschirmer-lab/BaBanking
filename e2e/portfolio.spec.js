@@ -1,0 +1,26 @@
+import {test,expect} from '@playwright/test';
+const portfolio=page=>page.locator('#nav').getByRole('button',{name:'Portefeuille',exact:true}).click();
+const sentinelle=page=>page.locator('#nav').getByRole('button',{name:'Sentinelle',exact:true}).click();
+test('source backlog visible, local space linked and no implied qualification',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await portfolio(page);
+ await expect(page.locator('[data-registry-project]')).toHaveCount(11);const c=page.locator('[data-registry-project=regula]');
+ await c.locator('summary').click();await expect(c.locator('[data-central-ref]')).toHaveCount(42);
+ await c.getByRole('button',{name:'Créer l’espace — Regula'}).click();await expect(page.locator('[data-central-backlog=regula]')).toHaveCount(1);
+ await expect(page.locator('form[data-ref]')).toHaveCount(0);await expect(page.locator('.pilot-dashboard')).toContainText('NO GO');
+ await page.reload();await portfolio(page);await expect(page.locator('[data-registry-project=regula]')).toContainText('Espace local rattaché');await expect(page.locator('#projects option')).toHaveCount(2);expect(errors).toEqual([]);
+});
+test('existing workspace preserved; duplicate and mismatch refused, explicit association persists',async({page})=>{
+ await page.goto('/');await page.locator('#name').fill('Regula');await page.locator('#create').click();
+ await page.locator('#panel textarea').fill('Livrable existant');page.on('dialog',d=>d.accept());await page.locator('#panel').getByRole('button',{name:'Sauvegarder'}).click();
+ const prior=await page.evaluate(()=>JSON.parse(localStorage.getItem('ba-v2')));await portfolio(page);
+ await page.locator('[data-registry-project=regula]').getByRole('button',{name:'Créer l’espace — Regula'}).click();await expect(page.locator('#panel [role=alert]')).toContainText('même nom');
+ await page.locator('[data-registry-project=maestro]').getByRole('button',{name:'Rattacher au projet actif : Regula'}).click();await expect(page.locator('#panel [role=alert]')).toContainText('noms');
+ await page.locator('[data-registry-project=regula]').getByRole('button',{name:'Rattacher au projet actif : Regula'}).click();
+ const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('ba-v2')));expect(after.projects.length).toBe(1);expect(after.projects[0].docs).toEqual(prior.projects[0].docs);expect(after.projects[0].id).toBe(prior.projects[0].id);expect(after.projects[0].registryId).toBe('regula');
+ await page.reload();await sentinelle(page);await expect(page.locator('[data-central-backlog=regula]')).toHaveCount(1);
+});
+test('ARCANA pilot reused, unverified products not assigned invented backlog',async({page})=>{
+ await page.goto('/');await sentinelle(page);await page.getByRole('button',{name:'Créer le pilote ARCANA Quiz'}).click();await portfolio(page);
+ await expect(page.locator('[data-registry-project=arcana-quiz]')).toContainText('Espace local rattaché');await expect(page.locator('[data-registry-project=cash-control]')).toContainText('Backlog à consolider');
+ await page.locator('[data-registry-project=cash-control]').getByRole('button',{name:'Créer l’espace — Cash Control'}).click();await expect(page.locator('form[data-ref]')).toHaveCount(0);await expect(page.locator('#projects option')).toHaveCount(3);
+});
