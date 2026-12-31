@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {authorize} from '../src/core/maestro-permissions.js';
+const grant={subjectId:'u',tenantId:'t',projectId:'p',level:'supervised',actions:['read','test','configure','qualify','deploy','modify_shared_core'],revoked:false,expiresAt:100,remainingBudgetCents:100};
+const request={subjectId:'u',tenantId:'t',projectId:'p',action:'test',costCents:0};
+const check=(r={},g={},nowMs=1)=>authorize({grant:{...grant,...g},request:{...request,...r},nowMs});
+test('allow scoped test and deny cross tenant or project',()=>{assert.equal(check().allowed,true);assert.equal(check({tenantId:'other'}).allowed,false);assert.equal(check({projectId:'other'}).allowed,false);});
+test('deny revoked, expired, unknown and central-only actions',()=>{assert.equal(check({}, {revoked:true}).allowed,false);assert.equal(check({}, {},100).allowed,false);assert.equal(check({action:'unknown'}).allowed,false);assert.equal(check({action:'modify_shared_core'}).allowed,false);});
+test('require recovery and prechecks for configuration',()=>{assert.equal(check({action:'configure'}).allowed,false);assert.equal(check({action:'configure',prechecksPassed:true}).allowed,false);assert.equal(check({action:'configure',prechecksPassed:true,recoveryVerified:true}).allowed,true);});
+test('deployment requires independent qualification and approval',()=>{const r={action:'deploy',prechecksPassed:true,recoveryVerified:true,authorId:'a',qualifierId:'q',qualified:true,approved:true};assert.equal(check(r).allowed,true);assert.equal(check({...r,qualifierId:'a'}).allowed,false);assert.equal(check({...r,automatic:true}).allowed,false);assert.equal(check({...r,approved:false}).allowed,false);});
+test('budget, level and self qualification restrictions',()=>{assert.equal(check({costCents:101}).allowed,false);assert.equal(check({}, {level:'observer'}).allowed,false);assert.equal(check({action:'qualify',prechecksPassed:true,authorId:'u'}).allowed,false);});
