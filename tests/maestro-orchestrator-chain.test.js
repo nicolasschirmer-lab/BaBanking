@@ -18,10 +18,10 @@ for(const verdict of ['success','failure'])test('durable orchestration with simu
  const dir=mkdtempSync(join(tmpdir(),'maestro-chain-')),filename=join(dir,'db');
  const repository='owner/repo',ref='feature/maestro',commit='a'.repeat(40),task={tenantId:'t',projectId:'p',runId:'r',key:'k',agent:'sentinelle'};
  const run={id:123,repository:{full_name:repository},head_branch:ref,head_sha:commit,path:'.github/workflows/maestro-sentinelle.yml',event:'workflow_dispatch',status:'completed',conclusion:verdict};
- const archive=zip(Buffer.from(JSON.stringify({...task,githubRunId:'123',commit,controlResult:verdict})));
+ const archive=zip(Buffer.from(JSON.stringify({...task,attempt:1,githubRunId:'123',commit,controlResult:verdict})));
  let dispatched=0,store=openTaskStore({filename});
  const fetchImpl=async(url,o)=>{
- if(url.endsWith('/dispatches')){dispatched++;return new Response(null,{status:204});}
+ if(url.endsWith('/dispatches')){assert.equal(JSON.parse(JSON.parse(o.body).inputs.maestro_task).attempt,1);dispatched++;return new Response(null,{status:204});}
  if(url.includes('/runs?'))return Response.json({total_count:1,workflow_runs:[run]});
  if(url.includes('/runs/123/artifacts?'))return Response.json({total_count:1,artifacts:[{id:9,name:'maestro-receipt',expired:false,size_in_bytes:archive.length,workflow_run:{id:123}}]});
  if(url.endsWith('/artifacts/9/zip'))return new Response(null,{status:302,headers:{location:'https://example.blob.core.windows.net/receipt'}});
