@@ -29,3 +29,20 @@ test('anomaly action reservations survive restart and reject duplicate claims',(
  assert.equal(a.list(e).length,2);
  }finally{anomalies.close();denied.close();b.close();a.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('claim is exclusive, authorized and checks current persisted anomaly',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-claim-')),filename=join(dir,'db');
+ const anomalies=openAnomalyStore({filename,authorizeTransition:()=>true,verifyEvidence:()=>true});
+ let allow=true;
+ const a=openAnomalyActionStore({filename,authorize:()=>allow}),b=openAnomalyActionStore({filename,authorize:()=>true});
+ try{
+ const at='2026-12-31T10:00:00Z',e=anomalies.record({tenantId:'t',projectId:'p',runId:'r',key:'k',agent:'architecte',code:'SUBMISSION_UNCERTAIN'},at);
+ const p=a.reserve(e);assert.equal(p.action,'reserved');
+ allow=false;assert.equal(a.claim(p).reason,'FORBIDDEN');allow=true;
+ assert.equal(a.claim({...p,agent:'sentinelle'}).reason,'STALE_ANOMALY');
+ assert.equal(a.claim(p).action,'claimed');assert.equal(b.claim(p).reason,'NOT_RESERVED');
+ assert.equal(b.list(e)[0].state,'claimed');
+ anomalies.transition(e,e.id,0,{action:'diagnose',actor:'a',role:'architecte',evidence:'fixture',at});
+ assert.equal(b.claim(p).reason,'STALE_ANOMALY');
+ }finally{b.close();a.close();anomalies.close();rmSync(dir,{recursive:true,force:true});}
+});
