@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createFallbackHttpHandler} from '../src/core/maestro-fallback-http.js';
+const scope={tenantId:'t',projectId:'p',runId:'r'};
+const req=(method='POST',query='projectId=p&runId=r',token='Bearer token',route='step')=>new Request('https://localhost/api/maestro/fallback/'+route+'?'+query,{method,headers:token?{Authorization:token}:{}});
+const make=(overrides={})=>createFallbackHttpHandler({resolveScope:async()=>scope,execute:async()=>({status:'completed',private:'hidden'}),...overrides});
+test('fallback HTTP rejects GET and missing credentials',async()=>{const h=make({execute:()=>assert.fail('execute')});assert.equal((await h(req('GET'))).status,405);assert.equal((await h(req('POST',undefined,''))).status,401);});
+test('fallback HTTP rejects duplicate run and foreign scope',async()=>{const h=make({execute:()=>assert.fail('execute')});assert.equal((await h(req('POST','projectId=p&runId=r&runId=x'))).status,400);assert.equal((await h(req('POST','projectId=other&runId=r'))).status,403);});
+test('fallback HTTP returns only allowed status',async()=>{const response=await make()(req());assert.equal(response.status,200);assert.deepEqual(await response.json(),{status:'completed'});});
+test('fallback HTTP refuses response after authorization revoked',async()=>{let calls=0;const h=make({resolveScope:()=>{if(++calls===1)return scope;throw Error('FORBIDDEN');}});assert.equal((await h(req())).status,403);});
+test('fallback HTTP routes reconciliation separately',async()=>{const h=make({execute:({action})=>{assert.equal(action,'reconcile');return {status:'nothing-pending'};}});assert.equal((await h(req('POST',undefined,undefined,'reconcile'))).status,200);});
