@@ -34,6 +34,16 @@ export async function loadMaestroSupervision({root,tenantId,projectId,credential
  panel.append(article);
  }
  root.append(panel);
+ if(data.status.telemetryHealthy===false)panel.append(make('p','Télémétrie dégradée — mesures potentiellement incomplètes.'));
+ if(data.telemetry!==undefined){
+ if(!Array.isArray(data.telemetry)||data.telemetry.length!==4)throw Error('INVALID_TELEMETRY');
+ const metrics=make('section','');metrics.append(make('h4','Performances des communications — historique conservé'));
+ const ids=new Set();
+ for(const m of data.telemetry){
+ if(!Object.hasOwn(names,m.agent)||ids.has(m.agent)||!Number.isSafeInteger(m.communications)||m.communications<0||!Number.isSafeInteger(m.errors)||m.errors<0||m.errors>m.communications||!(m.meanResponseMs===null||Number.isFinite(m.meanResponseMs)&&m.meanResponseMs>=0)||!(m.communicationSuccessRate===null||Number.isFinite(m.communicationSuccessRate)&&m.communicationSuccessRate>=0&&m.communicationSuccessRate<=1)||!(m.lastCommunicationAt===null||typeof m.lastCommunicationAt==='string'&&Number.isFinite(Date.parse(m.lastCommunicationAt))))throw Error('INVALID_TELEMETRY');
+ ids.add(m.agent);const item=make('article','');item.style.overflowWrap='anywhere';item.append(make('h5',names[m.agent]),make('p','Communications : '+m.communications+' · Incidents : '+m.errors),make('p','Réussite des communications : '+(m.communicationSuccessRate===null?'Non mesurée':(100*m.communicationSuccessRate).toFixed(1)+' %')),make('p','Temps moyen : '+(m.meanResponseMs===null?'Non mesuré':m.meanResponseMs.toFixed(1)+' ms')),make('p','Dernière communication : '+(m.lastCommunicationAt??'Aucune')));metrics.append(item);
+ }root.append(metrics);
+ }
  }
  for(const [button,command] of [[start,'start'],[stop,'stop']])button.addEventListener('click',async()=>{
  if(signal?.aborted||button.disabled)return;
