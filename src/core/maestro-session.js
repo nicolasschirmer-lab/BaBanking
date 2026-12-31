@@ -1,7 +1,7 @@
 import {randomBytes,createHash} from 'node:crypto';
 const digest=token=>createHash('sha256').update(token).digest('hex');
-export function createSessionRegistry({now=Date.now,ttlMs=900000,maxSessions=10000}={}){
- if(typeof now!=='function'||!Number.isSafeInteger(ttlMs)||ttlMs<1000||ttlMs>3600000||!Number.isSafeInteger(maxSessions)||maxSessions<1||maxSessions>100000)throw Error('INVALID_SESSION_CONFIG');
+export function createSessionRegistry({now=Date.now,ttlMs=900000,maxSessions=10000,isActive=()=>true}={}){
+ if(typeof isActive!=='function'||typeof now!=='function'||!Number.isSafeInteger(ttlMs)||ttlMs<1000||ttlMs>3600000||!Number.isSafeInteger(maxSessions)||maxSessions<1||maxSessions>100000)throw Error('INVALID_SESSION_CONFIG');
  const sessions=new Map();
  const valid=token=>typeof token==='string'&&/^[a-f0-9]{64}$/.test(token);
  function purge(){const time=now();for(const [k,s] of sessions)if(s.expiresAt<=time)sessions.delete(k);}
@@ -18,6 +18,7 @@ export function createSessionRegistry({now=Date.now,ttlMs=900000,maxSessions=100
    const key=digest(token),s=sessions.get(key);
    if(!s)return null;
    if(s.expiresAt<=now()){sessions.delete(key);return null;}
+   if(isActive(s.principal)!==true){sessions.delete(key);return null;}
    return s.principal;
   },
   revoke(token){return valid(token)&&sessions.delete(digest(token));}
