@@ -1,3 +1,4 @@
+import {isDashboardResponse} from '../contracts/maestro-api-validation.js';
 import {renderMaestroDashboard} from './maestro-dashboard-view.js';
 export async function loadMaestroDashboard({root,tenantId,projectId,credential,fetchImpl=globalThis.fetch,signal}){
  const message=(value,role='status')=>{const p=root.ownerDocument.createElement('p');p.textContent=value;p.setAttribute('role',role);root.replaceChildren(p);};
@@ -11,7 +12,7 @@ export async function loadMaestroDashboard({root,tenantId,projectId,credential,f
  if(!response.ok)throw Error('UNAVAILABLE');
  const data=await response.json();
  if(signal?.aborted)return;
- if(data.tenantId!==tenantId||data.projectId!==projectId)throw Error('SCOPE');
+ if(!isDashboardResponse(data,{tenantId,projectId}))throw Error('SCOPE');
  renderMaestroDashboard(root,{tenantId,projectId,tasks:data.tasks.map(t=>({...t,tenantId,projectId}))});
  }catch{if(!signal?.aborted)message('La supervision Maestro est momentanément indisponible.','alert');}
 }
