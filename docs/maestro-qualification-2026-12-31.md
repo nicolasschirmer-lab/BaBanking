@@ -47,3 +47,9 @@ Commit b7a8ee6dfc47420c1aee338dff39bfce1396767e : le rapprochement conserve cont
 - Runtime sécurité : lignes 100 %, branches 75 %, fonctions 100 %. Référentiel utilisateurs : branches 79,17 %.
 - Tests validés : API HTTP, serveur loopback, connecteur DOM simulé, sessions, habilitations SQLite, audit, identité simulée, révocation et runtime intégré.
 - GO pour le périmètre automatisé testé ; NO-GO exploitation. Fournisseur d'identité réel, HTTPS, raccordement UI, recette mobile et exécution réelle des workflows restent ouverts. Sessions en mémoire mono-instance ; politique d'administration injectée ; couverture des erreurs de construction et fermeture à renforcer. Tests navigateur encore en cours lors du relevé.
+
+## Refactoring sécurité et SQLite — faab19c
+- 340/340 tests, zéro échec (52962237371).
+- Benchmark 2000 habilitations, 1000 recherches et 1000 audits par configuration : initial 0,058718/0,115835 ms ; trois index 0,023246/0,175144 ms ; index recherche seul 0,009431/0,131579 ms (52962023404, 52962149029, 52962237375).
+- Conservation de l'index recherche seul, retrait des index audit expérimentaux. Mesures sur runners distincts, non contrôlées statistiquement ; coût écriture, stockage et concurrence non mesurés.
+- GO non-régression automatisée ; NO-GO exploitation. Retour au raccordement fonctionnel, sous réserve de recette navigateur.
