@@ -105,6 +105,24 @@ class StorageTests(unittest.TestCase):
  def test_bad_context_rejected(self):
   for w,c,e in [('bad id',SHA,0),('a','fake',0),('a',SHA,-1)]:
    with self.assertRaises(Invalid):self.store.import_registry(w,catalog(),c,e)
+ def test_security_sql_payload_is_data_not_statement(self):
+  self.insert(workspace='b',name='Autre')
+  payload="Projet \' ; DROP TABLE revisions; --"
+  self.insert(name=payload)
+  self.assertEqual(self.store.get('a')['registry']['projects'][0]['name'],payload)
+  self.assertEqual(self.store.get('b')['registry']['projects'][0]['name'],'Autre')
+  self.assertEqual(self.store.verify()['revisions'],2)
+ def test_security_sql_invalid_workspace_revision_and_source_refused(self):
+  self.insert();before=self.path.read_bytes()
+  bad="a' OR '1'='1"
+  for operation in (lambda:self.store.get(bad),lambda:self.store.history(bad),
+                    lambda:self.store.get('a',"1 OR 1=1"),
+                    lambda:self.store.import_registry(bad,catalog(),SHA,0),
+                    lambda:self.store.import_registry('a',catalog(2),bad,1)):
+   with self.subTest(operation=operation):
+    with self.assertRaises(Invalid):operation()
+  self.assertEqual(self.path.read_bytes(),before)
+  self.assertEqual(self.store.verify()['revisions'],1)
  def test_concurrent_expected_revision_only_one_wins(self):
   self.insert();out=[]
   barrier=threading.Barrier(2)
@@ -137,6 +155,16 @@ class APITests(unittest.TestCase):
   self.assertEqual(self.get('/v1/portfolio','maestro')[2]['workspaceId'],'a')
   self.assertEqual(self.get('/v1/portfolio','atlas')[2]['registry']['projects'][0]['name'],'Beta')
   self.assertEqual(self.get('/v1/portfolio?workspace=b')[0],400)
+ def test_security_encoded_sql_paths_do_not_disclose_other_workspace(self):
+  for path in ('/v1/projects/project%27%20OR%201%3D1','/v1/revisions/1%20OR%201%3D1',
+               '/v1/portfolio?workspace=b%27'):
+   with self.subTest(path=path):
+    status,headers,body=self.get(path)
+    self.assertIn(status,(400,404))
+    self.assertEqual(headers['X-Content-Type-Options'],'nosniff')
+    self.assertNotIn('Beta',json.dumps(body))
+  self.assertEqual(self.get('/v1/portfolio')[2]['registry']['projects'][0]['name'],'Alpha')
+  self.assertEqual(self.store.verify()['revisions'],2)
  def test_projects_history_and_unknown(self):
   self.assertEqual(self.get('/v1/projects')[2]['projects'][0]['itemCount'],1)
   self.assertEqual(self.get('/v1/projects/project')[2]['project']['items'][0]['ref'],'X-001')

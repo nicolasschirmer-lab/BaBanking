@@ -170,6 +170,24 @@ class BaselineTests(unittest.TestCase):
   self.create();before=self.db.read_bytes()
   with self.assertRaises(FileExistsError):self.create()
   self.assertEqual(self.db.read_bytes(),before)
+ def test_security_sql_baseline_rejects_context_and_keeps_literal_values(self):
+  bad="baseline' OR '1'='1"
+  with self.assertRaises(Invalid):self.create(workspace=bad)
+  self.assertFalse(self.db.exists())
+  payload="Projet ' ; DROP TABLE baseline_revisions; --"
+  anchor,commit,blob=self.source(catalog(3,name=payload))
+  self.create(anchor_file=anchor,source_commit=commit,blob_sha=blob)
+  self.assertEqual(self.store.get(self.workspace)['registry']['projects'][0]['name'],payload)
+  self.assertEqual(self.append(catalog(4,name=payload))['status'],'IMPORTED')
+  self.assertEqual(self.store.get(self.workspace,4)['registry']['projects'][0]['name'],payload)
+  for operation in (lambda:self.store.get(bad),lambda:self.store.history(bad),
+                    lambda:self.store.get(self.workspace,"4 OR 1=1"),
+                    lambda:self.append(catalog(5),commit=bad)):
+   with self.subTest(operation=operation):
+    with self.assertRaises((Invalid,Conflict)):operation()
+  # A rejected append may write a diagnostic journal, but must never add a revision.
+  self.assertEqual([x['revision'] for x in self.store.history(self.workspace)],[3,4])
+  self.assertEqual(self.store.verify()['currentRevision'],4)
  def test_baseline_archive_and_anchor_not_renumbered(self):
   result=self.create();self.assertEqual(result['anchorRevision'],3);self.assertEqual(result['archivedSnapshots'],2)
   self.assertEqual(result['baseline']['verifiedHistoricalPrefix'],1)
