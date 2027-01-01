@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createResourceLeaseFixture} from '../src/core/maestro-resource-leases.js';
+const req={workId:'a',agentId:'x',environmentId:'dev',now:100,ttlMs:10};
+test('exclusive work, agent and environment',()=>{const s=createResourceLeaseFixture();assert.equal(s.acquire(req).status,'acquired');for(const patch of [{workId:'b',environmentId:'rec'},{workId:'b',agentId:'y'},{agentId:'y',environmentId:'rec'}])assert.equal(s.acquire({...req,...patch}).status,'busy');assert.equal(s.acquire({...req,workId:'b',agentId:'y',environmentId:'rec'}).status,'acquired');});
+test('expiry never implicitly releases active resources',()=>{const s=createResourceLeaseFixture();const {lease}=s.acquire(req);assert.equal(s.acquire({...req,now:200}).status,'busy');assert.equal(s.release(lease.token,'a'),false);assert.equal(s.release(lease.token,'b',{workerStopped:true}),false);assert.equal(s.release(lease.token,'a',{workerStopped:true}),true);const next=s.acquire(req);assert.equal(next.status,'acquired');assert.notEqual(next.lease.token,lease.token);assert.equal(s.release(lease.token,'a',{workerStopped:true}),false);});
+test('invalid request and defensive copies',()=>{const s=createResourceLeaseFixture();assert.throws(()=>s.acquire({...req,ttlMs:0}),TypeError);const {lease}=s.acquire(req);lease.agentId='changed';s.snapshot()[0].agentId='changed';assert.equal(s.snapshot()[0].agentId,'x');});
