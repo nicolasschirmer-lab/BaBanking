@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 43,
+  "revision": 44,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -303,7 +303,7 @@ export const portfolioRegistry = {
           "title": "Angular/TypeScript progressif",
           "priority": "P1",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Build strict et recette responsive"
         },
         {
@@ -311,7 +311,7 @@ export const portfolioRegistry = {
           "title": "Architecture modulaire mutualisée",
           "priority": "P0",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Contrats et isolation des modules"
         },
         {
@@ -319,7 +319,7 @@ export const portfolioRegistry = {
           "title": "API et contrats d'interfaces",
           "priority": "P0",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Tests de contrats et refus des entrées invalides"
         },
         {
@@ -327,7 +327,7 @@ export const portfolioRegistry = {
           "title": "Persistance transactionnelle PostgreSQL serveur",
           "priority": "P0",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Reprise, concurrence et restauration testées"
         },
         {
@@ -335,7 +335,7 @@ export const portfolioRegistry = {
           "title": "Autonomie contrôlée Maestro",
           "priority": "P0",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Agents réels, reprise et habilitations qualifiées"
         },
         {
@@ -343,7 +343,7 @@ export const portfolioRegistry = {
           "title": "Qualification indépendante Sentinelle",
           "priority": "P0",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Preuves indépendantes et refus des qualifications sans tests"
         },
         {
@@ -351,7 +351,7 @@ export const portfolioRegistry = {
           "title": "Recette Éclaireur",
           "priority": "P1",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Scénarios navigateur et mobile"
         },
         {
@@ -359,7 +359,7 @@ export const portfolioRegistry = {
           "title": "Dette technique Architecte",
           "priority": "P1",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Audit et non-régression"
         },
         {
@@ -367,7 +367,7 @@ export const portfolioRegistry = {
           "title": "Supervision Atlas",
           "priority": "P1",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Déploiement autorisé et rollback testé"
         },
         {
@@ -375,7 +375,7 @@ export const portfolioRegistry = {
           "title": "OIDC MFA cloisonnement",
           "priority": "P0",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Identités réelles et tests intertenant"
         },
         {
@@ -383,7 +383,7 @@ export const portfolioRegistry = {
           "title": "Crypto-agilité post-quantique",
           "priority": "P1",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Profils et rotation qualifiés"
         },
         {
@@ -391,7 +391,7 @@ export const portfolioRegistry = {
           "title": "Nexus interopérabilité blockchain",
           "priority": "P1",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Solana Devnet et XRPL Testnet, lecture et preuves, sans fonds réels"
         },
         {
@@ -399,7 +399,7 @@ export const portfolioRegistry = {
           "title": "Conformité Regula",
           "priority": "P0",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Sources versionnées et validation humaine"
         },
         {
@@ -407,7 +407,7 @@ export const portfolioRegistry = {
           "title": "CI/CD Docker observabilité",
           "priority": "P0",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Build reproductible, métriques et restauration"
         },
         {
@@ -415,7 +415,7 @@ export const portfolioRegistry = {
           "title": "Design System accessibilité UX",
           "priority": "P1",
           "status": "Validé PO — déclinaison et qualification à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Recette accessibilité et parcours mobiles"
         },
         {
@@ -423,7 +423,7 @@ export const portfolioRegistry = {
           "title": "Nexus — adaptateur Hedera obligatoire",
           "priority": "P1",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Testnet, Mirror Node, HCS, finalité et reprise; aucun fonds réel"
         },
         {
@@ -432,7 +432,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "criteria": "Recommandation explicable selon politique client, sans transfert automatique",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-034",
@@ -440,7 +440,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "criteria": "Mesures reproductibles coût, latence, finalité et disponibilité",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-035",
@@ -448,7 +448,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "criteria": "Coût total estimé et refus si plafond dépassé",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-036",
@@ -456,7 +456,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "criteria": "Refus par défaut des usages non autorisés; validation juridique externe",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-037",
@@ -464,7 +464,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "criteria": "Reprise bornée sans double transaction ni changement de réseau implicite",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-038",
@@ -472,7 +472,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "criteria": "Contrats communs et tests par adaptateur",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-039",
@@ -480,7 +480,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "criteria": "Vérification hors producteur et refus des preuves altérées",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-040",
@@ -488,7 +488,7 @@ export const portfolioRegistry = {
           "priority": "P2",
           "criteria": "Statuts, coûts et finalité par réseau",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-041",
@@ -496,7 +496,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "criteria": "Isolation et liste de réseaux autorisés",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "BC-042",
@@ -504,7 +504,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "criteria": "Aucun fonds réel ni dépense; tests locaux et testnets",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md"
         },
         {
           "ref": "ARCH-2027-002",
@@ -1431,7 +1431,7 @@ export const portfolioRegistry = {
           "title": "Qualification Hedera par Sentinelle",
           "priority": "P1",
           "status": "Validé PO — à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6b1efdb9785f5006155ec79f123c67822c51079f/docs/architecture/ROADMAP-TECHNIQUE-2027.md",
           "criteria": "Vérification indépendante des preuves, isolation, erreurs et frais"
         },
         {
@@ -3304,36 +3304,40 @@ export const portfolioRegistry = {
           "title": "Initialiser le socle Angular / TypeScript",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
-          "parent": "ARCH-2027-001"
+          "status": "Socle présent — build Angular à vérifier",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "parent": "ARCH-2027-001",
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
         },
         {
           "ref": "CIT-002",
           "title": "Initialiser le backend Node.js",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
-          "parent": "ARCH-2027-001"
+          "status": "Développé en branche candidate — tests locaux et CI Node/RLS OK ; qualification Sentinelle en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "parent": "ARCH-2027-001",
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
         },
         {
           "ref": "CIT-003",
           "title": "Définir les contrats API REST / OpenAPI",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
-          "parent": "ARCH-2027-001"
+          "status": "En cours — incrément documenté ; qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "parent": "ARCH-2027-001",
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
         },
         {
           "ref": "CIT-004",
           "title": "Constituer les livrables de conception",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
-          "parent": "ARCH-2027-001"
+          "status": "En cours — incrément documenté ; qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "parent": "ARCH-2027-001",
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
         },
         {
           "ref": "CIT-005",
@@ -3341,7 +3345,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 0,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3349,9 +3353,10 @@ export const portfolioRegistry = {
           "title": "Industrialiser la CI/CD",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
-          "parent": "ARCH-2027-001"
+          "status": "En cours — incrément documenté ; qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "parent": "ARCH-2027-001",
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
         },
         {
           "ref": "CIT-007",
@@ -3359,7 +3364,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3368,7 +3373,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3377,7 +3382,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3386,7 +3391,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3395,7 +3400,7 @@ export const portfolioRegistry = {
           "priority": "P2",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3404,7 +3409,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3413,7 +3418,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3422,7 +3427,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3431,7 +3436,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3440,7 +3445,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3449,7 +3454,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3458,7 +3463,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3467,7 +3472,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3476,7 +3481,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3485,7 +3490,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3494,7 +3499,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3503,7 +3508,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3512,7 +3517,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3521,7 +3526,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3530,7 +3535,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3539,7 +3544,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3548,7 +3553,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3557,7 +3562,7 @@ export const portfolioRegistry = {
           "priority": "P2",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3566,7 +3571,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3575,7 +3580,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3584,7 +3589,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3593,7 +3598,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3602,7 +3607,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3611,7 +3616,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3620,7 +3625,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3629,7 +3634,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3638,7 +3643,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3647,7 +3652,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3656,7 +3661,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3665,7 +3670,7 @@ export const portfolioRegistry = {
           "priority": "P2",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3674,7 +3679,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3683,7 +3688,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3692,7 +3697,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3701,7 +3706,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3710,7 +3715,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3719,7 +3724,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3728,7 +3733,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         }
       ]

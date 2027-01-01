@@ -134,4 +134,23 @@ class APITests(unittest.TestCase):
   with self.assertRaises(Invalid):load_credentials(p)
   p.chmod(0o600);self.assertEqual(len(load_credentials(p)),3)
   with self.assertRaises(Invalid):validate_credentials([self.rights[0],self.rights[0]])
+
+class CitadelRegistrySchemaTest(unittest.TestCase):
+ def test_candidate_metadata_and_source(self):
+  from portfolio_server.store import validate_registry, Invalid
+  x=catalog()
+  p=x['projects'][0]
+  p['priorityRank']=1
+  item=p['items'][0]
+  item['roadmapSprint']=0
+  item['source']='https://github.com/nicolasschirmer-lab/citadel/blob/'+'a'*40+'/backlog/citadel.json'
+  p['items'].append(dict(item,ref='X-002',parent='X-001'))
+  self.assertEqual(validate_registry(x),x)
+  import copy
+  for patch in [{'parent':'ABSENT'},{'parent':'X-002'},{'roadmapSprint':-1},{'source':'https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog'}]:
+   bad=copy.deepcopy(x);bad['projects'][0]['items'][1].update(patch)
+   with self.assertRaises(Invalid):validate_registry(bad)
+  bad=copy.deepcopy(x);bad['projects'][0]['priorityRank']=0
+  with self.assertRaises(Invalid):validate_registry(bad)
+
 if __name__=='__main__':unittest.main()

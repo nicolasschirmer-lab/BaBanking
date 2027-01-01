@@ -17,3 +17,14 @@ test('association repeat is idempotent and survives JSON reload',()=>{const a=cr
 test('ARCANA uses existing pilot rather than duplicating',()=>{const db=empty();createArcanaPilot(db,'pilot');assert.equal(localRegistryId(db.projects[0]),'arcana-quiz');assert.equal(portfolioView(db,r()).find(p=>p.id==='arcana-quiz').localProjectId,'pilot');assert.throws(()=>createRegisteredProject(db,r(),'arcana-quiz','other'));const a=createRegisteredProject(empty(),r(),'arcana-quiz','new');assert.equal(a.projects[0].backlog.length,7);assert.equal(qualify(a.projects[0].backlog).qualified,false);});
 test('new catalog revision can update source items without touching local workspace',()=>{const a=createRegisteredProject(empty(),r(),'regula','l1'),before=structuredClone(a),next=r();next.revision++;next.projects.find(p=>p.id==='regula').items.pop();assert.equal(portfolioView(a,next).find(p=>p.id==='regula').items.length,portfolioRegistry.projects.find(p=>p.id==='regula').items.length-1);assert.deepEqual(a,before);});
 test('unlinked ideas stay marked to consolidate and creation never fabricates items',()=>{const catalog=r(),c=catalog.projects.find(x=>x.id==='cash-control');c.items=[];c.coverage='to_consolidate';c.source=null;const a=createRegisteredProject(empty(),catalog,'cash-control','l1');const p=portfolioView(a,catalog).find(p=>p.id==='cash-control');assert.equal(p.coverage,'to_consolidate');assert.equal(p.items.length,0);assert.equal(p.localItemCount,0);});
+
+test('Citadel candidate references retain immutable evidence, sprint zero and hierarchy',()=>{
+ const catalog=r(),p=catalog.projects.find(x=>x.id==='citadel'),item=p.items.find(x=>x.ref==='CIT-002');
+ assert.equal(p.priorityRank,1);assert.equal(item.roadmapSprint,0);
+ assert.equal(item.parent,'ARCH-2027-001');
+ assert.match(item.source,/\/citadel\/blob\/[0-9a-f]{40}\//);
+ assert.equal(p.items.length,49);assert.equal(validateRegistry(catalog),catalog);
+ for(const modify of [p=>p.priorityRank=0,p=>p.items[1].roadmapSprint=-1,p=>p.items[1].parent='UNKNOWN',p=>p.items[1].parent=p.items[1].ref,p=>p.items[1].source='https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog',p=>p.items[1].source='https://github.com/other/citadel/issues/1']){
+  const x=r();modify(x.projects.find(p=>p.id==='citadel'));assert.throws(()=>validateRegistry(x));
+ }
+});

@@ -3,18 +3,22 @@ import {normalizeWorkspace,makeProject,createArcanaPilot} from './pilotage.js';
 const identifier=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(v);
 const text=(v,max=1000)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const reference=v=>typeof v==='string'&&/^[A-Z0-9][A-Z0-9-]{0,49}$/.test(v);
-const safeSource=v=>typeof v==='string'&&/^https:\/\/github\.com\/nicolasschirmer-lab\/(?:BaBanking|nicolas-schirmer-pro)\/(?:issues(?:\/\d+)?|pull\/\d+|blob\/[0-9a-f]{40}\/[A-Za-z0-9_.\/-]+)$/.test(v)&&!v.includes('/../');
+const safeSource=v=>typeof v==='string'&&/^https:\/\/github\.com\/nicolasschirmer-lab\/(?:BaBanking|nicolas-schirmer-pro|citadel)\/(?:issues(?:\/\d+)?|pull\/\d+|blob\/[0-9a-f]{40}\/[A-Za-z0-9_.\/-]+)$/.test(v)&&!v.split('/').some(part=>part==='.'||part==='..');
 const normalizeName=v=>v.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim().replace(/\s+/g,' ');
 export function validateRegistry(registry){
  if(!registry||registry.schemaVersion!==1||!Number.isSafeInteger(registry.revision)||registry.revision<1||typeof registry.observedOn!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(registry.observedOn)||!Number.isFinite(Date.parse(registry.observedOn))||!Array.isArray(registry.projects)||registry.projects.length>500)throw Error('Registre central invalide.');
  const ids=new Set();
  for(const p of registry.projects){
   if(!p||!identifier(p.id)||ids.has(p.id)||!text(p.name,100)||!['documented','to_consolidate'].includes(p.coverage)||!Array.isArray(p.items)||p.items.length>5000||(p.coverage==='documented')!==(p.items.length>0)||!(p.source===null||safeSource(p.source))||(p.coverage==='documented'&&p.source===null))throw Error('Projet du registre invalide.');
+  if(p.priorityRank!==undefined&&(!Number.isSafeInteger(p.priorityRank)||p.priorityRank<1))throw Error('Priorité projet invalide.');
   ids.add(p.id);const refs=new Set();
   for(const x of p.items){
    if(!x||!reference(x.ref)||refs.has(x.ref)||!text(x.title)||!text(x.status,300)||!(x.priority===null||['P0','P1','P2','P3'].includes(x.priority))||!safeSource(x.source)||(x.criteria!==undefined&&!text(x.criteria))||(x.sourceMissing!==undefined&&x.sourceMissing!==true)||(x.sourceMissing===true&&!text(x.lastSourceStatus,300)))throw Error('Élément du registre invalide.');
+   if(x.roadmapSprint!==undefined&&(!Number.isSafeInteger(x.roadmapSprint)||x.roadmapSprint<0))throw Error('Sprint invalide.');
+   if(x.parent!==undefined&&(!reference(x.parent)||x.parent===x.ref))throw Error('Parent invalide.');
    refs.add(x.ref);
   }
+  for(const x of p.items)if(x.parent!==undefined&&!refs.has(x.parent))throw Error('Parent absent.');
  }
  return registry;
 }
