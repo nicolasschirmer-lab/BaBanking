@@ -1,0 +1,21 @@
+name: Maestro performance baseline
+on:
+  push:
+    branches: [feature/maestro-registry]
+    paths:
+      - 'scripts/benchmark-maestro-*.mjs'
+      - '.github/workflows/maestro-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/benchmark-maestro-store.mjs
+      - run: node scripts/benchmark-maestro-journal.mjs
+
+      - run: node scripts/benchmark-maestro-grants.mjs

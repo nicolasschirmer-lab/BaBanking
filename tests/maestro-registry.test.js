@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRegistry,defaultRegistry} from '../src/core/maestro-registry.js';
+test('four agents, unavailable by default',()=>{const r=defaultRegistry();assert.equal(r.list().length,4);assert.ok(r.list().every(a=>!a.available));assert.equal(r.can('sentinelle','qualify','qualification:decide'),false);});
+test('explicit availability and least privilege',()=>{const r=defaultRegistry();r.setAvailable('architecte',true);assert.equal(r.can('architecte','repair','code:propose'),true);assert.equal(r.can('architecte','qualify','qualification:decide'),false);assert.equal(r.can('unknown','repair','code:propose'),false);});
+test('reject invalid and duplicate agents',()=>{const r=createRegistry();const a={id:'agent',name:'Agent',capabilities:['test'],permissions:['test:execute']};r.register(a);assert.throws(()=>r.register(a));assert.throws(()=>r.register({...a,id:'bad id'}));assert.throws(()=>r.register({...a,id:'other',permissions:[]}));assert.throws(()=>r.setAvailable('missing',true));});
+test('registry state is isolated from callers and other registries',()=>{const r=defaultRegistry();const a=r.get('sentinelle');a.permissions.push('code:propose');assert.equal(r.get('sentinelle').permissions.includes('code:propose'),false);r.setAvailable('sentinelle',true);assert.equal(defaultRegistry().get('sentinelle').available,false);});

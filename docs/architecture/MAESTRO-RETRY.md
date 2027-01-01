@@ -1,0 +1,3 @@
+# MAE-004 — Politique de relance
+
+Fonction pure retryDecision : seules les erreurs transitoires explicitement autorisées et les opérations déclarées idempotentes peuvent être relancées. Quatre tentatives au total par défaut, délai exponentiel de 1 à 60 secondes, respect du délai serveur dans la fenêtre autorisée. Toute erreur inconnue, permanente, opération non idempotente ou limite dépassée bloque. Cette politique est indépendante des trois cycles de correction métier de MAE-002. Pas de temporisateur, persistance, jitter, exécution ni intégration au workflow à ce stade. Le futur adaptateur doit vérifier l'idempotence réelle et journaliser les décisions. Tests : tests/maestro-retry.test.js.

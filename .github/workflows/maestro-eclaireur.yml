@@ -1,0 +1,43 @@
+name: Maestro eclaireur
+on:
+  workflow_dispatch:
+    inputs:
+      maestro_task:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  control:
+    if: startsWith(github.ref, 'refs/heads/feature/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Validate task
+        env:
+          TASK: ${{ inputs.maestro_task }}
+        run: |
+          node -e 'const t=JSON.parse(process.env.TASK); if(!Number.isSafeInteger(t.attempt)||t.attempt<1||t.expectedCommit!==process.env.GITHUB_SHA||t.agent!=="eclaireur"||!["tenantId","projectId","runId","key"].every(k=>typeof t[k]==="string"&&t[k].trim()))process.exit(1)'
+      - name: Run controls
+        id: controls
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Record control result
+        if: always() && steps.controls.outcome != 'skipped'
+        env:
+          TASK: ${{ inputs.maestro_task }}
+          OUTCOME: ${{ steps.controls.outcome }}
+        run: |
+          node -e 'const fs=require("node:fs");fs.writeFileSync("maestro-receipt.json",JSON.stringify({...JSON.parse(process.env.TASK),controlResult:process.env.OUTCOME,githubRunId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA}))'
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.controls.outcome != 'skipped'
+        with:
+          name: maestro-receipt
+          path: maestro-receipt.json
+          if-no-files-found: error

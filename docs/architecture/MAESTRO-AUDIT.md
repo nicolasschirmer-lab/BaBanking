@@ -1,0 +1,3 @@
+# MAE-005 — Journal de traçabilité
+
+Journal append-only en mémoire, isolé par tenant et projet, séquence locale, filtre runId, origine central/delegated/agent, résultat et référence de preuve. Champs autorisés uniquement ; aucune charge métier brute. Les références et identités restent déclaratives : le serveur devra les authentifier et empêcher l'insertion de secrets dans les champs texte. Pas de persistance, garantie cryptographique, horloge de confiance ni intégration automatique aux modules existants. Ces limites doivent être levées avant production et exposition Atlas. Tests dans tests/maestro-audit.test.js.
