@@ -11,3 +11,8 @@ test('rejects paid or unknown cost and unauthorized work',()=>{for(const patch o
 test('excludes completed and attempted work',()=>{assert.equal(select({completed:['a']}).status,'no-accessible-work');assert.equal(select({attempted:['a']}).status,'no-accessible-work');assert.equal(select({attempted:['a'],maxAttempts:1}).status,'budget-exhausted');});
 test('rejects duplicate IDs and malformed snapshot',()=>{assert.throws(()=>select({items:[item,item]}),TypeError);assert.throws(()=>select({agents:null}),TypeError);});
 test('does not mutate input',()=>{const snapshot=structuredClone(base);selectPortfolioWork(snapshot);assert.deepEqual(snapshot,base);});
+
+import {selectCompatiblePortfolioWork} from '../src/core/maestro-blocker-policy.js';
+const compatible={...base,items:[{...item,requiredSkills:['sql']}],agents:[{id:'agent',available:true,projectIds:['mercure'],skills:['sql']}],environments:[{id:'dev',available:true,projectIds:['mercure']}]};
+test('compatible resources permit selection',()=>assert.equal(selectCompatiblePortfolioWork(compatible).status,'selected'));
+test('missing skill or project grant denies selection',()=>{for(const patch of [{agents:[{...compatible.agents[0],skills:[]}]},{agents:[{...compatible.agents[0],projectIds:[]}]},{environments:[{...compatible.environments[0],projectIds:['other']}]},{items:[item]}])assert.equal(selectCompatiblePortfolioWork({...compatible,...patch}).status,'no-accessible-work');});
