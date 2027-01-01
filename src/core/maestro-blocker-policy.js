@@ -43,3 +43,18 @@ export function selectPortfolioWork({items, blockers, attempted = [], now, maxAt
   }));
   return selectNextWork({items: eligible, blockers, attempted, now, maxAttempts});
 }
+
+// Strict resource compatibility for external portfolio snapshots; no implicit grants.
+export function selectCompatiblePortfolioWork(snapshot) {
+  const {items,agents,environments}=snapshot;
+  if (![items,agents,environments].every(Array.isArray)) throw new TypeError('Invalid resource snapshot');
+  const compatible=(resource,item)=>resource && Array.isArray(resource.projectIds) && resource.projectIds.includes(item.projectId);
+  return selectPortfolioWork({...snapshot,items:items.map(item=>{
+    if (!item || typeof item.id !== 'string') throw new TypeError('Invalid item');
+    const agent=agents.find(a=>a?.id===item.agentId);
+    const env=environments.find(e=>e?.id===item.environmentId);
+    return {...item,ready:item.ready===true && compatible(agent,item) && compatible(env,item) &&
+      Array.isArray(item.requiredSkills) && Array.isArray(agent?.skills) &&
+      item.requiredSkills.every(skill=>typeof skill==='string' && skill.length>0 && agent.skills.includes(skill))};
+  })});
+}
