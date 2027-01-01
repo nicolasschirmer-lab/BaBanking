@@ -1,0 +1,70 @@
+{
+  "date": "2027-01-01",
+  "repositories": [
+    {
+      "name": "novva",
+      "defaultBranch": "main",
+      "size": 0,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "visibility": "public"
+    },
+    {
+      "name": "bank-fees-control",
+      "defaultBranch": "main",
+      "size": 0,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "visibility": "public"
+    },
+    {
+      "name": "cash-control",
+      "defaultBranch": "main",
+      "size": 0,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "visibility": "public"
+    },
+    {
+      "name": "Factor-Optimizer",
+      "defaultBranch": "main",
+      "size": 0,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "visibility": "public"
+    },
+    {
+      "name": "tristan-must-die",
+      "defaultBranch": "main",
+      "size": 0,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "visibility": "public"
+    }
+  ]
+}
