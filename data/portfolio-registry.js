@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 69,
+  "revision": 70,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -694,6 +694,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -1190,6 +1199,15 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
           "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -2017,6 +2035,15 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
           "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -2656,6 +2683,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -2789,6 +2825,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/4"
@@ -2993,6 +3038,15 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
           "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3063,6 +3117,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3133,6 +3196,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3203,6 +3275,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3273,6 +3354,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3343,6 +3433,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3500,6 +3599,15 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
           "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3570,6 +3678,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3968,6 +4085,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md"
@@ -4574,6 +4700,15 @@ export const portfolioRegistry = {
           "criteria": "Installation indépendante et contrats versionnés",
           "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
           "roadmapSprint": 1
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ]
     },
@@ -4618,6 +4753,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ]
     },
@@ -4869,6 +5013,15 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
           "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ]
     },
@@ -4922,6 +5075,15 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
           "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ]
     },
@@ -5184,6 +5346,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ]
     },
@@ -5307,6 +5478,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "RETRO-PQC-AUDIT",
+          "title": "Audit rétrospectif et barrière PQC-READY",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/README.md"
