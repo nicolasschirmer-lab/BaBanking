@@ -1,0 +1,8 @@
+# UX-04 — Espace Conception
+Parent #46. Proposition Tech Lead, validation métier à venir.
+## Navigation
+Projet > Conception : Exigences, Règles métier, Spécifications, Modélisation. Livrables accessibles depuis projet, pas de duplication des sources. Sur mobile liste puis détail, recherche et filtres, CTA contextuel, retour préservant contexte. Atelier BPMN/UML dédié plein écran, palette compacte, zoom/pan, propriétés en panneau, annuler/rétablir, import/export et génération de spécifications préservés.
+## Parité et évolution
+Les textes Besoins, Référentiel, Modélisation et diagrammes existants restent accessibles et exportables. Les exigences structurées REQ, règles RG, spécifications SF et liens vers tests TC sont cibles futures, pas des capacités actuelles. Identifiants stables, liens versionnés, source et statut, brouillon/revue/validé; génération de spécifications en brouillon uniquement, sans écrasement automatique. Préserver stockage ba-v2 et ba-diagram-*; export préalable et migration réversible. Aucun retrait sans accord métier.
+## Critères d'acceptation
+UX04-01 accès conception depuis projet; 02 aucun éditeur permanent sur accueil; 03 préservation textes et diagrammes; 04 ajout/déplacement/connexion/suppression et undo/redo; 05 import JSON invalide refusé sans perte; 06 exports SVG/JSON/TXT; 07 génération brouillon sans écrasement; 08 zoom/pan tactile et alternatives accessibles; 09 navigation retour et changements non sauvegardés; 10 isolation contexte projet; 11 affichage 360/390/412px; 12 traçabilité REQ-RG-SF-TC pour évolution future. Tous NOT_RUN. NO_GO. Aucun déploiement.
