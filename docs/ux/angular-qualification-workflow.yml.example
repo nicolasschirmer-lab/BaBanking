@@ -1,0 +1,25 @@
+name: Angular qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: baba-angular-qualification
+  cancel-in-progress: false
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --version && npm --version
+      - run: node --test tests/project-store.test.mjs tests/project-metadata.test.mjs tests/project-archive.test.mjs
+      - run: test -f package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
