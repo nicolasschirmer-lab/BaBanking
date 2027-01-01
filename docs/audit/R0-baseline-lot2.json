@@ -1,0 +1,54 @@
+{
+  "date": "2027-01-01",
+  "status": "audit candidates, not qualified releases",
+  "repositories": [
+    {
+      "repo": "regula",
+      "branch": "migration/backlog",
+      "sha": "ed2f9683db24c59ab11e3bb70b0a15e43ce146a8",
+      "tree": "9fa1500d55db80bbfb88dabe93ef5d1c0544b8d8"
+    },
+    {
+      "repo": "nexus",
+      "branch": "feature/s0-foundation",
+      "sha": "67544f2182290fd8a6762cb219bae40c59700a91",
+      "tree": "d23b84b0b6d8a4d47359133e8f245516c215e24f"
+    },
+    {
+      "repo": "architecte",
+      "branch": "migration/backlog",
+      "sha": "ca771c814cefa048884bd7c9307c2180100da350",
+      "tree": "2901d55fd066cba11a5b5383f1c4b5269a1f20b4"
+    },
+    {
+      "repo": "eclaireur",
+      "branch": "migration/backlog",
+      "sha": "96385d18af2ac5f140603b69f8841384cf42c56f",
+      "tree": "4cc2f5d9c14b800c0d742d22c20267e3545aa951"
+    },
+    {
+      "repo": "iqc",
+      "branch": "main",
+      "sha": "5050037d4d24f03ae07dd98fd4301152acb96ed3",
+      "tree": "616b1bf469b01bb6c77cb16816ebc46351c8ab17"
+    },
+    {
+      "repo": "credit-expert",
+      "branch": "migration/backlog",
+      "sha": "ab3847ebb16a18a013e4452b0fe42946e32c87d7",
+      "tree": "05819f25fe812bef4de9edd3bf6ed5e1bdfed22d"
+    },
+    {
+      "repo": "copro-optimizer",
+      "branch": "migration/backlog",
+      "sha": "ecb6d293b7513a46847cba32732b82cba222f93a",
+      "tree": "f08963796a42b20008a7196e3349868a2ff2f129"
+    },
+    {
+      "repo": "nicolas-schirmer-pro",
+      "branch": "feature/angular-22-security",
+      "sha": "766bd44f7a511de84de6739aa862d00f503829a2",
+      "tree": "4fd3b64015b8c1aadcdf5104426ecc86deb3d941"
+    }
+  ]
+}
