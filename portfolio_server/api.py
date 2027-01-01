@@ -4,6 +4,7 @@ import hashlib,hmac,json,re
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from .store import Invalid,Store,valid_id,integer,parse_json
+from .baseline import BaselineStore
 TOKEN=re.compile(r'[A-Za-z0-9_-]{43,128}')
 HASH=re.compile(r'[0-9a-f]{64}')
 CLIENTS={'ba','maestro','atlas'}
@@ -31,7 +32,7 @@ def authenticate(headers,credentials):
         if hmac.compare_digest(key,digest):result=(workspace,client)
     return result
 def create_server(store,credentials,port=8088):
-    if not isinstance(store,Store) or not integer(port) or port>65535:raise Invalid('Configuration serveur invalide')
+    if not isinstance(store,(Store,BaselineStore)) or not integer(port) or port>65535:raise Invalid('Configuration serveur invalide')
     # Only loopback. Reverse proxy/authenticator must be designed separately.
     rights=validate_credentials(credentials)
     class Handler(BaseHTTPRequestHandler):
@@ -55,8 +56,12 @@ def create_server(store,credentials,port=8088):
             try:
                 path=self.path
                 if '?' in path or '#' in path:return self.error(400,'INVALID_PATH')
+                baseline=store.baseline_metadata(workspace) if isinstance(store,BaselineStore) else None
+                if isinstance(store,BaselineStore) and baseline is None:return self.error(404,'NOT_FOUND')
                 if path=='/v1/revisions':
-                    return self.respond(200,{'schemaVersion':1,'workspaceId':workspace,'revisions':store.history(workspace)})
+                    payload={'schemaVersion':1,'workspaceId':workspace,'revisions':store.history(workspace)}
+                    if baseline is not None:payload['baseline']=baseline
+                    return self.respond(200,payload)
                 rev=re.fullmatch(r'/v1/revisions/([1-9][0-9]{0,15})',path)
                 project=re.fullmatch(r'/v1/projects/([a-z0-9][a-z0-9-]{0,63})',path)
                 if path not in ('/v1/portfolio','/v1/projects') and rev is None and project is None:return self.error(404,'NOT_FOUND')

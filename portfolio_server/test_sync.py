@@ -139,3 +139,115 @@ class HistoryAuditTests(unittest.TestCase):
   p=self.manifest([catalog(1),catalog(2)]);m=json.loads(p.read_text())
   m['entries'][1]['commit']=m['entries'][0]['commit'];p.write_text(json.dumps(m))
   with self.assertRaises(Invalid):audit_history(p)
+
+class BaselineTests(unittest.TestCase):
+ def setUp(self):
+  from .baseline import BaselineStore
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name)
+  self.db=self.base/'baseline.sqlite3';self.workspace='baseline-test'
+  bad=catalog(2);bad['projects'][0]['source']=None
+  self.history_manifest=self.base/'history.json'
+  entries=[]
+  for n,x in enumerate([catalog(1),bad],1):
+   p=self.base/('history-'+str(n)+'.json');data=json.dumps(x).encode();p.write_bytes(data)
+   entries.append({'revision':n,'commit':format(n,'040x'),'blobSha':git_blob(data),'file':p.name})
+  self.history_manifest.write_text(json.dumps({'schemaVersion':1,'expectedLatestRevision':2,'entries':entries}))
+  self.report=self.base/'report.json';self.report.write_text(json.dumps(audit_history(self.history_manifest)))
+  self.anchor_file,self.anchor_commit,self.anchor_blob=self.source(catalog(3))
+  self.store=BaselineStore(self.db)
+ def source(self,x,commit=None):
+  p=self.base/('source-'+str(x['revision'])+'.json');raw=json.dumps(x).encode();p.write_bytes(raw)
+  return p,commit or format(x['revision'],'040x'),git_blob(raw)
+ def create(self,**changes):
+  from .baseline import initialize_baseline
+  args={'workspace':self.workspace,'history_manifest':self.history_manifest,'history_report':self.report,'anchor_file':self.anchor_file,'source_commit':self.anchor_commit,'blob_sha':self.anchor_blob,'decision_ref':'https://github.com/nicolasschirmer-lab/BaBanking/issues/33','accept_discontinuity':True}
+  args.update(changes);return initialize_baseline(self.db,**args)
+ def append(self,x,expected=3,commit=None):
+  p,h,b=self.source(x,commit);return self.store.append(source_file=p,source_commit=h,blob_sha=b,expected_current=expected)
+ def test_baseline_requires_explicit_acceptance_and_does_not_overwrite(self):
+  with self.assertRaises(Invalid):self.create(accept_discontinuity=False)
+  self.assertFalse(self.db.exists())
+  self.create();before=self.db.read_bytes()
+  with self.assertRaises(FileExistsError):self.create()
+  self.assertEqual(self.db.read_bytes(),before)
+ def test_baseline_archive_and_anchor_not_renumbered(self):
+  result=self.create();self.assertEqual(result['anchorRevision'],3);self.assertEqual(result['archivedSnapshots'],2)
+  self.assertEqual(result['baseline']['verifiedHistoricalPrefix'],1)
+  self.assertEqual([x['revision'] for x in self.store.history(self.workspace)],[3])
+  self.assertIsNone(self.store.get(self.workspace,1))
+  self.assertEqual(self.store.get(self.workspace)['baseline']['mode'],'BASELINE_DISCONTINUOUS')
+  self.assertIsNone(self.store.get('other'))
+  self.assertEqual(self.store.history('other'),[])
+  with self.assertRaises(Invalid):Store(self.db).get(self.workspace)
+ def test_baseline_report_mismatch_and_anchor_gap_rejected(self):
+  original=self.report.read_bytes();self.report.write_text('{}')
+  with self.assertRaises(Invalid):self.create()
+  self.report.write_bytes(original);p,h,b=self.source(catalog(4))
+  with self.assertRaises(Invalid):self.create(anchor_file=p,source_commit=h,blob_sha=b)
+  self.assertFalse(self.db.exists())
+ def test_baseline_archive_tamper_detected(self):
+  self.create()
+  con=sqlite3.connect(self.db);con.execute("UPDATE archived_snapshots SET raw=? WHERE revision=2",(b'{}',));con.commit();con.close()
+  with self.assertRaises(Invalid):self.store.verify()
+ def test_baseline_append_and_idempotent_exact_replay(self):
+  self.create();self.assertEqual(self.append(catalog(4))['status'],'IMPORTED')
+  self.assertEqual(self.append(catalog(4),expected=4)['status'],'UNCHANGED')
+  self.assertEqual(self.store.verify()['currentRevision'],4)
+  self.assertEqual([x['revision'] for x in self.store.history(self.workspace)],[3,4])
+ def test_baseline_gap_conflict_and_date_regression_blocked(self):
+  self.create()
+  for x in [catalog(5),catalog(2),catalog(4,date='2020-01-01'),catalog(3,name='différente')]:
+   with self.assertRaises(Conflict):self.append(x)
+  self.assertEqual(self.store.verify()['currentRevision'],3)
+  con=sqlite3.connect(self.db)
+  self.assertEqual(con.execute("SELECT count(*) FROM append_journal WHERE status='BLOCKED'").fetchone()[0],4)
+  con.close()
+ def test_baseline_expected_current_and_blob_mismatch(self):
+  self.create()
+  with self.assertRaises(Conflict):self.append(catalog(4),expected=2)
+  p,h,b=self.source(catalog(4))
+  with self.assertRaises(Invalid):self.store.append(source_file=p,source_commit=h,blob_sha='0'*40,expected_current=3)
+  self.assertEqual(self.store.verify()['currentRevision'],3)
+ def test_baseline_removed_row_refuses_read_and_append(self):
+  self.create();self.append(catalog(4));self.append(catalog(5),expected=4)
+  con=sqlite3.connect(self.db);con.execute('DELETE FROM baseline_revisions WHERE revision=4');con.commit();con.close()
+  with self.assertRaises(Invalid):self.store.get(self.workspace)
+  with self.assertRaises(Invalid):self.append(catalog(6),expected=5)
+ def test_baseline_http_explicit_metadata_and_no_history_before_anchor(self):
+  import urllib.request,urllib.error
+  self.create();token=secrets.token_urlsafe(32);other=secrets.token_urlsafe(32)
+  rights=[{'client':'atlas','workspaceId':w,'tokenSha256':hashlib.sha256(t.encode()).hexdigest()} for w,t in [(self.workspace,token),('other',other)]]
+  server=create_server(self.store,rights,0);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+  try:
+   origin=f'http://127.0.0.1:{server.server_port}'
+   def read(path,credential=token,etag=None):
+    headers={'Authorization':'Bearer '+credential}
+    if etag:headers['If-None-Match']=etag
+    try:
+     with urllib.request.urlopen(urllib.request.Request(origin+path,headers=headers)) as r:return r.status,json.loads(r.read()),r.headers.get('ETag')
+    except urllib.error.HTTPError as e:return e.code,None,e.headers.get('ETag')
+   status,body,tag=read('/v1/portfolio');self.assertEqual(status,200)
+   self.assertEqual(body['baseline']['anchorRevision'],3)
+   self.assertEqual(read('/v1/portfolio',etag=tag)[0],304)
+   self.assertEqual(read('/v1/revisions/2')[0],404)
+   self.assertEqual(read('/v1/portfolio',other)[0],404)
+   self.assertEqual(read('/v1/revisions',other)[0],404)
+   history=read('/v1/revisions')[1];self.assertEqual(history['baseline']['archivedSnapshotCount'],2)
+   self.assertEqual([x['revision'] for x in history['revisions']],[3])
+  finally:server.shutdown();server.server_close();thread.join()
+ def test_baseline_cli_serves_canonical_class(self):
+  import urllib.request
+  self.create();token=secrets.token_urlsafe(32)
+  rights=self.base/'credentials.json'
+  fd=os.open(rights,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+  with os.fdopen(fd,'w') as f:json.dump([{'client':'atlas','workspaceId':self.workspace,'tokenSha256':hashlib.sha256(token.encode()).hexdigest()}],f)
+  proc=subprocess.Popen(['python3','-m','portfolio_server.baseline','--db',str(self.db),'serve','--credentials',str(rights),'--port','0'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+  try:
+   import select,re
+   ready=select.select([proc.stdout],[],[],10)[0]
+   self.assertTrue(ready)
+   line=proc.stdout.readline();match=re.search(r'http://127\.0\.0\.1:[0-9]+',line);self.assertIsNotNone(match,line)
+   with urllib.request.urlopen(urllib.request.Request(match.group(0)+'/v1/portfolio',headers={'Authorization':'Bearer '+token}),timeout=3) as r:
+    self.assertEqual(json.loads(r.read())['baseline']['anchorRevision'],3)
+  finally:
+   proc.terminate();proc.communicate(timeout=10)

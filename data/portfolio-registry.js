@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 58,
+  "revision": 59,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -657,9 +657,17 @@ export const portfolioRegistry = {
           "ref": "PORT-ANO-002",
           "title": "Historique registre non importable : révisions invalides et divergence rev53",
           "priority": "P0",
-          "status": "Préflight automatisé — 64 blobs vérifiés, continuité jusqu’à 10 ; décision de gouvernance et qualification en attente",
+          "status": "Décision PO appliquée — baseline distincte 58 créée, archive exacte et contrôles validés en recette ; qualification en attente",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/33",
           "criteria": "Historique conservé, traitement explicite des révisions rejetées et variantes, baseline ou continuité approuvée, qualification indépendante"
+        },
+        {
+          "ref": "PORT-BASE-001",
+          "title": "Baseline portefeuille distincte et archivage de l’historique",
+          "priority": "P0",
+          "status": "Implémenté et testé en recette — 64 archives, ancre 58, 61 tests Python ; visa indépendant en attente",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/33",
+          "criteria": "Archives exactes, ancre immuable, continuité et journal, lecture explicite, refus et qualification indépendante"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -2659,9 +2667,9 @@ export const portfolioRegistry = {
           "title": "Intégration BA Banking Assistant",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Adaptateur testé en HTTP réel jusqu’à rev10 ; préflight historique bloqué rev11, décision de baseline / correction requise",
+          "status": "Baseline source 58 lue en recette HTTP réelle, 64 archives préservées, 42 tests Atlas ; hébergement et qualification en attente",
           "criteria": "Contrat de lecture du registre authentifié, refus par défaut",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/682800b52b53268fc1f2708b6074755528bd782e/docs/qualification/ATL-006.md"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/f28b57259526ded18a14e137c2e4f7287fbb3cbc/docs/qualification/ATL-006.md"
         },
         {
           "ref": "ATL-007",
