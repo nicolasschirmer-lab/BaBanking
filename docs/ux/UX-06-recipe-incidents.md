@@ -1,0 +1,8 @@
+# UX-06 — Recette et anomalies mobile
+Parent #46. Proposition Tech Lead. Existant vérifié : éditeur textuel Recette, sauvegarde locale et export TXT. Préserver ces fonctions et données; campagnes structurées et intégrations sont cibles futures.
+## Parcours
+Recette > choisir projet > campagnes > scénarios > exécution. Liste filtrable, détail attendu/obtenu, verdict PASS/FAIL/BLOCKED/NOT_RUN, preuve et commentaire. En échec, proposer création d'anomalie liée au scénario et version testée; ne jamais inventer preuve. Saisie mobile : titre, contexte, étapes, attendu/observé, gravité proposée, capture facultative expurgée, consentement et droits. Confirmation après persistance seulement.
+## Anomalies
+Cycle proposée/confirmée/en correction/à retester/qualifiée/clôturée; réouverture possible. Éclaireur prépare/rejoue, Architecte corrige sur branche, Sentinelle qualifie indépendamment et produit PV, Maestro orchestre, Atlas supervise. Patrimoine client privé, capitalisation éditeur uniquement selon politique contractuelle et anonymisation validée. Aucun transfert automatique de données brutes. Citadel contrôle droits et tenant. PV versionné avec preuves, réserves, tests non exécutés et digest. PREPROD validation humaine, PROD autorisation distincte.
+## Critères
+UX06-01 parité texte/TXT; 02 sélection projet et isolation; 03 états de campagne; 04 attendu/observé obligatoires pour échec; 05 lien anomalie/scénario/version; 06 capture facultative et expurgation; 07 refus accès intertenant; 08 persistance et erreur explicite; 09 réouverture et historique; 10 PV sans faux GO; 11 aucun débordement 360/390/412px; 12 clavier et accessibilité; 13 aucune publication patrimoine non autorisée; 14 non-régression. Tous NOT_RUN. NO_GO. Aucun déploiement.
