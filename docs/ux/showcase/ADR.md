@@ -1,0 +1,2 @@
+# ADR SHOWCASE
+Décision proposée: édition compilée séparément plutôt que menus masqués. Réutiliser uniquement composants autorisés; aucune API interne. Alternative iframe distante rejetée initialement pour simplicité et isolation. Validation technique et inventaire à compléter.
