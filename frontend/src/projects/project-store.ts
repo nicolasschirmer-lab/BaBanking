@@ -1,4 +1,4 @@
-import {validateMetadata} from './project-metadata';
+import {validateMetadata} from './project-metadata.ts';
 export interface Project {id:string;name:string;docs:Record<string,unknown>;[key:string]:unknown}
 export interface ProjectState {projects:Project[];active:string|null;[key:string]:unknown}
 const KEY='ba-v2';
