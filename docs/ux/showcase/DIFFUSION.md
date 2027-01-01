@@ -1,0 +1,2 @@
+# Matrice de diffusion
+Public: design, exemples fictifs besoins/BPMN/recette/anomalies, calcul crédit indicatif simplifié. Privé: agents, moteurs propriétaires, règles internes, données clients, API, secrets, backlogs, roadmap commerciale. Tout élément non classé est privé par défaut. Vérifier droits de diffusion des assets.
