@@ -17,7 +17,7 @@ export class ProjectStore {
  const s=this.read();const id=crypto.randomUUID();if(s.projects.some(p=>p.id===id))throw new Error('Identifiant déjà utilisé.');
  return this.write({...s,projects:[...s.projects,{id,name,docs:{}}],active:id});
  }
- select(id:string|null):ProjectState {const s=this.read();if(id!==null&&!s.projects.some(p=>p.id===id))throw new Error('Projet introuvable.');return this.write({...s,active:id});}
+ select(id:string|null):ProjectState {const s=this.read();if(id!==null&&!s.projects.some(p=>p.id===id&&p['archived']!==true))throw new Error('Projet introuvable.');return this.write({...s,active:id});}
  saveDocument(projectId:string,module:'Besoins'|'Modélisation'|'Recette'|'Référentiel',value:string):ProjectState {
  const s=this.read();if(s.active!==projectId)throw new Error('Le projet actif a changé.');
  if(!s.projects.some(p=>p.id===projectId))throw new Error('Projet introuvable.');
@@ -32,6 +32,13 @@ export class ProjectStore {
  const previous=project['projectMetadata'];
  if(previous!==undefined&&(!previous||typeof previous!=='object'||Array.isArray(previous)))throw new Error('Métadonnées historiques invalides.');
  return this.write({...s,projects:s.projects.map(p=>p.id===id?{...p,projectMetadata:{...(previous as Record<string,unknown>|undefined),...metadata}}:p)});
+ }
+ setArchived(id:string,archived:boolean):ProjectState {
+ if(typeof archived!=='boolean')throw new Error('Statut d’archivage invalide.');
+ const s=this.read();const p=s.projects.find(p=>p.id===id);
+ if(!p)throw new Error('Projet introuvable.');
+ if(p['archived']===archived)return s;
+ return this.write({...s,active:archived&&s.active===id?null:s.active,projects:s.projects.map(p=>p.id===id?{...p,archived}:p)});
  }
  private write(s:ProjectState):ProjectState {this.storage.setItem(KEY,JSON.stringify(s));return s;}
 }
