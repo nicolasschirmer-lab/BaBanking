@@ -5,7 +5,9 @@
     "moduleResolution": "bundler",
     "strict": true,
     "experimentalDecorators": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   },
   "angularCompilerOptions": {
     "strictTemplates": true
