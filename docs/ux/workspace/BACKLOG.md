@@ -1,0 +1,2 @@
+# Backlog BA Workspace
+WS01 inventaire/parité; WS02 architecture information; WS03 shell Angular responsive; WS04 catalogue modules et projet; WS05 SSO/RBAC; WS06 besoins/conception/données; WS07 recette/anomalies/Jira; WS08 expertise/conformité; WS09 livrables/KPI; WS10 assistant contextuel; WS11 branding; WS12 migration/qualification. Chaque PBI exige critères détaillés, tests et preuve avant clôture. Liens #46 #57 #58 #59 #61. Statut proposé, non implémenté.
