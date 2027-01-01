@@ -1,3 +1,4 @@
+import {createProjectContextHttpHandler} from './maestro-project-context-http.js';
 import {createFallbackHttpHandler} from './maestro-fallback-http.js';
 import {readSessionCookie,allowSessionMutation} from './maestro-session-cookie.js';
 import {createRecoveryHttpHandler} from './maestro-recovery-http.js';
@@ -8,9 +9,10 @@ import {Readable} from 'node:stream';
 import {createSessionHttpHandler} from './maestro-session-http.js';
 import {createDashboardHttpHandler} from './maestro-dashboard-http.js';
 import {createAnomalyHttpHandler} from './maestro-anomaly-http.js';
-export function createMaestroApiServer({login,logout,readDashboard,readAnomalies,readSupervision,controlSupervision,resolveRecoveryScope,readRecovery,resolveFallbackScope,executeFallback,onAccessDenied=()=>{},cookieOrigin=null}){
+export function createMaestroApiServer({login,logout,readDashboard,readAnomalies,readSupervision,controlSupervision,resolveRecoveryScope,readRecovery,resolveFallbackScope,executeFallback,resolveProjectContext,onAccessDenied=()=>{},cookieOrigin=null}){
  const audit=event=>{const record={...event,eventId:randomUUID(),timestamp:new Date().toISOString()};return Promise.resolve(onAccessDenied(record)).catch(()=>{});};
  const session=createSessionHttpHandler({login,logout,onDenied:audit,cookieOrigin}),dashboard=createDashboardHttpHandler({readDashboard,onDenied:audit});
+ const context=resolveProjectContext?createProjectContextHttpHandler({resolveProjectContext,onDenied:audit}):null;
  const anomalies=readAnomalies?createAnomalyHttpHandler({readAnomalies,onDenied:audit}):null;
  const recovery=resolveRecoveryScope&&readRecovery?createRecoveryHttpHandler({resolveScope:resolveRecoveryScope,readRecovery,onDenied:audit}):null;
  const supervision=readSupervision&&controlSupervision?createSupervisionHttpHandler({readSupervision,controlSupervision,onDenied:audit}):null;
@@ -30,7 +32,7 @@ export function createMaestroApiServer({login,logout,readDashboard,readAnomalies
     }
    }
    if(isSession&&req.method==='POST'&&url.pathname.endsWith('/login')){options.body=Readable.toWeb(req);options.duplex='half';}
-   const response=await (isSession?session:fallback&&['/api/maestro/fallback/step','/api/maestro/fallback/reconcile','/api/maestro/fallback/continue'].includes(url.pathname)?fallback:url.pathname==='/api/maestro/recovery'&&recovery?recovery:supervision&&['/api/maestro/supervision','/api/maestro/supervision/start','/api/maestro/supervision/stop'].includes(url.pathname)?supervision:url.pathname==='/api/maestro/anomalies'&&anomalies?anomalies:dashboard)(new Request(url,options));
+   const response=await (isSession?session:url.pathname==='/api/maestro/context'&&context?context:fallback&&['/api/maestro/fallback/step','/api/maestro/fallback/reconcile','/api/maestro/fallback/continue'].includes(url.pathname)?fallback:url.pathname==='/api/maestro/recovery'&&recovery?recovery:supervision&&['/api/maestro/supervision','/api/maestro/supervision/start','/api/maestro/supervision/stop'].includes(url.pathname)?supervision:url.pathname==='/api/maestro/anomalies'&&anomalies?anomalies:dashboard)(new Request(url,options));
    res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));
   }catch{
    if(!res.headersSent)res.writeHead(500,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});

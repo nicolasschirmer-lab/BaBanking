@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {reserveNextWork} from '../src/core/maestro-reserve-next.js';
+const item={id:'a',projectId:'p',priority:1,authorized:true,ready:true,dependencies:[],agentId:'x',environmentId:'dev',requiredSkills:['sql'],financialCommitment:false};
+const snapshot={items:[item,{...item,id:'b',priority:2}],blockers:[],completed:[],agents:[{id:'x',available:true,projectIds:['p'],skills:['sql']}],environments:[{id:'dev',available:true,projectIds:['p']}],now:100};
+const acquired=req=>({status:'acquired',lease:{...req,token:'42'}});
+test('reserves highest priority eligible item',async()=>{const result=await reserveNextWork({snapshot,ttlMs:1000,leases:{mode:'postgres',acquire:async req=>acquired(req)}});assert.equal(result.id,'a');assert.equal(result.status,'reserved');});
+test('conflict reallocates to next item',async()=>{const calls=[];const result=await reserveNextWork({snapshot,ttlMs:1000,leases:{mode:'postgres',acquire:async req=>{calls.push(req.workId);return req.workId==='a'?{status:'busy'}:acquired(req);}}});assert.deepEqual(calls,['a','b']);assert.equal(result.id,'b');});
+test('bounded attempts and no eligible work',async()=>{const leases={mode:'postgres',acquire:async()=>({status:'busy'})};assert.equal((await reserveNextWork({snapshot:{...snapshot,maxAttempts:1},leases,ttlMs:1000})).status,'budget-exhausted');assert.equal((await reserveNextWork({snapshot,leases,ttlMs:1000})).status,'no-accessible-work');});
+test('database failure and inconsistent reservation stop scheduling',async()=>{for(const acquire of [async()=>{throw new Error('offline');},async()=>({status:'acquired',lease:{workId:'wrong'}})])await assert.rejects(reserveNextWork({snapshot,ttlMs:1000,leases:{mode:'postgres',acquire}}));});
+test('rejects fixture and never reserves paid work',async()=>{await assert.rejects(reserveNextWork({snapshot,ttlMs:1000,leases:{mode:'test-fixture',acquire:async()=>{}}}));const result=await reserveNextWork({snapshot:{...snapshot,items:[{...item,financialCommitment:true}]},ttlMs:1000,leases:{mode:'postgres',acquire:async()=>{throw new Error('unexpected');}}});assert.equal(result.status,'no-accessible-work');});

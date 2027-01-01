@@ -1,4 +1,5 @@
-export interface RequestScope {tenantId:string;projectId:string;credential:string}
+import type {MaestroReadCredential} from './maestro-transport.js';
+export interface RequestScope {tenantId:string;projectId:string;credential:MaestroReadCredential|null}
 export class ScopedRequest {
  private current?:AbortController;
  cancel():void {this.current?.abort();this.current=undefined;}

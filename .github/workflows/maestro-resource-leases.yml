@@ -1,0 +1,46 @@
+name: MAESTRO resource leases
+on:
+  push:
+    branches: [feature/maestro-convergence]
+    paths: ['src/core/maestro-orphan-proof.js', 'tests/maestro-orphan-proof.test.js', 'src/core/maestro-orphan-assessment.js', 'tests/maestro-orphan-assessment.test.js', 'db/maestro/**', 'src/core/maestro-blocker-policy.js', 'src/core/maestro-resource-leases.js', 'src/core/maestro-resource-postgres.js', 'src/core/maestro-reserve-next.js', 'src/core/maestro-execution-controller.js', 'src/core/maestro-execution-postgres.js', 'tests/maestro-execution-postgres.test.js', 'tests/maestro-execution-persistent.test.js', 'src/core/maestro-recovery-policy.js', 'tests/maestro-recovery-policy.test.js', 'src/core/maestro-recovery-service.js', 'tests/maestro-recovery-service.test.js', 'tests/maestro-execution-controller.test.js', 'tests/maestro-reserve-next.test.js', 'tests/maestro-resource-postgres.test.js', 'tests/maestro-portfolio-policy.test.js', 'tests/maestro-resource-leases.test.js', '.github/workflows/maestro-resource-leases.yml']
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: maestro_test
+          POSTGRES_PASSWORD: fixture_only
+          POSTGRES_DB: maestro_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U maestro_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: maestro_test
+      PGPASSWORD: fixture_only
+      PGDATABASE: maestro_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/maestro-orphan-proof.test.js tests/maestro-orphan-assessment.test.js tests/maestro-portfolio-policy.test.js tests/maestro-resource-leases.test.js tests/maestro-resource-postgres.test.js tests/maestro-reserve-next.test.js tests/maestro-execution-controller.test.js tests/maestro-execution-postgres.test.js tests/maestro-execution-persistent.test.js tests/maestro-recovery-policy.test.js tests/maestro-recovery-service.test.js
+      - run: |
+          set -eu
+          for migration in db/maestro/migrations/*.sql; do
+            psql -X -v ON_ERROR_STOP=1 -f "$migration"
+          done
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/resource_leases.sql
+      - run: bash db/maestro/tests/concurrency.sh
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/lease_roles.sql
+
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/execution_state.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/atomic_execution_release.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/orphan_inventory.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/atomic_reservation.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/function_owner.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/orphan_evidence_ledger.sql

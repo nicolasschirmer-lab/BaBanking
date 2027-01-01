@@ -6,6 +6,7 @@ test('encodes scope and uses secure fetch options',async t=>{
  t.mock.method(globalThis,'fetch',async(url,options)=>{
  assert.equal(url,'/api/maestro/recovery?projectId=p+%26+x&runId=r%2F1');
  assert.equal(options.headers.Authorization,'Bearer token');
+ assert.equal(options.credentials,'omit');
  assert.equal(options.cache,'no-store');assert.equal(options.redirect,'error');
  return {ok:true,json:async()=>({ok:true})};
  });
@@ -35,4 +36,26 @@ test('abort during response decoding',async t=>{
 test('network failure propagates',async t=>{
  t.mock.method(globalThis,'fetch',async()=>{throw Error('network');});
  await assert.rejects(readMaestro('dashboard',scope,'token'),{message:'network'});
+});
+
+for(const endpoint of ['dashboard','anomalies','recovery'])test(endpoint+' reads with same-origin cookie only',async t=>{
+ const mock=t.mock.method(globalThis,'fetch',async(url,options)=>{
+  assert.match(url,new RegExp('^/api/maestro/'+endpoint+'\\?'));
+  assert.equal(options.credentials,'same-origin');assert.equal(options.headers,undefined);
+  assert.equal(options.cache,'no-store');assert.equal(options.redirect,'error');
+  return {ok:true,json:async()=>({ok:true})};
+ });
+ assert.deepEqual(await readMaestro(endpoint,scope,{mode:'cookie'},undefined,endpoint==='recovery'?'run':undefined),{ok:true});
+ assert.equal(mock.mock.callCount(),1);
+});
+test('cookie refusal does not fall back to bearer',async t=>{
+ const mock=t.mock.method(globalThis,'fetch',async()=>({ok:false,status:401}));
+ await assert.rejects(readMaestro('dashboard',scope,{mode:'cookie'}),{message:'FORBIDDEN'});
+ assert.equal(mock.mock.callCount(),1);
+});
+test('mixed or invalid auth modes never reach network',async t=>{
+ const mock=t.mock.method(globalThis,'fetch',async()=>{throw Error('unexpected');});
+ for(const credential of [null,{},' ',{mode:'cookie',token:'secret'},{mode:'other'}])
+  await assert.rejects(readMaestro('dashboard',scope,credential),{message:'INVALID_REQUEST'});
+ assert.equal(mock.mock.callCount(),0);
 });

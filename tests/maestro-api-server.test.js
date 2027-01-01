@@ -93,3 +93,38 @@ test('cookie session rotation on real loopback HTTP invalidates the previous ses
   assert.equal((await dashboard(fresh)).status,200);
  }finally{if(server.listening)await new Promise(resolve=>server.close(resolve));runtime.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+
+test('project context is derived from cookie session and current dashboard grant',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'maestro-context-')),origin='https://maestro.example';
+ const runtime=openSecurityRuntime({filename:join(dir,'db'),authorizeAdmin:()=>true,verifyIdentity:async()=>({issuer:'trusted',subject:'u'}),listTaskScopes:async()=>assert.fail('context must not read tasks'),orchestrator:{status:async()=>assert.fail('context must not read tasks')}});
+ const server=createMaestroApiServer({...runtime,cookieOrigin:origin});
+ try{
+  runtime.registerUser('admin',{issuer:'trusted',subject:'u',id:'u',tenantId:'tenant-a'});
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const base='http://127.0.0.1:'+server.address().port+'/api/maestro/';
+  const login=await fetch(base+'login',{method:'POST',headers:{origin,'content-type':'application/json'},body:'{"assertion":"verified"}'});
+  assert.equal(login.status,200);assert.equal(Object.hasOwn(await login.json(),'token'),false);
+  const cookie=login.headers.get('set-cookie').split(';')[0],headers={cookie};
+  const context=(query='projectId=p',h=headers)=>fetch(base+'context?'+query,{headers:h});
+  assert.equal((await context('projectId=p',{})).status,401);
+  assert.equal((await context('projectId=p',{authorization:'Bearer '+cookie.split('=')[1]})).status,401);
+  assert.equal((await context()).status,403);
+  const grant={userId:'u',tenantId:'tenant-a',projectId:'p',action:'dashboard:read'};
+  runtime.grant('admin',{...grant,tenantId:'tenant-b'});
+  assert.equal((await context()).status,403);
+  runtime.grant('admin',{...grant,action:'anomaly:read'});
+  assert.equal((await context()).status,403);
+  runtime.grant('admin',grant);
+  const response=await context();assert.equal(response.status,200);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.deepEqual(await response.json(),{tenantId:'tenant-a',projectId:'p'});
+  assert.equal((await context('projectId=other')).status,403);
+  assert.equal((await context('projectId=p&projectId=other')).status,400);
+  assert.equal((await context('projectId=p&tenantId=tenant-b')).status,400);
+  runtime.revokeGrant('admin',grant);assert.equal((await context()).status,403);
+  runtime.grant('admin',grant);
+  assert.equal((await fetch(base+'logout',{method:'POST',headers:{origin,cookie}})).status,200);
+  assert.equal((await context()).status,401);
+ }finally{if(server.listening)await new Promise(resolve=>server.close(resolve));runtime.close();rmSync(dir,{recursive:true,force:true});}
+});

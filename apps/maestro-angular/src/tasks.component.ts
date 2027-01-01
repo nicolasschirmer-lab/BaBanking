@@ -1,5 +1,5 @@
-import {connectionRequired,moduleMessages,requestError} from './user-messages';
-import {ScopedRequest} from './scoped-request';
+import type {MaestroReadCredential} from './maestro-transport';
+import {ScopedReadState} from './scoped-read-state';
 import {Component,input,signal,computed,effect,inject,OnDestroy} from '@angular/core';
 import {MaestroApiService} from './maestro-api.service';
 import {DashboardResponse} from './dashboard-contract';
@@ -22,24 +22,17 @@ import {DashboardResponse} from './dashboard-contract';
 }
 </section>`})
 export class TasksComponent implements OnDestroy {
- readonly tenantId=input('');readonly projectId=input('');readonly credential=input('');
- readonly data=signal<DashboardResponse|null>(null);readonly busy=signal(false);
- readonly message=signal(connectionRequired);
+ readonly tenantId=input('');readonly projectId=input('');readonly credential=input<MaestroReadCredential|null>(null);
+ private readonly readState=new ScopedReadState<DashboardResponse>(()=>({tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}),'tasks');
+ readonly data=this.readState.data;readonly busy=this.readState.busy;readonly message=this.readState.message;
  readonly filter=signal('');
  readonly visible=computed(()=>this.data()?.tasks.filter(t=>!this.filter()||t.quality===this.filter())??[]);
- private readonly api=inject(MaestroApiService);private readonly requests=new ScopedRequest();
- constructor(){effect(()=>{this.tenantId();this.projectId();this.credential();this.clear();});}
- private clear(){this.requests.cancel();this.data.set(null);this.busy.set(false);this.filter.set('');this.message.set(moduleMessages.tasks.idle);}
+ private readonly api=inject(MaestroApiService);
+ constructor(){effect(()=>this.clear());}
+ private clear(){this.readState.reset();this.filter.set('');}
  ngOnDestroy(){this.clear();}
  async load(){
-  this.clear();
-  const scope={tenantId:this.tenantId(),projectId:this.projectId()},credential=this.credential();
-  if(!scope.tenantId||!scope.projectId||!credential){this.message.set(connectionRequired);return;}
-  const controller=this.requests.begin();this.busy.set(true);this.message.set(moduleMessages.tasks.loading);
-  try{const data=await this.api.dashboard(scope,credential,controller.signal);
-   if(!this.requests.accepts(controller,{...scope,credential},{tenantId:this.tenantId(),projectId:this.projectId(),credential:this.credential()}))return;
-   this.data.set(data);this.message.set(moduleMessages.tasks.success);
-  }catch(e){if(this.requests.owns(controller))this.message.set(requestError(e,'tasks'));}
-  finally{if(this.requests.finish(controller)){this.busy.set(false);}}
+  this.filter.set('');
+  await this.readState.read((scope,signal)=>this.api.dashboard(scope,scope.credential,signal));
  }
 }

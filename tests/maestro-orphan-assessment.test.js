@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {assessOrphanPage} from '../src/core/maestro-orphan-assessment.js';
+const record={token:'42',workId:'w',agentId:'a',environmentId:'dev'};
+const fixture=(overrides={})=>({states:{mode:'postgres',orphans:async()=>[record]},observer:{observe:async()=>({...record,state:'STOPPED'}),verify:async()=>true},authorize:async()=>true,...overrides});
+test('verified stopped orphan remains held',async()=>{const r=await assessOrphanPage(fixture());assert.equal(r.results[0].reason,'manual-identity-reconciliation-required');assert.equal(r.results[0].status,'hold');});
+test('active agent remains held',async()=>{const r=await assessOrphanPage(fixture({observer:{observe:async()=>({...record,state:'RUNNING'}),verify:async()=>true}}));assert.equal(r.results[0].reason,'agent-active');});
+test('mismatched evidence never authorizes release',async()=>{const r=await assessOrphanPage(fixture({observer:{observe:async()=>({...record,agentId:'other',state:'STOPPED'}),verify:async()=>{throw Error('must not verify');}}}));assert.equal(r.results[0].reason,'unverified-observation');});
+test('denied authorization prevents observation',async()=>{const r=await assessOrphanPage(fixture({authorize:async()=>false,observer:{observe:async()=>{throw Error('unexpected');},verify:async()=>true}}));assert.equal(r.results[0].status,'authorization-denied');});
+test('observer failure holds reservation',async()=>{const r=await assessOrphanPage(fixture({observer:{observe:async()=>{throw Error('offline');},verify:async()=>true}}));assert.equal(r.results[0].reason,'assessment-failed');});
+test('bounded page and cursor',async()=>{const r=await assessOrphanPage(fixture({limit:1}));assert.equal(r.nextCursor,'42');assert.equal(r.hasMore,true);await assert.rejects(assessOrphanPage(fixture({limit:501})),TypeError);});
+test('unverified evidence remains held',async()=>{const r=await assessOrphanPage(fixture({observer:{observe:async()=>({...record,state:'STOPPED'}),verify:async()=>false}}));assert.equal(r.results[0].reason,'unverified-observation');});
