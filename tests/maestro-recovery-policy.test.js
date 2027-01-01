@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {classifyRecovery} from '../src/core/maestro-recovery-policy.js';
+const record={token:'42',workId:'w',executionId:'run',revision:2,state:'RUNNING',leasePresent:true};
+const proof={verified:true,token:'42',workId:'w',executionId:'run',state:'STOPPED'};
+test('verified stopped agent is candidate for confirmation',()=>assert.equal(classifyRecovery(record,proof).action,'CONFIRM_STOP_CANDIDATE'));
+test('confirmed stopped record is candidate for release',()=>assert.deepEqual(classifyRecovery({...record,state:'STOPPED'},proof),{action:'RELEASE_CANDIDATE',token:'42',revision:2,executionId:'run'}));
+test('unverified or mismatched evidence holds resources',()=>{for(const p of [null,{...proof,verified:false},{...proof,token:'43'},{...proof,workId:'other'},{...proof,executionId:'other'}])assert.equal(classifyRecovery(record,p).action,'HOLD');});
+test('active agent holds resources; contradiction raises incident',()=>{const p={...proof,state:'RUNNING'};assert.equal(classifyRecovery(record,p).action,'HOLD');assert.equal(classifyRecovery({...record,state:'STOPPED'},p).action,'INCIDENT');});
+test('missing lease raises incident',()=>assert.equal(classifyRecovery({...record,leasePresent:false},proof).action,'INCIDENT'));
+test('unknown start never triggers restart or release',()=>assert.equal(classifyRecovery({...record,state:'STARTING',executionId:null},proof).action,'HOLD'));
+test('released execution is ignored',()=>assert.equal(classifyRecovery({...record,state:'RELEASED',leasePresent:false}).action,'NONE'));
+test('invalid records and unresolved states hold',()=>{for(const r of [null,{...record,revision:-1},{...record,state:'UNKNOWN'},{...record,state:'RESERVED'},{...record,state:'RECONCILIATION_REQUIRED'}])assert.equal(classifyRecovery(r,proof).action,'HOLD');});
