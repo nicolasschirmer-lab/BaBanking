@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 77,
+  "revision": 78,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2908,8 +2908,8 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": "S0",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
-          "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "status": "done",
+          "source": "REGULA scoped API PASS, run 53170069466; Sentinelle verdict 5042817; local archive verification not independently established"
         },
         {
           "ref": "REG-ANG-004",
