@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 80,
+  "revision": 81,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -838,6 +838,23 @@ export const portfolioRegistry = {
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "SH-010",
+          "owner": "BA Banking Assistant",
+          "title": "Incident and evidence registry",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-01",
+          "owner": "BA Banking Assistant",
+          "title": "API unique et contrat OpenAPI",
+          "roadmapSprint": 0,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -1343,6 +1360,49 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "SH-006",
+          "owner": "MAESTRO",
+          "title": "Durable bounded orchestration",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-008",
+          "owner": "MAESTRO",
+          "title": "Rollback and stop controls",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-02",
+          "owner": "MAESTRO",
+          "title": "Traitement asynchrone durable",
+          "roadmapSprint": 0,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-06",
+          "owner": "MAESTRO",
+          "title": "Reprise idempotente après avenant",
+          "roadmapSprint": 1,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-10",
+          "owner": "MAESTRO",
+          "title": "Déduplication incidents",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -2179,6 +2239,57 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "SH-002",
+          "owner": "SENTINELLE",
+          "title": "Reproduction and regression baseline",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-007",
+          "owner": "SENTINELLE",
+          "title": "Independent qualification and knowledge reuse",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-011",
+          "owner": "SENTINELLE",
+          "title": "End-to-end isolation and failure campaign",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-09",
+          "owner": "SENTINELLE",
+          "title": "Qualification indépendante",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-11",
+          "owner": "SENTINELLE",
+          "title": "Webhooks sécurisés et livraison",
+          "roadmapSprint": 3,
+          "priority": "P1",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-12",
+          "owner": "SENTINELLE",
+          "title": "Capitalisation consentie",
+          "roadmapSprint": 3,
+          "priority": "P1",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -3328,6 +3439,23 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "SH-009",
+          "owner": "ATLAS",
+          "title": "Intervention supervision",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-13",
+          "owner": "ATLAS",
+          "title": "SLA contractuels",
+          "roadmapSprint": 4,
+          "priority": "P1",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3889,6 +4017,23 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "SH-003",
+          "owner": "ARCHITECTE",
+          "title": "Impact analysis and isolated patch",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-08",
+          "owner": "ARCHITECTE",
+          "title": "Correctifs signés et compatibles",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3968,6 +4113,23 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "SH-001",
+          "owner": "ÉCLAIREUR",
+          "title": "Detection and incident evidence",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-03",
+          "owner": "ÉCLAIREUR",
+          "title": "Prédiagnostic borné et couverture contractuelle",
+          "roadmapSprint": 0,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -4990,6 +5152,23 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "SH-004",
+          "owner": "CITADEL",
+          "title": "Temporary scoped intervention access",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-07",
+          "owner": "CITADEL",
+          "title": "Isolation client et accès temporaires",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
         }
       ]
     },
@@ -5402,6 +5581,50 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — planifié",
           "source": "https://github.com/nicolasschirmer-lab/mercure/blob/779bf236d031f1f4a9b5aa172ba3f0dc67b63993/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "SH-005",
+          "owner": "MERCURE",
+          "title": "Financial preflight",
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-04",
+          "owner": "MERCURE",
+          "title": "Devis versionné et acceptation horodatée",
+          "roadmapSprint": 1,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-05",
+          "owner": "MERCURE",
+          "title": "Réservation et double autorisation",
+          "roadmapSprint": 1,
+          "priority": "P0",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-14",
+          "owner": "MERCURE",
+          "title": "Facturation électronique",
+          "roadmapSprint": 4,
+          "priority": "P1",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+        },
+        {
+          "ref": "SH-TEC-15",
+          "owner": "MERCURE",
+          "title": "ROI et satisfaction",
+          "roadmapSprint": 5,
+          "priority": "P1",
+          "status": "Planifié — non développé",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
         }
       ]
     },
