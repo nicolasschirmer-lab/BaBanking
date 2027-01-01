@@ -41,3 +41,4 @@ jobs:
       - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/execution_state.sql
       - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/atomic_execution_release.sql
       - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/orphan_inventory.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/atomic_reservation.sql
