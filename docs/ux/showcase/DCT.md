@@ -1,0 +1,2 @@
+# DCT SHOWCASE
+Build Angular distinct avec graphe de dépendances public allowlisté, composants graphiques partagés seulement, fixtures locales, aucune dépendance moteur privé, aucun secret ni endpoint interne. Inspecter bundles, assets, sourcemaps, réseau et historique public. Intégration au site pro à vérifier. Pas de nouveau dépôt.
