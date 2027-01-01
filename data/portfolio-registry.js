@@ -3781,7 +3781,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 1,
           "criteria": "Mesures par tenant, plafonds, alertes",
-          "status": "Validé PO — MVP à développer",
+          "status": "S0 engagé — moteur mémoire et build Angular CI positifs ; audit et Sentinelle en attente",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
         }
       ]
