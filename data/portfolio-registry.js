@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 74,
+  "revision": 75,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2888,8 +2888,9 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": "S0",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
-          "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "status": "in-progress",
+          "source": "regula/backlog/angular.json",
+          "evidence": "CI 53165900945 et 53165900954 PASS; qualification indépendante en attente"
         },
         {
           "ref": "REG-ANG-002",
