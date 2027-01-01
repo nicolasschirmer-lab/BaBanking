@@ -3,8 +3,9 @@ DO $$
 DECLARE a bigint; b bigint;
 BEGIN
  a:=maestro.acquire_lease('orphan-a','orphan-agent-a','orphan-env-a',1000);
- b:=maestro.acquire_lease('orphan-b','orphan-agent-b','orphan-env-b',1000);
+ b:=maestro.acquire_registered_lease('orphan-b','orphan-agent-b','orphan-env-b',1000);
  IF a IS NULL OR b IS NULL THEN RAISE EXCEPTION 'fixture acquisition failed'; END IF;
+ IF maestro.register_execution(a,'orphan-a') THEN RAISE EXCEPTION 'Orphan registration accepted'; END IF;
  IF NOT maestro.register_execution(b,'orphan-b') THEN RAISE EXCEPTION 'registration failed'; END IF;
  IF NOT EXISTS(SELECT 1 FROM maestro.orphan_reservations(0,500) WHERE token=a) THEN RAISE EXCEPTION 'missing orphan'; END IF;
  IF EXISTS(SELECT 1 FROM maestro.orphan_reservations(0,500) WHERE token=b) THEN RAISE EXCEPTION 'registered execution included'; END IF;
