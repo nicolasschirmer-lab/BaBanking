@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "ref": "SH-001",
+      "owner": "ÉCLAIREUR",
+      "title": "Detection and incident evidence",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-002",
+      "owner": "SENTINELLE",
+      "title": "Reproduction and regression baseline",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-003",
+      "owner": "ARCHITECTE",
+      "title": "Impact analysis and isolated patch",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-004",
+      "owner": "CITADEL",
+      "title": "Temporary scoped intervention access",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-005",
+      "owner": "MERCURE",
+      "title": "Financial preflight",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-006",
+      "owner": "MAESTRO",
+      "title": "Durable bounded orchestration",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-007",
+      "owner": "SENTINELLE",
+      "title": "Independent qualification and knowledge reuse",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-008",
+      "owner": "MAESTRO",
+      "title": "Rollback and stop controls",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-009",
+      "owner": "ATLAS",
+      "title": "Intervention supervision",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-010",
+      "owner": "BA Banking Assistant",
+      "title": "Incident and evidence registry",
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-011",
+      "owner": "SENTINELLE",
+      "title": "End-to-end isolation and failure campaign",
+      "priority": "P0",
+      "status": "planned"
+    }
+  ]
+}
