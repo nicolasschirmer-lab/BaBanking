@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 79,
+  "revision": 80,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2918,7 +2918,7 @@ export const portfolioRegistry = {
           "roadmapSprint": "S0",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "in-progress",
-          "source": "REGULA run 53172817668: 23 security unit + 7 API PASS; real identity and database isolation pending; archive metadata only"
+          "source": "REGULA candidate 7adaee5, CI 53174000188: SENTINELLE PASS 62/62 scoped API/security/simulated integration; real CITADEL/TLS, durable administration and business data isolation pending; archive bytes not independently inspected."
         },
         {
           "ref": "REG-ANG-005",
