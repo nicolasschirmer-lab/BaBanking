@@ -1,3 +1,4 @@
+import {validateMetadata} from './project-metadata';
 export interface Project {id:string;name:string;docs:Record<string,unknown>;[key:string]:unknown}
 export interface ProjectState {projects:Project[];active:string|null;[key:string]:unknown}
 const KEY='ba-v2';
@@ -22,6 +23,15 @@ export class ProjectStore {
  if(!s.projects.some(p=>p.id===projectId))throw new Error('Projet introuvable.');
  if(!['Besoins','Modélisation','Recette','Référentiel'].includes(module)||typeof value!=='string')throw new Error('Document invalide.');
  return this.write({...s,projects:s.projects.map(p=>p.id===projectId?{...p,docs:{...p.docs,[module]:value}}:p)});
+ }
+ updateMetadata(id:string,input:unknown):ProjectState {
+ const metadata=validateMetadata(input);
+ const s=this.read();
+ const project=s.projects.find(p=>p.id===id);
+ if(!project)throw new Error('Projet introuvable.');
+ const previous=project['projectMetadata'];
+ if(previous!==undefined&&(!previous||typeof previous!=='object'||Array.isArray(previous)))throw new Error('Métadonnées historiques invalides.');
+ return this.write({...s,projects:s.projects.map(p=>p.id===id?{...p,projectMetadata:{...(previous as Record<string,unknown>|undefined),...metadata}}:p)});
  }
  private write(s:ProjectState):ProjectState {this.storage.setItem(KEY,JSON.stringify(s));return s;}
 }
