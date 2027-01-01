@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 60,
+  "revision": 61,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2554,10 +2554,10 @@ export const portfolioRegistry = {
           "ref": "AUD-ATLAS-2",
           "title": "Intégration Maestro",
           "priority": "P1",
-          "status": "Transport et client technique en recette — identité centrale et journalisation opérationnelle à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/99028287d8c46c008ac918270e19411e06232366/docs/qualification/ATL-007.md",
+          "status": "Recette HTTP technique indépendante réussie ; identité centrale réelle et journalisation opérationnelle à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/2371c8e239640c53fe99061217ae675b9a2e123e/docs/ATLAS-S0-VERDICT.md",
           "criteria": "Échanges authentifiés et journalisés",
-          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53142471257"
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53144101388"
         },
         {
           "ref": "DS-005",
@@ -2638,10 +2638,10 @@ export const portfolioRegistry = {
           "title": "Socle Angular/TypeScript et Node",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Implémenté — 18 tests locaux réussis, CI verte — qualification indépendante en attente",
+          "status": "Console qualifiée indépendamment sur candidat exact — PASS_STATIC_SCOPE, 5/5 navigateur",
           "criteria": "Build, navigation, états inconnus par défaut, revue Sentinelle",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/90849ecd35b830e1f63c7ec7b92a985a5dfd905f/docs/qualification/ATL-003.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53137634545"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/2371c8e239640c53fe99061217ae675b9a2e123e/docs/ATLAS-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53144101388"
         },
         {
           "ref": "ATL-004",
@@ -2668,29 +2668,30 @@ export const portfolioRegistry = {
           "title": "Intégration BA Banking Assistant",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Baseline source 58 lue en recette HTTP réelle, 64 archives préservées, 42 tests Atlas ; hébergement et qualification en attente",
+          "status": "Recette indépendante BA 8/8 sur copie éphémère, archive 64, ancre 58, révision 60 ; intégration utilisateur non qualifiée",
           "criteria": "Contrat de lecture du registre authentifié, refus par défaut",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/f28b57259526ded18a14e137c2e4f7287fbb3cbc/docs/qualification/ATL-006.md"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/2371c8e239640c53fe99061217ae675b9a2e123e/docs/ATLAS-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53144101388"
         },
         {
           "ref": "ATL-007",
           "title": "Intégration Maestro",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Recette HTTP locale réussie sur vrais modules et données synthétiques ; 52 tests Atlas, 33 Maestro ciblés ; identité centrale réelle et qualification en attente",
+          "status": "Recette indépendante Maestro 5/6 (identité synthétique) ; MFA central réel et journalisation opérationnelle bloqués",
           "criteria": "Échanges authentifiés, journalisés et résilients",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/99028287d8c46c008ac918270e19411e06232366/docs/qualification/ATL-007.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53142471257"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/2371c8e239640c53fe99061217ae675b9a2e123e/docs/ATLAS-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53144101388"
         },
         {
           "ref": "ATL-008",
           "title": "Profil Sentinelle Atlas",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Profil navigateur/API/Maestro et artefact exact épinglés — qualification indépendante non exécutée",
+          "status": "Exécuté — PASS_STATIC_SCOPE 5/5 ; NO_GO Sprint 0 complet ; aucune fusion ni promotion",
           "criteria": "Qualification indépendante sur artefact épinglé, aucune fusion automatique",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/20e7f0b42fa31a564b2763a388a2b1e47ab105eb/profiles/atlas-s0-policy.json",
-          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53142471257"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/2371c8e239640c53fe99061217ae675b9a2e123e/docs/ATLAS-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53144101388"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
