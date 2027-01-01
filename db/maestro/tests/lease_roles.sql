@@ -1,8 +1,12 @@
 BEGIN;
 SET LOCAL ROLE maestro_scheduler;
-SELECT maestro.acquire_lease('role-work','role-agent','role-env',1000);
-DO $$
+SELECT maestro.acquire_registered_lease('role-work','role-agent','role-env',1000);
+DO $
 BEGIN
+ BEGIN
+ PERFORM maestro.acquire_lease('legacy','legacy','legacy',1000);
+ RAISE EXCEPTION 'Scheduler can acquire legacy lease';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  BEGIN
  PERFORM maestro.release_lease(1,'role-work',true);
  RAISE EXCEPTION 'Scheduler can release';
@@ -17,7 +21,7 @@ SET LOCAL ROLE maestro_execution_controller;
 DO $$
 BEGIN
  BEGIN
- PERFORM maestro.acquire_lease('other','other','other',1000);
+ PERFORM maestro.acquire_registered_lease('other','other','other',1000);
  RAISE EXCEPTION 'Controller can acquire';
  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  BEGIN
