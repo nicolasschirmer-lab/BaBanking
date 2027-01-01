@@ -7,3 +7,6 @@ Qualification : atomic_reservation.sql, concurrency.sh (agent, environnement, tr
 
 Risques ouverts : propriétaire SECURITY DEFINER à privilèges minimaux, preuve d'arrêt authentifiée par runner réel, réconciliation des orphelins historiques, intégration MERCURE, audit PQC-READY, vérification des contrats d'adaptateur et qualification SENTINELLE. Aucun déploiement ni fusion ni engagement financier.
 2027-01-01: candidate 33ad85a74840a823c0c07cbba75eef74c5f88468, run 53159947382 PASS all dedicated Node and SQL steps including concurrency, roles, execution state, atomic release, orphan inventory and reservation. BA regression 53159947163 PASS. Anomaly corrected and verified on this scope. Browser and Angular pending at observation; independent Sentinelle verdict and production hardening remain pending. No merge/deployment.
+
+## Restricted function ownership
+Migration 011 transfers eight SECURITY DEFINER functions to a NOLOGIN, non-superuser role with explicit table permissions and no schema CREATE after migration. Candidate eb9e773a2451dfcc04b13e94be2682032eda1f0a: dedicated CI 53160137874, Angular 53160137904, regression 53160137975 and browser 53160138064 all PASS. Independent qualification and real runner remain pending. Historical orphan leases remain held; no automatic release on TTL. No merge or deployment.
