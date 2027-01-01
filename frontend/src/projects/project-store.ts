@@ -20,7 +20,7 @@ export class ProjectStore {
  select(id:string|null):ProjectState {const s=this.read();if(id!==null&&!s.projects.some(p=>p.id===id&&p['archived']!==true))throw new Error('Projet introuvable.');return this.write({...s,active:id});}
  saveDocument(projectId:string,module:'Besoins'|'Modélisation'|'Recette'|'Référentiel',value:string):ProjectState {
  const s=this.read();if(s.active!==projectId)throw new Error('Le projet actif a changé.');
- if(!s.projects.some(p=>p.id===projectId))throw new Error('Projet introuvable.');
+ if(!s.projects.some(p=>p.id===projectId&&p['archived']!==true))throw new Error('Projet introuvable.');
  if(!['Besoins','Modélisation','Recette','Référentiel'].includes(module)||typeof value!=='string')throw new Error('Document invalide.');
  return this.write({...s,projects:s.projects.map(p=>p.id===projectId?{...p,docs:{...p.docs,[module]:value}}:p)});
  }
@@ -29,6 +29,7 @@ export class ProjectStore {
  const s=this.read();
  const project=s.projects.find(p=>p.id===id);
  if(!project)throw new Error('Projet introuvable.');
+ if(project['archived']===true)throw new Error('Projet archivé : modification interdite.');
  const previous=project['projectMetadata'];
  if(previous!==undefined&&(!previous||typeof previous!=='object'||Array.isArray(previous)))throw new Error('Métadonnées historiques invalides.');
  return this.write({...s,projects:s.projects.map(p=>p.id===id?{...p,projectMetadata:{...(previous as Record<string,unknown>|undefined),...metadata}}:p)});
