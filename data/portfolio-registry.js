@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 56,
+  "revision": 57,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -644,6 +644,14 @@ export const portfolioRegistry = {
           "status": "À réaliser — besoin validé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/64c5bb0b51c89a05c9edee4db84981ed61c06e4d/docs/architecture/ADR-PORTFOLIO-FEDERATED-BACKLOG.md",
           "criteria": "Activer après qualification, rapport et PR sans fusion automatique"
+        },
+        {
+          "ref": "PORT-ANO-001",
+          "title": "Contrat de provenance incompatible avec le registre Atlas/Nexus",
+          "priority": "P0",
+          "status": "Correctif testé localement ; import de l’historique et qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/32",
+          "criteria": "Validation stricte des sources épinglées, continuité SQLite, non-régression et qualification indépendante"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -2643,9 +2651,9 @@ export const portfolioRegistry = {
           "title": "Intégration BA Banking Assistant",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "À réaliser",
+          "status": "Adaptateur développé, 36 tests Atlas réussis ; HTTP réel sur rev1/2 ; import opérationnel et qualification en attente",
           "criteria": "Contrat de lecture du registre authentifié, refus par défaut",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/682800b52b53268fc1f2708b6074755528bd782e/docs/qualification/ATL-006.md"
         },
         {
           "ref": "ATL-007",
@@ -4191,7 +4199,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Réalisé",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/README.md"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/README.md"
         },
         {
           "ref": "NEX-002",
@@ -4199,7 +4207,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Documenté",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/ARCHITECTURE.md"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/docs/ARCHITECTURE.md"
         },
         {
           "ref": "NEX-003",
@@ -4207,7 +4215,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Documenté",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/DCT.md"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/docs/DCT.md"
         },
         {
           "ref": "NEX-004",
@@ -4215,7 +4223,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Validation technique initiale — qualification indépendante en attente",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/apps/console/package.json"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/apps/console/package.json"
         },
         {
           "ref": "NEX-005",
@@ -4223,7 +4231,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Partiel — profils et contrôles codés, non provisionnés",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/ENVIRONMENTS.md"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/docs/ENVIRONMENTS.md"
         },
         {
           "ref": "NEX-006",
@@ -4231,7 +4239,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Partiel — OIDC testé, coffre et SSRF complets ouverts",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/SECURITY.md"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/docs/SECURITY.md"
         },
         {
           "ref": "NEX-007",
@@ -4239,7 +4247,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Profil local proposé — intégration indépendante en attente",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/qualification/sentinelle-profile.json"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/qualification/sentinelle-profile.json"
         },
         {
           "ref": "NEX-008",
@@ -4247,7 +4255,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Inscrit en branche — CI et publication en attente",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/QUALIFICATION.md"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/docs/QUALIFICATION.md"
         },
         {
           "ref": "NEX-009",
@@ -4255,7 +4263,7 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "Bloqué — critères ouverts",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/QUALIFICATION.md"
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/docs/QUALIFICATION.md"
         },
         {
           "ref": "NEX-ANO-001",
@@ -4272,10 +4280,11 @@ export const portfolioRegistry = {
           "priority": null,
           "roadmapSprint": 0,
           "status": "17 tests réussis sur incrément RPC — pas de qualification finale",
-          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/QUALIFICATION.md",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/docs/QUALIFICATION.md",
           "evidence": "https://github.com/nicolasschirmer-lab/nexus/actions/runs/53095117054"
         }
-      ]
+      ],
+      "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/README.md"
     }
   ]
 };

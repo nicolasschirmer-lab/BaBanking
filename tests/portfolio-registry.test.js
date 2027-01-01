@@ -59,3 +59,18 @@ test('MODELION S1 diagram candidate does not inherit S0 qualification',()=>{
  assert.equal(p.items.find(x=>x.ref==='MOD-ANO-005').status,'Corrigée en branche — vérification indépendante en attente');
  assert.equal(p.items.filter(x=>x.status==='Qualifié techniquement S0 — non fusionné').length,8);
 });
+
+test('Atlas et Nexus: références immuables admises, branches mutables et dépôts inconnus refusés',()=>{
+ const x=r();const item=x.projects[0].items[0];const sha='a'.repeat(40);
+ for(const repo of ['atlas','nexus']){
+  item.source='https://github.com/nicolasschirmer-lab/'+repo+'/blob/'+sha+'/README.md';
+  item.evidence='https://github.com/nicolasschirmer-lab/'+repo+'/actions/runs/123';
+  assert.doesNotThrow(()=>validateRegistry(x));
+  item.source='https://github.com/nicolasschirmer-lab/'+repo+'/commit/'+sha;
+  assert.doesNotThrow(()=>validateRegistry(x));
+  item.source='https://github.com/nicolasschirmer-lab/'+repo+'/blob/main/README.md';
+  assert.throws(()=>validateRegistry(x));
+ }
+ item.source='https://github.com/nicolasschirmer-lab/unknown/blob/'+sha+'/README.md';assert.throws(()=>validateRegistry(x));
+ item.source='https://github.com/nicolasschirmer-lab/atlas/blob/'+sha+'/README.md';item.evidence='https://github.com/nicolasschirmer-lab/unknown/actions/runs/123';assert.throws(()=>validateRegistry(x));
+});

@@ -6,6 +6,29 @@ SHA='a'*40
 URL='https://github.com/nicolasschirmer-lab/BaBanking/issues/1'
 def catalog(revision=1,date='2026-12-31',name='Projet'):
  return {'schemaVersion':1,'revision':revision,'observedOn':date,'projects':[{'id':'project','name':name,'coverage':'documented','source':URL,'items':[{'ref':'X-001','priority':'P0','title':'Titre','status':'À faire','source':URL,'criteria':'Attendu'}]}]}
+class RegistrySourceTests(unittest.TestCase):
+ def test_atlas_nexus_sources_and_proofs(self):
+  x=catalog();item=x['projects'][0]['items'][0]
+  for repo in ('atlas','nexus'):
+   base='https://github.com/nicolasschirmer-lab/'+repo
+   item['source']=base+'/blob/'+SHA+'/README.md'
+   item['evidence']=base+'/actions/runs/123'
+   validate_registry(x)
+   item['source']=base+'/commit/'+SHA
+   validate_registry(x)
+   item['source']=base+'/blob/main/README.md'
+   with self.assertRaises(Invalid):validate_registry(x)
+  item['source']='https://github.com/nicolasschirmer-lab/unknown/blob/'+SHA+'/README.md'
+  with self.assertRaises(Invalid):validate_registry(x)
+  item['source']='https://github.com/nicolasschirmer-lab/atlas/blob/'+SHA+'/README.md'
+  item['evidence']='https://github.com/nicolasschirmer-lab/unknown/actions/runs/123'
+  with self.assertRaises(Invalid):validate_registry(x)
+ def test_published_registry_contract(self):
+  x=read_registry(Path(__file__).resolve().parents[1]/'data/portfolio-registry.js')
+  self.assertGreaterEqual(x['revision'],57)
+  self.assertTrue(any(p['id']=='atlas' for p in x['projects']))
+  self.assertTrue(any(p['id']=='nexus' for p in x['projects']))
+
 class StorageTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.path=Path(self.tmp.name)/'db.sqlite3';init_db(self.path);self.store=Store(self.path)
