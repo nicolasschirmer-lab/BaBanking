@@ -102,7 +102,7 @@ export function reconcileRegistry(previous,bundle){
    }
    const merged={...fresh};
    if(p.id==='maestro'&&entry.ref==='ANO-MAE-BLOCK-001'&&entry.evidence){merged.evidence=entry.evidence;merged.auditAcceptance=entry.auditAcceptance??'Qualification indépendante restante';}
-   for(const field of ['roadmapSprint','owner'])if(Object.hasOwn(entry,field))merged[field]=entry[field];
+   for(const field of ['roadmapSprint','roadmapLabel','owner'])if(Object.hasOwn(entry,field))merged[field]=entry[field];
    if(entry.sourceMissing===true)report.restored.push(key);
    else if(canonical(entry)!==canonical(merged))report.updated.push(key);
    else report.unchanged++;

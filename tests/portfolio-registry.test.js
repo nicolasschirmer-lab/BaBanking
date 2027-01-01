@@ -23,7 +23,9 @@ test('Citadel candidate references retain immutable evidence, sprint zero and hi
  assert.equal(p.priorityRank,1);assert.equal(item.roadmapSprint,0);
  assert.equal(item.parent,'ARCH-2027-001');
  assert.match(item.source,/\/citadel\/blob\/[0-9a-f]{40}\//);
- assert.equal(p.items.length,49);assert.equal(validateRegistry(catalog),catalog);
+ const originalRefs=['ARCH-2027-001',...Array.from({length:48},(_,i)=>'CIT-'+String(i+1).padStart(3,'0'))];
+ for(const ref of originalRefs)assert.ok(p.items.some(x=>x.ref===ref),ref);
+ assert.equal(validateRegistry(catalog),catalog);
  for(const modify of [p=>p.priorityRank=0,p=>p.items[1].roadmapSprint=-1,p=>p.items[1].parent='UNKNOWN',p=>p.items[1].parent=p.items[1].ref,p=>p.items[1].source='https://github.com/nicolasschirmer-lab/citadel/tree/migration/backlog',p=>p.items[1].source='https://github.com/other/citadel/issues/1']){
   const x=r();modify(x.projects.find(p=>p.id==='citadel'));assert.throws(()=>validateRegistry(x));
  }
@@ -31,12 +33,15 @@ test('Citadel candidate references retain immutable evidence, sprint zero and hi
 
 test('MODELION S0 uses immutable independent verdict without claiming fusion',()=>{
  const catalog=r(),p=catalog.projects.find(x=>x.id==='modelion');
- assert.equal(p.items.length,20);assert.equal(p.items.filter(x=>x.roadmapSprint===0).length,13);
+ const originalRefs=['MOD-EPIC-001',...Array.from({length:14},(_,i)=>'MOD-'+String(i+1).padStart(3,'0')),...Array.from({length:5},(_,i)=>'MOD-ANO-'+String(i+1).padStart(3,'0'))];
+ const scoped=originalRefs.map(ref=>p.items.find(x=>x.ref===ref));
+ assert.ok(scoped.every(Boolean));assert.equal(scoped.filter(x=>x.roadmapSprint===0).length,13);
  assert.equal(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')&&x.roadmapSprint===0).length,4);
  assert.ok(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')&&x.roadmapSprint===0).every(x=>x.status.startsWith('Clôturée techniquement')));
- assert.ok(p.items.filter(x=>x.roadmapSprint===0).every(x=>/\/sentinelle\/blob\/[0-9a-f]{40}\/docs\/MODELION-S0-VERDICT.md$/.test(x.source)));
- assert.ok(p.items.filter(x=>x.roadmapSprint>0).every(x=>/\/modelion\/blob\/[0-9a-f]{40}\/backlog\/modelion.json$/.test(x.source)));
+ assert.ok(scoped.filter(x=>x.roadmapSprint===0).every(x=>/\/sentinelle\/blob\/[0-9a-f]{40}\/docs\/MODELION-S0-VERDICT.md$/.test(x.source)));
+ assert.ok(scoped.filter(x=>x.roadmapSprint>0).every(x=>/\/modelion\/blob\/[0-9a-f]{40}\/backlog\/modelion.json$/.test(x.source)));
  assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Qualifié techniquement S0 — non fusionné');
+ assert.ok(p.items.filter(x=>!originalRefs.includes(x.ref)).every(x=>!x.status.startsWith('Qualifié techniquement S0')));
  assert.equal(validateRegistry(catalog),catalog);
  p.items[0].source='https://github.com/nicolasschirmer-lab/modelion/blob/main/backlog/modelion.json';
  assert.throws(()=>validateRegistry(catalog));
@@ -62,7 +67,7 @@ test('MODELION S1 diagram candidate does not inherit S0 qualification',()=>{
 
 test('Atlas et Nexus: références immuables admises, branches mutables et dépôts inconnus refusés',()=>{
  const x=r();const item=x.projects[0].items[0];const sha='a'.repeat(40);
- for(const repo of ['atlas','nexus']){
+ for(const repo of ['atlas','nexus','regula','mercure','factelia']){
   item.source='https://github.com/nicolasschirmer-lab/'+repo+'/blob/'+sha+'/README.md';
   item.evidence='https://github.com/nicolasschirmer-lab/'+repo+'/actions/runs/123';
   assert.doesNotThrow(()=>validateRegistry(x));
@@ -73,4 +78,18 @@ test('Atlas et Nexus: références immuables admises, branches mutables et dép�
  }
  item.source='https://github.com/nicolasschirmer-lab/unknown/blob/'+sha+'/README.md';assert.throws(()=>validateRegistry(x));
  item.source='https://github.com/nicolasschirmer-lab/atlas/blob/'+sha+'/README.md';item.evidence='https://github.com/nicolasschirmer-lab/unknown/actions/runs/123';assert.throws(()=>validateRegistry(x));
+});
+
+test('new portfolio sources and qualitative roadmap labels remain traceable',()=>{
+ const x=r(),f=x.projects.find(p=>p.id==='factelia');
+ assert.equal(f.coverage,'documented'); assert.match(f.source,/factelia\/blob\/[0-9a-f]{40}\/backlog\/factelia.json$/);
+ for(const i of f.items) assert.match(i.source,/factelia\/blob\/[0-9a-f]{40}\//);
+ const regula=x.projects.find(p=>p.id==='regula');
+ assert.equal(regula.items.find(i=>i.ref==='REG-ANG-009').roadmapLabel,'S1-S2');
+ assert.equal(regula.items.find(i=>i.ref==='REG-ANG-010').roadmapLabel,'transverse');
+ const evidence=regula.items.find(i=>i.ref==='REG-ANG-003');
+ assert.match(evidence.evidence,/regula\/actions\/runs\/\d+$/);assert.match(evidence.auditAcceptance,/archive verification not independently established/);
+ assert.equal(validateRegistry(x),x);
+ for(const value of ['S-1','branch/main','',0,null]){const bad=r();bad.projects[0].items[0].roadmapLabel=value;assert.throws(()=>validateRegistry(bad));}
+ const bad=r();bad.projects[0].items[0].roadmapSprint='S0';assert.throws(()=>validateRegistry(bad));
 });

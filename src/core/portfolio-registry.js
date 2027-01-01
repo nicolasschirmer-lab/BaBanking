@@ -3,8 +3,8 @@ import {normalizeWorkspace,makeProject,createArcanaPilot} from './pilotage.js';
 const identifier=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(v);
 const text=(v,max=1000)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const reference=v=>typeof v==='string'&&/^[A-Z0-9][A-Z0-9-]{0,49}$/.test(v);
-const safeSource=v=>typeof v==='string'&&/^https:\/\/github\.com\/nicolasschirmer-lab\/(?:BaBanking|nicolas-schirmer-pro|citadel|modelion|sentinelle|atlas|nexus)\/(?:issues(?:\/\d+)?|pull\/\d+|blob\/[0-9a-f]{40}\/[A-Za-z0-9_.\/-]+|commit\/[0-9a-f]{40})$/.test(v)&&!v.split('/').some(part=>part==='.'||part==='..');
-const safeEvidence=v=>safeSource(v)||typeof v==='string'&&/^https:\/\/github\.com\/nicolasschirmer-lab\/(?:BaBanking|nicolas-schirmer-pro|citadel|modelion|sentinelle|atlas|nexus)\/actions\/runs\/\d+$/.test(v);
+const safeSource=v=>typeof v==='string'&&/^https:\/\/github\.com\/nicolasschirmer-lab\/(?:BaBanking|nicolas-schirmer-pro|citadel|modelion|sentinelle|atlas|nexus|regula|mercure|factelia)\/(?:issues(?:\/\d+)?|pull\/\d+|blob\/[0-9a-f]{40}\/[A-Za-z0-9_.\/-]+|commit\/[0-9a-f]{40})$/.test(v)&&!v.split('/').some(part=>part==='.'||part==='..');
+const safeEvidence=v=>safeSource(v)||typeof v==='string'&&/^https:\/\/github\.com\/nicolasschirmer-lab\/(?:BaBanking|nicolas-schirmer-pro|citadel|modelion|sentinelle|atlas|nexus|regula|mercure|factelia)\/actions\/runs\/\d+$/.test(v);
 const normalizeName=v=>v.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim().replace(/\s+/g,' ');
 export function validateRegistry(registry){
  if(!registry||registry.schemaVersion!==1||!Number.isSafeInteger(registry.revision)||registry.revision<1||typeof registry.observedOn!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(registry.observedOn)||!Number.isFinite(Date.parse(registry.observedOn))||!Array.isArray(registry.projects)||registry.projects.length>500)throw Error('Registre central invalide.');
@@ -17,6 +17,7 @@ export function validateRegistry(registry){
    if(!x||!reference(x.ref)||refs.has(x.ref)||!text(x.title)||!text(x.status,300)||!(x.priority===null||['P0','P1','P2','P3'].includes(x.priority))||!safeSource(x.source)||(x.criteria!==undefined&&!text(x.criteria))||(x.sourceMissing!==undefined&&x.sourceMissing!==true)||(x.sourceMissing===true&&!text(x.lastSourceStatus,300)))throw Error('Élément du registre invalide.');
    if(x.evidence!==undefined&&!safeEvidence(x.evidence))throw Error('Preuve invalide.');
    if(x.roadmapSprint!==undefined&&(!Number.isSafeInteger(x.roadmapSprint)||x.roadmapSprint<0))throw Error('Sprint invalide.');
+   if(x.roadmapLabel!==undefined&&(typeof x.roadmapLabel!=='string'||!/^(?:R[0-9]{1,3}|S[0-9]{1,3}(?:-S[0-9]{1,3})?|transverse)$/.test(x.roadmapLabel)))throw Error('Libellé de roadmap invalide.');
    if(x.parent!==undefined&&(!reference(x.parent)||x.parent===x.ref))throw Error('Parent invalide.');
    refs.add(x.ref);
   }

@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 83,
+  "revision": 84,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -708,136 +708,136 @@ export const portfolioRegistry = {
           "ref": "REF-TRANS-001",
           "title": "Inventaire des dépôts, branches et commits",
           "priority": "P0",
-          "roadmapSprint": "R0",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R0"
         },
         {
           "ref": "REF-TRANS-002",
           "title": "Audit statique et dépendances des 20 projets",
           "priority": "P0",
-          "roadmapSprint": "R0",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R0"
         },
         {
           "ref": "REF-TRANS-003",
           "title": "Mesure IQC initiale et écarts DA/DCT",
           "priority": "P1",
-          "roadmapSprint": "R0",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R0"
         },
         {
           "ref": "REF-TRANS-004",
           "title": "CITADEL : chaîne OIDC et isolation",
           "priority": "P0",
-          "roadmapSprint": "R1",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R1"
         },
         {
           "ref": "REF-TRANS-005",
           "title": "MERCURE : autorisation sponsor incontournable",
           "priority": "P0",
-          "roadmapSprint": "R1",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R1"
         },
         {
           "ref": "REF-TRANS-006",
           "title": "MAESTRO : cycle durable et suppression interfaces historiques",
           "priority": "P0",
-          "roadmapSprint": "R1",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R1"
         },
         {
           "ref": "REF-TRANS-007",
           "title": "SENTINELLE : intégrité des preuves",
           "priority": "P0",
-          "roadmapSprint": "R1",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R1"
         },
         {
           "ref": "REF-TRANS-008",
           "title": "Autonomie des briques et migration MAESTRO",
           "priority": "P1",
-          "roadmapSprint": "R2",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R2"
         },
         {
           "ref": "REF-TRANS-009",
           "title": "Contrats API versionnés et tests de contrat",
           "priority": "P1",
-          "roadmapSprint": "R2",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R2"
         },
         {
           "ref": "REF-TRANS-010",
           "title": "Convergence Angular et suppression des doublons",
           "priority": "P1",
-          "roadmapSprint": "R2",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R2"
         },
         {
           "ref": "REF-TRANS-011",
           "title": "Isolation fixtures et gestion des erreurs",
           "priority": "P1",
-          "roadmapSprint": "R3",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R3"
         },
         {
           "ref": "REF-TRANS-012",
           "title": "MODÉLION : intégrité relationnelle",
           "priority": "P1",
-          "roadmapSprint": "R3",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R3"
         },
         {
           "ref": "REF-TRANS-013",
           "title": "Complexité, observabilité et performance",
           "priority": "P2",
-          "roadmapSprint": "R3",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R3"
         },
         {
           "ref": "REF-TRANS-014",
           "title": "Qualification indépendante et non-régression",
           "priority": "P0",
-          "roadmapSprint": "R4",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R4"
         },
         {
           "ref": "REF-TRANS-015",
           "title": "IQC avant/après et synchronisation documentaire",
           "priority": "P1",
-          "roadmapSprint": "R4",
           "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
           "status": "planned",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/refactoring-transversal.json",
+          "roadmapLabel": "R4"
         },
         {
           "ref": "SH-010",
@@ -845,7 +845,7 @@ export const portfolioRegistry = {
           "title": "Incident and evidence registry",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-01",
@@ -854,7 +854,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 0,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -1367,7 +1367,7 @@ export const portfolioRegistry = {
           "title": "Durable bounded orchestration",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-008",
@@ -1375,7 +1375,7 @@ export const portfolioRegistry = {
           "title": "Rollback and stop controls",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-02",
@@ -1384,7 +1384,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 0,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-06",
@@ -1393,7 +1393,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-10",
@@ -1402,7 +1402,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -2100,109 +2100,109 @@ export const portfolioRegistry = {
           "ref": "SNT-KNW-001",
           "title": "Architecture et modèle de menace",
           "priority": "P0",
-          "roadmapSprint": "S0",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S0"
         },
         {
           "ref": "SNT-KNW-002",
           "title": "Droits, anonymisation et politique de publication",
           "priority": "P0",
-          "roadmapSprint": "S0",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S0"
         },
         {
           "ref": "SNT-KNW-003",
           "title": "Référentiel versionné et preuves",
           "priority": "P1",
-          "roadmapSprint": "S1",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S1"
         },
         {
           "ref": "SNT-KNW-004",
           "title": "Isolation maître/client/mutualisé",
           "priority": "P1",
-          "roadmapSprint": "S1",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S1"
         },
         {
           "ref": "SNT-KNW-005",
           "title": "API recherche OpenAPI et OAuth2",
           "priority": "P1",
-          "roadmapSprint": "S2",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S2"
         },
         {
           "ref": "SNT-KNW-006",
           "title": "Quotas, audit et anti-extraction",
           "priority": "P1",
-          "roadmapSprint": "S2",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S2"
         },
         {
           "ref": "SNT-KNW-007",
           "title": "Diagnostic et recommandations contextualisées",
           "priority": "P1",
-          "roadmapSprint": "S3",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S3"
         },
         {
           "ref": "SNT-KNW-008",
           "title": "Tests et analyse de régression",
           "priority": "P1",
-          "roadmapSprint": "S3",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S3"
         },
         {
           "ref": "SNT-KNW-009",
           "title": "Contributions consenties et qualification",
           "priority": "P1",
-          "roadmapSprint": "S4",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S4"
         },
         {
           "ref": "SNT-KNW-010",
           "title": "Abonnements et intégration MERCURE",
           "priority": "P1",
-          "roadmapSprint": "S5",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S5"
         },
         {
           "ref": "SNT-KNW-011",
           "title": "Connecteurs IDE et agents IA",
           "priority": "P1",
-          "roadmapSprint": "S6",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S6"
         },
         {
           "ref": "SNT-KNW-012",
           "title": "Plan de qualification sécurité et non-divulgation",
           "priority": "P0",
-          "roadmapSprint": "S0",
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
-          "source": "sentinelle/backlog/knowledge.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/cbf3cc0ca929a27f2663ad020d514142be43ef5b/backlog/knowledge.json",
+          "roadmapLabel": "S0"
         },
         {
           "ref": "PQC-READY-001",
@@ -2246,7 +2246,7 @@ export const portfolioRegistry = {
           "title": "Reproduction and regression baseline",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-007",
@@ -2254,7 +2254,7 @@ export const portfolioRegistry = {
           "title": "Independent qualification and knowledge reuse",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-011",
@@ -2262,7 +2262,7 @@ export const portfolioRegistry = {
           "title": "End-to-end isolation and failure campaign",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-09",
@@ -2271,7 +2271,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-11",
@@ -2280,7 +2280,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "priority": "P1",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-12",
@@ -2289,7 +2289,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 3,
           "priority": "P1",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -2997,93 +2997,99 @@ export const portfolioRegistry = {
           "ref": "REG-ANG-001",
           "title": "Initialisation Angular TypeScript",
           "priority": "P0",
-          "roadmapSprint": "S0",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "done",
-          "source": "regula/backlog/angular.json",
-          "evidence": "PASS technique limité; runs 53166420628/53166420630; artefact 18412452833 contrôlé"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/regula/actions/runs/53166420628",
+          "roadmapLabel": "S0",
+          "auditAcceptance": "Note historique du registre (portée à respecter) : PASS technique limité; runs 53166420628/53166420630; artefact 18412452833 contrôlé"
         },
         {
           "ref": "REG-ANG-002",
           "title": "Socle UX et navigation",
           "priority": "P0",
-          "roadmapSprint": "S0",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "done",
-          "source": "regula/backlog/angular.json",
-          "evidence": "PASS UX limité, runs 53166949122/53166949109, artefact 18413160507 vérifié"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/regula/actions/runs/53166949122",
+          "roadmapLabel": "S0",
+          "auditAcceptance": "Note historique du registre (portée à respecter) : PASS UX limité, runs 53166949122/53166949109, artefact 18413160507 vérifié"
         },
         {
           "ref": "REG-ANG-003",
           "title": "API REST OpenAPI",
           "priority": "P0",
-          "roadmapSprint": "S0",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "done",
-          "source": "REGULA scoped API PASS, run 53170069466; Sentinelle verdict 5042817; local archive verification not independently established"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "roadmapLabel": "S0",
+          "auditAcceptance": "Note historique du registre (portée à respecter) : REGULA scoped API PASS, run 53170069466; Sentinelle verdict 5042817; local archive verification not independently established",
+          "evidence": "https://github.com/nicolasschirmer-lab/regula/actions/runs/53170069466"
         },
         {
           "ref": "REG-ANG-004",
           "title": "Intégration CITADEL",
           "priority": "P0",
-          "roadmapSprint": "S0",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "in-progress",
-          "source": "REGULA candidate 7adaee5, CI 53174000188: SENTINELLE PASS 62/62 scoped API/security/simulated integration; real CITADEL/TLS, durable administration and business data isolation pending; archive bytes not independently inspected."
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "roadmapLabel": "S0",
+          "auditAcceptance": "Note historique du registre (portée à respecter) : REGULA candidate 7adaee5, CI 53174000188: SENTINELLE PASS 62/62 scoped API/security/simulated integration; real CITADEL/TLS, durable administration and business data isolation pending; archive bytes not independently inspected.",
+          "evidence": "https://github.com/nicolasschirmer-lab/regula/actions/runs/53174000188"
         },
         {
           "ref": "REG-ANG-005",
           "title": "Tableau de bord réglementaire",
           "priority": "P1",
-          "roadmapSprint": "S1",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "roadmapLabel": "S1"
         },
         {
           "ref": "REG-ANG-006",
           "title": "Consultation du corpus",
           "priority": "P1",
-          "roadmapSprint": "S1",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "roadmapLabel": "S1"
         },
         {
           "ref": "REG-ANG-007",
           "title": "Comparateur réglementaire",
           "priority": "P1",
-          "roadmapSprint": "S1",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "roadmapLabel": "S1"
         },
         {
           "ref": "REG-ANG-008",
           "title": "Administration des règles",
           "priority": "P1",
-          "roadmapSprint": "S1",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "roadmapLabel": "S1"
         },
         {
           "ref": "REG-ANG-009",
           "title": "Migration progressive JavaScript vers TypeScript",
           "priority": "P1",
-          "roadmapSprint": "S1-S2",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "roadmapLabel": "S1-S2"
         },
         {
           "ref": "REG-ANG-010",
           "title": "Qualification SENTINELLE",
           "priority": "P0",
-          "roadmapSprint": "transverse",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
           "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/7d92497c1525bb4f0b4cc257b2358d5089fd648d/backlog/angular.json",
+          "roadmapLabel": "transverse"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -3446,7 +3452,7 @@ export const portfolioRegistry = {
           "title": "Intervention supervision",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-13",
@@ -3455,7 +3461,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 4,
           "priority": "P1",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -4024,7 +4030,7 @@ export const portfolioRegistry = {
           "title": "Impact analysis and isolated patch",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-08",
@@ -4033,7 +4039,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -4120,7 +4126,7 @@ export const portfolioRegistry = {
           "title": "Detection and incident evidence",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-03",
@@ -4129,7 +4135,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 0,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -5159,7 +5165,7 @@ export const portfolioRegistry = {
           "title": "Temporary scoped intervention access",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-07",
@@ -5168,7 +5174,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         }
       ]
     },
@@ -5588,7 +5594,7 @@ export const portfolioRegistry = {
           "title": "Financial preflight",
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-04",
@@ -5597,7 +5603,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "priority": "P0",
           "status": "En cours — CI 9/9 devis, 15/15 non-régression ; persistance et qualification indépendante restantes",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json",
           "evidence": "https://github.com/nicolasschirmer-lab/mercure/actions/runs/53180223532"
         },
         {
@@ -5607,7 +5613,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "priority": "P0",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-14",
@@ -5616,7 +5622,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 4,
           "priority": "P1",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         },
         {
           "ref": "SH-TEC-15",
@@ -5625,7 +5631,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 5,
           "priority": "P1",
           "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
         }
       ]
     },
@@ -6106,7 +6112,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-0-002",
@@ -6115,7 +6121,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-0-003",
@@ -6124,7 +6130,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-0-004",
@@ -6133,7 +6139,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-0-005",
@@ -6142,7 +6148,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-1-001",
@@ -6151,7 +6157,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-1-002",
@@ -6160,7 +6166,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-1-003",
@@ -6169,7 +6175,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-1-004",
@@ -6178,7 +6184,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-1-005",
@@ -6187,7 +6193,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-2-001",
@@ -6196,7 +6202,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-2-002",
@@ -6205,7 +6211,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-2-003",
@@ -6214,7 +6220,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-2-004",
@@ -6223,7 +6229,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-2-005",
@@ -6232,7 +6238,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-3-001",
@@ -6241,7 +6247,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-3-002",
@@ -6250,7 +6256,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-3-003",
@@ -6259,7 +6265,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-3-004",
@@ -6268,7 +6274,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-3-005",
@@ -6277,7 +6283,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-4-001",
@@ -6286,7 +6292,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-4-002",
@@ -6295,7 +6301,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-4-003",
@@ -6304,7 +6310,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-4-004",
@@ -6313,7 +6319,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-4-005",
@@ -6322,7 +6328,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-5-001",
@@ -6331,7 +6337,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-5-002",
@@ -6340,7 +6346,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-5-003",
@@ -6349,7 +6355,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-5-004",
@@ -6358,7 +6364,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         },
         {
           "ref": "FAC-5-005",
@@ -6367,9 +6373,11 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié",
           "criteria": "Critères détaillés à définir avant implémentation",
-          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
         }
-      ]
+      ],
+      "coverage": "documented",
+      "source": "https://github.com/nicolasschirmer-lab/factelia/blob/116f051ff9697823d840d2fe9b03a141b29a0d08/backlog/factelia.json"
     }
   ]
 };

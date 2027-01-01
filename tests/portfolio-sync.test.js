@@ -29,9 +29,9 @@ test('source criteria optional but nonempty and missing marker validated',()=>{c
 test('published catalog remains valid after future automatic refreshes',()=>{assert.equal(validateRegistry(portfolioRegistry),portfolioRegistry);assert.ok(portfolioRegistry.projects.some(p=>p.id==='regula'&&p.items.some(x=>x.ref==='REG-001')));});
 
 test('refresh preserves roadmap metadata and external professional project',()=>{
- const p=prior(),entry=p.projects.find(x=>x.id==='regula').items[0];entry.roadmapSprint=2;entry.owner='Architecte';
+ const p=prior(),entry=p.projects.find(x=>x.id==='regula').items[0];entry.roadmapSprint=2;entry.roadmapLabel='S2';entry.owner='Architecte';
  const external=structuredClone(portfolioRegistry.projects.find(x=>x.id==='site-professionnel'));p.projects.push(external);
- const a=reconcileRegistry(p,bundle());const item=a.registry.projects.find(x=>x.id==='regula').items[0];assert.equal(item.roadmapSprint,2);assert.equal(item.owner,'Architecte');assert.equal(item.title,'Source');assert.deepEqual(a.registry.projects.at(-1),external);assert.ok(a.report.unmanaged.includes('site-professionnel'));assert.equal(reconcileRegistry(a.registry,bundle()).report.status,'UNCHANGED');
+ const a=reconcileRegistry(p,bundle());const item=a.registry.projects.find(x=>x.id==='regula').items[0];assert.equal(item.roadmapSprint,2);assert.equal(item.roadmapLabel,'S2');assert.equal(item.owner,'Architecte');assert.equal(item.title,'Source');assert.deepEqual(a.registry.projects.at(-1),external);assert.ok(a.report.unmanaged.includes('site-professionnel'));assert.equal(reconcileRegistry(a.registry,bundle()).report.status,'UNCHANGED');
 });
 
 test('legacy bundle preserves blocker qualification and replay is idempotent',()=>{const p=prior();const row={ref:'ANO-MAE-BLOCK-001',title:'Bascule',priority:'P1',status:'Correction prototype',source:gh+'/issues/29'};p.projects.find(x=>x.id==='maestro').items.push(row);const a=reconcileRegistry(p,bundle());assert.deepEqual(a.registry.projects.find(x=>x.id==='maestro').items.find(x=>x.ref===row.ref),row);assert.equal(reconcileRegistry(a.registry,bundle()).report.status,'UNCHANGED');});
