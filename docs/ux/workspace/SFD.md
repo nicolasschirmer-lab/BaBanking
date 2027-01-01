@@ -1,0 +1,2 @@
+# SFD — BA Workspace
+Sélection projet autorisé; afficher modules autorisés et disponibles, états chargement/vide/erreur/indisponible, accès direct contrôlé serveur. Changement projet avec garde brouillon; fil Ariane, recherche, favoris et activité. Mobile navigation compacte, tablette adaptable, PC latérale. Aucun faux indicateur, données manquantes distinctes de zéro. Catalogue stable appId/moduleId, libellés branding indépendants. Tests parcours par profil, tenant et écran.
