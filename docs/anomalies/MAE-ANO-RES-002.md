@@ -1,0 +1,2 @@
+# MAE-ANO-RES-002
+Candidate 1ac9323eb2423a7ddc9ee97b63cba6e2fe7c62cb; run 53158018124 failed at concurrency.sh line 19 due to escaped shell quotes. Node tests, migrations and resource_leases.sql passed; later SQL tests skipped. Correction 01d681cee876d2092f2f8ec7b829972c5919a702 removes erroneous escapes. Status: corrected, qualification pending fresh CI; no merge or deployment.
