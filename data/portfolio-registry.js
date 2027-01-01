@@ -1118,65 +1118,65 @@ export const portfolioRegistry = {
   "ref": "SNT-UNI-001",
   "title": "Refactoring du moteur de décision",
   "priority": "P0",
-  "status": "Planifié / suivi dans backlog Sentinelle",
+  "status": "Qualifié sur deux pilotes — révision 37723da",
   "roadmapSprint": 0,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1dbe23198e7d64898060de093f15928a12f5a584/backlog/universal-qualification.json"
+  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
 },
 {
   "ref": "SNT-UNI-002",
   "title": "Référentiel universel de qualification",
   "priority": "P0",
-  "status": "Planifié / suivi dans backlog Sentinelle",
+  "status": "Qualifié sur périmètres pilotes — généralisation S1",
   "roadmapSprint": 0,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1dbe23198e7d64898060de093f15928a12f5a584/backlog/universal-qualification.json"
+  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
 },
 {
   "ref": "SNT-UNI-003",
   "title": "Profils configurables par projet",
   "priority": "P0",
-  "status": "Planifié / suivi dans backlog Sentinelle",
+  "status": "Validé — deux profils pilotes",
   "roadmapSprint": 0,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1dbe23198e7d64898060de093f15928a12f5a584/backlog/universal-qualification.json"
+  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
 },
 {
   "ref": "SNT-UNI-004",
   "title": "Non-régression MODELION",
   "priority": "P0",
-  "status": "Planifié / suivi dans backlog Sentinelle",
+  "status": "Validé — run 53084025588",
   "roadmapSprint": 0,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1dbe23198e7d64898060de093f15928a12f5a584/backlog/universal-qualification.json"
+  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
 },
 {
   "ref": "SNT-UNI-005",
   "title": "Qualification indépendante MERCURE",
   "priority": "P0",
-  "status": "Campagne statique MERCURE positive ; revue finale en attente",
+  "status": "PASS_STATIC_SCOPE — run 53084025611",
   "roadmapSprint": 1,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1dbe23198e7d64898060de093f15928a12f5a584/backlog/universal-qualification.json"
+  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
 },
 {
   "ref": "SNT-UNI-006",
   "title": "Intégration BA Banking Assistant",
   "priority": "P1",
-  "status": "Planifié / suivi dans backlog Sentinelle",
+  "status": "Intégration registre validée — BA 9061345, quatre CI positives ; automatisation S1",
   "roadmapSprint": 1,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1dbe23198e7d64898060de093f15928a12f5a584/backlog/universal-qualification.json"
+  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
 },
 {
   "ref": "SNT-UNI-007",
   "title": "Capitalisation transverse des anomalies",
   "priority": "P1",
-  "status": "Planifié / suivi dans backlog Sentinelle",
+  "status": "Deux anomalies capitalisées — automatisation restante",
   "roadmapSprint": 2,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1dbe23198e7d64898060de093f15928a12f5a584/backlog/universal-qualification.json"
+  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
 },
 {
   "ref": "SNT-UNI-008",
   "title": "Tableau de bord multiprojet",
   "priority": "P1",
-  "status": "Planifié / suivi dans backlog Sentinelle",
+  "status": "Planifié",
   "roadmapSprint": 2,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1dbe23198e7d64898060de093f15928a12f5a584/backlog/universal-qualification.json"
+  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
 }, 
         {
           "ref": "SNT-01",
