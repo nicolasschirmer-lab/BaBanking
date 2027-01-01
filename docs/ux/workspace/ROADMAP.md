@@ -1,0 +1,2 @@
+# BA Workspace — roadmap
+S0 audit parité et architecture information WS01–02; S1 shell Angular et catalogue WS03–04; S2 SSO droits WS05; S3 besoins conception données WS06; S4 recette anomalies WS07; S5 expertise conformité WS08; S6 livrables pilotage assistant WS09–10; S7 branding WS11; S8 migration et qualification WS12. Dépendances réelles à vérifier, pas de dates promises. Complète UX #46 et ANO #61; aucune fusion/dépense/déploiement.
