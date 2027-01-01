@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 71,
+  "revision": 72,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2692,6 +2692,60 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "REG-FIS-001",
+          "title": "Référentiel fiscal France indépendants",
+          "criteria": "Sources officielles, millésime, dates d'effet, provenance et validation indépendante",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "REG-FIS-002",
+          "title": "Éligibilité par régime et statut",
+          "criteria": "Micro, réel BIC/BNC, IR/IS; données manquantes = indéterminé",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "REG-FIS-003",
+          "title": "Catalogue fiscal versionné",
+          "criteria": "Charges, amortissements, TVA, crédits, réductions, exonérations; distinguer chaque effet",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "REG-FIS-004",
+          "title": "API règles et justification",
+          "criteria": "OpenAPI, version de règle, preuves, scopes, tenant, PQC-READY",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "REG-FIS-005",
+          "title": "Veille et régression fiscale",
+          "criteria": "Analyse d'impact, qualification avant publication, historique reproductible",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "REG-FIS-006",
+          "title": "Pack autonome réglementaire",
+          "criteria": "Déploiement sans MERCURE ni BA, export et fournisseur substituable",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -5067,6 +5121,60 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "criteria": "Cas limites seuils, reports, non-éligibilité, règle indisponible, doublons, arrondis, PQC-READY",
           "source": "https://github.com/nicolasschirmer-lab/mercure/blob/db12c68c5764db09b9ed374db90bc1647d8bc239/docs/architecture/ADR-TAX-001.md"
+        },
+        {
+          "ref": "MER-FIS-001",
+          "title": "Moteur fiscal générique",
+          "criteria": "Calcul déterministe décimal, plafonds, périodes, arrondis, règles injectées qualifiées",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/779bf236d031f1f4a9b5aa172ba3f0dc67b63993/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "MER-FIS-002",
+          "title": "Simulation indépendant",
+          "criteria": "Micro/réel, IR/IS distincts, charges, TVA, amortissement et cotisations sans double comptage",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/779bf236d031f1f4a9b5aa172ba3f0dc67b63993/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "MER-FIS-003",
+          "title": "Comparateur scénarios fiscaux",
+          "criteria": "Avant/après, flux datés, incertitude, aucun conseil définitif",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/779bf236d031f1f4a9b5aa172ba3f0dc67b63993/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "MER-FIS-004",
+          "title": "API fiscale autonome",
+          "criteria": "Contrat versionné, fournisseur REGULA ou compatible, refus si règle inconnue",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/779bf236d031f1f4a9b5aa172ba3f0dc67b63993/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "MER-FIS-005",
+          "title": "Console Angular et packs",
+          "criteria": "Entitlements serveur, profils indépendants/entreprises/agriculture/mécénat/banque/API",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/779bf236d031f1f4a9b5aa172ba3f0dc67b63993/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "MER-FIS-006",
+          "title": "Qualification et packaging",
+          "criteria": "Tests standalone et combinés, isolation, export, compatibilité, PQC-READY",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/779bf236d031f1f4a9b5aa172ba3f0dc67b63993/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
         }
       ]
     },
