@@ -1,0 +1,2 @@
+# PV de qualification — modèle
+NOT_RUN / NO_GO. Renseigner commit, digest build, environnement, scénarios, preuves, anomalies, verdict indépendant Sentinelle #20. Aucun résultat présumé. Publication distinctement autorisée par sponsor.
