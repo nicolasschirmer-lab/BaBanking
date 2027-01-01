@@ -10,3 +10,6 @@ Risques ouverts : propriétaire SECURITY DEFINER à privilèges minimaux, preuve
 
 ## Restricted function ownership
 Migration 011 transfers eight SECURITY DEFINER functions to a NOLOGIN, non-superuser role with explicit table permissions and no schema CREATE after migration. Candidate eb9e773a2451dfcc04b13e94be2682032eda1f0a: dedicated CI 53160137874, Angular 53160137904, regression 53160137975 and browser 53160138064 all PASS. Independent qualification and real runner remain pending. Historical orphan leases remain held; no automatic release on TTL. No merge or deployment.
+
+## Orphan assessment
+Candidate 0cd7073c83a05ed9581ae74301abd7cb99be2aa1: dedicated CI 53160582524, regression 53160582587, browser 53160582514, Angular 53160582706 all PASS. The read-only adapter and assessment service hold every historical orphan, even on verified STOPPED observation. Next design: durable evidence bound to token/work/agent/environment and execution identity, independent authorization, replay protection, audit, atomic recheck and release. No release on expiry or caller boolean. Real observer and independent Sentinelle qualification pending. No merge/deployment.
