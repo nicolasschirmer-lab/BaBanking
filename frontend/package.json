@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "scripts": {
     "build": "ng build",
-    "start": "ng serve"
+    "start": "ng serve",
+    "test:e2e": "playwright test",
+    "test:unit": "node --test tests/project-store.test.mjs tests/project-metadata.test.mjs tests/project-archive.test.mjs"
   },
   "dependencies": {
     "@angular/core": "^21.0.0",
@@ -19,6 +21,7 @@
     "@angular/build": "^21.0.0",
     "@angular/compiler": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
-    "typescript": "~5.9.0"
+    "typescript": "~5.9.0",
+    "@playwright/test": "^1.51.1"
   }
 }
