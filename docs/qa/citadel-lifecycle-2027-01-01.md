@@ -1,0 +1,11 @@
+# CITADEL — Préqualification CIT-008 / CIT-009, cycle de vie
+Date : 2027-01-01. PR CITADEL #25, commit f9b6a60f0f04907a63f7e17824eb3e32adf9469c, branche candidate non fusionnée.
+- ADR-005 : deux capacités SQL distinctes, éditeur et cycle de vie, EXECUTE seul, propriétaires NOLOGIN et droits UPDATE limités à name ou active ; UUID stable. Permissions plateforme distinctes pour nom, suspension et réactivation.
+- RLS runtime : tenant suspendu et adhésions invisibles après commit visible, autre tenant non affecté. Réactivation conserve les adhésions. Renommage par opérateur plateforme autorisé pendant suspension sans modifier l'état.
+- 29/29 tests Node locaux, dont contrôle de non-exposition HTTP et erreurs transactionnelles. Test SQL PostgreSQL et intégration Node/pg élargis aux quatre identités CI distinctes. Pas de base production.
+- Catalogue rev46 → rev47 : 18 projets et 421 éléments préservés (48 PBI CITADEL + epic). 8 statuts actualisés et liens immuables. CIT-012, CIT-020 et CIT-021 restent en cours ; aucun PBI clos.
+- CI BA du précédent commit 54258537b85c4944171d09c76d4d1d6e89c786b3 : workflows PR non-régression et navigateur SUCCESS (https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53074101457, https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53074101256).
+- Réserves : une suspension ne révoque pas globalement sessions, jetons, caches, fichiers, files de jobs, transactions déjà en cours ni données d'autres applications. Aucune exposition HTTP sans OIDC, CSRF, audit durable et idempotence. Revue indépendante Sentinelle à réaliser. NO-GO fusion ou publication.
+- CI CITADEL PostgreSQL PR https://github.com/nicolasschirmer-lab/citadel/actions/runs/53074578734 : migration 004, tests SQL d'isolation, provisionnement et cycle de vie SUCCESS. Job 164349767866 : 2 tests Node/pg réels, 2 réussis, 0 échec. Le test démontre modification, suspension, refus du contexte obsolète, absence d'impact sur un autre tenant et réactivation.
+- CI CITADEL Node/Angular/audits PR https://github.com/nicolasschirmer-lab/citadel/actions/runs/53074578759 : trois jobs SUCCESS.
+- Registre 47 : 164/164 tests Node + 39/39 Python locaux ; validation du catalogue Python réussie. CI BA du nouveau commit en attente à la date de ce rapport. Aucun statut de qualification indépendante.
