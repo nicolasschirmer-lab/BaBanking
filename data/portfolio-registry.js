@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 72,
+  "revision": 73,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -703,6 +703,141 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "REF-TRANS-001",
+          "title": "Inventaire des dépôts, branches et commits",
+          "priority": "P0",
+          "roadmapSprint": "R0",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-002",
+          "title": "Audit statique et dépendances des 20 projets",
+          "priority": "P0",
+          "roadmapSprint": "R0",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-003",
+          "title": "Mesure IQC initiale et écarts DA/DCT",
+          "priority": "P1",
+          "roadmapSprint": "R0",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-004",
+          "title": "CITADEL : chaîne OIDC et isolation",
+          "priority": "P0",
+          "roadmapSprint": "R1",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-005",
+          "title": "MERCURE : autorisation sponsor incontournable",
+          "priority": "P0",
+          "roadmapSprint": "R1",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-006",
+          "title": "MAESTRO : cycle durable et suppression interfaces historiques",
+          "priority": "P0",
+          "roadmapSprint": "R1",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-007",
+          "title": "SENTINELLE : intégrité des preuves",
+          "priority": "P0",
+          "roadmapSprint": "R1",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-008",
+          "title": "Autonomie des briques et migration MAESTRO",
+          "priority": "P1",
+          "roadmapSprint": "R2",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-009",
+          "title": "Contrats API versionnés et tests de contrat",
+          "priority": "P1",
+          "roadmapSprint": "R2",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-010",
+          "title": "Convergence Angular et suppression des doublons",
+          "priority": "P1",
+          "roadmapSprint": "R2",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-011",
+          "title": "Isolation fixtures et gestion des erreurs",
+          "priority": "P1",
+          "roadmapSprint": "R3",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-012",
+          "title": "MODÉLION : intégrité relationnelle",
+          "priority": "P1",
+          "roadmapSprint": "R3",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-013",
+          "title": "Complexité, observabilité et performance",
+          "priority": "P2",
+          "roadmapSprint": "R3",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-014",
+          "title": "Qualification indépendante et non-régression",
+          "priority": "P0",
+          "roadmapSprint": "R4",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
+        },
+        {
+          "ref": "REF-TRANS-015",
+          "title": "IQC avant/après et synchronisation documentaire",
+          "priority": "P1",
+          "roadmapSprint": "R4",
+          "criteria": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion.",
+          "status": "planned",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/refactoring-transversal.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
