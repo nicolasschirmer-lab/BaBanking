@@ -1,0 +1,75 @@
+{
+  "date": "2027-01-01",
+  "anomalies": [
+    {
+      "ref": "REF-ANO-001",
+      "priority": "P1",
+      "project": "BA Banking",
+      "finding": "24 branches retournées; cartographier les branches actives et historiques",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-002",
+      "priority": "P1",
+      "project": "MAESTRO",
+      "finding": "Migration autonome à vérifier; manifeste absent sur branche migration",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-003",
+      "priority": "P1",
+      "project": "NOVA",
+      "finding": "Aucune branche retournée; vérifier accès et initialisation",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-004",
+      "priority": "P1",
+      "project": "Bank Fees Control",
+      "finding": "Aucune branche retournée; vérifier accès et initialisation",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-005",
+      "priority": "P1",
+      "project": "IQC",
+      "finding": "Dépôt accessible absent du registre comme projet distinct",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-006",
+      "priority": "P1",
+      "project": "Cash Control",
+      "finding": "Aucune branche retournée",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-007",
+      "priority": "P1",
+      "project": "Factor Optimizer",
+      "finding": "Aucune branche retournée",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-008",
+      "priority": "P2",
+      "project": "Tristan Must Die",
+      "finding": "Aucune branche retournée; périmètre à arbitrer",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-009",
+      "priority": "P1",
+      "project": "ARCANA Quiz",
+      "finding": "Correspondance dépôt à établir",
+      "status": "investigation-required"
+    },
+    {
+      "ref": "REF-ANO-010",
+      "priority": "P1",
+      "project": "Ba-BankingTest",
+      "finding": "Responsabilité et dépendances à clarifier",
+      "status": "investigation-required"
+    }
+  ]
+}
