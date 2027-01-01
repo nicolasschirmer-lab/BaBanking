@@ -59,3 +59,6 @@ Le [livret transverse des environnements et déploiements](LIVRET-ENVIRONNEMENTS
 
 ## RT-014 / TECH-IND-006 — suivi du pilote DevSecOps
 01/01/2027 : préflight Architecte V0.1, puis pilote BA Banking Assistant sur une branche dédiée dérivée du candidat R85. Dépendances navigateur verrouillées à version constante, inventaire CycloneDX dérivé du lockfile et SCA prévue dans la CI existante. Voir [rapport de pilote](../qa/tech-ind-006-baba-pilot.md). GO technique local limité ; installation réelle, CI navigateur/SCA, SAST et qualification indépendante restent à confirmer. Aucune modification du candidat R84 en REC ni du registre opérationnel, aucune fusion, aucun déploiement.
+
+## RT-014 / TECH-IND-006 — correction de l'approvisionnement CI
+01/01/2027 : analyse statique ciblée Architecte, six références d'actions CI par tags majeurs repérées. [Correctif sur branche dédiée](../qa/tech-ind-006-action-pins.md) : épinglage SHA complet de quatre actions officielles, checkout sans conservation du credential. 235 tests locaux réussis ; CI et visa Sentinelle à rejouer sur le nouveau candidat. Ne pas modifier le candidat R84 ni réattribuer les preuves du précédent SHA.
