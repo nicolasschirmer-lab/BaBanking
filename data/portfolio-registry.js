@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 84,
+  "revision": 85,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -3397,10 +3397,10 @@ export const portfolioRegistry = {
           "title": "Raccordement de l’identité centrale Citadelle",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Persistance PostgreSQL en REC validée : 50 tests Node, 4 intégrations PG, chaîne 7/7 ; fournisseur OIDC/MFA réel, BFF et visa indépendant restent à réaliser",
+          "status": "BFF REC : 59/59 tests Node + 8/8 HTTP réel Citadelle/Maestro avec identité synthétique. OIDC/MFA réel, issuance cookie, audit et visa indépendant restent à réaliser.",
           "criteria": "Code flow OIDC/PKCE/state, MFA fournisseur, BFF cookies, sessions et droits révocables durables, audit opérationnel ; qualification indépendante complète.",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/beacff7e89e6aabb17f33eacf262ee3f8479409d/docs/ATLAS-IDENTITY-PERSISTENCE-REC.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/29e9061e258d1ad73799a53d8e2db99c529c9e4a/docs/design/ATL-009.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/atlas/blob/29e9061e258d1ad73799a53d8e2db99c529c9e4a/docs/qualification/ATL-009.md"
         },
         {
           "ref": "API-EXT-001",
