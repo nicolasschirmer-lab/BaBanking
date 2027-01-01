@@ -1,0 +1,2 @@
+# STD SHOWCASE
+Contrôler absence secrets, modules privés, URL internes, sourcemaps sensibles, requêtes externes non autorisées; navigation CV/Portfolio, reset, données fictives, clavier, WCAG AA, mobile tablette PC, erreurs et performance. Tests non exécutés. Critères quantitatifs performance à définir après baseline.
