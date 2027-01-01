@@ -1,0 +1,16 @@
+BEGIN;
+CREATE ROLE maestro_function_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT;
+GRANT USAGE, CREATE ON SCHEMA maestro TO maestro_function_owner;
+GRANT SELECT, INSERT, UPDATE, DELETE ON maestro.resource_lease TO maestro_function_owner;
+GRANT SELECT, INSERT, UPDATE ON maestro.execution_state TO maestro_function_owner;
+GRANT USAGE ON SEQUENCE maestro.resource_lease_token_seq TO maestro_function_owner;
+ALTER FUNCTION maestro.acquire_lease(text,text,text,integer) OWNER TO maestro_function_owner;
+ALTER FUNCTION maestro.release_lease(bigint,text,boolean) OWNER TO maestro_function_owner;
+ALTER FUNCTION maestro.register_execution(bigint,text) OWNER TO maestro_function_owner;
+ALTER FUNCTION maestro.transition_execution(bigint,bigint,text,text) OWNER TO maestro_function_owner;
+ALTER FUNCTION maestro.release_stopped_execution(bigint,bigint,text) OWNER TO maestro_function_owner;
+ALTER FUNCTION maestro.pending_executions(bigint,integer) OWNER TO maestro_function_owner;
+ALTER FUNCTION maestro.orphan_reservations(bigint,integer) OWNER TO maestro_function_owner;
+ALTER FUNCTION maestro.acquire_registered_lease(text,text,text,integer) OWNER TO maestro_function_owner;
+REVOKE CREATE ON SCHEMA maestro FROM maestro_function_owner;
+COMMIT;
