@@ -1,0 +1,3 @@
+import {Component,input} from '@angular/core';
+@Component({selector:'baba-status',standalone:true,template:`<div [attr.role]="kind()==='error'?'alert':'status'" [attr.data-kind]="kind()"><strong>{{kind()==='error'?'Erreur':kind()==='success'?'Succès':'Information'}}</strong> — {{message()}}</div>`,styles:[`div{padding:12px;border:1px solid currentColor;border-radius:8px;overflow-wrap:anywhere}div[data-kind=error]{border-inline-start:5px solid #dc2626}div[data-kind=success]{border-inline-start:5px solid #16a34a}`]})
+export class StatusMessage {readonly kind=input<'error'|'success'|'info'>('info');readonly message=input.required<string>();}
