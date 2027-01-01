@@ -16,7 +16,7 @@ export function createPostgresExecutionState(client) {
    const t=token(row.token);
    if(BigInt(t)<=previous)throw new Error('Unordered recovery page');
    previous=BigInt(t);
-   if(typeof row.revision!=='string'||!/^\\d+$/.test(row.revision))throw new Error('Invalid recovery revision');
+   if(typeof row.revision!=='string'||!/^[0-9]+$/.test(row.revision))throw new Error('Invalid recovery revision');
    const rev=revision(Number(row.revision));
    if(typeof row.lease_present!=='boolean'||!['RESERVED','STARTING','RUNNING','STOPPING','STOPPED','RECONCILIATION_REQUIRED'].includes(row.state))throw new Error('Invalid recovery state');
    return {token:t,workId:id(row.work_id),executionId:row.execution_id===null?null:id(row.execution_id),state:row.state,revision:rev,leasePresent:row.lease_present,updatedAt:row.updated_at};
