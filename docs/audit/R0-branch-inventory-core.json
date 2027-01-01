@@ -1,0 +1,93 @@
+{
+  "date": "2027-01-01",
+  "repositories": [
+    {
+      "name": "BaBanking",
+      "branches": [
+        "develop",
+        "feature/maestro-016-rollback-plan",
+        "feature/maestro-020-delegation",
+        "feature/maestro-angular-foundation",
+        "feature/maestro-convergence",
+        "feature/maestro-mission-mandate",
+        "feature/maestro-mission-recovery",
+        "feature/maestro-registry",
+        "feature/portfolio-registry",
+        "feature/regula-engine",
+        "fix/29-blocker-fallback",
+        "foundation/maestro-governance",
+        "main",
+        "qa/browser-recette",
+        "qa/consolidation",
+        "qa/maestro-browser-20261231-1606",
+        "qa/maestro-browser-evidence-20261231",
+        "qa/maestro-contract-realignment",
+        "qa/qualification-v2",
+        "qualification/maestro-ci-20261231",
+        "sentinelle/multiprojet-increment-01",
+        "sentinelle/multiprojet-increment-02",
+        "sentinelle/multiprojet-increment-03",
+        "sentinelle/storage-integrity"
+      ],
+      "cursor": "MjQ"
+    },
+    {
+      "name": "maestro",
+      "branches": [
+        "main",
+        "migration/maestro-v2"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "citadel",
+      "branches": [
+        "feature/backend-liveness",
+        "feature/s0-foundation",
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "NA"
+    },
+    {
+      "name": "mercure",
+      "branches": [
+        "feature/s0-foundation",
+        "main"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "sentinelle",
+      "branches": [
+        "feature/modelion-rec-pilot",
+        "feature/universal-qualification",
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "NA"
+    },
+    {
+      "name": "atlas",
+      "branches": [
+        "feature/atlas-sprint-0",
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "Mw"
+    },
+    {
+      "name": "argos",
+      "branches": [
+        "feature/arg-002-architecture",
+        "main"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "novva",
+      "branches": [],
+      "cursor": null
+    }
+  ]
+}
