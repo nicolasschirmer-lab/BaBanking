@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 68,
+  "revision": 69,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -1181,6 +1181,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "GW-PQC-INT-001",
+          "title": "Intégration Quantum Gateway — Maestro",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -1999,6 +2008,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "GW-PQC-INT-001",
+          "title": "Intégration Quantum Gateway — Sentinelle",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -2966,6 +2984,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "GW-PQC-INT-001",
+          "title": "Intégration Quantum Gateway — Atlas",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3464,6 +3491,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "GW-PQC-INT-001",
+          "title": "Intégration Quantum Gateway — Architecte",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -4430,6 +4466,114 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "GW-PQC-001",
+          "title": "Architecture de la passerelle",
+          "priority": "P0",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Frontières de confiance et accès direct documentés",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 0
+        },
+        {
+          "ref": "GW-PQC-002",
+          "title": "Routage API",
+          "priority": "P0",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Routes autorisées, refus par défaut, SSRF testé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 0
+        },
+        {
+          "ref": "GW-PQC-003",
+          "title": "Politiques cryptographiques interchangeables",
+          "priority": "P0",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Profils versionnés et fournisseur interchangeable",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 0
+        },
+        {
+          "ref": "GW-PQC-004",
+          "title": "TLS hybride post-quantique",
+          "priority": "P1",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Interopérabilité hybride standardisée démontrée",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 1
+        },
+        {
+          "ref": "GW-PQC-005",
+          "title": "Rotation certificats",
+          "priority": "P1",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Rotation et révocation testées",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 1
+        },
+        {
+          "ref": "GW-PQC-006",
+          "title": "Protection downgrade",
+          "priority": "P1",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Aucun repli silencieux",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 1
+        },
+        {
+          "ref": "GW-PQC-007",
+          "title": "Haute disponibilité",
+          "priority": "P1",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Pannes et reprise testées",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 1
+        },
+        {
+          "ref": "GW-PQC-008",
+          "title": "Console Angular",
+          "priority": "P1",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "RBAC et audit des changements",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 1
+        },
+        {
+          "ref": "GW-PQC-009",
+          "title": "Supervision ARGOS",
+          "priority": "P1",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Alertes sans secrets",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 1
+        },
+        {
+          "ref": "GW-PQC-010",
+          "title": "Qualification SENTINELLE",
+          "priority": "P0",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Preuves indépendantes et non-régression",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 0
+        },
+        {
+          "ref": "GW-PQC-011",
+          "title": "Comptabilisation MERCURE",
+          "priority": "P1",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Mesures et accord sponsor avant dépense",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 1
+        },
+        {
+          "ref": "GW-PQC-012",
+          "title": "Déploiement autonome",
+          "priority": "P1",
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Installation indépendante et contrats versionnés",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json",
+          "roadmapSprint": 1
         }
       ]
     },
@@ -4716,6 +4860,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "GW-PQC-INT-001",
+          "title": "Intégration Quantum Gateway — MERCURE",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
         }
       ]
     },
@@ -4760,6 +4913,15 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "GW-PQC-INT-001",
+          "title": "Intégration Quantum Gateway — ARGOS",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "criteria": "Contrat versionné, autonomie préservée, preuves de qualification et aucun engagement financier non autorisé",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/7e5cb0d8b7b2da40cd6ad497e28a5b81b601ce1a/backlog/quantum-gateway.json"
         }
       ]
     },
