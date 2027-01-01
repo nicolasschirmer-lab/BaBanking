@@ -1,0 +1,3 @@
+# Conception technique — refactoring transversal
+
+R0 : inventorier les 20 projets et figer SHA, branches, outils et preuves; analyser code, dépendances, secrets sans divulgation, couverture, architecture et contrats. R1 : remédier P0. R2 : convergence API et autonomie. R3 : maintenabilité. R4 : qualification indépendante. Chaque anomalie contient projet, SHA, fichier, preuve, gravité, remédiation, PBI, tests et statut. IQC sur 100 : sécurité 25, architecture 20, tests 20, maintenabilité 15, résilience 10, documentation 5, performance 5. Données manquantes = non évalué, jamais zéro implicite. P0 ouvert bloque la qualification. Comparaison avant/après à périmètre constant. Aucun outil payant sans autorisation sponsor.
