@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 64,
+  "revision": 65,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -668,6 +668,14 @@ export const portfolioRegistry = {
           "status": "Implémenté et testé en recette — 64 archives, ancre 58, 61 tests Python ; visa indépendant en attente",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/33",
           "criteria": "Archives exactes, ancre immuable, continuité et journal, lecture explicite, refus et qualification indépendante"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -1129,6 +1137,14 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
           "roadmapSprint": 2,
           "criteria": "Livrable associé à SEC-PQC-004 ; revue et versionnement requis."
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -1813,6 +1829,14 @@ export const portfolioRegistry = {
           "status": "Validé PO — à réaliser",
           "criteria": "Historique sans écrasement, empreintes, isolation, déduplication, restauration par nouvelle version, baselines reproductibles, rétention et purge autorisée.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/f125a3c0c1e29e1eab33b55afa00830cced4cb8d/docs/architecture/ATLAS-ARCHIVING-POLICY.md"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -2426,6 +2450,14 @@ export const portfolioRegistry = {
           "criteria": "API versionnée, quotas, isolation, licences, pilote",
           "status": "Validé PO — à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -2533,6 +2565,14 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/4"
@@ -2702,6 +2742,14 @@ export const portfolioRegistry = {
           "criteria": "Code flow OIDC/PKCE/state, MFA fournisseur, BFF cookies, sessions et droits révocables durables, audit opérationnel ; qualification indépendante complète.",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/beacff7e89e6aabb17f33eacf262ee3f8479409d/docs/ATLAS-IDENTITY-PERSISTENCE-REC.md",
           "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -2746,6 +2794,14 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -2790,6 +2846,14 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -2834,6 +2898,14 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -2878,6 +2950,14 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -2922,6 +3002,14 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3044,6 +3132,14 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
           "roadmapSprint": 4,
           "criteria": "Livrable associé à SEC-PQC-008 ; revue et versionnement requis."
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3088,6 +3184,14 @@ export const portfolioRegistry = {
           "roadmapSprint": 6,
           "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
           "owner": "Architecte"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3460,6 +3564,14 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/docs/STD.md",
           "owner": "Architecte",
           "criteria": "Traçabilité de la qualification Angular"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md"
@@ -3932,6 +4044,14 @@ export const portfolioRegistry = {
           "status": "À réaliser — périmètre validé",
           "source": "https://github.com/nicolasschirmer-lab/citadel/blob/fa856cf39b2a26ac4109f444200b41a0378ba759/backlog/citadel.json",
           "parent": "ARCH-2027-001"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ]
     },
@@ -3950,6 +4070,14 @@ export const portfolioRegistry = {
           "criteria": "Adaptateurs, confidentialité, budgets, évaluation",
           "status": "Validé PO — MVP à développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ]
     },
@@ -3968,6 +4096,14 @@ export const portfolioRegistry = {
           "criteria": "Mesures par tenant, plafonds, alertes",
           "status": "S0 — CI 3/3 et Sentinelle PASS_STATIC_SCOPE (run 53083390654) ; qualification du moteur universel et revue finale en attente ; aucune fusion",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ]
     },
@@ -3986,6 +4122,14 @@ export const portfolioRegistry = {
           "criteria": "Provenance versionnée jusqu'à décision et preuve",
           "status": "Validé PO — MVP à développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ]
     },
@@ -4222,6 +4366,14 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json",
           "evidence": "https://github.com/nicolasschirmer-lab/modelion/actions/runs/53079896359",
           "auditAcceptance": "Échec Chromium constaté au premier run ; état sélectionné explicite et scénario renforcé, rejeu CI 7/7. Clôture indépendante à prononcer."
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ]
     },
@@ -4319,6 +4471,14 @@ export const portfolioRegistry = {
           "status": "17 tests réussis sur incrément RPC — pas de qualification finale",
           "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/docs/QUALIFICATION.md",
           "evidence": "https://github.com/nicolasschirmer-lab/nexus/actions/runs/53095117054"
+        },
+        {
+          "ref": "API-EXT-001",
+          "title": "Autonomie et exposition API externe sécurisée",
+          "priority": "P0",
+          "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
+          "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/README.md"
