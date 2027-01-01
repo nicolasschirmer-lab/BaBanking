@@ -76,6 +76,126 @@
       "title": "End-to-end isolation and failure campaign",
       "priority": "P0",
       "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-01",
+      "owner": "BA Banking Assistant",
+      "title": "API unique et contrat OpenAPI",
+      "roadmapSprint": 0,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-02",
+      "owner": "MAESTRO",
+      "title": "Traitement asynchrone durable",
+      "roadmapSprint": 0,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-03",
+      "owner": "ÉCLAIREUR",
+      "title": "Prédiagnostic borné et couverture contractuelle",
+      "roadmapSprint": 0,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-04",
+      "owner": "MERCURE",
+      "title": "Devis versionné et acceptation horodatée",
+      "roadmapSprint": 1,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-05",
+      "owner": "MERCURE",
+      "title": "Réservation et double autorisation",
+      "roadmapSprint": 1,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-06",
+      "owner": "MAESTRO",
+      "title": "Reprise idempotente après avenant",
+      "roadmapSprint": 1,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-07",
+      "owner": "CITADEL",
+      "title": "Isolation client et accès temporaires",
+      "roadmapSprint": 2,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-08",
+      "owner": "ARCHITECTE",
+      "title": "Correctifs signés et compatibles",
+      "roadmapSprint": 2,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-09",
+      "owner": "SENTINELLE",
+      "title": "Qualification indépendante",
+      "roadmapSprint": 2,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-10",
+      "owner": "MAESTRO",
+      "title": "Déduplication incidents",
+      "roadmapSprint": 2,
+      "priority": "P0",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-11",
+      "owner": "SENTINELLE",
+      "title": "Webhooks sécurisés et livraison",
+      "roadmapSprint": 3,
+      "priority": "P1",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-12",
+      "owner": "SENTINELLE",
+      "title": "Capitalisation consentie",
+      "roadmapSprint": 3,
+      "priority": "P1",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-13",
+      "owner": "ATLAS",
+      "title": "SLA contractuels",
+      "roadmapSprint": 4,
+      "priority": "P1",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-14",
+      "owner": "MERCURE",
+      "title": "Facturation électronique",
+      "roadmapSprint": 4,
+      "priority": "P1",
+      "status": "planned"
+    },
+    {
+      "ref": "SH-TEC-15",
+      "owner": "MERCURE",
+      "title": "ROI et satisfaction",
+      "roadmapSprint": 5,
+      "priority": "P1",
+      "status": "planned"
     }
   ]
 }
