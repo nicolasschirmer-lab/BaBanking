@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 44,
+  "revision": 45,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -3304,18 +3304,18 @@ export const portfolioRegistry = {
           "title": "Initialiser le socle Angular / TypeScript",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Socle présent — build Angular à vérifier",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "status": "Build Angular 22 reproductible, tests locaux et CI build/audit OK — navigateur et Sentinelle en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/docs/QUALIFICATION-CONSOLE-2027-01-01.md"
         },
         {
           "ref": "CIT-002",
           "title": "Initialiser le backend Node.js",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Développé en branche candidate — tests locaux et CI Node/RLS OK ; qualification Sentinelle en attente",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "status": "Développé en branche candidate — tests et CI Node/RLS OK sur incrément précédent ; qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001",
           "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
         },
@@ -3324,20 +3324,20 @@ export const portfolioRegistry = {
           "title": "Définir les contrats API REST / OpenAPI",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "En cours — incrément documenté ; qualification en attente",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "status": "En cours — contrat de vivacité et sonde console ; qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/docs/QUALIFICATION-CONSOLE-2027-01-01.md"
         },
         {
           "ref": "CIT-004",
           "title": "Constituer les livrables de conception",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "En cours — incrément documenté ; qualification en attente",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "status": "En cours — DCT, architecture et ADR-003 actualisés ; qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/docs/QUALIFICATION-CONSOLE-2027-01-01.md"
         },
         {
           "ref": "CIT-005",
@@ -3345,7 +3345,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 0,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3353,10 +3353,10 @@ export const portfolioRegistry = {
           "title": "Industrialiser la CI/CD",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "En cours — incrément documenté ; qualification en attente",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "status": "En cours — CI build Angular et audit bloquant ajoutés ; qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/docs/QUALIFICATION-2027-01-01.md"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/docs/QUALIFICATION-CONSOLE-2027-01-01.md"
         },
         {
           "ref": "CIT-007",
@@ -3364,7 +3364,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3373,7 +3373,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3382,7 +3382,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3391,7 +3391,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3400,7 +3400,7 @@ export const portfolioRegistry = {
           "priority": "P2",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3409,7 +3409,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 1,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3418,7 +3418,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3427,7 +3427,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3436,7 +3436,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3445,7 +3445,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3454,7 +3454,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3463,7 +3463,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3472,7 +3472,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 2,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3481,7 +3481,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3490,7 +3490,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3499,7 +3499,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3508,7 +3508,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3517,7 +3517,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3526,7 +3526,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 3,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3535,7 +3535,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3544,7 +3544,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3553,7 +3553,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3562,7 +3562,7 @@ export const portfolioRegistry = {
           "priority": "P2",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3571,7 +3571,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3580,7 +3580,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 4,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3589,7 +3589,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3598,7 +3598,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3607,7 +3607,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3616,7 +3616,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3625,7 +3625,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3634,7 +3634,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 5,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3643,7 +3643,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3652,7 +3652,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3661,7 +3661,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3670,7 +3670,7 @@ export const portfolioRegistry = {
           "priority": "P2",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3679,7 +3679,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 6,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3688,7 +3688,7 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3697,7 +3697,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3706,7 +3706,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3715,7 +3715,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3724,7 +3724,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         },
         {
@@ -3733,7 +3733,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 7,
           "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/29df22f8c26fdf784888a1e9b7d74e0d3226a7ed/backlog/citadel.json",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/008e7ca226aa7dc8828a8143ccf7f8a97082a503/backlog/citadel.json",
           "parent": "ARCH-2027-001"
         }
       ]
