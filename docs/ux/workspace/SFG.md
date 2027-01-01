@@ -1,0 +1,2 @@
+# SFG — BA Workspace
+Portail métier unique: accueil, projets, cadrage, conception, données, recette, anomalies, expertise bancaire, conformité, livrables, pilotage. Navigation selon profil et projet, modules souscrits, assistant contextuel. BA garde validation métier. Atlas supervision consolidée, Anomaly référentiel BA, Sentinelle verdict indépendant. Jira facultatif. Pas de duplication des moteurs.
