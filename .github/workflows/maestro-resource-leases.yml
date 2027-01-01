@@ -37,3 +37,5 @@ jobs:
       - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/resource_leases.sql
       - run: bash db/maestro/tests/concurrency.sh
       - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/lease_roles.sql
+
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/execution_state.sql
