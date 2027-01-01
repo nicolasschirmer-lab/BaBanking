@@ -1,0 +1,54 @@
+{
+  "date": "2027-01-01",
+  "status": "audit candidates, not qualified releases",
+  "repositories": [
+    {
+      "repo": "citadel",
+      "branch": "feature/backend-liveness",
+      "sha": "c1b5f74daee0c2234635fd6da7a59316ff42f496",
+      "tree": "c0632d973c22ee5816035c54a9265e53469b7921"
+    },
+    {
+      "repo": "BaBanking",
+      "branch": "feature/maestro-convergence",
+      "sha": "455e0590cbddb4f5c3712bb1921e9cfa2b141cb4",
+      "tree": "4e6ce524f9a262ae3d6b7bee706d65d1c29bfba6"
+    },
+    {
+      "repo": "maestro",
+      "branch": "migration/maestro-v2",
+      "sha": "1b466cbb97eae52d2eff340ce1ecaab047218e93",
+      "tree": "dfb83186064613364075fa036ef4e79e1736a086"
+    },
+    {
+      "repo": "mercure",
+      "branch": "feature/s0-foundation",
+      "sha": "959194457d3b3b00e9616bf8e63dfec77f014d98",
+      "tree": "a6b3d883b48f209b3e9f07dcaa748808fde8c146"
+    },
+    {
+      "repo": "sentinelle",
+      "branch": "feature/universal-qualification",
+      "sha": "58f24a0c159e8b8b9be934f1704869fcce2bf3a4",
+      "tree": "b89deab58f33d81f8784bc0403428987cc14e11f"
+    },
+    {
+      "repo": "atlas",
+      "branch": "feature/atlas-sprint-0",
+      "sha": "99028287d8c46c008ac918270e19411e06232366",
+      "tree": "63c2311816b782b5699db6a3215c3666915f9b5c"
+    },
+    {
+      "repo": "argos",
+      "branch": "feature/arg-002-architecture",
+      "sha": "7dc3b3eff1ab8ae7ca2ef4dd4e9ca55aa5c2d6a8",
+      "tree": "d966086b590256947f065b6eabcc924c9277e968"
+    },
+    {
+      "repo": "modelion",
+      "branch": "feature/s1-graphical-editor",
+      "sha": "d518ce4868007228d781e056337cc317f5651bd8",
+      "tree": "ad374d9665d1fdfdd1d180be3eea5c508762ad0c"
+    }
+  ]
+}
