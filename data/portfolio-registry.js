@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 51,
+  "revision": 52,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -1141,8 +1141,8 @@ export const portfolioRegistry = {
           "priority": null,
           "status": "Ouvert dans le ticket",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/5",
-          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
-          "auditAcceptance": "Pilote MODELION S0.2 : vérificateur 9/9, archive exacte et HTTP 2/2, navigateur indépendant 5/5. Pas de qualification universelle complète ni clôture du PBI."
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "Pilote MODELION S0.2 : verdict indépendant PASS_TECHNIQUE_S0, 16 tests du vérificateur/gate, 8/8 scénarios sur artefact exact, 2/2 HTTP. PBI universel partiellement couvert, aucune clôture."
         },
         {
           "ref": "SNT-04",
@@ -1221,8 +1221,8 @@ export const portfolioRegistry = {
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
           "criteria": "Aucun Go sans preuves ni tests exécutés",
-          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
-          "auditAcceptance": "Pilote MODELION S0.2 : vérificateur 9/9, archive exacte et HTTP 2/2, navigateur indépendant 5/5. Pas de qualification universelle complète ni clôture du PBI."
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "Pilote MODELION S0.2 : verdict indépendant PASS_TECHNIQUE_S0, 16 tests du vérificateur/gate, 8/8 scénarios sur artefact exact, 2/2 HTTP. PBI universel partiellement couvert, aucune clôture."
         },
         {
           "ref": "AUD-SENTINELLE-2",
@@ -3815,91 +3815,106 @@ export const portfolioRegistry = {
           "title": "MODELION — socle de modélisation et trajectoire",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Candidat S0 — qualification en attente",
+          "status": "Sprint 0 qualifié techniquement — trajectoire restante",
           "criteria": "Socle autonome, transformation testée et gouvernance BA/Sentinelle.",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838"
         },
         {
           "ref": "MOD-001",
           "title": "Initialiser dépôt et architecture",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Développé en branche — qualification en attente",
+          "status": "Qualifié techniquement S0 — non fusionné",
           "criteria": "Dépôt, branche de travail, ADR, DCT et backlog versionnés.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "Candidat et architecture/DCT/ADR/backlog versionnés et vérifiés."
         },
         {
           "ref": "MOD-002",
           "title": "Console Angular de modélisation",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Renforcé en S0.2 — qualification en attente",
+          "status": "Qualifié techniquement S0 — non fusionné",
           "criteria": "Éditer entités, attributs et associations ; interface responsive.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-02/04 : édition, liens, suppression et mobile."
         },
         {
           "ref": "MOD-003",
           "title": "Moteur MCD et validation",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Renforcé en S0.2 — qualification en attente",
+          "status": "Qualifié techniquement S0 — non fusionné",
           "criteria": "Refuser entités, clés, associations et identifiants incohérents.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-02/03/05/07/08 : incohérences, noms invalides, imports concurrents."
         },
         {
           "ref": "MOD-004",
           "title": "Transformer le MCD en MLD",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Développé en branche — qualification en attente",
+          "status": "Qualifié techniquement S0 — non fusionné",
           "criteria": "Tables et clés dérivées pour 1:N, 1:1, N:N.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-01/04/06 : transformation 1:N, 1:1, N:N."
         },
         {
           "ref": "MOD-005",
           "title": "Générer le MPD PostgreSQL initial",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Renforcé en S0.2 — qualification en attente",
+          "status": "Qualifié techniquement S0 — non fusionné",
           "criteria": "DDL transactionnel non destructif, contraintes testées sur PostgreSQL.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-06 : DDL exporté exécuté sur PostgreSQL 17 indépendant."
         },
         {
           "ref": "MOD-006",
           "title": "Dictionnaire de données",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Renforcé en S0.2 — qualification en attente",
+          "status": "Qualifié techniquement S0 — non fusionné",
           "criteria": "Afficher table, colonne, type, PK, nullabilité, provenance.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-02 : provenance, UNIQUE, clés et références."
         },
         {
           "ref": "MOD-007",
           "title": "Importer et exporter JSON et SQL",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Renforcé en S0.2 — qualification en attente",
+          "status": "Qualifié techniquement S0 — non fusionné",
           "criteria": "Format versionné, validation et exports locaux sans SQL invalide.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-01/03/05/07/08 : export/import et conservation du modèle."
         },
         {
           "ref": "MOD-008",
           "title": "CI et qualification Sentinelle",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Contrôles configurés — qualification indépendante à réaliser",
+          "status": "Qualifié techniquement S0 — non fusionné",
           "criteria": "Tests et preuves versionnées, artefact INT et manifeste SHA-256, revue indépendante avant fusion.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
-          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
-          "auditAcceptance": "Recette technique indépendante REC éphémère : intégrité ZIP/TAR/manifeste, HTTP 2/2 et Chromium 5/5 sur artefact INT exact. Verdict de clôture et PostgreSQL indépendant restent à traiter."
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "PASS_TECHNIQUE_S0 émis par Sentinelle : 16 tests du gate, 8/8 scénarios indépendants, 2/2 HTTP sur artefact exact. Autorisation de fusion et déploiement non accordée."
         },
         {
           "ref": "MOD-009",
@@ -3966,48 +3981,48 @@ export const portfolioRegistry = {
           "title": "Renommage ambigu et perte possible de référence",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Corrigée en branche — vérification indépendante en attente",
+          "status": "Clôturée techniquement — rejeu indépendant Sentinelle réussi",
           "criteria": "Refus atomique d’un doublon ; conservation des liens et compte des suppressions.",
           "parent": "MOD-002",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
-          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
-          "auditAcceptance": "SNT-MOD-02 réussi : collision et références préservées, provenance et unicité. Clôture formelle en attente."
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-02 PASS : renommage et suppression sans réaffectation."
         },
         {
           "ref": "MOD-ANO-002",
           "title": "Validation incomplète des identifiants PostgreSQL",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Corrigée en branche — vérification indépendante en attente",
+          "status": "Clôturée techniquement — rejeu indépendant Sentinelle réussi",
           "criteria": "Refuser colonnes système et fins de ligne ; vérifier le SQL réel.",
           "parent": "MOD-003",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
-          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
-          "auditAcceptance": "SNT-MOD-03 réussi : colonne système tableoid rejetée, modèle préservé. Exécution du SQL sur PostgreSQL par Sentinelle à compléter."
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-03/06 PASS : six colonnes système et fins de ligne refusées ; SQL réel exécuté."
         },
         {
           "ref": "MOD-ANO-003",
           "title": "Provenance et unicité non affichées au dictionnaire",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Corrigée en branche — vérification indépendante en attente",
+          "status": "Clôturée techniquement — rejeu indépendant Sentinelle réussi",
           "criteria": "Rendre provenance MCD/association et UQ visibles.",
           "parent": "MOD-006",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
-          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
-          "auditAcceptance": "SNT-MOD-02 réussi : provenance association et contrainte UNIQUE visibles. Clôture formelle en attente."
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-02 PASS : origine, référence et unicité affichées."
         },
         {
           "ref": "MOD-ANO-004",
           "title": "Recette et robustesse insuffisantes des imports JSON",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Corrigée en branche — vérification indépendante en attente",
+          "status": "Clôturée techniquement — rejeu indépendant Sentinelle réussi",
           "criteria": "Round trip, rejets sans perte, taille bornée et protection contre lectures obsolètes.",
           "parent": "MOD-007",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
-          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
-          "auditAcceptance": "SNT-MOD-03/05 réussis : JSON préservé, rejet invalide et >1 Mio. Rejeu concurrent asynchrone dédié et clôture à compléter."
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
+          "auditAcceptance": "SNT-MOD-03/05/07/08 PASS : import/exports, rejets et concurrence rejoués."
         }
       ]
     }

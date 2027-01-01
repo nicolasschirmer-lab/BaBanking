@@ -29,22 +29,23 @@ test('Citadel candidate references retain immutable evidence, sprint zero and hi
  }
 });
 
-test('MODELION backlog uses pinned repository sources and remains unqualified',()=>{
+test('MODELION S0 uses immutable independent verdict without claiming fusion',()=>{
  const catalog=r(),p=catalog.projects.find(x=>x.id==='modelion');
  assert.equal(p.items.length,19);assert.equal(p.items.filter(x=>x.roadmapSprint===0).length,13);
  assert.equal(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')).length,4);
- assert.ok(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')).every(x=>x.status.includes('vérification indépendante en attente')));
- assert.ok(p.items.every(x=>/\/modelion\/blob\/[0-9a-f]{40}\/backlog\/modelion.json$/.test(x.source)));
- assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Contrôles configurés — qualification indépendante à réaliser');
+ assert.ok(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')).every(x=>x.status.startsWith('Clôturée techniquement')));
+ assert.ok(p.items.filter(x=>x.roadmapSprint===0).every(x=>/\/sentinelle\/blob\/[0-9a-f]{40}\/docs\/MODELION-S0-VERDICT.md$/.test(x.source)));
+ assert.ok(p.items.filter(x=>x.roadmapSprint>0).every(x=>/\/modelion\/blob\/[0-9a-f]{40}\/backlog\/modelion.json$/.test(x.source)));
+ assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Qualifié techniquement S0 — non fusionné');
  assert.equal(validateRegistry(catalog),catalog);
  p.items[0].source='https://github.com/nicolasschirmer-lab/modelion/blob/main/backlog/modelion.json';
  assert.throws(()=>validateRegistry(catalog));
 });
 
-test('Sentinelle pilot evidence is linked without a qualification verdict',()=>{
+test('Sentinelle pilot evidence is linked with scoped qualification and no fusion',()=>{
  const catalog=r(),p=catalog.projects.find(x=>x.id==='modelion'),s=catalog.projects.find(x=>x.id==='sentinelle');
  assert.match(p.items.find(x=>x.ref==='MOD-008').evidence,/\/sentinelle\/actions\/runs\/\d+$/);
- assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Contrôles configurés — qualification indépendante à réaliser');
+ assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Qualifié techniquement S0 — non fusionné');
  assert.ok(s.items.find(x=>x.ref==='SNT-03').evidence);
  const item=p.items[0];item.source='https://github.com/nicolasschirmer-lab/sentinelle/blob/52c27f7521687af77317d3f5004ee67665d987a9/docs/MODELION-REC.md';assert.equal(validateRegistry(catalog),catalog);
  item.source='https://github.com/nicolasschirmer-lab/sentinelle/blob/main/docs/MODELION-REC.md';assert.throws(()=>validateRegistry(catalog));
