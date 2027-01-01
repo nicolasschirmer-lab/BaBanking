@@ -28,3 +28,6 @@ ATL-DOC-013 : appliquer la [politique d’archivage Atlas](ATLAS-ARCHIVING-POLIC
 
 ## Arbitrage portefeuille validé PO
 La [priorisation 2027](PORTFOLIO-PRIORITIES-2027.md) introduit CITADEL, NOVA, MERCURE et ARGOS comme composants autonomes mutualisés. Elle remplace la répartition indicative antérieure des efforts et avance les MVP au T1, sans bloquer les pilotes commerciaux. Réutiliser les PBI ARCH existantes.
+
+## Livret transverse des environnements
+La [préconisation Tech Lead pour les cinq environnements](LIVRET-ENVIRONNEMENTS-DEPLOIEMENT.md) formalise DEV, INT, REC, PREPROD et PROD, leur isolation, la promotion des artefacts et les gates Sentinelle. Cible à mettre en œuvre progressivement ; aucune dépense ni mise en production autorisée par le livret.

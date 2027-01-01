@@ -53,3 +53,6 @@ ATL-DOC-013 : appliquer la [politique d’archivage Atlas](ATLAS-ARCHIVING-POLIC
 
 ## Arbitrage portefeuille validé PO
 La [priorisation 2027](PORTFOLIO-PRIORITIES-2027.md) introduit CITADEL, NOVA, MERCURE et ARGOS comme composants autonomes mutualisés. Elle remplace la répartition indicative antérieure des efforts et avance les MVP au T1, sans bloquer les pilotes commerciaux. Réutiliser les PBI ARCH existantes.
+
+## Industrialisation des environnements — préconisation Tech Lead
+Le [livret transverse des environnements et déploiements](LIVRET-ENVIRONNEMENTS-DEPLOIEMENT.md) détaille les sous-étapes de RT-014 et ARCH-2027-012, en coordination avec RT-006, RT-009, RT-010 et ARCH-2027-008. Inventaire, pilote MODELION REC/PREPROD, séparation PROD et extension conditionnée aux preuves et au budget. Pas de doublon de PBI ni engagement financier.

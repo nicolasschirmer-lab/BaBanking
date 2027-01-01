@@ -4,3 +4,6 @@ ATL-DOC-001, P1, validation PO. GitHub source de référence; copie locale consu
 
 ## Archivage transverse validé PO
 ATL-DOC-013 : appliquer la [politique d’archivage Atlas](ATLAS-ARCHIVING-POLICY.md), versions historiques non destructives, baselines, restauration, rétention et qualification Sentinelle. Lot 3 2027, conception des contrats de conservation dès le socle documentaire. Aucun effacement automatique avant validation.
+
+## Référentiel complémentaire
+Le [livret transverse des environnements et déploiements](LIVRET-ENVIRONNEMENTS-DEPLOIEMENT.md) entre dans le périmètre documentaire cible d'Atlas. Afficher version, source immuable, fraîcheur et état réel des environnements ; ne pas assimiler cette inscription à une synchronisation implémentée.
