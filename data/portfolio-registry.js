@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 62,
+  "revision": 63,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2554,10 +2554,10 @@ export const portfolioRegistry = {
           "ref": "AUD-ATLAS-2",
           "title": "Intégration Maestro",
           "priority": "P1",
-          "status": "Chaîne locale Citadelle/Atlas/Maestro validée sur fixture RSA signée ; MFA opérationnel, sessions/audit durables et visa indépendant à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/b76b71c624ed5829162a5b53a6904a2efcf99e79/docs/QUALIFICATION-IDENTITY-2027-01-01.md",
+          "status": "Chaîne locale Citadelle/Maestro/Atlas sur PostgreSQL réel vérifiée ; fournisseur OIDC réel et journalisation opérationnelle non qualifiés",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/beacff7e89e6aabb17f33eacf262ee3f8479409d/docs/ATLAS-IDENTITY-PERSISTENCE-REC.md",
           "criteria": "Échanges authentifiés et journalisés",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53145152828"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
         },
         {
           "ref": "DS-005",
@@ -2698,10 +2698,10 @@ export const portfolioRegistry = {
           "title": "Raccordement de l’identité centrale Citadelle",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Préconisation validée — chaîne locale avec JWT RSA vérifié et introspection réelle 7/7 ; fournisseur et persistance réels à raccorder",
+          "status": "Persistance PostgreSQL en REC validée : 50 tests Node, 4 intégrations PG, chaîne 7/7 ; fournisseur OIDC/MFA réel, BFF et visa indépendant restent à réaliser",
           "criteria": "Code flow OIDC/PKCE/state, MFA fournisseur, BFF cookies, sessions et droits révocables durables, audit opérationnel ; qualification indépendante complète.",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ae2460c53a9850b3ba13eab21befeaa9a2d61c86/docs/ATLAS-IDENTITY-QUALIFICATION-PLAN.md",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53145152828"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/beacff7e89e6aabb17f33eacf262ee3f8479409d/docs/ATLAS-IDENTITY-PERSISTENCE-REC.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3515,10 +3515,10 @@ export const portfolioRegistry = {
           "title": "Constituer les livrables de conception",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "ADR-007, dossier architecture/DCT et preuve identité actualisés",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/b76b71c624ed5829162a5b53a6904a2efcf99e79/docs/QUALIFICATION-IDENTITY-2027-01-01.md",
+          "status": "ADR-008, DCT, modèle persistance et qualification actualisés",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/aedda08bfa5260fe587d12585cb48aa2bc8bad50/docs/ADR-008.md",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53145152828"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
         },
         {
           "ref": "CIT-005",
@@ -3632,10 +3632,10 @@ export const portfolioRegistry = {
           "title": "Gérer les rôles et permissions",
           "priority": "P0",
           "roadmapSprint": 2,
-          "status": "Permission centrale résolue serveur et revérifiée ; store de droits durable à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/b76b71c624ed5829162a5b53a6904a2efcf99e79/docs/QUALIFICATION-IDENTITY-2027-01-01.md",
+          "status": "Grant central persistent PostgreSQL et admin isolé testés en CI REC ; identité opérateur et qualification indépendante en attente",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/aedda08bfa5260fe587d12585cb48aa2bc8bad50/docs/ADR-008.md",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53145152828"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
         },
         {
           "ref": "CIT-017",
@@ -3652,10 +3652,10 @@ export const portfolioRegistry = {
           "title": "Révoquer les sessions",
           "priority": "P0",
           "roadmapSprint": 2,
-          "status": "Révocation session mémoire testée bout en bout ; stockage durable et multi-instance à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/b76b71c624ed5829162a5b53a6904a2efcf99e79/docs/QUALIFICATION-IDENTITY-2027-01-01.md",
+          "status": "Sessions persistantes PostgreSQL, nonce atomique, révocation inter-instances et invalidation après retrait/regrant testés en CI REC",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/aedda08bfa5260fe587d12585cb48aa2bc8bad50/docs/ADR-008.md",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53145152828"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
         },
         {
           "ref": "CIT-019",
@@ -3781,19 +3781,20 @@ export const portfolioRegistry = {
           "title": "Journaliser les actions sensibles",
           "priority": "P0",
           "roadmapSprint": 5,
-          "status": "Sink audit obligatoire, projection expurgée testée ; journal durable opérationnel à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/b76b71c624ed5829162a5b53a6904a2efcf99e79/docs/QUALIFICATION-IDENTITY-2027-01-01.md",
+          "status": "Audit PostgreSQL durable REC, mutations atomiques et rôles séparés testés ; rétention et journal opérationnel à qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/aedda08bfa5260fe587d12585cb48aa2bc8bad50/docs/ADR-008.md",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53145152828"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
         },
         {
           "ref": "CIT-033",
           "title": "Consulter les journaux d’audit",
           "priority": "P1",
           "roadmapSprint": 5,
-          "status": "À réaliser — périmètre validé",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/fa856cf39b2a26ac4109f444200b41a0378ba759/backlog/citadel.json",
-          "parent": "ARCH-2027-001"
+          "status": "Capacité lecteur audit séparée testée sur PostgreSQL ; interface et opérateur métier à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/aedda08bfa5260fe587d12585cb48aa2bc8bad50/docs/ADR-008.md",
+          "parent": "ARCH-2027-001",
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
         },
         {
           "ref": "CIT-034",
@@ -3846,10 +3847,10 @@ export const portfolioRegistry = {
           "title": "Intégrer Maestro",
           "priority": "P1",
           "roadmapSprint": 6,
-          "status": "Chaîne Citadelle/Maestro/Atlas HTTP signée fixture, 7/7 scénarios ; identité et stockage opérationnels à réaliser",
-          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/b76b71c624ed5829162a5b53a6904a2efcf99e79/docs/QUALIFICATION-IDENTITY-2027-01-01.md",
+          "status": "Chaîne Citadelle/Maestro/Atlas 7/7 sur PostgreSQL réel éphémère, émetteur RSA et grants projet synthétiques ; fournisseur OIDC réel à raccorder",
+          "source": "https://github.com/nicolasschirmer-lab/citadel/blob/aedda08bfa5260fe587d12585cb48aa2bc8bad50/docs/ADR-008.md",
           "parent": "ARCH-2027-001",
-          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53145152828"
+          "evidence": "https://github.com/nicolasschirmer-lab/citadel/actions/runs/53146288980"
         },
         {
           "ref": "CIT-040",
