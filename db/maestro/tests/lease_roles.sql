@@ -30,7 +30,6 @@ SELECT token AS lease_token FROM maestro.resource_lease WHERE work_id='role-work
 SET LOCAL ROLE maestro_execution_controller;
 SELECT maestro.release_lease(:lease_token,'role-work',true) AS released \gset
 \if :released
-\else
  SELECT 1/0;
 \endif
 RESET ROLE;
