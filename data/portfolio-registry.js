@@ -3781,7 +3781,7 @@ export const portfolioRegistry = {
           "priority": "P1",
           "roadmapSprint": 1,
           "criteria": "Mesures par tenant, plafonds, alertes",
-          "status": "S0 engagé — manifestes versionnés, npm ci moteur/console et audit high positifs ; recette navigateur finale et Sentinelle en attente",
+          "status": "S0 — CI reproductible 3/3 positive, 18 PBI planifiés S0–S6 (backlog MERCURE V5, 792395517ec40a854e6d37a5f77e41a15c682f4b) ; qualification indépendante bloquante",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
         }
       ]
