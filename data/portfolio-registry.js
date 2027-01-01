@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 67,
+  "revision": 68,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -676,6 +676,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Traçabilité exigences, preuves et backlog",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -1145,6 +1163,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Migration orchestrée et signatures de missions",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/17"
@@ -1945,6 +1981,24 @@ export const portfolioRegistry = {
           "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
           "status": "planned",
           "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Qualification indépendante PQC Q01–Q14",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
@@ -2566,6 +2620,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Veille ANSSI/NIST et obligations",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
@@ -2681,6 +2753,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/4"
@@ -2858,6 +2948,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Cartographie des risques et maturité PQC",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -2910,6 +3018,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -2962,6 +3088,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3014,6 +3158,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3066,6 +3228,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3118,6 +3298,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3248,6 +3446,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Contrôle des ADR et profils cryptographiques",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3300,6 +3516,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Veille bibliothèques et scénarios de compatibilité",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
@@ -3680,6 +3914,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md"
@@ -4160,6 +4412,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Politiques crypto-agiles, clés et prototype TLS hybride",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ]
     },
@@ -4186,6 +4456,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ]
     },
@@ -4410,6 +4698,24 @@ export const portfolioRegistry = {
           "criteria": "Écarts par période et catégorie, sans double comptage",
           "status": "Validé sponsor — planifié",
           "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "TCO migration et contrôle des engagements",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ]
     },
@@ -4436,6 +4742,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Surveillance cryptographique et alertes",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ]
     },
@@ -4680,6 +5004,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Adaptation crypto-agile du projet",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ]
     },
@@ -4785,6 +5127,24 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "PQC-READY-001",
+          "title": "Inventaire cryptographique et classification",
+          "criteria": "CBOM, flux, durée de confidentialité, propriétaire, preuves ou non-applicabilité motivée",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
+        },
+        {
+          "ref": "PQC-READY-002",
+          "title": "Audit des signatures et dépendances blockchain",
+          "criteria": "Profil versionné, dépendances, plan de migration et qualification indépendante selon exposition",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Validé sponsor — à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/6235f531e8b3aeec39445810e4c237b72b1c4e46/docs/architecture/ADR-PQC-001.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/README.md"
