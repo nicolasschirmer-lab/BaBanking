@@ -1,0 +1,10 @@
+BEGIN;
+CREATE ROLE maestro_scheduler NOLOGIN;
+CREATE ROLE maestro_execution_controller NOLOGIN;
+ALTER FUNCTION maestro.acquire_lease(text,text,text,integer) SECURITY DEFINER;
+ALTER FUNCTION maestro.release_lease(bigint,text,boolean) SECURITY DEFINER;
+GRANT USAGE ON SCHEMA maestro TO maestro_scheduler,maestro_execution_controller;
+GRANT EXECUTE ON FUNCTION maestro.acquire_lease(text,text,text,integer) TO maestro_scheduler;
+GRANT EXECUTE ON FUNCTION maestro.release_lease(bigint,text,boolean) TO maestro_execution_controller;
+REVOKE ALL ON TABLE maestro.resource_lease FROM maestro_scheduler,maestro_execution_controller;
+COMMIT;
