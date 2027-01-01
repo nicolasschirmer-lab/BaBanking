@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 65,
+  "revision": 66,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -4104,6 +4104,204 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "MER-ROI-001",
+          "title": "Référentiel des investissements",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Flux sourcés, devise et horizon",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-002",
+          "title": "Moteur TCO et ROI",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Coût nul indéfini, calcul reproductible",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-003",
+          "title": "Valorisation des gains de productivité",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Séparer économies et productivité sans double comptage",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-004",
+          "title": "ROI prévisionnel et réel",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Séparer hypothèses et observations",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-005",
+          "title": "VAN, TRI et Payback",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Taux explicite, TRI ambigu signalé",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-006",
+          "title": "Scénarios pessimiste, nominal, optimiste",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Hypothèses versionnées",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-007",
+          "title": "Comparateur multiprojet",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Comparaison à horizon et devise cohérents",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-008",
+          "title": "Tableau de bord Angular",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Affichage hypothèses et incertitude",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-009",
+          "title": "API REST autonome",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "OpenAPI, scopes et isolation tenant",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-010",
+          "title": "Intégration ATLAS et MAESTRO",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Priorisation sans autorisation financière implicite",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-011",
+          "title": "Qualification Sentinelle",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Tests indépendants et intégrés",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-012",
+          "title": "Alertes de dérive de rentabilité",
+          "priority": "P2",
+          "roadmapSprint": 1,
+          "criteria": "Alertes dédupliquées et auditables",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-013",
+          "title": "Bibliothèque de scénarios",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Dix modèles paramétrables, versionnés et sourcés",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-014",
+          "title": "Simulateur interactif Angular",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Comparaison pessimiste/nominal/optimiste avec hypothèses visibles",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-015",
+          "title": "Analyse de sensibilité",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Variation des coûts, gains et délais, résultats reproductibles",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-016",
+          "title": "Calcul inversé du seuil de rentabilité",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Seuil calculé ou impossibilité explicitée",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-017",
+          "title": "Comparaison multicritère",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Critères et pondérations explicites, horizon et devise comparables",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-018",
+          "title": "Historisation des simulations",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Instantané immuable des entrées, version du moteur et résultats",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-019",
+          "title": "Export du dossier décisionnel PDF/Excel",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Exports cohérents avec simulation, hypothèses et limites",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-020",
+          "title": "Simulation Monte-Carlo",
+          "priority": "P2",
+          "roadmapSprint": 2,
+          "criteria": "Distributions justifiées, graine reproductible, quantiles et limites",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-021",
+          "title": "Recommandations économiques explicables",
+          "priority": "P2",
+          "roadmapSprint": 2,
+          "criteria": "Justification traçable, aucune décision automatique de dépense",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
+        },
+        {
+          "ref": "MER-ROI-022",
+          "title": "Rapprochement prévisionnel/réel",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Écarts par période et catégorie, sans double comptage",
+          "status": "Validé sponsor — planifié",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/b20b5e280f410d16535c4dcfeb831f6f9bfef090/backlog/mercure.json"
         }
       ]
     },
