@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateMetadata,emptyMetadata,PROJECT_PHASES} from '../src/projects/project-metadata.ts';
+test('empty metadata leaves historical phase unknown',()=>assert.deepEqual(validateMetadata(emptyMetadata()),{description:'',client:'',sponsor:'',owner:'',phase:null}));
+test('all supported phases accepted',()=>{for(const phase of PROJECT_PHASES)assert.equal(validateMetadata({...emptyMetadata(),phase}).phase,phase);});
+test('unknown phase rejected',()=>assert.throws(()=>validateMetadata({...emptyMetadata(),phase:'unknown'})));
+test('missing phase rejected',()=>assert.throws(()=>validateMetadata({...emptyMetadata(),phase:undefined})));
+test('whitespace trimmed',()=>assert.equal(validateMetadata({...emptyMetadata(),client:'  Banque  '}).client,'Banque'));
+test('description boundary',()=>{assert.equal(validateMetadata({...emptyMetadata(),description:'a'.repeat(4000)}).description.length,4000);assert.throws(()=>validateMetadata({...emptyMetadata(),description:'a'.repeat(4001)}));});
+test('identity field boundaries',()=>{for(const key of ['client','sponsor','owner']){assert.equal(validateMetadata({...emptyMetadata(),[key]:'a'.repeat(200)})[key].length,200);assert.throws(()=>validateMetadata({...emptyMetadata(),[key]:'a'.repeat(201)}));}});
+test('invalid types rejected',()=>{for(const v of [null,[],42,'x',{}])assert.throws(()=>validateMetadata(v));assert.throws(()=>validateMetadata({...emptyMetadata(),owner:42}));});
