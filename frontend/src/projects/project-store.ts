@@ -17,5 +17,11 @@ export class ProjectStore {
  return this.write({...s,projects:[...s.projects,{id,name,docs:{}}],active:id});
  }
  select(id:string|null):ProjectState {const s=this.read();if(id!==null&&!s.projects.some(p=>p.id===id))throw new Error('Projet introuvable.');return this.write({...s,active:id});}
+ saveDocument(projectId:string,module:'Besoins'|'Modélisation'|'Recette'|'Référentiel',value:string):ProjectState {
+ const s=this.read();if(s.active!==projectId)throw new Error('Le projet actif a changé.');
+ if(!s.projects.some(p=>p.id===projectId))throw new Error('Projet introuvable.');
+ if(!['Besoins','Modélisation','Recette','Référentiel'].includes(module)||typeof value!=='string')throw new Error('Document invalide.');
+ return this.write({...s,projects:s.projects.map(p=>p.id===projectId?{...p,docs:{...p.docs,[module]:value}}:p)});
+ }
  private write(s:ProjectState):ProjectState {this.storage.setItem(KEY,JSON.stringify(s));return s;}
 }
