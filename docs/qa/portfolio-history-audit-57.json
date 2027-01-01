@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED",
+  "expectedLatestRevision": 57,
+  "snapshotCount": 64,
+  "distinctRevisionCount": 57,
+  "hashVerifiedCount": 64,
+  "schemaValidCount": 35,
+  "firstBlockingRevision": 11,
+  "validContinuousPrefix": 10,
+  "missingRevisions": [],
+  "divergentRevisions": [
+    {
+      "revision": 53,
+      "variants": 8,
+      "commits": [
+        "36529c0e56f44a0f4b71d8f5bc67e313182b9870",
+        "37c97bb1e0e8240784f787d2097d9e81426c7d37",
+        "6e6c0156bf37a3674387f6df3f9ad6371a68236d",
+        "906134582f00fc238612057ecd1116f1bdcaf4d2",
+        "d13224b7f8b2bca1afd8cbdf5e13d3185c42c11e",
+        "d923f95549fe63793ac3e649d38ee6631633972f",
+        "da73fb1b3441a049004dbb34e9f49bce5c3d94aa",
+        "e47a7f0d2b6bdb85f9bc8a1266f287b591df893a"
+      ]
+    }
+  ],
+  "identicalDuplicateRevisions": [],
+  "invalidRevisions": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    53,
+    54,
+    55,
+    56
+  ],
+  "dateRegressions": [],
+  "entries": [
+    {
+      "revision": 1,
+      "commit": "1cb0169f8956b731e39fc93a8b8931f41fbb5cef",
+      "blobSha": "7c290147b382030939f7220fa02ebdcc01b06e7c",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 2,
+      "commit": "bf9adfd204ea8367cfbb371638dc53cec0507f9b",
+      "blobSha": "f856e7a6211e27359fdca9fad48e884172443795",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 3,
+      "commit": "cd3b75090e825c2af6d7ad0a23e5ce9b349dfaef",
+      "blobSha": "c3a3d89f9650b5978394c5db2697e08b64ecfad2",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 4,
+      "commit": "678a8e8c54a1e98a7673079084ad8d2c9f1ca5b1",
+      "blobSha": "1f8b7d6b33024b5a0c8513fd78030ef139d1a6c5",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 5,
+      "commit": "bae811fc158a468195b76be57c701a4bf1ce0392",
+      "blobSha": "685406dd34bfd70d1e1657a99aaed925eee35a59",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 6,
+      "commit": "6ddf7b4d0edba64f82ddf53714ee319abada439c",
+      "blobSha": "d070371cdd38873cb82f4f8b1f053aa2cbee481f",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 7,
+      "commit": "78a63a1c57edc180ea9971d013abbe2aea5e9611",
+      "blobSha": "52b5b781d4b323fe274bd9bc43a234e9e100a0b2",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 8,
+      "commit": "00ac6c94562ed19f4d61a8e593181caaff51096d",
+      "blobSha": "6536ff2003f5f9f24ec71b62ec6d65eaf16fd49c",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 9,
+      "commit": "b93990613009d8b270b59d04a903f73cb662a51e",
+      "blobSha": "63a575a196b37add0ec7b17a43d24007c31f3ce4",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 10,
+      "commit": "29941580bbe80de311d1db6b590b0337e39081c1",
+      "blobSha": "dfab3f78f8dd3a0266998544220a50fb9017e081",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 11,
+      "commit": "d13d1c16bc17fe4b735b38fb23cae3e88bbbb9dd",
+      "blobSha": "2ca6c582febe62fb0c5507ce44c4d75ee80f0b96",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 12,
+      "commit": "67bb64e96cbf2b2b2a5af61355c2a719ea425347",
+      "blobSha": "0ec3ceb46dc110099a7ee8f1d23b770f129544cb",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 13,
+      "commit": "228d434c000a3e48156a7db9864f7b15a93378ee",
+      "blobSha": "a6ce6aa02ff383adcb3092c6a57c5ed34d04f2a0",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 14,
+      "commit": "b53caff68ccb0a8be6125e5b9d56e39a70ed5b0f",
+      "blobSha": "c31ada7581689c5fb3c07e02fb1d96b50e7d300e",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 15,
+      "commit": "47df10d3ee53855b93b82639c22af8a16e40244c",
+      "blobSha": "6467f42e9f560c6b0d4fcadc78a29b70d09382a2",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 16,
+      "commit": "871a1accfcb4d19f8d20198f9587a095e46d9a53",
+      "blobSha": "78ede2510107f960c13210778db6c0c25b47c00c",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 17,
+      "commit": "7291a3ea6c2e50c911cb1dca81620243eb5a048c",
+      "blobSha": "fca1446f93e36b89978a1dd0a6fa71e6ef2a1bcb",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 18,
+      "commit": "37e5aa0a42c51c408bd33ef86325a38b0a790672",
+      "blobSha": "404b76bc468cad4169b8fc5874ec22911c540a2d",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 19,
+      "commit": "75931a92ca4ebc711fe2827e85761fde5c3b8fd5",
+      "blobSha": "b9bcb529f690ab816ff0c4d6cdbe61b5f9eaee86",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 20,
+      "commit": "65b2789c2b09ac3732afe0b51a7463b555abc2d7",
+      "blobSha": "ccc6093995b282321bb470b566bb8d6b1c7fb648",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 21,
+      "commit": "6c3adb579d64e56e8a6f13960d271edaa1bed5cf",
+      "blobSha": "e65b95d8a7e33a377394af1120b64fca632d3f63",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 22,
+      "commit": "8ae2810adf3474a2a947a60a6f058661b86f84a9",
+      "blobSha": "306b7933bc472c3e966c82ce46273d868221051e",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 23,
+      "commit": "69f95a47a4ce46cdf6d6bde6584c2833f9476ede",
+      "blobSha": "476bc62d89da25b10a337c05129c873accdcb68b",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 24,
+      "commit": "069e0e4759e7576fdf9bb904050e6cb1f3d40de7",
+      "blobSha": "d80178b402f0c3daa002ab6badb7d3dad8e95523",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 25,
+      "commit": "4271a4f2026abc0b6babd08435249fc46b572759",
+      "blobSha": "3e7d54a2b39af84bf74ac0c713d8cd31692309b1",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 26,
+      "commit": "36dc4aee9aebe264d101ac76f09baf17296e7128",
+      "blobSha": "507475d9443d82c4a50190643db0549fe0b275b6",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 27,
+      "commit": "806104bf03426de2851c7954686184fba0d1449f",
+      "blobSha": "4d3d6637e0a5e51c5cf0ae9c2c910c700c40fc8b",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 28,
+      "commit": "61091f62561ab39a2675a5231a3c330ef6c5d933",
+      "blobSha": "d681cec75b028c5a2d1c1f65f456e877e44649cd",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 29,
+      "commit": "ebf5dc4f88bbdeecda1b2ba428f7f88753e23b1c",
+      "blobSha": "017db4ca2892b34e6c4a1cdefe32212097ed5076",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 30,
+      "commit": "313976b37b536fe3c5ce3a1f0b7de1842d7550e4",
+      "blobSha": "95975d4d62a3588ef6909625d07f9bfdead3cac6",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 31,
+      "commit": "b6152bdafb2e4eb4caabcdb00e39bf7ca50565e2",
+      "blobSha": "6b513194605b40918ee6d32bc9ab456949955af3",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2026-12-31",
+      "error": null
+    },
+    {
+      "revision": 32,
+      "commit": "d4c6b17912a49f1a2d060ca53c4b1e23d0f1914e",
+      "blobSha": "8c319dcce1bb1509c1077a014eba3c556181f79e",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 33,
+      "commit": "3860300ff05da6bfe7e10f57e099c3d3876b46e0",
+      "blobSha": "66542c5c6cb7f47ae13040f5b89b6f6c96ce4c1e",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 34,
+      "commit": "1cb62cc856c748945e7704fd57f0b687d5cd81dc",
+      "blobSha": "0aadb177ac94f114131df9f3dad3e9bfb2925beb",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 35,
+      "commit": "75524955520d9931fea323b61c024e942ac713c2",
+      "blobSha": "92b319d5cf8d4eefa29d8f7c84017bfb0ee5497c",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 36,
+      "commit": "112b81d68d9eb130ebce02a98f3d5a002cd6cd5e",
+      "blobSha": "71dcd50d3f1a8f71cc7d26e2e6c8cb004e10ab49",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 37,
+      "commit": "594d381797d2606be8bcbe8b6ca6f814096ea301",
+      "blobSha": "c952c679f938abdf114211beb3196a23c33a10cc",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 38,
+      "commit": "514c8474c880c02425a339f0035f9d8ebe47831b",
+      "blobSha": "c4d02853cb4049a6c40a5a60df2844e4f1ee9877",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 39,
+      "commit": "a2f3cfe21ad0166815dc11eddd5eac97b47fea73",
+      "blobSha": "ffa2511dc65b05ad745f3fc06752063bdfac563f",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 40,
+      "commit": "5487b443fb6801d6efd7f37571bb4472a2fdfc3e",
+      "blobSha": "f6ff68305e2c16c79947000460840716d03a0b1f",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 41,
+      "commit": "633e38c66effb2165ca15a2f734fda4680b38c8d",
+      "blobSha": "54262c81a4ec3aadb9977aa3006b865f6aa029ee",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 42,
+      "commit": "9deeb9c855ecd01251a0a7138a40b88e91bb1ec4",
+      "blobSha": "0b05f663547efeeff246be5bddc0fb5b1524ddf5",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 43,
+      "commit": "6b1efdb9785f5006155ec79f123c67822c51079f",
+      "blobSha": "9e4f60c1791db0b7de96ffa7cac2d433b63876c1",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 44,
+      "commit": "1b47701dfacacced1441812e645c66394c84cfb9",
+      "blobSha": "a05d7e27ac8386c337f4ec6e1a478c72121789c6",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 45,
+      "commit": "7344437137450817d4520e263ad83fc4de674bd7",
+      "blobSha": "a26cacc9b903b199bed8fe77977710d6d819058a",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 46,
+      "commit": "54258537b85c4944171d09c76d4d1d6e89c786b3",
+      "blobSha": "0f20807b2728fd534a701d104291614b1406378f",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 47,
+      "commit": "3b9e7b7f2775a9036fd3dbb49802b09746789f87",
+      "blobSha": "27d53b9255409ad00f3cd49f469f00517f4ac2df",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 48,
+      "commit": "8751fc17e254b22275d674455d645b0d91a31164",
+      "blobSha": "57e428a72a037baeacc7df411277d55f7c937fd3",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 49,
+      "commit": "402644c7ac0bab76b3d2191d2ff991f4723996b5",
+      "blobSha": "cbe500afabe360f5a9b4e1f18989794a2f9fdbd7",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 50,
+      "commit": "2f5429232552f193a9538dab5f7cdeab802f0e2c",
+      "blobSha": "1e409ee6dc05f77859ac10d43f9262a213645eeb",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 51,
+      "commit": "e07f6268a404839a507b0d2b4eb7ec743b539199",
+      "blobSha": "3eb39c3e44a3060e2399d91c09cad1fc5914bbe8",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 52,
+      "commit": "d53e000744a2febc979df9b7d8928bba1e812844",
+      "blobSha": "a31d6a2cd79ab63c97754b1946918b0376bedb77",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 53,
+      "commit": "36529c0e56f44a0f4b71d8f5bc67e313182b9870",
+      "blobSha": "14d8a8a139032c5f799b85d19c10ee491ed4b34a",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 53,
+      "commit": "37c97bb1e0e8240784f787d2097d9e81426c7d37",
+      "blobSha": "983e29e0bf502011b057fa51b70b34fa5a7cefaa",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 53,
+      "commit": "6e6c0156bf37a3674387f6df3f9ad6371a68236d",
+      "blobSha": "570d93ab8e2d0524dfa1b0c875245dd4f05fa0d8",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 53,
+      "commit": "906134582f00fc238612057ecd1116f1bdcaf4d2",
+      "blobSha": "8cfb610b6ac811b70606b78bb11bf25a960e3d4b",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 53,
+      "commit": "d13224b7f8b2bca1afd8cbdf5e13d3185c42c11e",
+      "blobSha": "245f0e384b53021ed3cd2162d7f18a1e61d1667a",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 53,
+      "commit": "d923f95549fe63793ac3e649d38ee6631633972f",
+      "blobSha": "2600985e680ff1671c5bff86344e69807b36bdc5",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 53,
+      "commit": "da73fb1b3441a049004dbb34e9f49bce5c3d94aa",
+      "blobSha": "deb73bd2be3632def3ad02fe0086d5f33ab8f1c9",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 53,
+      "commit": "e47a7f0d2b6bdb85f9bc8a1266f287b591df893a",
+      "blobSha": "cec172550beb77932a575470552a058d5b178b85",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    },
+    {
+      "revision": 54,
+      "commit": "ff62afa7c6d3e021d1016badace23b86d6ea5f90",
+      "blobSha": "a1849e05c2c0b41869f622b3b110f31243bd5578",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 55,
+      "commit": "c331b11be33d1a733ea3d4f3d3466462d71318f1",
+      "blobSha": "b8cea8b5d029524acba70e6358ded1693e82ad5c",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 56,
+      "commit": "1a94cc32023201aea60f503fc55653af0d7822b1",
+      "blobSha": "fe0ec8606253e1cd176f4f868ea183a9a4a8bb4f",
+      "hashVerified": true,
+      "schemaValid": false,
+      "observedOn": null,
+      "error": "INVALID_REGISTRY_SCHEMA"
+    },
+    {
+      "revision": 57,
+      "commit": "203390637c921c812bb7b616fe6928b59654e94d",
+      "blobSha": "b78de263e91b40233e09242717ceff2cedf47b28",
+      "hashVerified": true,
+      "schemaValid": true,
+      "observedOn": "2027-01-01",
+      "error": null
+    }
+  ],
+  "authorization": "NOT_GRANTED"
+}

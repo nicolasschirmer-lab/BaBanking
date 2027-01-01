@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 57,
+  "revision": 58,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -652,6 +652,14 @@ export const portfolioRegistry = {
           "status": "Correctif testé localement ; import de l’historique et qualification indépendante à réaliser",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/32",
           "criteria": "Validation stricte des sources épinglées, continuité SQLite, non-régression et qualification indépendante"
+        },
+        {
+          "ref": "PORT-ANO-002",
+          "title": "Historique registre non importable : révisions invalides et divergence rev53",
+          "priority": "P0",
+          "status": "Préflight automatisé — 64 blobs vérifiés, continuité jusqu’à 10 ; décision de gouvernance et qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/33",
+          "criteria": "Historique conservé, traitement explicite des révisions rejetées et variantes, baseline ou continuité approuvée, qualification indépendante"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues"
@@ -2651,7 +2659,7 @@ export const portfolioRegistry = {
           "title": "Intégration BA Banking Assistant",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Adaptateur développé, 36 tests Atlas réussis ; HTTP réel sur rev1/2 ; import opérationnel et qualification en attente",
+          "status": "Adaptateur testé en HTTP réel jusqu’à rev10 ; préflight historique bloqué rev11, décision de baseline / correction requise",
           "criteria": "Contrat de lecture du registre authentifié, refus par défaut",
           "source": "https://github.com/nicolasschirmer-lab/atlas/blob/682800b52b53268fc1f2708b6074755528bd782e/docs/qualification/ATL-006.md"
         },

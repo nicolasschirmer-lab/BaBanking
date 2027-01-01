@@ -3,6 +3,7 @@ from pathlib import Path
 from .store import Store,Invalid,Conflict,init_db,migrate_db
 from .sync import git_blob,sync_batch,sync_history
 from .api import create_server
+from .audit_history import audit_history
 from .test_portfolio import catalog,SHA
 
 class SyncTests(unittest.TestCase):
@@ -86,3 +87,55 @@ class SyncTests(unittest.TestCase):
   manifest=self.manifest([b],1);sync_batch(self.store,manifest)
   reopened=Store(self.db);self.assertEqual(reopened.get('a')['registry'],b);self.assertEqual(reopened.get('a',1)['registry'],a)
   self.assertEqual(sync_batch(reopened,manifest)['status'],'UNCHANGED');self.assertEqual(reopened.verify()['revisions'],2)
+
+
+class HistoryAuditTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name)
+ def manifest(self,records,expected=2):
+  entries=[]
+  for n,x in enumerate(records):
+   p=self.base/('snap-'+str(n)+'.json');data=json.dumps(x).encode();p.write_bytes(data)
+   entries.append({'revision':x['revision'],'commit':format(n+1,'040x'),'blobSha':git_blob(data),'file':p.name})
+  path=self.base/'history.json';path.write_text(json.dumps({'schemaVersion':1,'expectedLatestRevision':expected,'entries':entries}))
+  return path
+ def test_audit_complete_read_only(self):
+  p=self.manifest([catalog(1),catalog(2)])
+  originals={x.name:x.read_bytes() for x in self.base.iterdir()}
+  result=audit_history(p);self.assertEqual(result['status'],'READY_FOR_SYNC_REVIEW')
+  self.assertEqual(result['validContinuousPrefix'],2)
+  self.assertEqual(result['authorization'],'NOT_GRANTED')
+  self.assertEqual(originals,{x.name:x.read_bytes() for x in self.base.iterdir()})
+ def test_audit_missing_revision(self):
+  r=audit_history(self.manifest([catalog(1),catalog(3)],3))
+  self.assertEqual(r['missingRevisions'],[2]);self.assertEqual(r['firstBlockingRevision'],2);self.assertEqual(r['distinctRevisionCount'],2)
+ def test_audit_same_revision_different_blob_never_selects(self):
+  p=self.manifest([catalog(1),catalog(2),catalog(2,name='Variante')])
+  r=audit_history(p);self.assertEqual(r['status'],'BLOCKED')
+  self.assertEqual(r['validContinuousPrefix'],1);self.assertEqual(r['divergentRevisions'][0]['variants'],2)
+  self.assertEqual(len(r['entries']),3)
+ def test_audit_identical_duplicate_preserves_provenance(self):
+  r=audit_history(self.manifest([catalog(1),catalog(2),catalog(2)]))
+  self.assertEqual(r['identicalDuplicateRevisions'],[2]);self.assertEqual(r['validContinuousPrefix'],2)
+  self.assertEqual(len(r['entries']),3)
+ def test_audit_invalid_schema_and_later_valid_no_skip(self):
+  bad=catalog(2);bad['projects'][0]['source']=None
+  r=audit_history(self.manifest([catalog(1),bad,catalog(3)],3))
+  self.assertEqual(r['invalidRevisions'],[2]);self.assertEqual(r['validContinuousPrefix'],1)
+  self.assertEqual(r['schemaValidCount'],2)
+ def test_audit_blob_tamper(self):
+  p=self.manifest([catalog(1),catalog(2)])
+  (self.base/'snap-1.json').write_text('{}')
+  r=audit_history(p);self.assertEqual(r['hashVerifiedCount'],1)
+  self.assertEqual(r['entries'][1]['error'],'BLOB_MISMATCH')
+  self.assertEqual(r['firstBlockingRevision'],2)
+ def test_audit_date_regression(self):
+  r=audit_history(self.manifest([catalog(1),catalog(2,date='2020-01-01')]))
+  self.assertEqual(r['dateRegressions'],[2]);self.assertEqual(r['validContinuousPrefix'],1)
+ def test_audit_path_escape_and_duplicate_commit_rejected(self):
+  p=self.manifest([catalog(1),catalog(2)]);m=json.loads(p.read_text())
+  m['entries'][0]['file']='../outside.json';p.write_text(json.dumps(m))
+  with self.assertRaises(Invalid):audit_history(p)
+  p=self.manifest([catalog(1),catalog(2)]);m=json.loads(p.read_text())
+  m['entries'][1]['commit']=m['entries'][0]['commit'];p.write_text(json.dumps(m))
+  with self.assertRaises(Invalid):audit_history(p)
