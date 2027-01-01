@@ -40,3 +40,12 @@ test('MODELION backlog uses pinned repository sources and remains unqualified',(
  p.items[0].source='https://github.com/nicolasschirmer-lab/modelion/blob/main/backlog/modelion.json';
  assert.throws(()=>validateRegistry(catalog));
 });
+
+test('Sentinelle pilot evidence is linked without a qualification verdict',()=>{
+ const catalog=r(),p=catalog.projects.find(x=>x.id==='modelion'),s=catalog.projects.find(x=>x.id==='sentinelle');
+ assert.match(p.items.find(x=>x.ref==='MOD-008').evidence,/\/sentinelle\/actions\/runs\/\d+$/);
+ assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Contrôles configurés — qualification indépendante à réaliser');
+ assert.ok(s.items.find(x=>x.ref==='SNT-03').evidence);
+ const item=p.items[0];item.source='https://github.com/nicolasschirmer-lab/sentinelle/blob/52c27f7521687af77317d3f5004ee67665d987a9/docs/MODELION-REC.md';assert.equal(validateRegistry(catalog),catalog);
+ item.source='https://github.com/nicolasschirmer-lab/sentinelle/blob/main/docs/MODELION-REC.md';assert.throws(()=>validateRegistry(catalog));
+});

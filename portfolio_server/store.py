@@ -15,7 +15,7 @@ REPO = "nicolasschirmer-lab/BaBanking"
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 REF = re.compile(r"[A-Z0-9][A-Z0-9-]{0,49}")
 SHA = re.compile(r"[0-9a-f]{40}")
-SOURCE = re.compile(r"https://github\.com/nicolasschirmer-lab/(?:BaBanking|nicolas-schirmer-pro|citadel|modelion)/(?:issues(?:/\d+)?|pull/\d+|blob/[0-9a-f]{40}/[A-Za-z0-9_.\/-]+)")
+SOURCE = re.compile(r"https://github\.com/nicolasschirmer-lab/(?:BaBanking|nicolas-schirmer-pro|citadel|modelion|sentinelle)/(?:issues(?:/\d+)?|pull/\d+|blob/[0-9a-f]{40}/[A-Za-z0-9_.\/-]+)")
 JOURNAL_SCHEMA = """
 CREATE TABLE sync_runs(
  id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, manifest_sha256 TEXT NOT NULL CHECK(length(manifest_sha256)=64),
@@ -63,7 +63,7 @@ def validate_registry(x):
             if 'roadmapSprint' in i and not integer(i['roadmapSprint'],0): raise Invalid("Sprint invalide")
             if 'owner' in i and not text(i['owner'],100): raise Invalid("Responsable invalide")
             if 'auditAcceptance' in i and not text(i['auditAcceptance'],1000): raise Invalid("Critère audit invalide")
-            if 'evidence' in i and not (source(i['evidence']) or isinstance(i['evidence'],str) and re.fullmatch(r"https://github\.com/nicolasschirmer-lab/(?:BaBanking|nicolas-schirmer-pro|citadel|modelion)/actions/runs/\d+",i['evidence'])): raise Invalid("Preuve invalide")
+            if 'evidence' in i and not (source(i['evidence']) or isinstance(i['evidence'],str) and re.fullmatch(r"https://github\.com/nicolasschirmer-lab/(?:BaBanking|nicolas-schirmer-pro|citadel|modelion|sentinelle)/actions/runs/\d+",i['evidence'])): raise Invalid("Preuve invalide")
             if 'technicalRecommendation' in i:
                 r=i['technicalRecommendation']
                 if not exact(r,('title','priority','roadmapSprint','criteria','source')) or not text(r['title'],1000) or r['priority'] not in ('P0','P1','P2','P3') or not integer(r['roadmapSprint'],1) or not text(r['criteria'],1000) or not source(r['source']): raise Invalid("Préconisation invalide")

@@ -163,4 +163,14 @@ class ModelionRegistrySchemaTest(unittest.TestCase):
   item['source']='https://github.com/nicolasschirmer-lab/modelion/blob/main/backlog/modelion.json'
   with self.assertRaises(Invalid):validate_registry(x)
 
+
+class SentinellePilotEvidenceTest(unittest.TestCase):
+ def test_candidate_evidence_is_pinned(self):
+  from portfolio_server.store import validate_registry, Invalid
+  x=catalog();item=x['projects'][0]['items'][0]
+  item['evidence']='https://github.com/nicolasschirmer-lab/sentinelle/blob/'+'a'*40+'/docs/MODELION-REC.md'
+  self.assertEqual(validate_registry(x),x)
+  item['evidence']='https://github.com/nicolasschirmer-lab/sentinelle/blob/main/docs/MODELION-REC.md'
+  with self.assertRaises(Invalid):validate_registry(x)
+
 if __name__=='__main__':unittest.main()

@@ -5,3 +5,6 @@ La qualification indépendante Sentinelle reste requise. Registre central révis
 
 ## S0.2 — 01/01/2027
 Nouveau candidat [8477fd29b5befb71570ec8be00a70b65af1a64ee](https://github.com/nicolasschirmer-lab/modelion/commit/8477fd29b5befb71570ec8be00a70b65af1a64ee) ; corrections de renommage, validation PostgreSQL, provenance du dictionnaire et import JSON, matrice de recette et artefact INT identifié par digest à la fin de la CI. Révision du registre 50 : 14 PBI, une épique, quatre anomalies ajoutées au projet. Aucune clôture indépendante ni fusion. La REC persistante reste à créer et les environnements PREPROD/PROD ne sont pas provisionnés.
+
+## Pilote REC éphémère — 01/01/2027
+[Sentinelle PR #1](https://github.com/nicolasschirmer-lab/sentinelle/pull/1) implémente la vérification d'un artefact épinglé, le déballage borné, le contrôle HTTP et les scénarios boîte noire indépendants. [Run 53078302466](https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466) réussi sur l'artefact MODELION 18375609133, téléchargé par une CI externe au dépôt producteur, sans reconstruction. Recette technique indépendante sur 127.0.0.1 et preuves archivées ; REC persistante, PREPROD et PROD restent à créer. La qualification globale et l'autorisation de fusion restent non prononcées.

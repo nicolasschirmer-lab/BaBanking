@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 50,
+  "revision": 51,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -1140,7 +1140,9 @@ export const portfolioRegistry = {
           "title": "recette autonome, preuves, qualification non vacuement vraie et réévaluation.",
           "priority": null,
           "status": "Ouvert dans le ticket",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/5"
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/5",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
+          "auditAcceptance": "Pilote MODELION S0.2 : vérificateur 9/9, archive exacte et HTTP 2/2, navigateur indépendant 5/5. Pas de qualification universelle complète ni clôture du PBI."
         },
         {
           "ref": "SNT-04",
@@ -1218,7 +1220,9 @@ export const portfolioRegistry = {
           "priority": "P0",
           "status": "À cadrer / développer — préconisation audit",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
-          "criteria": "Aucun Go sans preuves ni tests exécutés"
+          "criteria": "Aucun Go sans preuves ni tests exécutés",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
+          "auditAcceptance": "Pilote MODELION S0.2 : vérificateur 9/9, archive exacte et HTTP 2/2, navigateur indépendant 5/5. Pas de qualification universelle complète ni clôture du PBI."
         },
         {
           "ref": "AUD-SENTINELLE-2",
@@ -3893,7 +3897,9 @@ export const portfolioRegistry = {
           "status": "Contrôles configurés — qualification indépendante à réaliser",
           "criteria": "Tests et preuves versionnées, artefact INT et manifeste SHA-256, revue indépendante avant fusion.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
+          "auditAcceptance": "Recette technique indépendante REC éphémère : intégrité ZIP/TAR/manifeste, HTTP 2/2 et Chromium 5/5 sur artefact INT exact. Verdict de clôture et PostgreSQL indépendant restent à traiter."
         },
         {
           "ref": "MOD-009",
@@ -3963,7 +3969,9 @@ export const portfolioRegistry = {
           "status": "Corrigée en branche — vérification indépendante en attente",
           "criteria": "Refus atomique d’un doublon ; conservation des liens et compte des suppressions.",
           "parent": "MOD-002",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
+          "auditAcceptance": "SNT-MOD-02 réussi : collision et références préservées, provenance et unicité. Clôture formelle en attente."
         },
         {
           "ref": "MOD-ANO-002",
@@ -3973,7 +3981,9 @@ export const portfolioRegistry = {
           "status": "Corrigée en branche — vérification indépendante en attente",
           "criteria": "Refuser colonnes système et fins de ligne ; vérifier le SQL réel.",
           "parent": "MOD-003",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
+          "auditAcceptance": "SNT-MOD-03 réussi : colonne système tableoid rejetée, modèle préservé. Exécution du SQL sur PostgreSQL par Sentinelle à compléter."
         },
         {
           "ref": "MOD-ANO-003",
@@ -3983,7 +3993,9 @@ export const portfolioRegistry = {
           "status": "Corrigée en branche — vérification indépendante en attente",
           "criteria": "Rendre provenance MCD/association et UQ visibles.",
           "parent": "MOD-006",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
+          "auditAcceptance": "SNT-MOD-02 réussi : provenance association et contrainte UNIQUE visibles. Clôture formelle en attente."
         },
         {
           "ref": "MOD-ANO-004",
@@ -3993,7 +4005,9 @@ export const portfolioRegistry = {
           "status": "Corrigée en branche — vérification indépendante en attente",
           "criteria": "Round trip, rejets sans perte, taille bornée et protection contre lectures obsolètes.",
           "parent": "MOD-007",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078302466",
+          "auditAcceptance": "SNT-MOD-03/05 réussis : JSON préservé, rejet invalide et >1 Mio. Rejeu concurrent asynchrone dédié et clôture à compléter."
         }
       ]
     }
