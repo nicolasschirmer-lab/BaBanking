@@ -1,0 +1,156 @@
+{
+  "date": "2027-01-01",
+  "method": "path-based counts, not quality or coverage metrics",
+  "repositories": [
+    {
+      "repo": "citadel",
+      "branch": "feature/backend-liveness",
+      "sha": "c1b5f74daee0c2234635fd6da7a59316ff42f496",
+      "tree": "c0632d973c22ee5816035c54a9265e53469b7921",
+      "truncated": false,
+      "total": 103,
+      "source": 31,
+      "tests": 25,
+      "workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/postgres-isolation.yml"
+      ],
+      "manifests": [
+        "apps/console/angular.json",
+        "apps/console/package.json",
+        "package.json"
+      ],
+      "docs": 30
+    },
+    {
+      "repo": "BaBanking",
+      "branch": "feature/maestro-convergence",
+      "sha": "455e0590cbddb4f5c3712bb1921e9cfa2b141cb4",
+      "tree": "4e6ce524f9a262ae3d6b7bee706d65d1c29bfba6",
+      "truncated": false,
+      "total": 555,
+      "source": 225,
+      "tests": 212,
+      "workflows": [
+        ".github/workflows/ba-banking-tests.yml",
+        ".github/workflows/ba-browser-tests.yml",
+        ".github/workflows/maestro-angular.yml",
+        ".github/workflows/maestro-architecte.yml",
+        ".github/workflows/maestro-benchmark.yml",
+        ".github/workflows/maestro-coverage.yml",
+        ".github/workflows/maestro-eclaireur.yml",
+        ".github/workflows/maestro-resource-leases.yml",
+        ".github/workflows/maestro-sentinelle.yml"
+      ],
+      "manifests": [
+        "apps/maestro-angular/angular.json",
+        "apps/maestro-angular/package.json",
+        "package.json"
+      ],
+      "docs": 92
+    },
+    {
+      "repo": "maestro",
+      "branch": "migration/maestro-v2",
+      "sha": "1b466cbb97eae52d2eff340ce1ecaab047218e93",
+      "tree": "dfb83186064613364075fa036ef4e79e1736a086",
+      "truncated": false,
+      "total": 12,
+      "source": 0,
+      "tests": 0,
+      "workflows": [],
+      "manifests": [],
+      "docs": 10
+    },
+    {
+      "repo": "mercure",
+      "branch": "feature/s0-foundation",
+      "sha": "959194457d3b3b00e9616bf8e63dfec77f014d98",
+      "tree": "a6b3d883b48f209b3e9f07dcaa748808fde8c146",
+      "truncated": false,
+      "total": 46,
+      "source": 13,
+      "tests": 9,
+      "workflows": [
+        ".github/workflows/finops-postgres.yml",
+        ".github/workflows/lock-candidate.yml",
+        ".github/workflows/qualification.yml"
+      ],
+      "manifests": [
+        "apps/console/angular.json",
+        "apps/console/package.json",
+        "package.json"
+      ],
+      "docs": 13
+    },
+    {
+      "repo": "sentinelle",
+      "branch": "feature/universal-qualification",
+      "sha": "58f24a0c159e8b8b9be934f1704869fcce2bf3a4",
+      "tree": "b89deab58f33d81f8784bc0403428987cc14e11f",
+      "truncated": false,
+      "total": 83,
+      "source": 16,
+      "tests": 11,
+      "workflows": [
+        ".github/workflows/atlas-rec.yml",
+        ".github/workflows/mercure-rec.yml",
+        ".github/workflows/modelion-rec.yml"
+      ],
+      "manifests": [
+        "package.json"
+      ],
+      "docs": 40
+    },
+    {
+      "repo": "atlas",
+      "branch": "feature/atlas-sprint-0",
+      "sha": "99028287d8c46c008ac918270e19411e06232366",
+      "tree": "63c2311816b782b5699db6a3215c3666915f9b5c",
+      "truncated": false,
+      "total": 38,
+      "source": 10,
+      "tests": 5,
+      "workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "manifests": [
+        "angular.json",
+        "package.json"
+      ],
+      "docs": 8
+    },
+    {
+      "repo": "argos",
+      "branch": "feature/arg-002-architecture",
+      "sha": "7dc3b3eff1ab8ae7ca2ef4dd4e9ca55aa5c2d6a8",
+      "tree": "d966086b590256947f065b6eabcc924c9277e968",
+      "truncated": false,
+      "total": 3,
+      "source": 0,
+      "tests": 0,
+      "workflows": [],
+      "manifests": [],
+      "docs": 2
+    },
+    {
+      "repo": "modelion",
+      "branch": "feature/s1-graphical-editor",
+      "sha": "d518ce4868007228d781e056337cc317f5651bd8",
+      "tree": "ad374d9665d1fdfdd1d180be3eea5c508762ad0c",
+      "truncated": false,
+      "total": 37,
+      "source": 9,
+      "tests": 9,
+      "workflows": [
+        ".github/workflows/qualification.yml"
+      ],
+      "manifests": [
+        "apps/console/angular.json",
+        "apps/console/package.json",
+        "package.json"
+      ],
+      "docs": 8
+    }
+  ]
+}
