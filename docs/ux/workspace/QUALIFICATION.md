@@ -1,0 +1,2 @@
+# Qualification — BA Workspace
+NOT_RUN / NO_GO. Sentinelle indépendante; Éclaireur parcours; contrôles parité, droits/tenant, navigation, brouillons, indisponibilité, accessibilité WCAG AA, mobile/tablette/PC, branding, Jira idempotence, anomalies, non-régression. Preuves commit/build/logs et verdict. Aucun déploiement sans autorisation; aucune dépense sans sponsor.
