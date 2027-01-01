@@ -1,0 +1,5 @@
+import {Component, signal} from '@angular/core';
+import {bootstrapApplication} from '@angular/platform-browser';
+@Component({selector:'baba-root',standalone:true,template:`<header><strong>BA Banking Assistant</strong><button (click)="dark.set(!dark())" [attr.aria-pressed]="dark()">Thème sombre</button></header><main><h1>{{page()}}</h1>@if(page()==='Accueil'){<section><h2>Votre espace métier</h2><p>Le nouveau frontend est en construction. Vos données historiques ne sont pas modifiées.</p><button (click)="page.set('Projets')">Mes projets</button></section>}@else{<section><p>Module en cours de migration. Utilisez encore l’application historique pour vos opérations.</p></section>}</main><nav aria-label="Navigation principale">@for(item of pages; track item){<button (click)="page.set(item)" [attr.aria-current]="page()===item?'page':null">{{item}}</button>}</nav>`,host:{'[class.dark]':'dark()'}})
+class App { readonly pages=['Accueil','Projets','Outils','Recette','Plus']; readonly page=signal('Accueil'); readonly dark=signal(true); }
+bootstrapApplication(App).catch(console.error);
