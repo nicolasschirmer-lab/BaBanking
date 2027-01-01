@@ -1,0 +1,2 @@
+# SFD SHOWCASE
+Parcours accueil > Portfolio > fiche BA Banking Assistant > démonstration > retour CV/contact. Réinitialisation locale, exemples fictifs, erreurs explicites, navigation clavier et responsive mobile/tablette/PC. Aucun envoi de données métier.
