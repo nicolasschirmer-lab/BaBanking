@@ -2,7 +2,7 @@ name: MAESTRO resource leases
 on:
   push:
     branches: [feature/maestro-convergence]
-    paths: ['db/maestro/**', 'src/core/maestro-blocker-policy.js', 'src/core/maestro-resource-leases.js', 'tests/maestro-portfolio-policy.test.js', 'tests/maestro-resource-leases.test.js', '.github/workflows/maestro-resource-leases.yml']
+    paths: ['db/maestro/**', 'src/core/maestro-blocker-policy.js', 'src/core/maestro-resource-leases.js', 'src/core/maestro-resource-postgres.js', 'tests/maestro-resource-postgres.test.js', 'tests/maestro-portfolio-policy.test.js', 'tests/maestro-resource-leases.test.js', '.github/workflows/maestro-resource-leases.yml']
 permissions:
   contents: read
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test tests/maestro-portfolio-policy.test.js tests/maestro-resource-leases.test.js
+      - run: node --test tests/maestro-portfolio-policy.test.js tests/maestro-resource-leases.test.js tests/maestro-resource-postgres.test.js
       - run: |
           set -eu
           for migration in db/maestro/migrations/*.sql; do
