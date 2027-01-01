@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 66,
+  "revision": 67,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -1837,6 +1837,114 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à décliner dans backlog et DA/DCT locaux",
           "criteria": "Appel direct sans gateway ni BA, OpenAPI versionné, OAuth2, scopes, isolation, quotas, qualification autonome et intégrée ; non-applicabilité motivée pour site éditorial.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/95591a342e6da1f7601ea0093524990e0ecb8c34/docs/architecture/ADR-EXTERNAL-API-001.md"
+        },
+        {
+          "ref": "SNT-KNW-001",
+          "title": "Architecture et modèle de menace",
+          "priority": "P0",
+          "roadmapSprint": "S0",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-002",
+          "title": "Droits, anonymisation et politique de publication",
+          "priority": "P0",
+          "roadmapSprint": "S0",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-003",
+          "title": "Référentiel versionné et preuves",
+          "priority": "P1",
+          "roadmapSprint": "S1",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-004",
+          "title": "Isolation maître/client/mutualisé",
+          "priority": "P1",
+          "roadmapSprint": "S1",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-005",
+          "title": "API recherche OpenAPI et OAuth2",
+          "priority": "P1",
+          "roadmapSprint": "S2",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-006",
+          "title": "Quotas, audit et anti-extraction",
+          "priority": "P1",
+          "roadmapSprint": "S2",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-007",
+          "title": "Diagnostic et recommandations contextualisées",
+          "priority": "P1",
+          "roadmapSprint": "S3",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-008",
+          "title": "Tests et analyse de régression",
+          "priority": "P1",
+          "roadmapSprint": "S3",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-009",
+          "title": "Contributions consenties et qualification",
+          "priority": "P1",
+          "roadmapSprint": "S4",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-010",
+          "title": "Abonnements et intégration MERCURE",
+          "priority": "P1",
+          "roadmapSprint": "S5",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-011",
+          "title": "Connecteurs IDE et agents IA",
+          "priority": "P1",
+          "roadmapSprint": "S6",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
+        },
+        {
+          "ref": "SNT-KNW-012",
+          "title": "Plan de qualification sécurité et non-divulgation",
+          "priority": "P0",
+          "roadmapSprint": "S0",
+          "criteria": "Critères détaillés à définir ; conformité ADR-KNOWLEDGE-001 et qualification indépendante.",
+          "status": "planned",
+          "source": "sentinelle/backlog/knowledge.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
