@@ -1,0 +1,62 @@
+{
+  "date": "2027-01-01",
+  "repositories": [
+    {
+      "name": "cash-control",
+      "branches": [],
+      "cursor": null
+    },
+    {
+      "name": "Factor-Optimizer",
+      "branches": [],
+      "cursor": null
+    },
+    {
+      "name": "copro-optimizer",
+      "branches": [
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "nicolas-schirmer-pro",
+      "branches": [
+        "backup/legacy-before-angular-20261231",
+        "feature/angular-22-security",
+        "feature/angular-migration",
+        "feature/atlas-matching",
+        "fix/angular-pages-publication",
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "Nw"
+    },
+    {
+      "name": "Ba-BankingTest",
+      "branches": [
+        "main"
+      ],
+      "cursor": "MQ"
+    },
+    {
+      "name": "arcznz--zoltar",
+      "branches": [
+        "main"
+      ],
+      "cursor": "MQ"
+    },
+    {
+      "name": "arcana-editions-vs1",
+      "branches": [
+        "main"
+      ],
+      "cursor": "MQ"
+    },
+    {
+      "name": "tristan-must-die",
+      "branches": [],
+      "cursor": null
+    }
+  ]
+}
