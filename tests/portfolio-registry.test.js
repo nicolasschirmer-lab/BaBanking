@@ -31,7 +31,9 @@ test('Citadel candidate references retain immutable evidence, sprint zero and hi
 
 test('MODELION backlog uses pinned repository sources and remains unqualified',()=>{
  const catalog=r(),p=catalog.projects.find(x=>x.id==='modelion');
- assert.equal(p.items.length,15);assert.equal(p.items.filter(x=>x.roadmapSprint===0).length,9);
+ assert.equal(p.items.length,19);assert.equal(p.items.filter(x=>x.roadmapSprint===0).length,13);
+ assert.equal(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')).length,4);
+ assert.ok(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')).every(x=>x.status.includes('vérification indépendante en attente')));
  assert.ok(p.items.every(x=>/\/modelion\/blob\/[0-9a-f]{40}\/backlog\/modelion.json$/.test(x.source)));
  assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Contrôles configurés — qualification indépendante à réaliser');
  assert.equal(validateRegistry(catalog),catalog);
