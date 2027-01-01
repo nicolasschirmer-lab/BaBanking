@@ -1,0 +1,3 @@
+import {Component,input,output} from '@angular/core';
+@Component({selector:'baba-action-card',standalone:true,template:`<button type="button" class="action-card" (click)="activate.emit()"><strong>{{title()}}</strong><span>{{description()}}</span></button>`,styles:[`:host{display:block;min-width:0}.action-card{width:100%;min-height:88px;text-align:left;display:grid;gap:6px;background:var(--surface);color:var(--text);border:1px solid var(--muted);padding:16px;overflow-wrap:anywhere}.action-card span{color:var(--muted);font-size:.875rem}`]})
+export class ActionCard {readonly title=input.required<string>();readonly description=input('');readonly activate=output<void>();}
