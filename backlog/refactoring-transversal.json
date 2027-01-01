@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "sponsorApproved": true,
+  "scope": "20 projets du registre V72",
+  "items": [
+    {
+      "ref": "REF-TRANS-001",
+      "sprint": "R0",
+      "priority": "P0",
+      "title": "Inventaire des dépôts, branches et commits",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-002",
+      "sprint": "R0",
+      "priority": "P0",
+      "title": "Audit statique et dépendances des 20 projets",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-003",
+      "sprint": "R0",
+      "priority": "P1",
+      "title": "Mesure IQC initiale et écarts DA/DCT",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-004",
+      "sprint": "R1",
+      "priority": "P0",
+      "title": "CITADEL : chaîne OIDC et isolation",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-005",
+      "sprint": "R1",
+      "priority": "P0",
+      "title": "MERCURE : autorisation sponsor incontournable",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-006",
+      "sprint": "R1",
+      "priority": "P0",
+      "title": "MAESTRO : cycle durable et suppression interfaces historiques",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-007",
+      "sprint": "R1",
+      "priority": "P0",
+      "title": "SENTINELLE : intégrité des preuves",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-008",
+      "sprint": "R2",
+      "priority": "P1",
+      "title": "Autonomie des briques et migration MAESTRO",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-009",
+      "sprint": "R2",
+      "priority": "P1",
+      "title": "Contrats API versionnés et tests de contrat",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-010",
+      "sprint": "R2",
+      "priority": "P1",
+      "title": "Convergence Angular et suppression des doublons",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-011",
+      "sprint": "R3",
+      "priority": "P1",
+      "title": "Isolation fixtures et gestion des erreurs",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-012",
+      "sprint": "R3",
+      "priority": "P1",
+      "title": "MODÉLION : intégrité relationnelle",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-013",
+      "sprint": "R3",
+      "priority": "P2",
+      "title": "Complexité, observabilité et performance",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-014",
+      "sprint": "R4",
+      "priority": "P0",
+      "title": "Qualification indépendante et non-régression",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    },
+    {
+      "ref": "REF-TRANS-015",
+      "sprint": "R4",
+      "priority": "P1",
+      "title": "IQC avant/après et synchronisation documentaire",
+      "status": "planned",
+      "acceptance": "Preuves sur commit identifié, tests et écarts documentés; qualification indépendante avant fusion."
+    }
+  ]
+}
