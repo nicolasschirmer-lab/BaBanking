@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 63,
+  "revision": 64,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -1142,7 +1142,7 @@ export const portfolioRegistry = {
           "ref": "SNT-UNI-001",
           "title": "Refactoring du moteur de décision",
           "priority": "P0",
-          "status": "Qualifié sur deux pilotes — révision 37723da",
+          "status": "Refactoring aaf2933 ; CI ATLAS et MERCURE success sur 19a1c64 ; MODELION en cours",
           "roadmapSprint": 0,
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
         },
@@ -1158,7 +1158,7 @@ export const portfolioRegistry = {
           "ref": "SNT-UNI-003",
           "title": "Profils configurables par projet",
           "priority": "P0",
-          "status": "Validé — deux profils pilotes",
+          "status": "Profil CITADEL identité ajouté (10 scénarios), exécution réelle restante",
           "roadmapSprint": 0,
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
         },
@@ -1190,7 +1190,7 @@ export const portfolioRegistry = {
           "ref": "SNT-UNI-007",
           "title": "Capitalisation transverse des anomalies",
           "priority": "P1",
-          "status": "Deux anomalies capitalisées — automatisation restante",
+          "status": "Trois anomalies capitalisées dont SNT-ANO-003 ; clôture CI restante",
           "roadmapSprint": 2,
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
         },
