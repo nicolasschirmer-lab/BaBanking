@@ -1,0 +1,58 @@
+{
+  "method": "path matching, not semantic code review",
+  "rows": [
+    {
+      "branch": "feature/regula-engine",
+      "sha": "07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343",
+      "truncated": false,
+      "matches": [
+        "docs/governance/QUALITY-RULES.md",
+        "projects/regula/.gitignore",
+        "projects/regula/BACKLOG.md",
+        "projects/regula/CORPUS.md",
+        "projects/regula/DIFF_LEGI.md",
+        "projects/regula/QUALIFICATION_V02.md",
+        "projects/regula/QUALIFICATION_V03.md",
+        "projects/regula/QUALIFICATION_V04.md",
+        "projects/regula/README.md",
+        "projects/regula/VEILLE.md",
+        "projects/regula/corpus.py",
+        "projects/regula/demo.mjs",
+        "projects/regula/engine.mjs",
+        "projects/regula/engine.test.mjs",
+        "projects/regula/fixtures.mjs",
+        "projects/regula/legi.py",
+        "projects/regula/package.json",
+        "projects/regula/sources.mjs",
+        "projects/regula/test_corpus.py",
+        "projects/regula/test_legi.py",
+        "projects/regula/watch-cli.mjs",
+        "projects/regula/watch.mjs",
+        "projects/regula/watch.test.mjs",
+        "regula/BACKLOG.md",
+        "regula/CORPUS.md",
+        "regula/QUALIFICATION_V05.md",
+        "regula/README.md",
+        "regula/SYNC.md",
+        "regula/corpus.py",
+        "regula/package.json",
+        "regula/sync.py",
+        "regula/test_sync.py"
+      ]
+    },
+    {
+      "branch": "main",
+      "sha": "674279a763d4722c15b505e5da9dd1f25595eb9a",
+      "truncated": false,
+      "matches": [
+        "docs/governance/QUALITY-RULES.md"
+      ]
+    },
+    {
+      "branch": "develop",
+      "sha": "3a5031840abe975dfa331d249d5e63cde3e1007f",
+      "truncated": false,
+      "matches": []
+    }
+  ]
+}
