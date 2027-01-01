@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 53,
+  "revision": 54,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -1114,70 +1114,70 @@ export const portfolioRegistry = {
       "name": "Sentinelle",
       "coverage": "documented",
       "items": [
-{
-  "ref": "SNT-UNI-001",
-  "title": "Refactoring du moteur de décision",
-  "priority": "P0",
-  "status": "Qualifié sur deux pilotes — révision 37723da",
-  "roadmapSprint": 0,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
-},
-{
-  "ref": "SNT-UNI-002",
-  "title": "Référentiel universel de qualification",
-  "priority": "P0",
-  "status": "Qualifié sur périmètres pilotes — généralisation S1",
-  "roadmapSprint": 0,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
-},
-{
-  "ref": "SNT-UNI-003",
-  "title": "Profils configurables par projet",
-  "priority": "P0",
-  "status": "Validé — deux profils pilotes",
-  "roadmapSprint": 0,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
-},
-{
-  "ref": "SNT-UNI-004",
-  "title": "Non-régression MODELION",
-  "priority": "P0",
-  "status": "Validé — run 53084025588",
-  "roadmapSprint": 0,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
-},
-{
-  "ref": "SNT-UNI-005",
-  "title": "Qualification indépendante MERCURE",
-  "priority": "P0",
-  "status": "PASS_STATIC_SCOPE — run 53084025611",
-  "roadmapSprint": 1,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
-},
-{
-  "ref": "SNT-UNI-006",
-  "title": "Intégration BA Banking Assistant",
-  "priority": "P1",
-  "status": "Intégration registre validée — BA 9061345, quatre CI positives ; automatisation S1",
-  "roadmapSprint": 1,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
-},
-{
-  "ref": "SNT-UNI-007",
-  "title": "Capitalisation transverse des anomalies",
-  "priority": "P1",
-  "status": "Deux anomalies capitalisées — automatisation restante",
-  "roadmapSprint": 2,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
-},
-{
-  "ref": "SNT-UNI-008",
-  "title": "Tableau de bord multiprojet",
-  "priority": "P1",
-  "status": "Planifié",
-  "roadmapSprint": 2,
-  "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
-}, 
+        {
+          "ref": "SNT-UNI-001",
+          "title": "Refactoring du moteur de décision",
+          "priority": "P0",
+          "status": "Qualifié sur deux pilotes — révision 37723da",
+          "roadmapSprint": 0,
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
+        },
+        {
+          "ref": "SNT-UNI-002",
+          "title": "Référentiel universel de qualification",
+          "priority": "P0",
+          "status": "Qualifié sur périmètres pilotes — généralisation S1",
+          "roadmapSprint": 0,
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
+        },
+        {
+          "ref": "SNT-UNI-003",
+          "title": "Profils configurables par projet",
+          "priority": "P0",
+          "status": "Validé — deux profils pilotes",
+          "roadmapSprint": 0,
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
+        },
+        {
+          "ref": "SNT-UNI-004",
+          "title": "Non-régression MODELION",
+          "priority": "P0",
+          "status": "Validé — run 53084025588",
+          "roadmapSprint": 0,
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
+        },
+        {
+          "ref": "SNT-UNI-005",
+          "title": "Qualification indépendante MERCURE",
+          "priority": "P0",
+          "status": "PASS_STATIC_SCOPE — run 53084025611",
+          "roadmapSprint": 1,
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
+        },
+        {
+          "ref": "SNT-UNI-006",
+          "title": "Intégration BA Banking Assistant",
+          "priority": "P1",
+          "status": "Intégration registre validée — BA 9061345, quatre CI positives ; automatisation S1",
+          "roadmapSprint": 1,
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
+        },
+        {
+          "ref": "SNT-UNI-007",
+          "title": "Capitalisation transverse des anomalies",
+          "priority": "P1",
+          "status": "Deux anomalies capitalisées — automatisation restante",
+          "roadmapSprint": 2,
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
+        },
+        {
+          "ref": "SNT-UNI-008",
+          "title": "Tableau de bord multiprojet",
+          "priority": "P1",
+          "status": "Planifié",
+          "roadmapSprint": 2,
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/405264532c64174a62f3997071aee0b1f33340e6/backlog/universal-qualification.json"
+        },
         {
           "ref": "SNT-01",
           "title": "cartographier les interfaces existantes et créer un orchestrateur commun sans duplication.",
@@ -4101,6 +4101,103 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json",
           "evidence": "https://github.com/nicolasschirmer-lab/modelion/actions/runs/53079896359",
           "auditAcceptance": "Échec Chromium constaté au premier run ; état sélectionné explicite et scénario renforcé, rejeu CI 7/7. Clôture indépendante à prononcer."
+        }
+      ]
+    },
+    {
+      "id": "nexus",
+      "name": "NEXUS — Distributed Ledger Gateway",
+      "coverage": "documented",
+      "items": [
+        {
+          "ref": "NEX-001",
+          "title": "Initialisation",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Réalisé",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/README.md"
+        },
+        {
+          "ref": "NEX-002",
+          "title": "Architecture",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Documenté",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/ARCHITECTURE.md"
+        },
+        {
+          "ref": "NEX-003",
+          "title": "Conception technique",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Documenté",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/DCT.md"
+        },
+        {
+          "ref": "NEX-004",
+          "title": "Socle applicatif",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Validation technique initiale — qualification indépendante en attente",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/apps/console/package.json"
+        },
+        {
+          "ref": "NEX-005",
+          "title": "Cinq environnements",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Partiel — profils et contrôles codés, non provisionnés",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/ENVIRONMENTS.md"
+        },
+        {
+          "ref": "NEX-006",
+          "title": "Sécurité",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Partiel — OIDC testé, coffre et SSRF complets ouverts",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/SECURITY.md"
+        },
+        {
+          "ref": "NEX-007",
+          "title": "Sentinelle",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Profil local proposé — intégration indépendante en attente",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/qualification/sentinelle-profile.json"
+        },
+        {
+          "ref": "NEX-008",
+          "title": "Registre BA Assistant",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Inscrit en branche — CI et publication en attente",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/QUALIFICATION.md"
+        },
+        {
+          "ref": "NEX-009",
+          "title": "Qualification finale",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "Bloqué — critères ouverts",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/QUALIFICATION.md"
+        },
+        {
+          "ref": "NEX-ANO-001",
+          "title": "Incompatibilité TypeScript du constructeur",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "Correction vérifiée par CI — qualification indépendante en attente",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/commit/41f82969aeee344d941522b82c25a734a2abdc77",
+          "evidence": "https://github.com/nicolasschirmer-lab/nexus/actions/runs/53094560766"
+        },
+        {
+          "ref": "NEX-QA-001",
+          "title": "Recette moteur",
+          "priority": null,
+          "roadmapSprint": 0,
+          "status": "17 tests réussis sur incrément RPC — pas de qualification finale",
+          "source": "https://github.com/nicolasschirmer-lab/nexus/blob/feature/s0-foundation/docs/QUALIFICATION.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/nexus/actions/runs/53095117054"
         }
       ]
     }
