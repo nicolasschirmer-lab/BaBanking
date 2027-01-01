@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 81,
+  "revision": 82,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -5596,8 +5596,9 @@ export const portfolioRegistry = {
           "title": "Devis versionné et acceptation horodatée",
           "roadmapSprint": 1,
           "priority": "P0",
-          "status": "Planifié — non développé",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json"
+          "status": "En cours — CI 9/9 devis, 15/15 non-régression ; persistance et qualification indépendante restantes",
+          "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/backlog/self-healing.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/mercure/actions/runs/53180223532"
         },
         {
           "ref": "SH-TEC-05",
