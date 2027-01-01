@@ -1,7 +1,7 @@
 BEGIN;
 SET LOCAL ROLE maestro_scheduler;
 SELECT maestro.acquire_registered_lease('role-work','role-agent','role-env',1000);
-DO $
+DO $rolecheck$
 BEGIN
  BEGIN
  PERFORM maestro.acquire_lease('legacy','legacy','legacy',1000);
@@ -15,7 +15,7 @@ BEGIN
  DELETE FROM maestro.resource_lease;
  RAISE EXCEPTION 'Scheduler can delete';
  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
-END $$;
+END $rolecheck$;
 RESET ROLE;
 SET LOCAL ROLE maestro_execution_controller;
 DO $$
