@@ -1,0 +1,108 @@
+{
+  "ref": "07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343",
+  "evidence": [
+    {
+      "path": "regula/README.md",
+      "sha": "8d9637af6bfcf4408c61800093ada4d39ecea8c1",
+      "imports": [],
+      "migration": [
+        "Découverte HTTP du catalogue DILA, archive de manifestes, rapprochement des deltas connus et manquants, sélection bornée, reprise et fraîcheur, journal et contrat d’événement pour Maestro. Migration SQLite explicite du schéma 1 vers le schéma 2. Voir [SYNC.md](SYNC.md). Pas de service planifié actif."
+      ],
+      "notes": "# REGULA — Moteur réglementaire transversal\nVersion 0.5.0 — 31/12/2026 — Prototype non homologué.\n\n## Vision et périmètre\nProjet autonome, réutilisable par Credit Expert, Bank Fees Control, Cash Control, Factor Optimizer, Copro Optimizer et BA Banking Assistant. Il sépare la connaissance juridique, la qualification d'une interprétation et l'exécution déterministe d'une règle. Les applications clientes restent propriétaires de leurs données et de leur présentation.\n\nLe jalon V0.1 fournit un registre en mémoire, une API JavaScript, des preuves de source avec empreinte SHA-256, des règles versionnées, des périodes d'application [début, fin), une date de connaissance, un workflow de qualification, des impacts applicatifs et un journal de décisions. Le mode d'évaluation est limité à des données synthétiques non juridiques. L'absence de règle ou une donnée non vérifiable ne vaut jamais conformité.\n\n## V0.2 — Veille documentaire\nSix cibles officielles documentées, collecte HTTPS avec bornes et requêtes conditionnelles, empreintes SHA-256 des octets, comparaison avec le dernier succès, journal persistant, signalement de changements candidats et d’erreurs, contrôle de fraîcheur. Voir [VEILLE.md](VEILLE.md). La veille n’active jamais une règle.\n\n## V0.3 — Différentiel LEGI\nImport structuré des deltas XML ouverts DILA, filiation des versions, comparaison textuelle, candidats d’impact et brouillons de recette. Voir [DIFF_LEGI.md](DIFF_LEGI.md) et [rapport de qualification V0.3](QUALIFICATION_V03.md). L’API PISTE n’est pas nécessaire pour importer ces archives, mais le JORF et la validation juridique restent à traiter.\n\n## V0.4 — Corpus réglementaire persistant\nBase SQLite privée : archives DILA brutes, observations versionnées, dates documentaires et date de connaissance, recherche et historique, dédoublonnage, conflit/quarantaine, rapport cumulé, vérification et sauvegarde. Voir [CORPUS.md](CORPUS.md). Le corpus est documentaire et partiel ; stockage du moteur de règles validées et revue juridique restent distincts.\n\n## V0.5 — Synchronisation des deltas\nDécouverte HTTP du catalogue DILA, archive de manifestes, rapprochement des deltas connus et manquants, sélection bornée, reprise et fraîcheur, journal et contrat d’événement pour Maestro. Migration SQLite explicite du schéma 1 vers le schéma 2. Voir [SYNC.md](SYNC.md). Pas de service planifié actif.\n\n## Exécution\nNode.js 20+ ; aucune dépendance externe.\n- `npm test` : tests JavaScript du noyau et de veille.\n- `npm run test:all` : suite complète, avec Python 3.10+ pour le différentiel LEGI, le corpus et la synchronisation (verrou POSIX).\n- `npm run demo` : scénario synthétique complet.\nLe moteur de calcul ne collecte aucune donnée bancaire et n’effectue aucun appel réseau. Le module de veille séparé peut consulter des pages publiques officielles, si le réseau de déploiement l’autorise. L’évaluation des règles officielles reste bloquée.\n\n## Circuit de gouvernance cible\n1. Regula observe une publication et identifie une évolution candidate.\n2. Maestro orchestre l'analyse d'impact (sans activer de règle).\n3. BA Assistant enregistre exigence, référence, périmètre, date d'application, PBI et cas de test associés.\n4. Architecte intègre le moteur et les adaptateurs, sans modifier la règle juridique.\n5. Éclaireur exécute les tests de limites, dates, catégories et non-régression.\n6. Sentinelle collecte preuves et verdict technique GO/NO-GO.\n7. Un référent compétent distinct valide l'interprétation réglement"
+    },
+    {
+      "path": "regula/SYNC.md",
+      "sha": "7500f804fbd6ee0ad1b275209a4fa864f8da9bb8",
+      "imports": [],
+      "migration": [
+        "## Migration et utilisation",
+        "Le registre SQLite V0.4 utilisait `PRAGMA user_version=1`. V0.5 ajoute les tables `catalog_attempts` et `sync_runs` et passe explicitement au schéma 2. La migration vérifie les tables de départ et l'intégrité, conserve l'ensemble des archives/observations existantes, puis ajoute les tables par transaction. L'ancienne base reste utilisable avec la version antérieure si elle est conservée à part. Migrer une copie vérifiée plutôt que l'unique sauvegarde.",
+        "python3 corpus.py --db .regula/corpus.sqlite3 migrate"
+      ],
+      "notes": "# REGULA V0.5 — Synchronisation incrémentale LEGI\nPrototype de constitution du corpus documentaire. Aucun résultat de conformité ni activation réglementaire.\n\n## Migration et utilisation\nLe registre SQLite V0.4 utilisait `PRAGMA user_version=1`. V0.5 ajoute les tables `catalog_attempts` et `sync_runs` et passe explicitement au schéma 2. La migration vérifie les tables de départ et l'intégrité, conserve l'ensemble des archives/observations existantes, puis ajoute les tables par transaction. L'ancienne base reste utilisable avec la version antérieure si elle est conservée à part. Migrer une copie vérifiée plutôt que l'unique sauvegarde.\n```bash\npython3 corpus.py --db .regula/corpus.sqlite3 migrate\npython3 sync.py --db .regula/corpus.sqlite3 discover\npython3 sync.py --db .regula/corpus.sqlite3 plan --from 2026-12-28 --to 2026-12-30 --limit 2\npython3 sync.py --db .regula/corpus.sqlite3 run --from 2026-12-28 --to 2026-12-30 --limit 2\npython3 sync.py --db .regula/corpus.sqlite3 status\npython3 sync.py --db .regula/corpus.sqlite3 verify --deep\npython3 corpus.py --db .regula/corpus.sqlite3 backup --destination .regula/backup-v05.sqlite3\nnpm run test:all\n```\n`sync.py` est une exécution ponctuelle répétable, non un démon lancé en arrière-plan. Python 3.10+ avec verrou POSIX (Linux/Unix) et fuseau Europe/Paris pour le diagnostic de fraîcheur. Pas de dépendance externe ni d'authentification réseau pour le canal open data DILA. En cas de production future, prévoir une exécution planifiée sur un stockage persistant partagé, avec identités, budget, supervision, sauvegarde et reprise.\n\n## Catalogue et fenêtre\nSource fixe : https://echanges.dila.gouv.fr/OPENDATA/LEGI/ ; collecte HTTPS, sans redirection, titre de répertoire attendu, octets bornés à 2 Mio. Seuls les liens relatifs au format exact LEGI_YYYYMMDD-HHMMSS.tar.gz sont sélectionnés. Les gros fonds globaux (Freemium_legi_global_...) sont signalés mais volontairement exclus du téléchargement par ce mécanisme.\nLes noms et dates sont des étiquettes d'archive, pas des dates de publication ou d'effet d'une règle. L'index visible est partiel et sa rétention peut varier. Le rapport distingue :\n- PENDING : delta actuellement listé, non importé ;\n- IMPORTED : delta déjà enregistré sans erreur de parsing sélectionné ;\n- PARTIAL : import enregistré avec erreurs de parsing à traiter ;\n- CONFLICT : même nom d'archive avec plusieurs empreintes, non arbitrées ;\n- historique : delta autrefois listé mais absent du catalogue actuel. Aucun téléchargement par URL devinée ; s'il n'est pas résolu, alerte HISTORICAL_GAP ;\n- jour sans entrée listée : information sur le catalogue, **pas preuve qu'une publication manque**.\n\nLa sélection est chronologique dans la fenêtre explicite (366 jours maximum) et bornée à 1–5 deltas par exécution (2 par défaut), 32 Mio compressés par tentative ; le plafond cumulé théorique est affiché avant traitement. La première étape de `run` est toujours une nouvelle découverte en ligne. Une erreur de catalogue bloque toutes les récupérations ; une observation précédente ne masque pas l'échec. Pas de collecte du fonds complet, ni de réinterrogation automatique des archives déjà importées : un changement de contenu sous le même nom sera détecté lors d'un import explicite différent, pas par ce rapprochement de noms.\n\n## Fraîcheur et reprise\nPolitique indicative du prototype : catalogue valide pendant 24 h, avertissement si dernier nom de delta daté de plus de 3 jours (date Europe/Paris). Ces seuils"
+    },
+    {
+      "path": "regula/sync.py",
+      "sha": "5b170ceeb794ca8c801c5061ef525c1949c0b774",
+      "imports": [
+        "import argparse",
+        "import collections",
+        "from contextlib import contextmanager",
+        "import datetime as dt",
+        "import fcntl",
+        "from html.parser import HTMLParser",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import re",
+        "import sqlite3",
+        "import sys",
+        "import tarfile",
+        "import tempfile",
+        "import urllib.request",
+        "from uuid import uuid4",
+        "from zoneinfo import ZoneInfo",
+        "from corpus import Corpus, canonical, utc, NOTICE",
+        "from legi import BASE, ARCHIVE_RE, MAX_COMPRESSED, NoRedirect, archive_stamp, date, download, require, sha"
+      ],
+      "migration": []
+    },
+    {
+      "path": "regula/test_sync.py",
+      "sha": "48ec2c4380b1f06c8d98c3b2845a18d34cb390cb",
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "import tempfile",
+        "import unittest",
+        "import sqlite3",
+        "from corpus import Corpus, canonical, utc, VERSION",
+        "from sync import Sync,parse_index,process_lock,EVENT,MAX_INDEX,BASE",
+        "from test_corpus import CID,A,B,OLD,MID,END,xml,path,create_tar,N1,N2,N3,D1,D2,D3"
+      ],
+      "migration": [
+        "    def test_migration_explicit_preserves_data(self):",
+        "            db.db.executescript('DROP TABLE sync_runs; DROP TABLE catalog_attempts; PRAGMA user_version=1;')",
+        "        with Corpus(other,migrate=True) as db:",
+        "            self.assertEqual(db.db.execute('PRAGMA user_version').fetchone()[0],VERSION)"
+      ]
+    },
+    {
+      "path": "regula/corpus.py",
+      "sha": "d57c0dd7d3e467eb8df2d581c0dff762ef557113",
+      "imports": [
+        "import argparse",
+        "import collections",
+        "import datetime as dt",
+        "from functools import wraps",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import sqlite3",
+        "import sys",
+        "import tarfile",
+        "import tempfile",
+        "from legi import (SCOPES, NON_SELECTABLE_STATES, MAX_COMPRESSED, analyze, archive_stamp, date, download,"
+      ],
+      "migration": [
+        "PRAGMA user_version=2;",
+        "    def __init__(self,path,create=False,migrate=False):",
+        "            elif migrate and self.db.execute('PRAGMA user_version').fetchone()[0]==1:",
+        "                require({'archives','observations'}<=names and not ({'catalog_attempts','sync_runs'}&names),'Schéma V1 inattendu : migration bloquée')",
+        "            require(self.db.execute('PRAGMA user_version').fetchone()[0]==VERSION,'Version de schéma inconnue ; migration explicite requise')",
+        "                require(target.execute('PRAGMA user_version').fetchone()[0]==VERSION,'Version de sauvegarde incohérente')",
+        "    sub.add_parser('init');sub.add_parser('migrate')",
+        "    with Corpus(args.db,create=args.command in ('init','ingest'),migrate=args.command=='migrate') as corpus:",
+        "        if args.command in ('init','migrate'):r=corpus.stats()"
+      ]
+    },
+    {
+      "path": "projects/regula/README.md",
+      "sha": "fbe90f867babca0ba64e07ffce1a99d22959819c",
+      "imports": [],
+      "migration": [],
+      "notes": "# REGULA — Moteur réglementaire transversal\nVersion 0.4.0 — 31/12/2026 — Prototype non homologué.\n\n## Vision et périmètre\nProjet autonome, réutilisable par Credit Expert, Bank Fees Control, Cash Control, Factor Optimizer, Copro Optimizer et BA Banking Assistant. Il sépare la connaissance juridique, la qualification d'une interprétation et l'exécution déterministe d'une règle. Les applications clientes restent propriétaires de leurs données et de leur présentation.\n\nLe jalon V0.1 fournit un registre en mémoire, une API JavaScript, des preuves de source avec empreinte SHA-256, des règles versionnées, des périodes d'application [début, fin), une date de connaissance, un workflow de qualification, des impacts applicatifs et un journal de décisions. Le mode d'évaluation est limité à des données synthétiques non juridiques. L'absence de règle ou une donnée non vérifiable ne vaut jamais conformité.\n\n## V0.2 — Veille documentaire\nSix cibles officielles documentées, collecte HTTPS avec bornes et requêtes conditionnelles, empreintes SHA-256 des octets, comparaison avec le dernier succès, journal persistant, signalement de changements candidats et d’erreurs, contrôle de fraîcheur. Voir [VEILLE.md](VEILLE.md). La veille n’active jamais une règle.\n\n## V0.3 — Différentiel LEGI\nImport structuré des deltas XML ouverts DILA, filiation des versions, comparaison textuelle, candidats d’impact et brouillons de recette. Voir [DIFF_LEGI.md](DIFF_LEGI.md) et [rapport de qualification V0.3](QUALIFICATION_V03.md). L’API PISTE n’est pas nécessaire pour importer ces archives, mais le JORF et la validation juridique restent à traiter.\n\n## V0.4 — Corpus réglementaire persistant\nBase SQLite privée : archives DILA brutes, observations versionnées, dates documentaires et date de connaissance, recherche et historique, dédoublonnage, conflit/quarantaine, rapport cumulé, vérification et sauvegarde. Voir [CORPUS.md](CORPUS.md). Le corpus est documentaire et partiel ; stockage du moteur de règles validées et revue juridique restent distincts.\n\n## Exécution\nNode.js 20+ ; aucune dépendance externe.\n- `npm test` : tests JavaScript du noyau et de veille.\n- `npm run test:all` : suite complète, avec Python 3.10+ pour le différentiel LEGI et le corpus.\n- `npm run demo` : scénario synthétique complet.\nLe moteur de calcul ne collecte aucune donnée bancaire et n’effectue aucun appel réseau. Le module de veille séparé peut consulter des pages publiques officielles, si le réseau de déploiement l’autorise. L’évaluation des règles officielles reste bloquée.\n\n## Circuit de gouvernance cible\n1. Regula observe une publication et identifie une évolution candidate.\n2. Maestro orchestre l'analyse d'impact (sans activer de règle).\n3. BA Assistant enregistre exigence, référence, périmètre, date d'application, PBI et cas de test associés.\n4. Architecte intègre le moteur et les adaptateurs, sans modifier la règle juridique.\n5. Éclaireur exécute les tests de limites, dates, catégories et non-régression.\n6. Sentinelle collecte preuves et verdict technique GO/NO-GO.\n7. Un référent compétent distinct valide l'interprétation réglementaire ; un déploiement contrôlé publie la version approuvée.\n8. Le moteur restitue la règle, sa version, sa source et le résultat explicable. Les cas incomplets restent indéterminés.\n\nDans ce prototype, les noms et rôles sont des paramètres de démonstration ; ils ne constituent pas une authentification, ni une validation juridique réelle.\n\n## Démarrage métier (priorités)\n- "
+    }
+  ],
+  "status": "static inspection only; runtime tests pending"
+}
