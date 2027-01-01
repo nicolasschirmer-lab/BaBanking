@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 55,
+  "revision": 56,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2597,7 +2597,7 @@ export const portfolioRegistry = {
           "roadmapSprint": 0,
           "status": "Documenté — qualification en attente",
           "criteria": "Frontières et architecture validées par qualification indépendante",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/docs/architecture/ATL-001.md"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/90849ecd35b830e1f63c7ec7b92a985a5dfd905f/docs/architecture/ATL-001.md"
         },
         {
           "ref": "ATL-002",
@@ -2606,34 +2606,37 @@ export const portfolioRegistry = {
           "roadmapSprint": 0,
           "status": "Documenté — qualification en attente",
           "criteria": "DCT et contrats à qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/docs/design/ATL-002.md"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/90849ecd35b830e1f63c7ec7b92a985a5dfd905f/docs/design/ATL-002.md"
         },
         {
           "ref": "ATL-003",
-          "title": "Socle Angular/TypeScript",
+          "title": "Socle Angular/TypeScript et Node",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Implémenté — tests locaux réussis — qualification en attente",
+          "status": "Implémenté — 18 tests locaux réussis, CI verte — qualification indépendante en attente",
           "criteria": "Build, navigation, états inconnus par défaut, revue Sentinelle",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/docs/qualification/ATL-003.md"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/90849ecd35b830e1f63c7ec7b92a985a5dfd905f/docs/qualification/ATL-003.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53137634545"
         },
         {
           "ref": "ATL-004",
           "title": "Configuration des cinq environnements",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "À réaliser",
+          "status": "Configuration logique implémentée et testée — aucun provisionnement",
           "criteria": "Configuration DEV/INT/REC/PREPROD/PROD sans provisionnement implicite",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/90849ecd35b830e1f63c7ec7b92a985a5dfd905f/config/environments.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53137634545"
         },
         {
           "ref": "ATL-005",
           "title": "CI/CD Atlas",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "À réaliser",
+          "status": "CI verte (push et PR) — artefact Angular produit ; CD non autorisé",
           "criteria": "Pipeline et artefact reproductible",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/90849ecd35b830e1f63c7ec7b92a985a5dfd905f/.github/workflows/ci.yml",
+          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53137634545"
         },
         {
           "ref": "ATL-006",
@@ -2658,9 +2661,10 @@ export const portfolioRegistry = {
           "title": "Profil Sentinelle Atlas",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "À réaliser",
+          "status": "Profil des scénarios créé, candidat CI référencé — campagne indépendante à exécuter",
           "criteria": "Qualification indépendante sur artefact épinglé, aucune fusion automatique",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/78b943318fbce5ef9f464e8259441a8ae181fcd6/profiles/atlas-s0-policy.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53137634545"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
