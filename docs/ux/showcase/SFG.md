@@ -1,0 +1,2 @@
+# SFG SHOWCASE
+Portfolio public facultatif, CV et contact accessibles directement. Démonstrations besoins, BPMN/UML, crédit indicatif, recette, anomalies sur données fictives. Aucun compte, aucune API privée, aucune prétention de produit complet.
