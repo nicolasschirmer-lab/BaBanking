@@ -11,12 +11,24 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      - name: Install locked browser dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify unchanged dependency manifest
+        run: git diff --exit-code -- package.json package-lock.json
+      - name: Generate lock-derived SBOM and provenance
+        run: |
+          npm sbom --package-lock-only --sbom-format cyclonedx > sbom.cdx.json
+          printf '%s\n' "$GITHUB_SHA" > dependency-source-commit.txt
+          sha256sum package-lock.json sbom.cdx.json > dependency-sha256.txt
+      - name: Audit locked dependencies (fail on high or critical)
+        run: npm audit --audit-level=high --json > npm-audit.json
+      - run: ./node_modules/.bin/playwright install --with-deps chromium
+      - run: ./node_modules/.bin/playwright test
       - uses: actions/upload-artifact@v5
         if: always()
         with:
@@ -24,4 +36,8 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            sbom.cdx.json
+            dependency-source-commit.txt
+            dependency-sha256.txt
+            npm-audit.json
           retention-days: 14
