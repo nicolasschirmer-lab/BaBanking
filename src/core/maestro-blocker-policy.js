@@ -15,3 +15,31 @@ export function selectNextWork({items, blockers, attempted = [], now, maxAttempt
   const retry = blockers.filter(b => b && b.resolved !== true && Number.isFinite(b.retryAt) && b.retryAt > now).map(b=>b.retryAt);
   return {status:'no-accessible-work', retryAt:retry.length?Math.min(...retry):null};
 }
+
+// Portfolio planning only: availability is a snapshot, not a reservation.
+export function selectPortfolioWork({items, blockers, attempted = [], now, maxAttempts = 5, completed, agents, environments}) {
+  for (const list of [items, completed, agents, environments]) {
+    if (!Array.isArray(list)) throw new TypeError('Invalid portfolio snapshot');
+  }
+  const done = new Set(completed);
+  const unique = new Set();
+  for (const item of items) {
+    if (!item || typeof item.id !== 'string' || !item.id || unique.has(item.id))
+      throw new TypeError('Invalid or duplicate work identifier');
+    unique.add(item.id);
+  }
+  const eligible = items.map(item => ({
+    ...item,
+    ready: item.ready === true &&
+      typeof item.projectId === 'string' && item.projectId.length > 0 &&
+      Number.isFinite(item.priority) &&
+      !done.has(item.id) &&
+      Array.isArray(item.dependencies) && item.dependencies.every(id => typeof id === 'string' && done.has(id)) &&
+      typeof item.agentId === 'string' && agents.filter(a => a?.id === item.agentId).length === 1 &&
+      agents.some(a => a?.id === item.agentId && a.available === true) &&
+      typeof item.environmentId === 'string' && environments.filter(e => e?.id === item.environmentId).length === 1 &&
+      environments.some(e => e?.id === item.environmentId && e.available === true) &&
+      item.financialCommitment === false
+  }));
+  return selectNextWork({items: eligible, blockers, attempted, now, maxAttempts});
+}
