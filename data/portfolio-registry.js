@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 59,
+  "revision": 60,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2554,9 +2554,10 @@ export const portfolioRegistry = {
           "ref": "AUD-ATLAS-2",
           "title": "Intégration Maestro",
           "priority": "P1",
-          "status": "À cadrer / développer — préconisation audit",
-          "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
-          "criteria": "Échanges authentifiés et journalisés"
+          "status": "Transport et client technique en recette — identité centrale et journalisation opérationnelle à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/99028287d8c46c008ac918270e19411e06232366/docs/qualification/ATL-007.md",
+          "criteria": "Échanges authentifiés et journalisés",
+          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53142471257"
         },
         {
           "ref": "DS-005",
@@ -2676,19 +2677,20 @@ export const portfolioRegistry = {
           "title": "Intégration Maestro",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "À réaliser",
+          "status": "Recette HTTP locale réussie sur vrais modules et données synthétiques ; 52 tests Atlas, 33 Maestro ciblés ; identité centrale réelle et qualification en attente",
           "criteria": "Échanges authentifiés, journalisés et résilients",
-          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/99028287d8c46c008ac918270e19411e06232366/docs/qualification/ATL-007.md",
+          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53142471257"
         },
         {
           "ref": "ATL-008",
           "title": "Profil Sentinelle Atlas",
           "priority": "P1",
           "roadmapSprint": 0,
-          "status": "Profil des scénarios créé, candidat CI référencé — campagne indépendante à exécuter",
+          "status": "Profil navigateur/API/Maestro et artefact exact épinglés — qualification indépendante non exécutée",
           "criteria": "Qualification indépendante sur artefact épinglé, aucune fusion automatique",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/78b943318fbce5ef9f464e8259441a8ae181fcd6/profiles/atlas-s0-policy.json",
-          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53137634545"
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/20e7f0b42fa31a564b2763a388a2b1e47ab105eb/profiles/atlas-s0-policy.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/atlas/actions/runs/53142471257"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
