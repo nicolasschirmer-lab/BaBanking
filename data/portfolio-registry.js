@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 73,
+  "revision": 74,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2881,6 +2881,96 @@ export const portfolioRegistry = {
           "roadmapSprint": 1,
           "status": "Validé sponsor — planifié",
           "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+        },
+        {
+          "ref": "REG-ANG-001",
+          "title": "Initialisation Angular TypeScript",
+          "priority": "P0",
+          "roadmapSprint": "S0",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-002",
+          "title": "Socle UX et navigation",
+          "priority": "P0",
+          "roadmapSprint": "S0",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-003",
+          "title": "API REST OpenAPI",
+          "priority": "P0",
+          "roadmapSprint": "S0",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-004",
+          "title": "Intégration CITADEL",
+          "priority": "P0",
+          "roadmapSprint": "S0",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-005",
+          "title": "Tableau de bord réglementaire",
+          "priority": "P1",
+          "roadmapSprint": "S1",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-006",
+          "title": "Consultation du corpus",
+          "priority": "P1",
+          "roadmapSprint": "S1",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-007",
+          "title": "Comparateur réglementaire",
+          "priority": "P1",
+          "roadmapSprint": "S1",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-008",
+          "title": "Administration des règles",
+          "priority": "P1",
+          "roadmapSprint": "S1",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-009",
+          "title": "Migration progressive JavaScript vers TypeScript",
+          "priority": "P1",
+          "roadmapSprint": "S1-S2",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
+        },
+        {
+          "ref": "REG-ANG-010",
+          "title": "Qualification SENTINELLE",
+          "priority": "P0",
+          "roadmapSprint": "transverse",
+          "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+          "status": "planned",
+          "source": "regula/backlog/angular.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
