@@ -33,3 +33,15 @@ test('professional site catalog exposes pinned evidence and does not fabricate l
  for(const ref of ['PRO-ANG-07','ANG-ANO-02','ANO-05']){const item=card.locator('[data-central-ref="'+ref+'"]');await expect(item).toHaveCount(1);await expect(item.locator('a')).toHaveAttribute('href',/^https:\/\/github\.com\/nicolasschirmer-lab\/nicolas-schirmer-pro\/blob\/[0-9a-f]{40}\//);}
  await card.getByRole('button',{name:'Créer l’espace — Site professionnel Nicolas Schirmer'}).click();await expect(page.locator('[data-central-backlog=site-professionnel]')).toHaveCount(1);await expect(page.locator('form[data-ref]')).toHaveCount(0);await expect(page.locator('.pilot-dashboard')).toContainText('NO GO');expect(errors).toEqual([]);
 });
+
+test('FACTELIA visible and roadmap phases retain original semantics',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await portfolio(page);
+ const fact=page.locator('[data-registry-project=factelia]');await expect(fact).toHaveCount(1);await fact.locator('summary').click();
+ const catalog=await page.evaluate(async()=> (await import('./data/portfolio-registry.js')).portfolioRegistry);
+ await expect(fact.locator('[data-central-ref]')).toHaveCount(catalog.projects.find(p=>p.id==='factelia').items.length);
+ await expect(fact.locator('[data-central-ref=FAC-0-001] a')).toHaveAttribute('href',/factelia\/blob\/[0-9a-f]{40}\//);
+ const regula=page.locator('[data-registry-project=regula]');await regula.locator('summary').click();
+ await expect(regula.locator('[data-central-ref=REG-ANG-009]')).toContainText('S1-S2');
+ await expect(regula.locator('[data-central-ref=REG-ANG-010]')).toContainText('transverse');
+ expect(errors).toEqual([]);
+});

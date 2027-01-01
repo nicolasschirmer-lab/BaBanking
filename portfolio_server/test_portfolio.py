@@ -9,7 +9,7 @@ def catalog(revision=1,date='2026-12-31',name='Projet'):
 class RegistrySourceTests(unittest.TestCase):
  def test_atlas_nexus_sources_and_proofs(self):
   x=catalog();item=x['projects'][0]['items'][0]
-  for repo in ('atlas','nexus'):
+  for repo in ('atlas','nexus','regula','mercure','factelia'):
    base='https://github.com/nicolasschirmer-lab/'+repo
    item['source']=base+'/blob/'+SHA+'/README.md'
    item['evidence']=base+'/actions/runs/123'
@@ -69,10 +69,10 @@ class StorageTests(unittest.TestCase):
    with self.assertRaises(Invalid):validate_registry(x)
  def test_governance_metadata_roundtrip_and_rejection(self):
   x=catalog();item=x['projects'][0]['items'][0]
-  item.update(roadmapSprint=2,owner='Architecte',auditAcceptance='Recette validée',evidence='https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/123',technicalRecommendation={'title':'Design System','priority':'P1','roadmapSprint':3,'criteria':'Tests visuels','source':URL})
+  item.update(roadmapSprint=2,roadmapLabel='S1-S2',owner='Architecte',auditAcceptance='Recette validée',evidence='https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/123',technicalRecommendation={'title':'Design System','priority':'P1','roadmapSprint':3,'criteria':'Tests visuels','source':URL})
   self.store.import_registry('a',x,SHA,0)
   self.assertEqual(self.store.get('a')['registry'],x)
-  for patch in [{'roadmapSprint':True},{'owner':''},{'auditAcceptance':[]},{'evidence':'https://evil.example/123'},{'technicalRecommendation':{'title':'incomplet'}},{'technicalRecommendation':dict(item['technicalRecommendation'],source='javascript:alert(1)')}]:
+  for patch in [{'roadmapSprint':True},{'roadmapLabel':'S-1'},{'roadmapLabel':0},{'owner':''},{'auditAcceptance':[]},{'evidence':'https://evil.example/123'},{'technicalRecommendation':{'title':'incomplet'}},{'technicalRecommendation':dict(item['technicalRecommendation'],source='javascript:alert(1)')}]:
    bad=copy.deepcopy(x);bad['projects'][0]['items'][0].update(patch)
    with self.assertRaises(Invalid):validate_registry(bad)
   self.assertEqual(self.store.get('a')['registry'],x)
