@@ -1,0 +1,2 @@
+# Roadmap et backlog SHOWCASE P1
+S0 SHW01 périmètre,02 isolation; S1 03 build,04 design,05 fixtures; S2 06 besoins,07 BPMN/UML,08 crédit,09 recette,10 anomalies; S3 11 intégration site,12 responsive/performance; S4 13 audit,14 qualification; S5 15 publication/maintenance. Tickets BaBanking #63, site pro #4, Atlas #11, Sentinelle #20. Critères détaillés à compléter au raffinement. Aucun déploiement.
