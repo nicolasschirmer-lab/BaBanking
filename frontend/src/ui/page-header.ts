@@ -1,0 +1,3 @@
+import {Component,input,output} from '@angular/core';
+@Component({selector:'baba-page-header',standalone:true,template:`<div class="heading">@if(back()){<button type="button" (click)="goBack.emit()">Retour</button>}<div><h1>{{title()}}</h1>@if(subtitle()){<p>{{subtitle()}}</p>}</div></div>`,styles:[`.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading div{min-width:0;flex:1}h1,p{margin:0;overflow-wrap:anywhere}p{color:var(--muted);margin-top:4px}`]})
+export class PageHeader {readonly title=input.required<string>();readonly subtitle=input('');readonly back=input(false);readonly goBack=output<void>();}
