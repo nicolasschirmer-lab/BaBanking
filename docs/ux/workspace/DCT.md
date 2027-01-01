@@ -1,0 +1,2 @@
+# DCT — BA Workspace
+Angular standalone shell, routes lazy, design tokens, catalogue versionné, BFF Node/TS REST, CITADEL OIDC et droits serveur, contexte tenant/projet validé, adaptateurs API vers moteurs indépendants. Pas de secrets navigateur, refus par défaut, pas de duplication des données, contrats versionnés, indisponibilité isolée, journalisation, aucune intégration supposée existante. Migration progressive, rollback et parité ba-v2; ADR détaillés à réconcilier avec architecture existante.
