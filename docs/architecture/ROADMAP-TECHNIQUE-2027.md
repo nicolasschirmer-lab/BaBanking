@@ -56,3 +56,6 @@ La [priorisation 2027](PORTFOLIO-PRIORITIES-2027.md) introduit CITADEL, NOVA, ME
 
 ## Industrialisation des environnements — préconisation Tech Lead
 Le [livret transverse des environnements et déploiements](LIVRET-ENVIRONNEMENTS-DEPLOIEMENT.md) détaille les sous-étapes de RT-014 et ARCH-2027-012, en coordination avec RT-006, RT-009, RT-010 et ARCH-2027-008. Inventaire, pilote MODELION REC/PREPROD, séparation PROD et extension conditionnée aux preuves et au budget. Pas de doublon de PBI ni engagement financier.
+
+## RT-014 / TECH-IND-006 — suivi du pilote DevSecOps
+01/01/2027 : préflight Architecte V0.1, puis pilote BA Banking Assistant sur une branche dédiée dérivée du candidat R85. Dépendances navigateur verrouillées à version constante, inventaire CycloneDX dérivé du lockfile et SCA prévue dans la CI existante. Voir [rapport de pilote](../qa/tech-ind-006-baba-pilot.md). GO technique local limité ; installation réelle, CI navigateur/SCA, SAST et qualification indépendante restent à confirmer. Aucune modification du candidat R84 en REC ni du registre opérationnel, aucune fusion, aucun déploiement.
