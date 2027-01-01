@@ -31,9 +31,9 @@ test('Citadel candidate references retain immutable evidence, sprint zero and hi
 
 test('MODELION S0 uses immutable independent verdict without claiming fusion',()=>{
  const catalog=r(),p=catalog.projects.find(x=>x.id==='modelion');
- assert.equal(p.items.length,19);assert.equal(p.items.filter(x=>x.roadmapSprint===0).length,13);
- assert.equal(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')).length,4);
- assert.ok(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')).every(x=>x.status.startsWith('Clôturée techniquement')));
+ assert.equal(p.items.length,20);assert.equal(p.items.filter(x=>x.roadmapSprint===0).length,13);
+ assert.equal(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')&&x.roadmapSprint===0).length,4);
+ assert.ok(p.items.filter(x=>x.ref.startsWith('MOD-ANO-')&&x.roadmapSprint===0).every(x=>x.status.startsWith('Clôturée techniquement')));
  assert.ok(p.items.filter(x=>x.roadmapSprint===0).every(x=>/\/sentinelle\/blob\/[0-9a-f]{40}\/docs\/MODELION-S0-VERDICT.md$/.test(x.source)));
  assert.ok(p.items.filter(x=>x.roadmapSprint>0).every(x=>/\/modelion\/blob\/[0-9a-f]{40}\/backlog\/modelion.json$/.test(x.source)));
  assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Qualifié techniquement S0 — non fusionné');
@@ -49,4 +49,13 @@ test('Sentinelle pilot evidence is linked with scoped qualification and no fusio
  assert.ok(s.items.find(x=>x.ref==='SNT-03').evidence);
  const item=p.items[0];item.source='https://github.com/nicolasschirmer-lab/sentinelle/blob/52c27f7521687af77317d3f5004ee67665d987a9/docs/MODELION-REC.md';assert.equal(validateRegistry(catalog),catalog);
  item.source='https://github.com/nicolasschirmer-lab/sentinelle/blob/main/docs/MODELION-REC.md';assert.throws(()=>validateRegistry(catalog));
+});
+
+test('MODELION S1 diagram candidate does not inherit S0 qualification',()=>{
+ const p=r().projects.find(p=>p.id==='modelion');const mod=p.items.find(x=>x.ref==='MOD-009');
+ assert.equal(mod.roadmapSprint,1);assert.equal(mod.status,'Développé en branche S1 — qualification en attente');
+ assert.match(mod.source,/\/modelion\/blob\/[0-9a-f]{40}\/backlog\/modelion.json$/);
+ assert.equal(p.items.find(x=>x.ref==='MOD-010').status,'À réaliser — proposition technique');
+ assert.equal(p.items.find(x=>x.ref==='MOD-ANO-005').status,'Corrigée en branche — vérification indépendante en attente');
+ assert.equal(p.items.filter(x=>x.status==='Qualifié techniquement S0 — non fusionné').length,8);
 });

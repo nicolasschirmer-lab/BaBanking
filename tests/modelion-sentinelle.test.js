@@ -17,7 +17,7 @@ test('actual MODELION S0 backlog remains NO-GO while independent verification is
   addItem(db,project.id,{ref:p.ref,title:p.title,criteria:p.criteria,priority:p.priority==='P0'?'P1':p.priority,dependsOn:[]});
   updateItem(db,project.id,p.ref,'En cours','À exécuter','');
  }
- const anomalies=source.items.filter(x=>x.ref.startsWith('MOD-ANO-'));
+ const anomalies=source.items.filter(x=>x.ref.startsWith('MOD-ANO-')&&x.roadmapSprint===0);
  assert.equal(anomalies.length,4);
  for(const a of anomalies){
   reportAnomaly(project,{id:a.ref,ref:a.parent,title:a.title,priority:a.priority});
@@ -44,7 +44,7 @@ test('Sentinelle observed scoped verdict supports documentary replay and four te
  assert.equal(new Set(verdict.cases).size,8);
  const source=portfolioRegistry.projects.find(p=>p.id==='modelion');
  const project=makeProject('MODELION S0 - actual documentary projection','modelion-s0-observed');
- const db={projects:[project]},pbis=source.items.filter(x=>/^MOD-00[1-8]$/.test(x.ref)),anomalies=source.items.filter(x=>x.ref.startsWith('MOD-ANO-'));
+ const db={projects:[project]},pbis=source.items.filter(x=>/^MOD-00[1-8]$/.test(x.ref)),anomalies=source.items.filter(x=>x.ref.startsWith('MOD-ANO-')&&x.roadmapSprint===0);
  assert.equal(pbis.length,8);assert.equal(anomalies.length,4);
  for(const p of pbis){
   assert.equal(p.status,'Qualifié techniquement S0 — non fusionné');

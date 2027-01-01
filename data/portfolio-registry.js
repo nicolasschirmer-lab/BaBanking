@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 52,
+  "revision": 53,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -3808,14 +3808,14 @@ export const portfolioRegistry = {
       "id": "modelion",
       "name": "MODELION",
       "coverage": "documented",
-      "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json",
+      "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json",
       "items": [
         {
           "ref": "MOD-EPIC-001",
           "title": "MODELION — socle de modélisation et trajectoire",
           "priority": "P0",
           "roadmapSprint": 0,
-          "status": "Sprint 0 qualifié techniquement — trajectoire restante",
+          "status": "Sprint 0 qualifié techniquement — sprint 1 en cours",
           "criteria": "Socle autonome, transformation testée et gouvernance BA/Sentinelle.",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
           "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838"
@@ -3921,10 +3921,12 @@ export const portfolioRegistry = {
           "title": "Éditeur graphique du MCD",
           "priority": "P1",
           "roadmapSprint": 1,
-          "status": "À réaliser — proposition technique",
-          "criteria": "Diagramme avec déplacement, cardinalités et synchronisation.",
+          "status": "Développé en branche S1 — qualification en attente",
+          "criteria": "Diagramme synchronisé, déplacement souris/tactile/clavier, cardinalités, création/édition et zoom, preuves de non-régression et qualification indépendante.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/modelion/actions/runs/53079896359",
+          "auditAcceptance": "CI producteur réussie : moteur 15/15, PostgreSQL 1/1, Chromium 7/7 ; captures desktop/mobile. Disposition volatile et libellé parfois masqué entre cartes proches (inspecteur disponible). Qualification indépendante S1 à réaliser."
         },
         {
           "ref": "MOD-010",
@@ -3934,7 +3936,7 @@ export const portfolioRegistry = {
           "status": "À réaliser — proposition technique",
           "criteria": "Clés composites, relations réflexives et règles de participation.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json"
         },
         {
           "ref": "MOD-011",
@@ -3944,7 +3946,7 @@ export const portfolioRegistry = {
           "status": "À réaliser — proposition technique",
           "criteria": "Comparer versions, analyser risques, générer delta et rollback lorsque possible.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json"
         },
         {
           "ref": "MOD-012",
@@ -3954,7 +3956,7 @@ export const portfolioRegistry = {
           "status": "À réaliser — proposition technique",
           "criteria": "Stockage versionné, contrôle accès et isolation CITADEL.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json"
         },
         {
           "ref": "MOD-013",
@@ -3964,7 +3966,7 @@ export const portfolioRegistry = {
           "status": "À réaliser — proposition technique",
           "criteria": "Contrats et traçabilité, revue d'intégration et tests.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json"
         },
         {
           "ref": "MOD-014",
@@ -3974,7 +3976,7 @@ export const portfolioRegistry = {
           "status": "À réaliser — proposition technique",
           "criteria": "Décision explicite propriétaire, conformité et préparation publication.",
           "parent": "MOD-EPIC-001",
-          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/8477fd29b5befb71570ec8be00a70b65af1a64ee/backlog/modelion.json"
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json"
         },
         {
           "ref": "MOD-ANO-001",
@@ -4023,6 +4025,18 @@ export const portfolioRegistry = {
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/3f07e5c11b36730b0604850086badba7a952e54a/docs/MODELION-S0-VERDICT.md",
           "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/actions/runs/53078856838",
           "auditAcceptance": "SNT-MOD-03/05/07/08 PASS : import/exports, rejets et concurrence rejoués."
+        },
+        {
+          "ref": "MOD-ANO-005",
+          "title": "Sélecteurs MCD désynchronisés après retour du diagramme",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "Corrigée en branche — vérification indépendante en attente",
+          "criteria": "Réafficher source, cible, cardinalité et type conformément à l’état après navigation ; vérifier le SQL.",
+          "parent": "MOD-009",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/5cc038e7ce587197b231c9e7853f804952540f62/backlog/modelion.json",
+          "evidence": "https://github.com/nicolasschirmer-lab/modelion/actions/runs/53079896359",
+          "auditAcceptance": "Échec Chromium constaté au premier run ; état sélectionné explicite et scénario renforcé, rejeu CI 7/7. Clôture indépendante à prononcer."
         }
       ]
     }
