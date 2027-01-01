@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createPostgresResourceLeases} from '../src/core/maestro-resource-postgres.js';
 const req={workId:'a',agentId:'x',environmentId:'dev',ttlMs:1000};
 function fixture(token='42',released=true){
+ if(arguments.length>0 && arguments[0]===undefined) token=undefined;
  const calls=[];
  const scheduler={query:async(sql,args)=>{calls.push(['scheduler',sql,args]);return {rows:[{token}]};}};
  const controller={query:async(sql,args)=>{calls.push(['controller',sql,args]);return {rows:[{released}]};}};
