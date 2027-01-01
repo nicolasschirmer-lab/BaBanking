@@ -29,6 +29,11 @@ jobs:
         with:
           node-version: '24'
       - run: node --test tests/maestro-portfolio-policy.test.js tests/maestro-resource-leases.test.js
-      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/migrations/001_resource_leases.sql
+      - run: |
+          set -eu
+          for migration in db/maestro/migrations/*.sql; do
+            psql -X -v ON_ERROR_STOP=1 -f "$migration"
+          done
       - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/resource_leases.sql
       - run: bash db/maestro/tests/concurrency.sh
+      - run: psql -X -v ON_ERROR_STOP=1 -f db/maestro/tests/lease_roles.sql
