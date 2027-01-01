@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 54,
+  "revision": 55,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2589,6 +2589,78 @@ export const portfolioRegistry = {
           "status": "Validé PO — à réaliser",
           "criteria": "Historique sans écrasement, empreintes, isolation, déduplication, restauration par nouvelle version, baselines reproductibles, rétention et purge autorisée.",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/f125a3c0c1e29e1eab33b55afa00830cced4cb8d/docs/architecture/ATLAS-ARCHIVING-POLICY.md"
+        },
+        {
+          "ref": "ATL-001",
+          "title": "Architecture Atlas",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "Documenté — qualification en attente",
+          "criteria": "Frontières et architecture validées par qualification indépendante",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/docs/architecture/ATL-001.md"
+        },
+        {
+          "ref": "ATL-002",
+          "title": "Conception technique Atlas",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "Documenté — qualification en attente",
+          "criteria": "DCT et contrats à qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/docs/design/ATL-002.md"
+        },
+        {
+          "ref": "ATL-003",
+          "title": "Socle Angular/TypeScript",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "Implémenté — tests locaux réussis — qualification en attente",
+          "criteria": "Build, navigation, états inconnus par défaut, revue Sentinelle",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/docs/qualification/ATL-003.md"
+        },
+        {
+          "ref": "ATL-004",
+          "title": "Configuration des cinq environnements",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "À réaliser",
+          "criteria": "Configuration DEV/INT/REC/PREPROD/PROD sans provisionnement implicite",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+        },
+        {
+          "ref": "ATL-005",
+          "title": "CI/CD Atlas",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "À réaliser",
+          "criteria": "Pipeline et artefact reproductible",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+        },
+        {
+          "ref": "ATL-006",
+          "title": "Intégration BA Banking Assistant",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "À réaliser",
+          "criteria": "Contrat de lecture du registre authentifié, refus par défaut",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+        },
+        {
+          "ref": "ATL-007",
+          "title": "Intégration Maestro",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "À réaliser",
+          "criteria": "Échanges authentifiés, journalisés et résilients",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
+        },
+        {
+          "ref": "ATL-008",
+          "title": "Profil Sentinelle Atlas",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "À réaliser",
+          "criteria": "Qualification indépendante sur artefact épinglé, aucune fusion automatique",
+          "source": "https://github.com/nicolasschirmer-lab/atlas/blob/05f001e1b414556c3396032a9f35670487a5e0c7/backlog/sprint-0.json"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21"
