@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 78,
+  "revision": 79,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -2917,8 +2917,8 @@ export const portfolioRegistry = {
           "priority": "P0",
           "roadmapSprint": "S0",
           "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
-          "status": "planned",
-          "source": "regula/backlog/angular.json"
+          "status": "in-progress",
+          "source": "REGULA run 53172817668: 23 security unit + 7 API PASS; real identity and database isolation pending; archive metadata only"
         },
         {
           "ref": "REG-ANG-005",
