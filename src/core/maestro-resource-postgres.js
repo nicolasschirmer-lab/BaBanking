@@ -8,7 +8,7 @@ export function createPostgresResourceLeases({scheduler,controller}) {
   mode:'postgres',
   async acquire({workId,agentId,environmentId,ttlMs}) {
    if(![workId,agentId,environmentId].every(validId)||!Number.isInteger(ttlMs)||ttlMs<1||ttlMs>2147483647)throw new TypeError('Invalid lease request');
-   const {token}=row(await scheduler.query('SELECT maestro.acquire_lease($1,$2,$3,$4)::text AS token',[workId,agentId,environmentId,ttlMs]));
+   const {token}=row(await scheduler.query('SELECT maestro.acquire_registered_lease($1,$2,$3,$4)::text AS token',[workId,agentId,environmentId,ttlMs]));
    if(token===null)return {status:'busy'};
    if(!validToken(token))throw new Error('Invalid lease token');
    return {status:'acquired',lease:{token,workId,agentId,environmentId}};
