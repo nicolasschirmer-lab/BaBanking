@@ -16,7 +16,7 @@ for kind in agent environment work; do
  wait "$pa"; wait "$pb"
  test "$(cat "$tmp/a" "$tmp/b" | grep -c '^[0-9][0-9]*$')" = 1
  test "$(psql -X -At -v ON_ERROR_STOP=1 -c 'SELECT count(*) FROM maestro.resource_lease')" = 1
- test "$(psql -X -At -v ON_ERROR_STOP=1 -c \"SELECT count(*) FROM maestro.execution_state e JOIN maestro.resource_lease l USING(token,work_id) WHERE e.state='RESERVED' AND e.revision=0\")" = 1
+ test "$(psql -X -At -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM maestro.execution_state e JOIN maestro.resource_lease l USING(token,work_id) WHERE e.state='RESERVED' AND e.revision=0")" = 1
  test "$(psql -X -At -v ON_ERROR_STOP=1 -c 'SELECT count(*) FROM maestro.execution_state')" = 1
 done
 psql -X -v ON_ERROR_STOP=1 -c 'TRUNCATE maestro.resource_lease,maestro.execution_state'
