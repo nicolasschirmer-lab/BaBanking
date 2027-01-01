@@ -6,6 +6,19 @@ export function createPostgresExecutionState(client) {
  const id=s=>{if(typeof s!=='string'||!s.trim())throw new TypeError('Invalid identity');return s;};
  async function call(sql,params){const result=await client.query(sql,params);if(result?.rows?.length!==1||typeof result.rows[0].ok!=='boolean')throw new Error('Unconfirmed database result');return result.rows[0].ok;}
  return Object.freeze({mode:'postgres',
+ async orphans(after='0',limit=100){
+  if(after!=='0')token(after);
+  if(!Number.isInteger(limit)||limit<1||limit>500)throw new TypeError('Invalid page size');
+  const result=await client.query('SELECT * FROM maestro.orphan_reservations($1::bigint,$2::integer)',[after,limit]);
+  if(!Array.isArray(result?.rows)||result.rows.length>limit)throw new Error('Invalid orphan page');
+  let previous=BigInt(after);
+  return result.rows.map(row=>{
+   const t=token(row.token);
+   if(BigInt(t)<=previous)throw new Error('Unordered orphan page');
+   previous=BigInt(t);
+   return {token:t,workId:id(row.work_id),agentId:id(row.agent_id),environmentId:id(row.environment_id),acquiredAt:row.acquired_at,expiresAt:row.expires_at};
+  });
+ },
  async pending(after='0',limit=100){
   if(after!=='0')token(after);
   if(!Number.isInteger(limit)||limit<1||limit>500)throw new TypeError('Invalid page size');
