@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 70,
+  "revision": 71,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -5022,6 +5022,51 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "MER-TAX-001",
+          "title": "Éligibilité mécénat et contrat REGULA",
+          "status": "Validé sponsor — planifié",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Régime réel, bénéficiaire, contreparties, date, juridiction, version et preuve; inconnu = indéterminé",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/db12c68c5764db09b9ed374db90bc1647d8bc239/docs/architecture/ADR-TAX-001.md"
+        },
+        {
+          "ref": "MER-TAX-002",
+          "title": "Calcul réduction fiscale et plafonds",
+          "status": "Validé sponsor — planifié",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Coût de revient, taux 60/40 et exception aide alimentaire, plafond annuel partagé, reports 5 exercices, impôt disponible; pas de double comptage",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/db12c68c5764db09b9ed374db90bc1647d8bc239/docs/architecture/ADR-TAX-001.md"
+        },
+        {
+          "ref": "MER-TAX-003",
+          "title": "Simulation ROI après fiscalité",
+          "status": "Validé sponsor — planifié",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Séparer réduction théorique, imputable et reportable; flux datés, coût résiduel, scénario sans avantage",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/db12c68c5764db09b9ed374db90bc1647d8bc239/docs/architecture/ADR-TAX-001.md"
+        },
+        {
+          "ref": "MER-TAX-004",
+          "title": "API et console Angular mécénat",
+          "status": "Validé sponsor — planifié",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "API versionnée, isolation donateur, hypothèses et justificatifs, aucune déclaration automatique",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/db12c68c5764db09b9ed374db90bc1647d8bc239/docs/architecture/ADR-TAX-001.md"
+        },
+        {
+          "ref": "MER-TAX-005",
+          "title": "Qualification SENTINELLE",
+          "status": "Validé sponsor — planifié",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "criteria": "Cas limites seuils, reports, non-éligibilité, règle indisponible, doublons, arrondis, PQC-READY",
+          "source": "https://github.com/nicolasschirmer-lab/mercure/blob/db12c68c5764db09b9ed374db90bc1647d8bc239/docs/architecture/ADR-TAX-001.md"
         }
       ]
     },
