@@ -1,0 +1,4 @@
+# MODELION — intégration au portefeuille BA
+01/01/2027. Brique autonome de modélisation des données, candidate S0. Source de vérité : dépôt modelion, [backlog immuable](https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json), [PR #1](https://github.com/nicolasschirmer-lab/modelion/pull/1).
+Architecture actuelle : moteur local TypeScript, interface Angular, JSON v1, MCD vers MLD et MPD PostgreSQL initial, dictionnaire et export. Aucun service partagé, aucune persistance, aucune intégration runtime. Cible : contrats BA pour le suivi, CITADEL pour identité/isolation, Maestro pour orchestration, Argos pour provenance ; à concevoir et qualifier séparément.
+La qualification indépendante Sentinelle reste requise. Registre central révision 49, 14 PBI et une épique ajoutés sans modifier les priorités métier des autres projets.

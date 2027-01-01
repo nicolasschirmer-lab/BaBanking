@@ -28,3 +28,13 @@ test('Citadel candidate references retain immutable evidence, sprint zero and hi
   const x=r();modify(x.projects.find(p=>p.id==='citadel'));assert.throws(()=>validateRegistry(x));
  }
 });
+
+test('MODELION backlog uses pinned repository sources and remains unqualified',()=>{
+ const catalog=r(),p=catalog.projects.find(x=>x.id==='modelion');
+ assert.equal(p.items.length,15);assert.equal(p.items.filter(x=>x.roadmapSprint===0).length,9);
+ assert.ok(p.items.every(x=>/\/modelion\/blob\/[0-9a-f]{40}\/backlog\/modelion.json$/.test(x.source)));
+ assert.equal(p.items.find(x=>x.ref==='MOD-008').status,'Contrôles configurés — qualification indépendante à réaliser');
+ assert.equal(validateRegistry(catalog),catalog);
+ p.items[0].source='https://github.com/nicolasschirmer-lab/modelion/blob/main/backlog/modelion.json';
+ assert.throws(()=>validateRegistry(catalog));
+});

@@ -153,4 +153,14 @@ class CitadelRegistrySchemaTest(unittest.TestCase):
   bad=copy.deepcopy(x);bad['projects'][0]['priorityRank']=0
   with self.assertRaises(Invalid):validate_registry(bad)
 
+
+class ModelionRegistrySchemaTest(unittest.TestCase):
+ def test_modelion_immutable_source(self):
+  from portfolio_server.store import validate_registry, Invalid
+  x=catalog();item=x['projects'][0]['items'][0]
+  item['source']='https://github.com/nicolasschirmer-lab/modelion/blob/'+'a'*40+'/backlog/modelion.json'
+  self.assertEqual(validate_registry(x),x)
+  item['source']='https://github.com/nicolasschirmer-lab/modelion/blob/main/backlog/modelion.json'
+  with self.assertRaises(Invalid):validate_registry(x)
+
 if __name__=='__main__':unittest.main()

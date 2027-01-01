@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 48,
+  "revision": 49,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -3797,6 +3797,163 @@ export const portfolioRegistry = {
           "criteria": "Provenance versionnée jusqu'à décision et preuve",
           "status": "Validé PO — MVP à développer",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/d1b4c29477e6b8399dc64e8295635b3a6c21e091/docs/architecture/PORTFOLIO-PRIORITIES-2027.md"
+        }
+      ]
+    },
+    {
+      "id": "modelion",
+      "name": "MODELION",
+      "coverage": "documented",
+      "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json",
+      "items": [
+        {
+          "ref": "MOD-EPIC-001",
+          "title": "MODELION — socle de modélisation et trajectoire",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Candidat S0 — qualification en attente",
+          "criteria": "Socle autonome, transformation testée et gouvernance BA/Sentinelle.",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-001",
+          "title": "Initialiser dépôt et architecture",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Développé en branche — qualification en attente",
+          "criteria": "Dépôt, branche de travail, ADR, DCT et backlog versionnés.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-002",
+          "title": "Console Angular de modélisation",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Développé en branche — qualification en attente",
+          "criteria": "Éditer entités, attributs et associations ; interface responsive.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-003",
+          "title": "Moteur MCD et validation",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Développé en branche — qualification en attente",
+          "criteria": "Refuser entités, clés, associations et identifiants incohérents.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-004",
+          "title": "Transformer le MCD en MLD",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Développé en branche — qualification en attente",
+          "criteria": "Tables et clés dérivées pour 1:N, 1:1, N:N.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-005",
+          "title": "Générer le MPD PostgreSQL initial",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Développé en branche — qualification en attente",
+          "criteria": "DDL transactionnel non destructif, contraintes testées sur PostgreSQL.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-006",
+          "title": "Dictionnaire de données",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "Développé en branche — qualification en attente",
+          "criteria": "Afficher table, colonne, type, PK, nullabilité, provenance.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-007",
+          "title": "Importer et exporter JSON et SQL",
+          "priority": "P1",
+          "roadmapSprint": 0,
+          "status": "Développé en branche — qualification en attente",
+          "criteria": "Format versionné, validation et exports locaux sans SQL invalide.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-008",
+          "title": "CI et qualification Sentinelle",
+          "priority": "P0",
+          "roadmapSprint": 0,
+          "status": "Contrôles configurés — qualification indépendante à réaliser",
+          "criteria": "Tests, preuves versionnées, revue indépendante avant fusion.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-009",
+          "title": "Éditeur graphique du MCD",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "À réaliser — proposition technique",
+          "criteria": "Diagramme avec déplacement, cardinalités et synchronisation.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-010",
+          "title": "Étendre la couverture conceptuelle",
+          "priority": "P1",
+          "roadmapSprint": 1,
+          "status": "À réaliser — proposition technique",
+          "criteria": "Clés composites, relations réflexives et règles de participation.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-011",
+          "title": "Diff et migrations SQL versionnées",
+          "priority": "P0",
+          "roadmapSprint": 2,
+          "status": "À réaliser — proposition technique",
+          "criteria": "Comparer versions, analyser risques, générer delta et rollback lorsque possible.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-012",
+          "title": "Espaces de travail persistants",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "status": "À réaliser — proposition technique",
+          "criteria": "Stockage versionné, contrôle accès et isolation CITADEL.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-013",
+          "title": "Intégrer BA, Maestro et Argos",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "status": "À réaliser — proposition technique",
+          "criteria": "Contrats et traçabilité, revue d'intégration et tests.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
+        },
+        {
+          "ref": "MOD-014",
+          "title": "Arbitrer licence et distribution",
+          "priority": "P1",
+          "roadmapSprint": 3,
+          "status": "À réaliser — proposition technique",
+          "criteria": "Décision explicite propriétaire, conformité et préparation publication.",
+          "parent": "MOD-EPIC-001",
+          "source": "https://github.com/nicolasschirmer-lab/modelion/blob/564a7c358356db0e4458463f1e87abcca3ee18a1/backlog/modelion.json"
         }
       ]
     }
