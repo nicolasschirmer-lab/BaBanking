@@ -1,0 +1,21 @@
+export interface Project {id:string;name:string;docs:Record<string,unknown>;[key:string]:unknown}
+export interface ProjectState {projects:Project[];active:string|null;[key:string]:unknown}
+const KEY='ba-v2';
+export class ProjectStore {
+ constructor(private readonly storage:Pick<Storage,'getItem'|'setItem'>){}
+ read():ProjectState {
+ const raw=this.storage.getItem(KEY);
+ if(raw===null)return {projects:[],active:null};
+ const s=JSON.parse(raw) as ProjectState;
+ if(!s||!Array.isArray(s.projects)||s.projects.some(p=>!p||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!p.docs||typeof p.docs!=='object'||Array.isArray(p.docs))||new Set(s.projects.map(p=>p.id)).size!==s.projects.length)throw new Error('Données historiques invalides : aucune modification autorisée.');
+ if(s.active!==null&&s.active!==''&&!s.projects.some(p=>p.id===s.active))throw new Error('Projet actif historique invalide.');
+ return {...s,active:s.active||null};
+ }
+ create(name:string):ProjectState {
+ name=name.trim();if(!name)throw new Error('Le nom du projet est obligatoire.');
+ const s=this.read();const id=crypto.randomUUID();if(s.projects.some(p=>p.id===id))throw new Error('Identifiant déjà utilisé.');
+ return this.write({...s,projects:[...s.projects,{id,name,docs:{}}],active:id});
+ }
+ select(id:string|null):ProjectState {const s=this.read();if(id!==null&&!s.projects.some(p=>p.id===id))throw new Error('Projet introuvable.');return this.write({...s,active:id});}
+ private write(s:ProjectState):ProjectState {this.storage.setItem(KEY,JSON.stringify(s));return s;}
+}
