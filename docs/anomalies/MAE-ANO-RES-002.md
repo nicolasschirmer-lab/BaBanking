@@ -1,3 +1,5 @@
 # MAE-ANO-RES-002
 Candidate 1ac9323eb2423a7ddc9ee97b63cba6e2fe7c62cb; run 53158018124 failed at concurrency.sh line 19 due to escaped shell quotes. Node tests, migrations and resource_leases.sql passed; later SQL tests skipped. Correction 01d681cee876d2092f2f8ec7b829972c5919a702 removes erroneous escapes. Status: corrected, qualification pending fresh CI; no merge or deployment.
 Run 53159750485: concurrency PASS; subsequent role SQL test failed on malformed dollar delimiter. First correction 04d96f8 did not change file content. Effective correction 33ad85a verified by readback. Role qualification pending fresh CI.
+
+2027-01-01: candidate 33ad85a74840a823c0c07cbba75eef74c5f88468, run 53159947382 PASS all dedicated Node and SQL steps including concurrency, roles, execution state, atomic release, orphan inventory and reservation. BA regression 53159947163 PASS. Anomaly corrected and verified on this scope. Browser and Angular pending at observation; independent Sentinelle verdict and production hardening remain pending. No merge/deployment.
