@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 82,
+  "revision": 83,
   "observedOn": "2027-01-01",
   "projects": [
     {
@@ -6094,6 +6094,282 @@ export const portfolioRegistry = {
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nexus/blob/67544f2182290fd8a6762cb219bae40c59700a91/README.md"
+    },
+    {
+      "id": "factelia",
+      "name": "FACTELIA",
+      "items": [
+        {
+          "ref": "FAC-0-001",
+          "title": "Cadrage métier et personas",
+          "roadmapSprint": 0,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-0-002",
+          "title": "DA et DCT",
+          "roadmapSprint": 0,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-0-003",
+          "title": "Angular et CI",
+          "roadmapSprint": 0,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-0-004",
+          "title": "Sécurité tenant et contrats API",
+          "roadmapSprint": 0,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-0-005",
+          "title": "Qualification socle",
+          "roadmapSprint": 0,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-1-001",
+          "title": "Référentiel clients",
+          "roadmapSprint": 1,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-1-002",
+          "title": "Import PDF et email",
+          "roadmapSprint": 1,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-1-003",
+          "title": "Extraction et validation humaine",
+          "roadmapSprint": 1,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-1-004",
+          "title": "Détection doublons",
+          "roadmapSprint": 1,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-1-005",
+          "title": "Factures émises et reçues",
+          "roadmapSprint": 1,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-2-001",
+          "title": "Échéancier",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-2-002",
+          "title": "Rapprochement règlements",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-2-003",
+          "title": "Relances paramétrables",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-2-004",
+          "title": "Arrêt sur litige ou paiement",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-2-005",
+          "title": "Journal des relances",
+          "roadmapSprint": 2,
+          "priority": "P0",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-3-001",
+          "title": "Prospects et consentements",
+          "roadmapSprint": 3,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-3-002",
+          "title": "Pipeline commercial",
+          "roadmapSprint": 3,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-3-003",
+          "title": "Devis et suivi",
+          "roadmapSprint": 3,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-3-004",
+          "title": "Relances commerciales avec désinscription",
+          "roadmapSprint": 3,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-3-005",
+          "title": "Tableau de bord",
+          "roadmapSprint": 3,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-4-001",
+          "title": "Connecteurs MAESTRO ARGOS NOVA",
+          "roadmapSprint": 4,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-4-002",
+          "title": "MERCURE et REGULA",
+          "roadmapSprint": 4,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-4-003",
+          "title": "CITADEL et ATLAS",
+          "roadmapSprint": 4,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-4-004",
+          "title": "SENTINELLE et SELF-HEALING",
+          "roadmapSprint": 4,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-4-005",
+          "title": "Recette intégrée",
+          "roadmapSprint": 4,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-5-001",
+          "title": "Pilote TPE PME",
+          "roadmapSprint": 5,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-5-002",
+          "title": "Accessibilité mobile",
+          "roadmapSprint": 5,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-5-003",
+          "title": "Mesures IQC et coûts",
+          "roadmapSprint": 5,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-5-004",
+          "title": "Export et réversibilité",
+          "roadmapSprint": 5,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        },
+        {
+          "ref": "FAC-5-005",
+          "title": "Qualification avant production",
+          "roadmapSprint": 5,
+          "priority": "P1",
+          "status": "Planifié",
+          "criteria": "Critères détaillés à définir avant implémentation",
+          "source": "https://github.com/nicolasschirmer-lab/factelia/blob/feature/s0-foundation/backlog/factelia.json"
+        }
+      ]
     }
   ]
 };
