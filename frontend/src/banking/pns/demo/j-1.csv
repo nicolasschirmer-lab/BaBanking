@@ -1,0 +1,4 @@
+adherentId;debtorId;currency;entryId;kind;signedAmountMinor;invoiceReference;entryDate
+A01;D01;EUR;F001;invoice;100000;F001;2026-12-30
+A01;D01;EUR;F002;invoice;50000;F002;2026-12-30
+A01;D01;EUR;AV001;credit;-10000;F002;2026-12-31
