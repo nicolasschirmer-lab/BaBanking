@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluate} from './evaluate.ts';
+import {resolveReference} from './inheritance.ts';
+import {publishReference,getPinnedReference} from './versioning.ts';
+const ref=()=>({tenantId:'demo',version:'1',criteria:[{id:'C1',mandatory:true,protected:true,allowNA:false,requiresEvidence:true}]});
+const ctx={tenantId:'demo',version:'1',artifactId:'P1'};
+test('missing mandatory blocks',()=>assert.equal(evaluate(ref(),ctx,[]).gate,'BLOCKED'));
+test('missing evidence blocks',()=>assert.equal(evaluate(ref(),ctx,[{criterionId:'C1',state:'PASS'}]).gate,'BLOCKED'));
+test('protected NA blocks',()=>assert.equal(evaluate(ref(),ctx,[{criterionId:'C1',state:'NOT_APPLICABLE',reason:'test'}]).gate,'BLOCKED'));
+test('tenant mismatch rejects',()=>assert.throws(()=>evaluate(ref(),{...ctx,tenantId:'other'},[])));
+test('protected inheritance cannot weaken',()=>assert.throws(()=>resolveReference(ref(),[{tenantId:'demo',level:'client',version:'2',criteria:[{...ref().criteria[0],requiresEvidence:false}]}],'demo'),/PROTECTED/));
+test('publication snapshot independent',()=>{const r=ref();const p=publishReference('dor',r,'editor','2027-01-02T00:00:00Z',[]);r.criteria[0].requiresEvidence=false;assert.equal(getPinnedReference([p],{referenceId:'dor',tenantId:'demo',version:'1'}).criteria[0].requiresEvidence,true)});
+test('duplicate publication rejected',()=>{const r=ref();const p=publishReference('dor',r,'editor','2027-01-02T00:00:00Z',[]);assert.throws(()=>publishReference('dor',r,'editor','2027-01-02T00:00:00Z',[p]),/VERSION_EXISTS/)});
