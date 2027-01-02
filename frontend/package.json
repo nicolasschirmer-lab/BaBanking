@@ -8,7 +8,8 @@
     "test:e2e": "playwright test",
     "test:unit": "node --test tests/project-store.test.mjs tests/project-metadata.test.mjs tests/project-archive.test.mjs",
     "test:pns": "node --test src/banking/pns/*.test.mjs",
-    "test:all": "npm run test:unit && npm run test:pns"
+    "test:all": "npm run test:unit && npm run test:pns && npm run test:quality",
+    "test:quality": "node --test src/quality/*.test.ts"
   },
   "dependencies": {
     "@angular/core": "^21.0.0",
@@ -26,5 +27,8 @@
     "@angular/compiler-cli": "^21.0.0",
     "typescript": "~5.9.0",
     "@playwright/test": "^1.51.1"
+  },
+  "engines": {
+    "node": ">=24 <25"
   }
 }
