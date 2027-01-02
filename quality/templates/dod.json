@@ -1,0 +1,71 @@
+{
+  "templateId": "standard-dod",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "criteria": [
+    {
+      "id": "DOD-01",
+      "label": "Critères d’acceptation satisfaits",
+      "mandatory": true,
+      "protected": true,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOD-02",
+      "label": "Tests et non-régression exécutés",
+      "mandatory": true,
+      "protected": true,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOD-03",
+      "label": "Isolation et sécurité vérifiées selon périmètre",
+      "mandatory": true,
+      "protected": true,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOD-04",
+      "label": "Documentation et aides applicables actualisées",
+      "mandatory": true,
+      "protected": false,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOD-05",
+      "label": "Qualification indépendante Sentinelle",
+      "mandatory": true,
+      "protected": true,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOD-06",
+      "label": "Accessibilité et responsive vérifiés si interface",
+      "mandatory": true,
+      "protected": false,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOD-07",
+      "label": "Aucun engagement financier non autorisé",
+      "mandatory": true,
+      "protected": true,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOD-08",
+      "label": "Notes de version préparées",
+      "mandatory": false,
+      "protected": false,
+      "allowNA": true,
+      "requiresEvidence": false
+    }
+  ]
+}
