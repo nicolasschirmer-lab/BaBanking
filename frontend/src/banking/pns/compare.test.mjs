@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compareSnapshots} from './compare.mjs';
+const row=(entryId,amount,extra={})=>({adherentId:'A',debtorId:'D',currency:'EUR',entryId,kind:'invoice',signedAmountMinor:amount,...extra});
+const ctx={tenantId:'demo',mode:'open-items'};
+test('added removed modified unchanged and exact balance',()=>{const r=compareSnapshots([row('1','100'),row('2','200'),row('3','300')],[row('1','110'),row('3','300'),row('4','400')],ctx);assert.deepEqual(r.rows.map(x=>x.status),['modified','removed','unchanged','added']);assert.equal(r.rows[1].anomaly,'UNEXPLAINED_DISAPPEARANCE');assert.equal(r.totals[0].closing,'810');assert.equal(r.totals[0].balanced,true)});
+test('duplicate rejected',()=>assert.throws(()=>compareSnapshots([row('1','100'),row('1','100')],[],ctx),/DUPLICATE/));
+test('debtor and currency isolation',()=>{const r=compareSnapshots([row('1','100')],[row('1','100',{debtorId:'E'}),row('1','100',{currency:'USD'})],ctx);assert.equal(r.rows.length,3);assert.equal(r.totals.length,2)});
+test('exact large amounts',()=>assert.equal(compareSnapshots([], [row('1','9007199254740993')],ctx).totals[0].closing,'9007199254740993'));
+test('invalid amount rejected',()=>assert.throws(()=>compareSnapshots([], [row('1','1.2')],ctx),/INVALID/));
+test('deterministic order',()=>assert.deepEqual(compareSnapshots([], [row('2','2'),row('1','1')],ctx),compareSnapshots([], [row('1','1'),row('2','2')],ctx)));
