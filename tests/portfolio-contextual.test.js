@@ -11,13 +11,16 @@ test('SEN-CTX — 40 références uniques, priorités et source immuable',()=>{
  for(const i of rows){assert.match(i.source,/\/sentinelle\/blob\/[0-9a-f]{40}\/backlog\/contextual-qualification\.json$/);assert.ok(i.criteria);assert.ok(Number.isInteger(i.roadmapSprint));}
  validateRegistry(portfolioRegistry);
 });
-test('Candidats R87/R88 — sources exactes, avancement local sans verdict hérité',()=>{
- if(![87,88].includes(portfolioRegistry.revision))return;
+test('Candidats R87/R88/R89 — sources exactes, avancement local sans verdict hérité',()=>{
+ if(![87,88,89].includes(portfolioRegistry.revision))return;
  const rows=portfolioRegistry.projects.find(p=>p.id==='sentinelle').items.filter(i=>i.ref.startsWith('SEN-CTX-'));
- const prototype=new Set(['SEN-CTX-023','SEN-CTX-024','SEN-CTX-027']);
+ const privacy=new Set(['SEN-CTX-023','SEN-CTX-024','SEN-CTX-027']);
+ const fingerprint=new Set(['SEN-CTX-001','SEN-CTX-003','SEN-CTX-013']);
  for(const i of rows){
-  const updated=portfolioRegistry.revision===88&&prototype.has(i.ref);
-  const sha=updated?'e8aa16eb8fbe014070e896ef4f6c63219ba86eaa':'4babb8a20312394d3a642bc691b3bb9e12697500';
+  const updatedPrivacy=portfolioRegistry.revision>=88&&privacy.has(i.ref);
+  const updatedFingerprint=portfolioRegistry.revision>=89&&fingerprint.has(i.ref);
+  const updated=updatedPrivacy||updatedFingerprint;
+  const sha=updatedPrivacy?'e8aa16eb8fbe014070e896ef4f6c63219ba86eaa':updatedFingerprint?'eeb3b6589f3dc489189659bac7eba3d56dcf4fb3':'4babb8a20312394d3a642bc691b3bb9e12697500';
   assert.equal(i.source,'https://github.com/nicolasschirmer-lab/sentinelle/blob/'+sha+'/backlog/contextual-qualification.json');
   assert.equal(i.status,updated?'Prototype local testé — qualification indépendante à réaliser':'Validé dans son principe — à réaliser et qualifier');
   assert.equal(i.evidence,undefined);

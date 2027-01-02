@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 88,
+  "revision": 89,
   "observedOn": "2027-01-02",
   "projects": [
     {
@@ -2295,8 +2295,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-001",
           "title": "Référentiel des terminaux",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/eeb3b6589f3dc489189659bac7eba3d56dcf4fb3/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Catalogue versionné des familles appareil/OS/navigateur, résolution, orientation et méthode d’entrée ; profils périmés et inconnus distincts.",
           "owner": "Sentinelle"
@@ -2315,8 +2315,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-003",
           "title": "Empreinte technique de qualification",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/eeb3b6589f3dc489189659bac7eba3d56dcf4fb3/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Empreinte canonique versionnée liant candidat SHA/digest, scénario, profil et contexte minimisé ; changement de version invalide le rattachement.",
           "owner": "Sentinelle"
@@ -2415,8 +2415,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-013",
           "title": "Distinction terminal réel et simulé",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/eeb3b6589f3dc489189659bac7eba3d56dcf4fb3/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Type de terminal et provenance obligatoires (réel, émulation, inconnu) ; aucune émulation présentée comme matériel réel.",
           "owner": "Sentinelle"
