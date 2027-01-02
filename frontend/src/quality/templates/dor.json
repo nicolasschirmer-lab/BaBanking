@@ -1,0 +1,55 @@
+{
+  "templateId": "standard-dor",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "criteria": [
+    {
+      "id": "DOR-01",
+      "label": "Besoin et objectif métier définis",
+      "mandatory": true,
+      "protected": true,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOR-02",
+      "label": "Critères d’acceptation vérifiables",
+      "mandatory": true,
+      "protected": true,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOR-03",
+      "label": "Dépendances identifiées",
+      "mandatory": true,
+      "protected": false,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOR-04",
+      "label": "Risques et données sensibles identifiés",
+      "mandatory": true,
+      "protected": true,
+      "allowNA": false,
+      "requiresEvidence": true
+    },
+    {
+      "id": "DOR-05",
+      "label": "Estimation de charge",
+      "mandatory": false,
+      "protected": false,
+      "allowNA": true,
+      "requiresEvidence": false
+    },
+    {
+      "id": "DOR-06",
+      "label": "Maquette disponible",
+      "mandatory": false,
+      "protected": false,
+      "allowNA": true,
+      "requiresEvidence": false
+    }
+  ]
+}
