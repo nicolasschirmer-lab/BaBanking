@@ -1,8 +1,8 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 83,
-  "observedOn": "2027-01-01",
+  "revision": 84,
+  "observedOn": "2027-01-02",
   "projects": [
     {
       "id": "ba-banking",
@@ -4233,8 +4233,8 @@ export const portfolioRegistry = {
           "ref": "PRO-07",
           "title": "Contact professionnel",
           "priority": "P1",
-          "status": "À confirmer",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+          "status": "URL confirmée et testée structurellement ; accessibilité externe non attestée",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/5ae08ab56a97a864324f08355d84a970507e44d9/BACKLOG.md",
           "roadmapSprint": 3,
           "criteria": "LinkedIn exact",
           "owner": "Architecte"
@@ -4537,6 +4537,36 @@ export const portfolioRegistry = {
           "status": "Validé sponsor — à réaliser",
           "criteria": "12 contrôles RETRO-PQC, preuves ou non-applicabilité motivée, écarts critiques bloquants",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/b080949a26d3a1b5516be429a08b76e7a151d8d0/docs/qualification/PQC-retrospective.md"
+        },
+        {
+          "ref": "PRO-BRAND-01",
+          "title": "Identité MS Banking Consulting",
+          "status": "CI réussie avant changement pastel ; nouvelle recette requise",
+          "criteria": "Marque, identité Nicolas Schirmer, 25+ ans et neuf routes",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "owner": "Architecte",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/5ae08ab56a97a864324f08355d84a970507e44d9/BACKLOG.md"
+        },
+        {
+          "ref": "PRO-BRAND-03",
+          "title": "Compatibilité des liens historiques",
+          "status": "CI réussie avant changement pastel",
+          "criteria": "8 alias .html sur deux bases",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "owner": "Architecte",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/5ae08ab56a97a864324f08355d84a970507e44d9/BACKLOG.md"
+        },
+        {
+          "ref": "PRO-BRAND-04",
+          "title": "Palette bleu pastel",
+          "status": "Implémenté ; CI en cours, non publié",
+          "criteria": "Surfaces pastel, contraste ≥ 4,5:1 et recette responsive",
+          "priority": "P1",
+          "roadmapSprint": 2,
+          "owner": "Architecte",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/5ae08ab56a97a864324f08355d84a970507e44d9/BACKLOG.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md"
