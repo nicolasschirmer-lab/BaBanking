@@ -2,7 +2,7 @@ import {Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import dor from '../templates/dor.json';
 import dod from '../templates/dod.json';
-@Component({standalone:true,imports:[FormsModule],template:`
+@Component({standalone:true,selector:'qua-references',imports:[FormsModule],template:`
 <h2>Référentiels qualité</h2><p>Brouillon local de démonstration. Aucune publication ni sauvegarde.</p>
 <label>Modèle <select [ngModel]="kind" (ngModelChange)="select($event)"><option value="DoR">DoR</option><option value="DoD">DoD</option></select></label>
 <p>Version source : {{version}}</p>
