@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 84,
+  "revision": 85,
   "observedOn": "2027-01-02",
   "projects": [
     {
@@ -4540,13 +4540,13 @@ export const portfolioRegistry = {
         },
         {
           "ref": "PRO-BRAND-01",
-          "title": "Identité MS Banking Consulting",
-          "status": "CI réussie avant changement pastel ; nouvelle recette requise",
+          "title": "Identité NS Banking Consulting",
+          "status": "Nom corrigé et confirmé par sponsor ; nouvelle CI requise",
           "criteria": "Marque, identité Nicolas Schirmer, 25+ ans et neuf routes",
           "priority": "P1",
           "roadmapSprint": 2,
           "owner": "Architecte",
-          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/5ae08ab56a97a864324f08355d84a970507e44d9/BACKLOG.md"
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/6f28c5f4ef38964fbabb6da3bc1b947eeb4fed53/BACKLOG.md"
         },
         {
           "ref": "PRO-BRAND-03",
@@ -4567,6 +4567,16 @@ export const portfolioRegistry = {
           "roadmapSprint": 2,
           "owner": "Architecte",
           "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/5ae08ab56a97a864324f08355d84a970507e44d9/BACKLOG.md"
+        },
+        {
+          "ref": "PRO-BRAND-05",
+          "title": "Correction du nom NS Banking Consulting",
+          "priority": "P1",
+          "status": "Implémenté ; qualification en attente",
+          "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/6f28c5f4ef38964fbabb6da3bc1b947eeb4fed53/BACKLOG.md",
+          "roadmapSprint": 2,
+          "criteria": "Nom NS dans les 9 routes, métadonnées et tests ; adresse publique préservée",
+          "owner": "Architecte"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md"
