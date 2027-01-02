@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 89,
+  "revision": 90,
   "observedOn": "2027-01-02",
   "projects": [
     {
@@ -2625,8 +2625,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-034",
           "title": "Gestion des dérogations de capture",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Autorisation écrite, motivée, versionnée, tenant/environnement/finalité/pièce/échéance et approbateur ; aucun override secrets ou isolation, aucune dérogation implicite.",
           "owner": "Sentinelle"
@@ -2635,8 +2635,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-035",
           "title": "Séparation connaissance et donnée métier",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Contrat de deux espaces : coffre client et connaissance dérivée autorisée ; aucun lien réidentifiant accessible à l’éditeur, aucune copie automatique.",
           "owner": "Sentinelle"
@@ -2645,8 +2645,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-036",
           "title": "Cycle de vie des preuves sensibles",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "États versionnés besoin justifié, accès autorisé, qualification, anonymisation/purge, attestation et gel légal ; transitions contrôlées et refus par défaut.",
           "owner": "Sentinelle"
@@ -2685,8 +2685,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-040",
           "title": "Gestion des exceptions légales de conservation",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Gel légal distinct et documenté, finalité/autorité/périmètre/échéance/revue ; accès restreint, purge à levée ; validation juridique préalable à l’usage réel.",
           "owner": "Sentinelle"
