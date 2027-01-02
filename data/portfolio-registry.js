@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 91,
+  "revision": 92,
   "observedOn": "2027-01-02",
   "projects": [
     {
@@ -2491,11 +2491,12 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-020",
           "title": "Coffre de preuves et contrôle d'intégrité",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Contribution S1 synthétique testée — PBI non achevé, qualification requise",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/backlog/contextual-qualification.json",
           "roadmapSprint": 1,
           "criteria": "Pièces autorisées chiffrées, empreintes et manifeste liés à tenant/campagne/candidat ; altération, substitution, accès intertenant ou preuve périmée refusés.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "auditAcceptance": "Candidat S1 ANO-001/002 : 178/178 tests de développement, recette distincte non exécutée, NO_GO exploitation. https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/docs/qualification/SEN-CTX-S1-trust-hardening.md"
         },
         {
           "ref": "SEN-CTX-021",
@@ -2521,13 +2522,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-023",
           "title": "Privacy Gateway",
           "priority": "P0",
-          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/e8aa16eb8fbe014070e896ef4f6c63219ba86eaa/backlog/contextual-qualification.json",
+          "status": "S0 PASS synthétique historique — candidat correctif S1 testé, recette distincte requise",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Contrat d’un contrôle local obligatoire avant collecte/export/IA ; refus par défaut et absence de voie de contournement. Sortie S0 : contrat, menace, scénarios négatifs, pas de capture réelle.",
           "owner": "Sentinelle",
           "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
-          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée. Candidat S1 ANO-001/002 : 178/178 tests de développement, recette distincte non exécutée, NO_GO exploitation. https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/docs/qualification/SEN-CTX-S1-trust-hardening.md"
         },
         {
           "ref": "SEN-CTX-024",
@@ -2565,13 +2566,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-027",
           "title": "Politique de capture par environnement",
           "priority": "P0",
-          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/e8aa16eb8fbe014070e896ef4f6c63219ba86eaa/backlog/contextual-qualification.json",
+          "status": "S0 PASS synthétique historique — candidat correctif S1 testé, recette distincte requise",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Politique versionnée par tenant/application/environnement/finalité ; PROD capture désactivée par défaut, hors PROD synthétique par défaut ; absence de politique interdit la capture.",
           "owner": "Sentinelle",
           "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
-          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée. Candidat S1 ANO-001/002 : 178/178 tests de développement, recette distincte non exécutée, NO_GO exploitation. https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/docs/qualification/SEN-CTX-S1-trust-hardening.md"
         },
         {
           "ref": "SEN-CTX-028",
@@ -2627,23 +2628,24 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-033",
           "title": "Coffre de preuves confidentielles client",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Contribution S1 synthétique testée — PBI non achevé, qualification requise",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/backlog/contextual-qualification.json",
           "roadmapSprint": 1,
           "criteria": "Coffre client isolé (ACL Citadel, chiffrement, clés et audit), pas de partage global ni stockage Git ; maintien exceptionnel temporaire des bruts strictement nécessaires et autorisés.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "auditAcceptance": "Candidat S1 ANO-001/002 : 178/178 tests de développement, recette distincte non exécutée, NO_GO exploitation. https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/docs/qualification/SEN-CTX-S1-trust-hardening.md"
         },
         {
           "ref": "SEN-CTX-034",
           "title": "Gestion des dérogations de capture",
           "priority": "P0",
-          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
+          "status": "S0 PASS synthétique historique — candidat correctif S1 testé, recette distincte requise",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Autorisation écrite, motivée, versionnée, tenant/environnement/finalité/pièce/échéance et approbateur ; aucun override secrets ou isolation, aucune dérogation implicite.",
           "owner": "Sentinelle",
           "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
-          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée. Candidat S1 ANO-001/002 : 178/178 tests de développement, recette distincte non exécutée, NO_GO exploitation. https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/docs/qualification/SEN-CTX-S1-trust-hardening.md"
         },
         {
           "ref": "SEN-CTX-035",
@@ -2661,13 +2663,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-036",
           "title": "Cycle de vie des preuves sensibles",
           "priority": "P0",
-          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
+          "status": "S0 PASS synthétique historique — candidat correctif S1 testé, recette distincte requise",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "États versionnés besoin justifié, accès autorisé, qualification, anonymisation/purge, attestation et gel légal ; transitions contrôlées et refus par défaut.",
           "owner": "Sentinelle",
           "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
-          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée. Candidat S1 ANO-001/002 : 178/178 tests de développement, recette distincte non exécutée, NO_GO exploitation. https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/docs/qualification/SEN-CTX-S1-trust-hardening.md"
         },
         {
           "ref": "SEN-CTX-037",
@@ -2683,11 +2685,12 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-038",
           "title": "Purge automatique des preuves brutes",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Contribution S1 synthétique testée — PBI non achevé, qualification requise",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/backlog/contextual-qualification.json",
           "roadmapSprint": 3,
           "criteria": "Purge à échéance ou qualification suivant la politique, y compris copies/index/caches et sauvegardes via échéance contrôlée ; idempotence, reprise, blocage gel légal valide.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "auditAcceptance": "Candidat S1 ANO-001/002 : 178/178 tests de développement, recette distincte non exécutée, NO_GO exploitation. https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/docs/qualification/SEN-CTX-S1-trust-hardening.md"
         },
         {
           "ref": "SEN-CTX-039",
@@ -2703,13 +2706,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-040",
           "title": "Gestion des exceptions légales de conservation",
           "priority": "P0",
-          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
+          "status": "S0 PASS synthétique historique — candidat correctif S1 testé, recette distincte requise",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Gel légal distinct et documenté, finalité/autorité/périmètre/échéance/revue ; accès restreint, purge à levée ; validation juridique préalable à l’usage réel.",
           "owner": "Sentinelle",
           "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
-          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée. Candidat S1 ANO-001/002 : 178/178 tests de développement, recette distincte non exécutée, NO_GO exploitation. https://github.com/nicolasschirmer-lab/sentinelle/blob/1b865adb83c8e349bf896bda52f52a70c661381b/docs/qualification/SEN-CTX-S1-trust-hardening.md"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
