@@ -1,7 +1,7 @@
 import {Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {evaluate,type Answer,type State,type Reference} from '../evaluate';
-@Component({standalone:true,imports:[FormsModule],template:`
+@Component({standalone:true,selector:'qua-assessment',imports:[FormsModule],template:`
 <h2>Évaluation DoR / DoD</h2><p>Simulation fictive locale — aucune sauvegarde ni qualification.</p>
 <label>Référentiel <select [ngModel]="kind" (ngModelChange)="change($event)"><option value="DoR">DoR</option><option value="DoD">DoD</option></select></label>
 @for(c of reference.criteria;track c.id;let i=$index){
