@@ -4,14 +4,11 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {renderFinance,creditScheduleCsv} from '../finance-ui.js';
 import {simulateCredit} from '../finance.js';
+import {fixture as domFixture} from './dom-fixture.mjs';
 function fixture(){
- const elements=new Map(),downloads=[];
- const doc={getElementById:id=>elements.get(id)||null,createElement:()=>({remove(){elements.delete(this.id);}})};
- const host={insertAdjacentHTML(_where,markup){
-  for(const a of markup.matchAll(/<input id="([^"]+)"[^>]*value="([^"]+)"/g))elements.set(a[1],{value:a[2]});
-  elements.set('calc',{});elements.set('out',{textContent:''});
- },append(e){elements.set(e.id,e);}};
- return {doc,host,elements,downloads,download:(...args)=>downloads.push(args)};
+ const f=domFixture(),downloads=[],host=f.add('main','probe');
+ const elements={get:f.get,has:id=>!!f.get(id)};
+ return {doc:f.doc,host,elements,downloads,download:(...args)=>downloads.push(args)};
 }
 test('active credit screen computes, displays and exports the shared engine result',()=>{
  const f=fixture();renderFinance(f.host,'Crédit',{document:f.doc,download:f.download});
