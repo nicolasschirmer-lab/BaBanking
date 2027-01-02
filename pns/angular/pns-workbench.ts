@@ -1,5 +1,6 @@
 import {Component} from '@angular/core';
 import {PnsMapping} from './pns-mapping';
+import {exportAllocations} from '../export.mjs';
 import {allocateCumulative} from '../allocate.mjs';
 import {compareSnapshots} from '../compare.mjs';
 import {FormsModule} from '@angular/forms';
@@ -21,9 +22,10 @@ import {FormsModule} from '@angular/forms';
 @for(r of result.rows.slice(0,100);track r.key){<p>{{r.after?.entryId || r.before?.entryId}} — {{r.status}} — {{r.deltaMinor}} — {{r.anomaly || ''}}</p>}
 <p>{{result.rows.length}} lignes comparées, aperçu limité à 100.</p>
 @if(mode==='cumulative'){<label><input type="checkbox" [ngModel]="completeHistory" (ngModelChange)="confirmHistory($event)"> Je confirme que J contient tout l’historique des écritures, sans solde initial omis.</label><button type="button" [disabled]="!completeHistory" (click)="allocate()">Simuler le lettrage cumulatif</button>}
-@if(allocation){<h3>Lettrage simulé — historique complet, non différentiel</h3><p>Montants en unités mineures.</p>@for(b of allocation.balances.slice(0,100);track $index){<p>{{b.entryId}} — {{b.currency}} — {{b.residualMinor==='0'?'Soldée':'Reste à solder'}} : {{b.residualMinor}}</p>}@for(a of allocation.anomalies.slice(0,100);track $index){<p>{{a.sourceId}} — {{a.code}}</p>}<p>{{allocation.allocations.length}} affectations ; {{allocation.anomalies.length}} anomalies ; aperçu limité à 100 par catégorie.</p>}}
+@if(allocation){<h3>Lettrage simulé — historique complet, non différentiel</h3><p>Montants en unités mineures.</p>@for(b of allocation.balances.slice(0,100);track $index){<p>{{b.entryId}} — {{b.currency}} — {{b.residualMinor==='0'?'Soldée':'Reste à solder'}} : {{b.residualMinor}}</p>}@for(a of allocation.anomalies.slice(0,100);track $index){<p>{{a.sourceId}} — {{a.code}}</p>}<p>{{allocation.allocations.length}} affectations ; {{allocation.anomalies.length}} anomalies ; aperçu limité à 100 par catégorie.</p><p>Export cumulatif de simulation uniquement, ne pas réinjecter en production.</p><button type="button" (click)="downloadSimulation()">Exporter la simulation CSV</button>}}
 `,styles:[`label{display:block;margin:1rem 0}input,select{max-width:100%;font:inherit}`]})
 export class PnsWorkbench {
+ downloadSimulation(){if(!this.allocation||!this.completeHistory||this.mode!=='cumulative')return;try{const csv=exportAllocations(this.allocation.allocations);const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='SIMULATION_CUMULATIVE_NON_PRODUCTION.csv';try{a.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}}catch{this.error='Export impossible.'}}
  completeHistory=false;allocation:ReturnType<typeof allocateCumulative>|null=null;
  confirmHistory(value:boolean){this.completeHistory=value;this.allocation=null}
  allocate(){this.allocation=null;this.error='';if(this.mode!=='cumulative'||!this.completeHistory||!this.result||!this.closingRows)return;if(this.result.rows.some(r=>r.status==='removed'||r.status==='modified')){this.error='Historique cumulatif incohérent : vérifier les écritures disparues ou modifiées.';return}try{this.allocation=allocateCumulative(this.closingRows,{tenantId:'local-preview',completeHistory:true})}catch{this.error='Lettrage refusé : vérifier les dates et les écritures.'}}
