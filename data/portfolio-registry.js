@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 86,
+  "revision": 87,
   "observedOn": "2027-01-02",
   "projects": [
     {
@@ -2290,6 +2290,406 @@ export const portfolioRegistry = {
           "priority": "P1",
           "status": "Planifié — non développé",
           "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/c1202a3eebe6ff514476bce28571406a2d4c660c/backlog/self-healing.json"
+        },
+        {
+          "ref": "SEN-CTX-001",
+          "title": "Référentiel des terminaux",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Catalogue versionné des familles appareil/OS/navigateur, résolution, orientation et méthode d’entrée ; profils périmés et inconnus distincts.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-002",
+          "title": "Collecte automatique du contexte",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Contexte minimal collecté selon autorisation ; champ absent déclaré inconnu, secrets et identifiants matériels persistants refusés.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-003",
+          "title": "Empreinte technique de qualification",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Empreinte canonique versionnée liant candidat SHA/digest, scénario, profil et contexte minimisé ; changement de version invalide le rattachement.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-004",
+          "title": "Matrice de compatibilité",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 2,
+          "criteria": "Matrice explicite des combinaisons critiques par projet ; non exécuté et non applicable motivé distincts de PASS.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-005",
+          "title": "Reproduction contextualisée",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 2,
+          "criteria": "Éclaireur détecte ; Sentinelle rejoue indépendamment dans DEV/REC sur scénario et contexte épinglés ; écart non reproductible documenté sans faux PASS.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-006",
+          "title": "Qualification multiterminal",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 2,
+          "criteria": "Exécuter des scénarios représentatifs desktop/tablette/mobile avec preuves et distinction matériel réel/émulation ; couverture manquante bloque le visa demandé.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-007",
+          "title": "Qualification multiréseau",
+          "priority": "P1",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 4,
+          "criteria": "Profils contrôlés de débit/latence/perte et mode hors ligne ; conditions simulées explicitement signalées.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-008",
+          "title": "Qualification d'accessibilité",
+          "priority": "P1",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 4,
+          "criteria": "Vérifier clavier, focus, contrastes et lecteur d’écran selon profil applicable ; aucune déclaration de conformité fondée sur automatisation seule.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-009",
+          "title": "Capitalisation PostgreSQL",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 3,
+          "criteria": "Persistance PostgreSQL versionnée des contextes minimisés et connaissances autorisées ; RLS et tests de non-fuite tenant, migrations et restauration.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-010",
+          "title": "Apprentissage préventif interprojets",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 3,
+          "criteria": "Règles dérivées autorisées, justifiées, versionnées, réversibles et qualifiées ; aucune donnée brute client ni apprentissage sans preuve.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-011",
+          "title": "Tableau de bord Atlas",
+          "priority": "P1",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 4,
+          "criteria": "Afficher couverture par application/version/contexte, lacunes et verdicts ; aucune preuve brute ou données personnelles hors habilitation.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-012",
+          "title": "Anonymisation et protection des données",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Minimisation et traitement selon finalité ; une pseudonymisation ne suffit pas pour capitalisation anonyme ; échec de protection bloque export.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-013",
+          "title": "Distinction terminal réel et simulé",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Type de terminal et provenance obligatoires (réel, émulation, inconnu) ; aucune émulation présentée comme matériel réel.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-014",
+          "title": "Certification de compatibilité par version",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 3,
+          "criteria": "Verdict de compatibilité interne borné à la version et matrice exactes avec preuves vérifiées ; aucun visa de conformité juridique ni autorisation de promotion automatique.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-015",
+          "title": "Détection des régressions contextuelles",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 3,
+          "criteria": "Comparer résultats à baseline qualifiée dans un contexte comparable ; divergences de contexte ou baseline ambiguë marquées indéterminées ; création anomalie.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-016",
+          "title": "Capture automatique des anomalies",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 2,
+          "criteria": "Capture réellement observée obligatoire pour anomalie visuelle reproductible autorisée ; absence motivée et preuve manquante, aucune capture inventée, aucune capture PROD par défaut.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-017",
+          "title": "Annotation des captures",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 2,
+          "criteria": "Annotations dans un dérivé séparé, original autorisé intègre et inchangé, même ACL ; pas de réintroduction d’éléments masqués.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-018",
+          "title": "Comparaison visuelle avant/après",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 2,
+          "criteria": "Preuves avant/après rattachées aux SHA et contextes comparables, différences explicites ; ne fabrique pas un avant manquant.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-019",
+          "title": "Enregistrement vidéo des anomalies",
+          "priority": "P1",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 4,
+          "criteria": "Vidéo optionnelle bornée à un incident, autorisée et filtrée avant persistance, audio désactivé ; mêmes ACL, rétention et contrôles qu’une capture.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-020",
+          "title": "Coffre de preuves et contrôle d'intégrité",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Pièces autorisées chiffrées, empreintes et manifeste liés à tenant/campagne/candidat ; altération, substitution, accès intertenant ou preuve périmée refusés.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-021",
+          "title": "Masquage des données sensibles",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Masquage vérifié sur pièces, annotations et métadonnées (secrets jamais conservés), risque résiduel ou classification incertaine bloquants.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-022",
+          "title": "Rapport illustré des anomalies",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 2,
+          "criteria": "Rapport versionné illustré uniquement par dérivés autorisés ; lien au dossier et preuve indépendante, attendu/obtenu, étapes, contexte et limites.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-023",
+          "title": "Privacy Gateway",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Contrat d’un contrôle local obligatoire avant collecte/export/IA ; refus par défaut et absence de voie de contournement. Sortie S0 : contrat, menace, scénarios négatifs, pas de capture réelle.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-024",
+          "title": "Classification des données confidentielles",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Taxonomie versionnée secrets, données personnelles, métier, techniques et inconnues ; étiquette inconnue traitée comme sensible, politique par finalité.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-025",
+          "title": "Masquage avant capture",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Masquer à la source ou traiter localement en mémoire avant enregistrement/transmission ; test d’un champ non identifié, secret et élément masqué réintroduit.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-026",
+          "title": "Détection complémentaire des données personnelles",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Détection complémentaire locale et contrôle du résultat pour texte, images et métadonnées ; aucune garantie absolue de détection ; doute entraîne quarantaine sûre ou rejet.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-027",
+          "title": "Politique de capture par environnement",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Politique versionnée par tenant/application/environnement/finalité ; PROD capture désactivée par défaut, hors PROD synthétique par défaut ; absence de politique interdit la capture.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-028",
+          "title": "Rétention et purge automatique",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Définir durée minimale justifiée et maximum approuvé par type de pièce ; échéance et prolongation bornée, conservation légale distincte ; tester horloge et reprise.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-029",
+          "title": "Contrôle des exports et transmissions IA",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Un contrôle indépendant de destination, finalité, autorisation et contenu précède tout export/IA ; aucun brut, secret ni transfert intertenant par défaut.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-030",
+          "title": "Audit de conformité et qualification RGPD",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 3,
+          "criteria": "Campagne indépendante de sécurité, minimisation, isolation, refus, anonymisation et purge, dossier pour revue juridique ; aucun avis légal ni conformité certifiée automatiquement.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-031",
+          "title": "Masquage contextuel selon l'anomalie",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "La règle tient compte du type d’anomalie et préserve uniquement l’information nécessaire ; plus-value et risque documentés ; hors autorisation masquer ou refuser.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-032",
+          "title": "Génération de données fictives équivalentes",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Jeu synthétique reproduisant structure, contraintes et déclencheur sans copier les valeurs réelles ; parité du scénario vérifiée indépendamment.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-033",
+          "title": "Coffre de preuves confidentielles client",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 1,
+          "criteria": "Coffre client isolé (ACL Citadel, chiffrement, clés et audit), pas de partage global ni stockage Git ; maintien exceptionnel temporaire des bruts strictement nécessaires et autorisés.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-034",
+          "title": "Gestion des dérogations de capture",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Autorisation écrite, motivée, versionnée, tenant/environnement/finalité/pièce/échéance et approbateur ; aucun override secrets ou isolation, aucune dérogation implicite.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-035",
+          "title": "Séparation connaissance et donnée métier",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Contrat de deux espaces : coffre client et connaissance dérivée autorisée ; aucun lien réidentifiant accessible à l’éditeur, aucune copie automatique.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-036",
+          "title": "Cycle de vie des preuves sensibles",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "États versionnés besoin justifié, accès autorisé, qualification, anonymisation/purge, attestation et gel légal ; transitions contrôlées et refus par défaut.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-037",
+          "title": "Anonymisation après qualification",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 3,
+          "criteria": "Après qualification produire un dérivé utile mais effectivement non réidentifiable par moyens raisonnables ; si impossible conserver uniquement connaissance autorisée non sensible et supprimer selon politique.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-038",
+          "title": "Purge automatique des preuves brutes",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 3,
+          "criteria": "Purge à échéance ou qualification suivant la politique, y compris copies/index/caches et sauvegardes via échéance contrôlée ; idempotence, reprise, blocage gel légal valide.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-039",
+          "title": "Journal et attestation de purge",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 3,
+          "criteria": "Attestation horodatée tenant/pièce opaque/politique/résultat sans valeurs supprimées ; échec de sous-système empêche déclaration de réussite totale.",
+          "owner": "Sentinelle"
+        },
+        {
+          "ref": "SEN-CTX-040",
+          "title": "Gestion des exceptions légales de conservation",
+          "priority": "P0",
+          "status": "Validé dans son principe — à réaliser et qualifier",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "roadmapSprint": 0,
+          "criteria": "Gel légal distinct et documenté, finalité/autorité/périmètre/échéance/revue ; accès restreint, purge à levée ; validation juridique préalable à l’usage réel.",
+          "owner": "Sentinelle"
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
