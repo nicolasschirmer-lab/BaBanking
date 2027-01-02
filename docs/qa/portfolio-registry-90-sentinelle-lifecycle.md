@@ -1,0 +1,9 @@
+# Candidat R90 — clôture du prototypage S0 SEN-CTX
+
+02/01/2027. Successeur du candidat R89 immuable `462dcbcc705c0f7b863e84cb890fc3bdb44d75a5`, PR #74, sans changement des révisions R86–R89. Même portefeuille : 21 projets, 746 éléments (140 Sentinelle). R90 reste un candidat non importé dans une base privée.
+
+Source de développement Sentinelle #28 : https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json. Seulement SEN-CTX-034/035/036/040 voient leur statut « Prototype local testé — qualification indépendante à réaliser » et leur source immuable actualisés. 742 autres éléments structurellement identiques à R89, dont les six prototypes S0.1/S0.2. Dix PBI S0 avec prototype local, 30 autres PBI à réaliser. Aucun champ de preuve de qualification indépendante ajouté.
+
+Preuves de développement locales Sentinelle : https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/docs/qualification/SEN-CTX-S0-lifecycle-prototype.md ; 34 nouveaux tests, 155/155 tests totaux, six mutants détectés. Revue de sortie S0 : https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/docs/qualification/SEN-CTX-S0-exit-review.md. READY_FOR_INDEPENDENT_REVIEW, pas de clôture S0 ni de collecte, gel, transfert ou purge réels. NO_GO exploitation.
+
+Validation locale R90 : 21/21 tests JS du registre et 32/32 tests Python catalogue/SQLite/API loopback, sur les fichiers matérialisés de R89 avec l'incrément. Comparaison structurelle : quatre statuts et sources modifiés, aucune autre donnée modifiée. Aucune campagne distante sollicitée, aucune fusion/déploiement, aucun engagement financier. La synchronisation fédérée et la vérification d'éventuels conflits de révision restent préalables à l'activation du registre.
