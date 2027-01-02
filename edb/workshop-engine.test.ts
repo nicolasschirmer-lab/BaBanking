@@ -1,0 +1,14 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {propose,recordAnswer,draftRequirements,starterCatalog,type Session} from "./workshop-engine.ts";
+const scope={tenantId:"t1",projectId:"p1"};
+const session:Session={scope,revision:0,answers:[]};
+const docs=starterCatalog.find(q=>q.id==="copro-docs")!;
+test("domain selection",()=>{assert.deepEqual(propose(session,scope,"copro",starterCatalog).map(q=>q.id),["objective","actors","copro-docs"]);assert.ok(propose(session,scope,"factoring",starterCatalog).some(q=>q.id==="factoring-contracts"));});
+test("conditional progression",()=>{const next=recordAnswer(session,scope,0,docs,"Factures","ba");const ids=propose(next,scope,"copro",starterCatalog).map(q=>q.id);assert.ok(ids.includes("copro-controls"));assert.ok(!ids.includes("copro-docs"));});
+test("tenant denied",()=>assert.throws(()=>propose(session,{...scope,tenantId:"t2"},"copro",starterCatalog),/SCOPE_DENIED/));
+test("project denied",()=>assert.throws(()=>draftRequirements(session,{...scope,projectId:"p2"}),/SCOPE_DENIED/));
+test("stale revision",()=>assert.throws(()=>recordAnswer(session,scope,1,docs,"Factures","ba"),/REVISION_CONFLICT/));
+test("empty answer denied",()=>assert.throws(()=>recordAnswer(session,scope,0,docs," ","ba"),/INVALID_ANSWER/));
+test("dependency required",()=>assert.throws(()=>recordAnswer(session,scope,0,starterCatalog.find(q=>q.id==="copro-controls")!,"Doublons","ba"),/DEPENDENCY_MISSING/));
+test("draft provenance",()=>{const next=recordAnswer(session,scope,0,docs,"Factures","ba");assert.deepEqual(draftRequirements(next,scope),[{id:"REQ-copro-docs",sourceQuestionId:"copro-docs",sourceRevision:1,description:"Factures",origin:"expressed",status:"draft"}]);});
