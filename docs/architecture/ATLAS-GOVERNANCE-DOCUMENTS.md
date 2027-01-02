@@ -7,3 +7,7 @@ ATL-DOC-013 : appliquer la [politique d’archivage Atlas](ATLAS-ARCHIVING-POLIC
 
 ## Référentiel complémentaire
 Le [livret transverse des environnements et déploiements](LIVRET-ENVIRONNEMENTS-DEPLOIEMENT.md) entre dans le périmètre documentaire cible d'Atlas. Afficher version, source immuable, fraîcheur et état réel des environnements ; ne pas assimiler cette inscription à une synchronisation implémentée.
+
+## Proposition — classification multiprojet des exigences (02/01/2027)
+Le paquet candidat ADR/EDB/SFG/SFD/STG/STD/backlog/plan de recette et EDB V1.1 COPRO doit être ajouté au périmètre documentaire après revue, avec SHA, version, statut proposé et sources. Cela ne vaut pas synchronisation réelle.
+Voir [roadmap et dossier de conception candidats](EDB-CLASSIFICATION-ROADMAP.md). Aucun changement de code, fusion, qualification ou déploiement.

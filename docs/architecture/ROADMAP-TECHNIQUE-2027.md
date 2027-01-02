@@ -62,3 +62,7 @@ Le [livret transverse des environnements et déploiements](LIVRET-ENVIRONNEMENTS
 
 ## RT-014 / TECH-IND-006 — correction de l'approvisionnement CI
 01/01/2027 : analyse statique ciblée Architecte, six références d'actions CI par tags majeurs repérées. [Correctif sur branche dédiée](../qa/tech-ind-006-action-pins.md) : épinglage SHA complet de quatre actions officielles, checkout sans conservation du credential. 235 tests locaux réussis ; CI et visa Sentinelle à rejouer sur le nouveau candidat. Ne pas modifier le candidat R84 ni réattribuer les preuves du précédent SHA.
+
+## Proposition — classification multiprojet des exigences (02/01/2027)
+Lots proposés S0 à S3 : modèle/atelier, reprise compatible/Angular/génération, impact/recette/pilote, qualification. Rattacher les huit sous-PBI EDB-TYP aux EDB01–08/SPEC-01–08/ING existants, pas d'engagement de calendrier.
+Voir [roadmap et dossier de conception candidats](EDB-CLASSIFICATION-ROADMAP.md). Aucun changement de code, fusion, qualification ou déploiement.

@@ -31,3 +31,7 @@ La [priorisation 2027](PORTFOLIO-PRIORITIES-2027.md) introduit CITADEL, NOVA, ME
 
 ## Livret transverse des environnements
 La [préconisation Tech Lead pour les cinq environnements](LIVRET-ENVIRONNEMENTS-DEPLOIEMENT.md) formalise DEV, INT, REC, PREPROD et PROD, leur isolation, la promotion des artefacts et les gates Sentinelle. Cible à mettre en œuvre progressivement ; aucune dépense ni mise en production autorisée par le livret.
+
+## Proposition — classification multiprojet des exigences (02/01/2027)
+INGENELION est la source canonique proposée pour les catégories EXM/EXF/EXNF/EXT/EXR. Citadel fournit scope et droits, les documents et la recette projettent la baseline versionnée. Préserver les IDs et historiques, RG/CA/DEC/ACT distincts, pas de duplication ni de qualification héritée.
+Voir [roadmap et dossier de conception candidats](EDB-CLASSIFICATION-ROADMAP.md). Aucun changement de code, fusion, qualification ou déploiement.
