@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 87,
+  "revision": 88,
   "observedOn": "2027-01-02",
   "projects": [
     {
@@ -2515,8 +2515,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-023",
           "title": "Privacy Gateway",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/e8aa16eb8fbe014070e896ef4f6c63219ba86eaa/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Contrat d’un contrôle local obligatoire avant collecte/export/IA ; refus par défaut et absence de voie de contournement. Sortie S0 : contrat, menace, scénarios négatifs, pas de capture réelle.",
           "owner": "Sentinelle"
@@ -2525,8 +2525,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-024",
           "title": "Classification des données confidentielles",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/e8aa16eb8fbe014070e896ef4f6c63219ba86eaa/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Taxonomie versionnée secrets, données personnelles, métier, techniques et inconnues ; étiquette inconnue traitée comme sensible, politique par finalité.",
           "owner": "Sentinelle"
@@ -2555,8 +2555,8 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-027",
           "title": "Politique de capture par environnement",
           "priority": "P0",
-          "status": "Validé dans son principe — à réaliser et qualifier",
-          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/4babb8a20312394d3a642bc691b3bb9e12697500/backlog/contextual-qualification.json",
+          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/e8aa16eb8fbe014070e896ef4f6c63219ba86eaa/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Politique versionnée par tenant/application/environnement/finalité ; PROD capture désactivée par défaut, hors PROD synthétique par défaut ; absence de politique interdit la capture.",
           "owner": "Sentinelle"
