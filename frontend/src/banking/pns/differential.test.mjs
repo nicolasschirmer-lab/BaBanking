@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {allocateDifferential} from './differential.mjs';
+const row=(entryId,kind,signedAmountMinor,entryDate,invoiceReference='F1')=>({adherentId:'A',debtorId:'D',currency:'EUR',entryId,kind,signedAmountMinor,entryDate,invoiceReference});
+const f=row('F1','invoice','10000','2027-01-01'),a=row('A1','credit','-2000','2027-01-02'),p=row('R1','payment','-3000','2027-01-03');
+const ctx={tenantId:'demo',completeHistory:true};
+test('only new allocations',()=>{const r=allocateDifferential([f,a],[f,a,p],ctx);assert.deepEqual(r.allocations.map(x=>[x.sourceId,x.amountMinor]),[['R1','3000']]);assert.equal(r.balances[0].residualMinor,'5000');assert.equal(r.simulationOnly,true)});
+test('identical snapshots no new allocation',()=>assert.equal(allocateDifferential([f,a],[f,a],ctx).allocations.length,0));
+test('incomplete history rejected',()=>assert.throws(()=>allocateDifferential([f],[f,p],{tenantId:'demo'}),/COMPLETE_HISTORY_REQUIRED/));
+test('removed entry rejected',()=>assert.throws(()=>allocateDifferential([f,a],[f],ctx),/HISTORY_CHANGED/));
+test('modified amount rejected',()=>assert.throws(()=>allocateDifferential([f],[{...f,signedAmountMinor:'9000'}],ctx),/HISTORY_CHANGED/));
+test('modified date rejected',()=>assert.throws(()=>allocateDifferential([f],[{...f,entryDate:'2026-12-31'}],ctx),/HISTORY_CHANGED/));
+test('backdated payment changing prior allocation rejected',()=>assert.throws(()=>allocateDifferential([f,a],[f,a,{...p,entryDate:'2027-01-01'}],ctx),/OPENING_ALLOCATION_CHANGED/));
