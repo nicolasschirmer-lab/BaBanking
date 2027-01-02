@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {checkException,type ExceptionRequest,type TrustedContext} from './exceptions.ts';
+import {appendAudit,type AuditEvent} from './audit.ts';
+const c={id:'C1',mandatory:true,protected:false,allowNA:false,requiresEvidence:true};
+const r:ExceptionRequest={tenantId:'demo',version:'1',artifactId:'P1',criterionId:'C1',reason:'synthetic',requestedBy:'a',approvedBy:'b',approvedAt:'2027-01-01T00:00:00.000Z',expiresAt:'2027-01-03T00:00:00.000Z',approvalId:'A1'};
+const ctx:TrustedContext={tenantId:'demo',version:'1',artifactId:'P1',nowMs:Date.parse('2027-01-02T00:00:00Z'),exceptionEligibleIds:new Set(['C1']),verifyApproval:()=>true};
+test('verified exception',()=>assert.equal(checkException(c,r,ctx).valid,true));
+test('protected criterion',()=>assert.equal(checkException({...c,protected:true},r,ctx).valid,false));
+test('self approval',()=>assert.equal(checkException(c,{...r,approvedBy:'a'},ctx).valid,false));
+test('expired exception',()=>assert.equal(checkException(c,r,{...ctx,nowMs:Date.parse(r.expiresAt)}).valid,false));
+test('unverified approval',()=>assert.equal(checkException(c,r,{...ctx,verifyApproval:()=>false}).valid,false));
+test('cross tenant exception',()=>assert.equal(checkException(c,{...r,tenantId:'other'},ctx).valid,false));
+const e:Omit<AuditEvent,'sequence'>={eventId:'E1',tenantId:'demo',referenceId:'dor',version:'1',artifactId:'P1',actorId:'a',action:'ASSESSMENT_RECORDED',occurredAt:'2027-01-02T00:00:00Z',decisionId:'D1'};
+test('append audit without mutating history',()=>{const h=appendAudit([],e,'demo');const next=appendAudit(h,{...e,eventId:'E2'},'demo');assert.equal(h.length,1);assert.equal(next[1].sequence,2)});
+test('duplicate audit rejected',()=>assert.throws(()=>appendAudit(appendAudit([],e,'demo'),e,'demo')));
+test('cross tenant audit rejected',()=>assert.throws(()=>appendAudit([],e,'other')));
