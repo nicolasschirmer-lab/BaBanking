@@ -1,9 +1,9 @@
 import {normalizeQuality,touch,afterResult} from './quality-records.js';
 // Pilotage local : aucune écriture inter-projet, décision calculée à chaque lecture.
+import {isNonEmptyString as nonempty} from './validation-primitives.js';
 export const statuses=['À faire','En cours','Terminé'];
 export const results=['À exécuter','Réussi','Échec','Bloqué'];
 export const priorities=['P1','P2','P3'];
-const nonempty=v=>typeof v==='string'&&v.trim().length>0;
 const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const refPattern=/^[A-Z0-9][A-Z0-9-]{0,49}$/;
 export function validateBacklog(items){
@@ -39,11 +39,12 @@ export function addItem(db,id,input){
  const item={ref:input.ref,title:input.title,criteria:input.criteria,priority:input.priority,dependsOn:input.dependsOn,status:'À faire',test:{status:'À exécuter',evidence:''}};
  const next=[...p.backlog,item];validateBacklog(next);touch(p);p.backlog=next;return item;
 }
-export function updateItem(db,id,ref,status,testStatus,evidence){
+export function updateItem(db,id,ref,status,testStatus,evidence,meta){
  const p=findProject(db,id);
  if(!p.backlog.some(x=>x.ref===ref))throw Error('Exigence introuvable.');
  const next=p.backlog.map(x=>x.ref===ref?{...x,status,test:{status:testStatus,evidence}}:x);
- validateBacklog(next);const revision=touch(p);p.backlog=next.map(x=>x.ref===ref?{...x,testRevision:revision}:x);afterResult(p,ref,testStatus);
+ validateBacklog(next);const draft={...p};const revision=touch(draft);draft.backlog=next.map(x=>x.ref===ref?{...x,testRevision:revision}:x);afterResult(draft,ref,testStatus,meta);
+ p.qualityRevision=draft.qualityRevision;p.backlog=draft.backlog;p.anomalies=draft.anomalies;
 }
 export function qualify(items){
  try{validateBacklog(items)}catch(e){return {qualified:false,total:0,done:0,passed:0,failed:0,blocked:0,reason:e.message}}
@@ -69,3 +70,4 @@ export function createArcanaPilot(db,id){
  for(const [ref,title,criteria,dependsOn] of arcana)addItem({projects:[p]},id,{ref,title,criteria,dependsOn,priority:'P1'});
  db.projects.push(p);db.active=p.id;return p;
 }
+

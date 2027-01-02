@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-01",
+  "repositories": [
+    {
+      "name": "regula",
+      "branches": [
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "modelion",
+      "branches": [
+        "feature/s0-foundation",
+        "feature/s1-graphical-editor",
+        "main"
+      ],
+      "cursor": "Mw"
+    },
+    {
+      "name": "nexus",
+      "branches": [
+        "feature/s0-foundation",
+        "main"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "architecte",
+      "branches": [
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "eclaireur",
+      "branches": [
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "iqc",
+      "branches": [
+        "main"
+      ],
+      "cursor": "MQ"
+    },
+    {
+      "name": "credit-expert",
+      "branches": [
+        "main",
+        "migration/backlog"
+      ],
+      "cursor": "Mg"
+    },
+    {
+      "name": "bank-fees-control",
+      "branches": [],
+      "cursor": null
+    }
+  ]
+}

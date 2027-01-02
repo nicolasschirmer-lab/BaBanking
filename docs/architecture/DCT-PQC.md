@@ -1,0 +1,3 @@
+# DCT PQC v0.1
+Contrats cibles non implémentés. CryptoPolicy: version, allowedProfiles, minimumProtocol, dataClass, expiry, providerId. CBOM: projet, composant, algorithme, usage, bibliothèque/version, propriétaire de clé, durée confidentialité, preuve, statut. Aucun secret.
+Adaptateurs capabilities, encrypt/decrypt, sign/verify, rotate/revoke via bibliothèques éprouvées; TLS via stack standardisée. Clés distinctes par usage, tenant et environnement selon risque. Rotation versionnée et coexistence bornée. Refus profil interdit, preuve invalide ou fournisseur indisponible; audit sans secrets. Tests de downgrade, interopérabilité, latence p95, CPU, mémoire, tailles, révocation, restauration, isolation. Risques externes documentés. Aucune dépense sans sponsor.

@@ -1,3 +1,9 @@
 *{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#eef2f6;color:#172c43}header{background:#122c46;color:white;padding:24px}h1{margin:0;font-size:26px}small{font-size:14px}main{max-width:1000px;margin:auto;padding:16px}section{background:white;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px #0001}nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{background:#205e82;color:white;border:0;border-radius:7px;padding:12px;cursor:pointer}input,select,textarea{font:inherit;padding:10px;border:1px solid #aab8c5;border-radius:6px;max-width:100%;margin:4px}textarea{width:100%;min-height:180px}label{display:block;margin-top:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:right}
 
 .pilot-dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}.pilot-card{border:1px solid #d6e0e8;border-radius:8px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.pilot-card h4{margin:0 0 8px}.pilot-card label{margin-bottom:8px}.pilot-card input,.pilot-card select{display:block;width:100%;margin:4px 0}.pilot-card button:disabled{opacity:.55;cursor:default}
+
+
+[data-registry-project] a,[data-central-backlog] a{display:inline-block;margin:4px 8px 8px 0;color:#145785;text-decoration:underline;overflow-wrap:anywhere}
+[data-registry-project] button{margin:4px 4px 8px 0;max-width:100%;white-space:normal;text-align:left}
+[data-registry-project] summary,[data-central-backlog] summary{font-weight:600;cursor:pointer;padding:10px 0;overflow-wrap:anywhere}
+.portfolio-items{display:grid;gap:4px}

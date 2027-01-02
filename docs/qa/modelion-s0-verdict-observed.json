@@ -1,0 +1,59 @@
+{
+  "profile": "modelion-s0.2",
+  "artifactId": 18375609133,
+  "head": "8477fd29b5befb71570ec8be00a70b65af1a64ee",
+  "tree": "8c3d98ac746671ff604b3cbc1d5db1a7eed64678",
+  "commit": "1554432e2e22dfd15d7d5d3c199d8a3853c66335",
+  "zipSha256": "5d3ed4d626ba57da0c112d343298cd7f39ed3235a55f3b28b26c7141236f7211",
+  "tarSha256": "9c6a61b277e35a3936f0327ee83b2f3c965753d1693bfb8fc1b755d27a21177c",
+  "qualification": "PASS_TECHNIQUE_S0",
+  "recEnvironment": "EPHEMERAL",
+  "cases": [
+    "SNT-MOD-01",
+    "SNT-MOD-02",
+    "SNT-MOD-03",
+    "SNT-MOD-04",
+    "SNT-MOD-05",
+    "SNT-MOD-06",
+    "SNT-MOD-07",
+    "SNT-MOD-08"
+  ],
+  "anomalyReplay": {
+    "MOD-ANO-001": {
+      "result": "PASS",
+      "cases": [
+        "SNT-MOD-02"
+      ]
+    },
+    "MOD-ANO-002": {
+      "result": "PASS",
+      "cases": [
+        "SNT-MOD-03",
+        "SNT-MOD-06"
+      ]
+    },
+    "MOD-ANO-003": {
+      "result": "PASS",
+      "cases": [
+        "SNT-MOD-02"
+      ]
+    },
+    "MOD-ANO-004": {
+      "result": "PASS",
+      "cases": [
+        "SNT-MOD-03",
+        "SNT-MOD-05",
+        "SNT-MOD-07",
+        "SNT-MOD-08"
+      ]
+    }
+  },
+  "mergeAuthorization": "NOT_GRANTED",
+  "deploymentAuthorization": "NOT_GRANTED",
+  "scope": "MODELION S0.2 — campagne automatisée indépendante, pas un visa métier ni production",
+  "reportSha256": {
+    "integrity.json": "e608784d0374bef6c397fe2e34210ae755edca4823d7a353f88fbd1d2486a65c",
+    "http.json": "3df63ef613f8d808a35c38b040b0396afb59a97ed72b73ca3475ff485f217676",
+    "browser.json": "ddce420615f16d3e2920fbcdc910a79cab808d682747b14d6b917ea7122872a5"
+  }
+}

@@ -1,0 +1,11 @@
+# CITADEL — Préqualification CIT-007, provisionnement
+Date : 2027-01-01. PR CITADEL #25, commit a23044f99ca521c99aac11a5826730271961834d, branche candidate non fusionnée.
+- Service interne de création, UUID serveur, nom validé, permission plateforme, requête paramétrée, transaction avec rollback et gestion de résultat incertain.
+- ADR-004 : migration 003 lecture seule runtime, rôle de provisionnement EXECUTE seul, fonction SECURITY DEFINER à propriétaire NOLOGIN et RLS avec INSERT restreint. Création d'un tenant actif sans adhésion implicite ; aucune route HTTP exposée.
+- 23/23 tests Node locaux, audit npm racine 0 alerte signalée. Tests PostgreSQL direct et intégration Node/pg sur deux identités CI distinctes ajoutés. Pas de base ou compte production ; recours à la CI car docker/psql locaux absents.
+- Registre 45 → 46 : 18 projets et 421 éléments préservés (48 PBI CITADEL + epic). 6 statuts actualisés, liens SHA, aucun PBI clos. Les références CIT-020 et CIT-021 restent en cours, non qualifiées de manière exhaustive.
+- CI BA du précédent commit 7344437137450817d4520e263ad83fc4de674bd7 : workflows PR non-régression et navigateur terminés success (https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53073388285 et https://github.com/nicolasschirmer-lab/BaBanking/actions/runs/53073388185).
+- Limites : OIDC/MFA, permissions réelles, comptes de production, audit durable, idempotence et intégration HTTP restent hors incrément. Revue indépendante Sentinelle à réaliser. NO-GO fusion ou publication.
+- CI CITADEL PostgreSQL PR https://github.com/nicolasschirmer-lab/citadel/actions/runs/53073961633 : migration 002/003, tests d'isolation, tests de privilèges SQL et intégration Node/pg tous SUCCESS. Journal du job 164347753441 : 1 test PostgreSQL réel, 1 réussi, 0 échec. La base est détruite à la fin de la CI.
+- CI CITADEL Node/console PR https://github.com/nicolasschirmer-lab/citadel/actions/runs/53073961752 : tests Node, audit racine, compilation Angular, audits console production/complet : jobs SUCCESS.
+- Registre 46 : 164/164 tests Node + 39/39 Python locaux ; validation du catalogue Python réussie. CI BA du nouveau commit en attente à la date de ce rapport. Aucun statut de qualification indépendante.

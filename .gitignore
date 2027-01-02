@@ -1,0 +1,19 @@
+# Private local databases, credentials and transient execution data
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.port003/
+**/__pycache__/
+*.pyc
+credentials.json
+*-credentials.json
+.env
+.env.*
+node_modules/
+playwright-report/
+test-results/
+
+.port004/

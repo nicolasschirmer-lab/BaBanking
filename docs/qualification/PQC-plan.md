@@ -1,0 +1,2 @@
+# Plan SENTINELLE PQC
+Planifié, aucun verdict exécuté. Q01 CBOM; Q02 TLS hybride interopérable; Q03 downgrade; Q04 signatures invalides; Q05 rotation/révocation; Q06 isolation; Q07 traces sans secrets; Q08 indisponibilité fail-closed; Q09 benchmarks; Q10 restauration/rollback autorisé; Q11 dépendances blockchain; Q12 accès direct et intégré; Q13 non-régression; Q14 contrôle financier. Preuves versionnées par environnement; écart critique bloque publication. Non-applicabilité motivée.

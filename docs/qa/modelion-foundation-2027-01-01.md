@@ -1,0 +1,5 @@
+# Sentinelle — MODELION S0
+Date : 01/01/2027. Candidat : [564a7c358356db0e4458463f1e87abcca3ee18a1](https://github.com/nicolasschirmer-lab/modelion/commit/564a7c358356db0e4458463f1e87abcca3ee18a1), [PR #1](https://github.com/nicolasschirmer-lab/modelion/pull/1) en brouillon.
+Preuves de développement et CI : [run 53076515413](https://github.com/nicolasschirmer-lab/modelion/actions/runs/53076515413), terminé SUCCESS : moteur 6/6, intégration PostgreSQL 17 réelle 1/1 (FK, NOT NULL, unicité, restriction de suppression, PK composite), compilation Angular, scénarios Chromium 3/3 (navigation/export, validation, viewport mobile), deux audits npm sans vulnérabilité signalée.
+Registre BA révision 49 : 19 projets, 436 éléments (14 PBI et une épique MODELION) ; 165/165 tests Node et 40/40 Python réussis localement.
+Décision : candidat techniquement testé, **non qualifié indépendamment**. La revue Sentinelle et l'autorisation de fusion restent explicitement requises. Aucun déploiement. Limites : couvertures conceptuelles partielles, pas de diff/migrations versionnées, diagramme ni persistance. Licence à arbitrer.

@@ -1,0 +1,126 @@
+{
+  "date": "2027-01-01",
+  "scope": "accessible repositories; project mapping and commit pinning pending",
+  "repositories": [
+    {
+      "name": "arcznz--zoltar",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/arcznz--zoltar"
+    },
+    {
+      "name": "BaBanking",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/BaBanking"
+    },
+    {
+      "name": "arcana-editions-vs1",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/arcana-editions-vs1"
+    },
+    {
+      "name": "Ba-BankingTest",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/Ba-BankingTest"
+    },
+    {
+      "name": "nicolas-schirmer-pro",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/nicolas-schirmer-pro"
+    },
+    {
+      "name": "citadel",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/citadel"
+    },
+    {
+      "name": "maestro",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/maestro"
+    },
+    {
+      "name": "sentinelle",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/sentinelle"
+    },
+    {
+      "name": "architecte",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/architecte"
+    },
+    {
+      "name": "eclaireur",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/eclaireur"
+    },
+    {
+      "name": "atlas",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/atlas"
+    },
+    {
+      "name": "regula",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/regula"
+    },
+    {
+      "name": "copro-optimizer",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/copro-optimizer"
+    },
+    {
+      "name": "iqc",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/iqc"
+    },
+    {
+      "name": "credit-expert",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/credit-expert"
+    },
+    {
+      "name": "mercure",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/mercure"
+    },
+    {
+      "name": "argos",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/argos"
+    },
+    {
+      "name": "novva",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/novva"
+    },
+    {
+      "name": "tristan-must-die",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/tristan-must-die"
+    },
+    {
+      "name": "bank-fees-control",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/bank-fees-control"
+    },
+    {
+      "name": "cash-control",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/cash-control"
+    },
+    {
+      "name": "Factor-Optimizer",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/Factor-Optimizer"
+    },
+    {
+      "name": "modelion",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/modelion"
+    },
+    {
+      "name": "nexus",
+      "default_branch": "main",
+      "full_name": "nicolasschirmer-lab/nexus"
+    }
+  ]
+}
