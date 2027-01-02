@@ -6,7 +6,9 @@
     "build": "ng build",
     "start": "ng serve",
     "test:e2e": "playwright test",
-    "test:unit": "node --test tests/project-store.test.mjs tests/project-metadata.test.mjs tests/project-archive.test.mjs"
+    "test:unit": "node --test tests/project-store.test.mjs tests/project-metadata.test.mjs tests/project-archive.test.mjs",
+    "test:pns": "node --test src/banking/pns/*.test.mjs",
+    "test:all": "npm run test:unit && npm run test:pns"
   },
   "dependencies": {
     "@angular/core": "^21.0.0",
