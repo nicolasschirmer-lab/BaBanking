@@ -1,7 +1,7 @@
 // Instantané versionné des sources publiques ; aucune donnée métier privée.
 export const portfolioRegistry = {
   "schemaVersion": 1,
-  "revision": 90,
+  "revision": 91,
   "observedOn": "2027-01-02",
   "projects": [
     {
@@ -2295,11 +2295,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-001",
           "title": "Référentiel des terminaux",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/eeb3b6589f3dc489189659bac7eba3d56dcf4fb3/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Catalogue versionné des familles appareil/OS/navigateur, résolution, orientation et méthode d’entrée ; profils périmés et inconnus distincts.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-002",
@@ -2315,11 +2317,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-003",
           "title": "Empreinte technique de qualification",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/eeb3b6589f3dc489189659bac7eba3d56dcf4fb3/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Empreinte canonique versionnée liant candidat SHA/digest, scénario, profil et contexte minimisé ; changement de version invalide le rattachement.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-004",
@@ -2415,11 +2419,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-013",
           "title": "Distinction terminal réel et simulé",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/eeb3b6589f3dc489189659bac7eba3d56dcf4fb3/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Type de terminal et provenance obligatoires (réel, émulation, inconnu) ; aucune émulation présentée comme matériel réel.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-014",
@@ -2515,21 +2521,25 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-023",
           "title": "Privacy Gateway",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/e8aa16eb8fbe014070e896ef4f6c63219ba86eaa/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Contrat d’un contrôle local obligatoire avant collecte/export/IA ; refus par défaut et absence de voie de contournement. Sortie S0 : contrat, menace, scénarios négatifs, pas de capture réelle.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-024",
           "title": "Classification des données confidentielles",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/e8aa16eb8fbe014070e896ef4f6c63219ba86eaa/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Taxonomie versionnée secrets, données personnelles, métier, techniques et inconnues ; étiquette inconnue traitée comme sensible, politique par finalité.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-025",
@@ -2555,11 +2565,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-027",
           "title": "Politique de capture par environnement",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/e8aa16eb8fbe014070e896ef4f6c63219ba86eaa/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Politique versionnée par tenant/application/environnement/finalité ; PROD capture désactivée par défaut, hors PROD synthétique par défaut ; absence de politique interdit la capture.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-028",
@@ -2625,31 +2637,37 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-034",
           "title": "Gestion des dérogations de capture",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Autorisation écrite, motivée, versionnée, tenant/environnement/finalité/pièce/échéance et approbateur ; aucun override secrets ou isolation, aucune dérogation implicite.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-035",
           "title": "Séparation connaissance et donnée métier",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Contrat de deux espaces : coffre client et connaissance dérivée autorisée ; aucun lien réidentifiant accessible à l’éditeur, aucune copie automatique.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-036",
           "title": "Cycle de vie des preuves sensibles",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "États versionnés besoin justifié, accès autorisé, qualification, anonymisation/purge, attestation et gel légal ; transitions contrôlées et refus par défaut.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         },
         {
           "ref": "SEN-CTX-037",
@@ -2685,11 +2703,13 @@ export const portfolioRegistry = {
           "ref": "SEN-CTX-040",
           "title": "Gestion des exceptions légales de conservation",
           "priority": "P0",
-          "status": "Prototype local testé — qualification indépendante à réaliser",
+          "status": "Recette synthétique séparée PASS — revue indépendante et intégration réelle restantes",
           "source": "https://github.com/nicolasschirmer-lab/sentinelle/blob/ace4d18b46d4ab3b615bcf381353b6297ab937c9/backlog/contextual-qualification.json",
           "roadmapSprint": 0,
           "criteria": "Gel légal distinct et documenté, finalité/autorité/périmètre/échéance/revue ; accès restreint, purge à levée ; validation juridique préalable à l’usage réel.",
-          "owner": "Sentinelle"
+          "owner": "Sentinelle",
+          "evidence": "https://github.com/nicolasschirmer-lab/sentinelle/blob/c9861a8fe2dc9d52cd203dc316744c084081762e/docs/qualification/SEN-CTX-S0-rec-verdict.md",
+          "auditAcceptance": "PASS_SYNTHETIC_S0_SCOPE : 20/20 scénarios, 1093 assertions, 155/155 régression, 10/10 portes négatives. NO_GO exploitation ; revue humaine indépendante non exécutée."
         }
       ],
       "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/9"
