@@ -9,12 +9,31 @@ function number(doc,id){
  if(typeof raw!=='string'||!raw.trim()||!Number.isFinite(Number(raw)))throw Error('Complétez tous les champs avec des valeurs numériques.');
  return Number(raw);
 }
-const creditMarkup='<label>Capital (€)<input id="cap" type="number" value="200000"></label><label>Taux nominal annuel (%)<input id="rate" type="number" value="3.5" step="0.01"></label><label>Durée (mois)<input id="months" type="number" value="240"></label><label>Frais initiaux (€)<input id="fees" type="number" value="1000"></label><label>Assurance mensuelle (€)<input id="ins" type="number" value="30"></label><p>Simulation indicative : mensualités constantes, déblocage unique, frais initiaux et assurance fixe.</p><button id="calc">Calculer</button><pre id="out" aria-live="polite"></pre>';
-const invoiceMarkup='<label>Facture TTC (€)<input id="invoice" type="number" value="10000"></label><label>Quotité de financement (%)<input id="advance" type="number" value="90"></label><label>Commission (%)<input id="commission" type="number" value="1"></label><label>Taux annuel financement (%)<input id="interest" type="number" value="5"></label><label>Durée (jours)<input id="days" type="number" value="60"></label><p>Simulation indicative : commission sur la facture et intérêts sur l’avance (base 360 jours).</p><button id="calc">Simuler</button><pre id="out" aria-live="polite"></pre>';
+const creditFields=[
+ ['Capital (€)','cap','200000'],['Taux nominal annuel (%)','rate','3.5','0.01'],
+ ['Durée (mois)','months','240'],['Frais initiaux (€)','fees','1000'],['Assurance mensuelle (€)','ins','30']
+];
+const invoiceFields=[
+ ['Facture TTC (€)','invoice','10000'],['Quotité de financement (%)','advance','90'],
+ ['Commission (%)','commission','1'],['Taux annuel financement (%)','interest','5'],['Durée (jours)','days','60']
+];
+function appendForm(host,doc,credit){
+ for(const [caption,id,value,step] of credit?creditFields:invoiceFields){
+  const label=doc.createElement('label'),input=doc.createElement('input');
+  label.textContent=caption;input.id=id;input.type='number';input.defaultValue=value;input.value=value;
+  if(step!==undefined)input.step=step;
+  label.append(input);host.append(label);
+ }
+ const explanation=doc.createElement('p');
+ explanation.textContent=credit?'Simulation indicative : mensualités constantes, déblocage unique, frais initiaux et assurance fixe.':'Simulation indicative : commission sur la facture et intérêts sur l’avance (base 360 jours).';
+ const button=doc.createElement('button');button.id='calc';button.type='button';button.textContent=credit?'Calculer':'Simuler';
+ const output=doc.createElement('pre');output.id='out';output.setAttribute('aria-live','polite');
+ host.append(explanation,button,output);
+}
 export function renderFinance(host,module,{document:doc,download}){
  if(module!=='Crédit'&&module!=='Affacturage')throw Error('Module financier inconnu.');
  const credit=module==='Crédit';
- host.insertAdjacentHTML('beforeend',credit?creditMarkup:invoiceMarkup);
+ appendForm(host,doc,credit);
  doc.getElementById('calc').onclick=()=>{
   const output=doc.getElementById('out');
   // Never offer a previously calculated schedule after an invalid recalculation.
