@@ -13,3 +13,16 @@ Le site public ne reçoit que les artefacts compilés autorisés. Aucun secret, 
 Éclaireur exécute la recette; Sentinelle vérifie indépendamment les preuves et prononce GO/NO_GO. Échec ou preuve absente bloque la publication. Autorisation sponsor distincte. Aucun engagement financier.
 ## Statut
 Architecture proposée par le Tech Lead, inventaire réel des sources et capacités de l'hébergeur à vérifier. Aucun build, test ou déploiement exécuté par cette modification documentaire.
+## SHW13 — état de réalisation au 2 janvier 2027
+Branche site : feature/showcase-portfolio. Deux projets Angular site/showcase, sorties dist/site et dist/showcase, assemblage sous portfolio/ après compilation. Le site ne référence plus le composant Showcase dans son routeur. Navigation HTML relative. Le Showcase mutualise les styles, pas les moteurs privés.
+
+| Contrôle | Preuve de réalisation | Qualification |
+|---|---|---|
+| Build autonome | 0ede244, 0fa29ef, f0b98d7 | NOT_RUN |
+| Assemblage | 2516473 | NOT_RUN |
+| Imports autorisés | 798df31 | NOT_RUN |
+| Artefacts et empreintes | 4cb8332, ae043c3 | NOT_RUN |
+| Réseau navigateur | 3eec433 | NOT_RUN |
+| Recette responsive | b11d53f | NOT_RUN |
+
+Revue statique limitée à neuf sources TypeScript : imports directs Angular et locaux, aucun marqueur réseau/stockage recherché détecté. Ce constat ne prouve ni l'absence de secrets ni l'isolation transitive. Les contrôles regex et Playwright ne constituent pas une protection de production. Vérifier la visibilité et l'historique du dépôt, les dépendances, les fichiers effectivement distribués, les liens de navigation et les preuves CI. La publication doit rester bloquée jusqu'à qualification indépendante et autorisation sponsor. Aucun coût autorisé. Verdict documentaire : NO_GO, aucune exécution vérifiée.
