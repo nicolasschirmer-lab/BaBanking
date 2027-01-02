@@ -93,3 +93,14 @@ test('new portfolio sources and qualitative roadmap labels remain traceable',()=
  for(const value of ['S-1','branch/main','',0,null]){const bad=r();bad.projects[0].items[0].roadmapLabel=value;assert.throws(()=>validateRegistry(bad));}
  const bad=r();bad.projects[0].items[0].roadmapSprint='S0';assert.throws(()=>validateRegistry(bad));
 });
+
+// R86: prevent registry convergence from silently dropping the professional site increment.
+test('NS Banking site increment survives registry convergence with immutable evidence',()=>{
+ const p=r().projects.find(x=>x.id==='site-professionnel');
+ for(const ref of ['PRO-BRAND-01','PRO-BRAND-03','PRO-BRAND-04','PRO-BRAND-05']){
+  const item=p.items.find(x=>x.ref===ref);assert.ok(item,ref);
+  assert.match(item.source,/\/nicolas-schirmer-pro\/blob\/[0-9a-f]{40}\//);
+  assert.match(item.evidence,/\/nicolas-schirmer-pro\/actions\/runs\/\d+$/);
+ }
+ assert.equal(validateRegistry(r()).projects.length,portfolioRegistry.projects.length);
+});
