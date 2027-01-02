@@ -56,3 +56,7 @@ Le contrat décrit ci-dessus concerne les modules historiques non raccordés à 
 
 ## Registre multiprojet — contrat de provenance R84 (candidat REC)
 Les sources GitHub restent limitées aux dépôts explicitement autorisés sous nicolasschirmer-lab et aux liens de fichiers/commits figés par SHA-40, tickets/PR et preuves Actions. REGULA, MERCURE et FACTELIA sont ajoutés à l'allowlist après vérification de leurs documents sources. Le champ optionnel roadmapLabel conserve les phases textuelles (R0, S0, S1-S2, transverse) sans modifier le type entier du champ roadmapSprint. Validateurs JS et SQLite alignés sur ces formes; synchronisation préserve roadmapLabel. Voir docs/qa/portfolio-registry-84-rec.md. Aucun déploiement ni qualification indépendante implicite.
+
+## Proposition — classification multiprojet des exigences (02/01/2027)
+Le module legacy conserve ses références EXG/RG/CA/DEC/ACT, mais la cible INGENELION expose EXM/EXF/EXNF/EXT/EXR et identifiants stables, projections EDB/SFG/SFD/STG/STD et traçabilité ; aucune API ni migration n'est activée par cet addendum.
+Voir [roadmap et dossier de conception candidats](docs/architecture/EDB-CLASSIFICATION-ROADMAP.md). Aucun changement de code, fusion, qualification ou déploiement.

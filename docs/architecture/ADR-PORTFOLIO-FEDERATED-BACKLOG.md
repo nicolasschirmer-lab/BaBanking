@@ -15,3 +15,7 @@ Maestro : migration/maestro-v2. Sentinelle, Regula, Atlas, Credit Expert, Copro 
 
 ## Critères de qualification
 Identité intégrale des instantanés, idempotence, ajout/modification, rejet des doublons, suppression et révision régressive, indisponibilité, préservation des projets non migrés et absence de fusion automatique. Sentinelle qualifie avant activation.
+
+## Proposition — classification multiprojet des exigences (02/01/2027)
+Réconciliation INGENELION à préparer : inventorier l'ensemble ING/KLE/EDB/SPEC, rattacher les sous-PBI EDB-TYP sans doublon et vérifier la couverture/source avant nouvelle révision centrale. R92 reste intact, sources candidates non activées.
+Voir [roadmap et dossier de conception candidats](EDB-CLASSIFICATION-ROADMAP.md). Aucun changement de code, fusion, qualification ou déploiement.
