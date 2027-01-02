@@ -1,0 +1,283 @@
+{
+  "schema": "baba-auth01-acceptance-matrix-v1",
+  "date": "2027-01-02",
+  "status": "NOT_EXECUTED",
+  "baseCommit": "363978447818c9db9a0075c29fefeb32458ba9b3",
+  "citadelCommit": "85c3c69b01da37682077a290a9045738dd2bd636",
+  "sourceIssue": 58,
+  "globalQualification": "NO_GO",
+  "mergeAuthorization": "NOT_GRANTED",
+  "deploymentAuthorization": "NOT_GRANTED",
+  "cases": [
+    {
+      "id": "OIDC-01",
+      "domain": "OIDC",
+      "scenario": "Code PKCE valide + state/nonce liés au navigateur, issuer/audience et signature corrects",
+      "expected": "ALLOW",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "OIDC-02",
+      "domain": "OIDC",
+      "scenario": "state absent, différent ou rejoué",
+      "expected": "DENY",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "OIDC-03",
+      "domain": "OIDC",
+      "scenario": "nonce déjà consommé ou code rejoué / mauvais verifier PKCE",
+      "expected": "DENY",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "OIDC-04",
+      "domain": "OIDC",
+      "scenario": "issuer, audience ou azp incorrect",
+      "expected": "DENY",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "OIDC-05",
+      "domain": "OIDC",
+      "scenario": "JWT expiré, signature invalide, clé non approuvée ou algorithme interdit",
+      "expected": "DENY",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "OIDC-06",
+      "domain": "OIDC",
+      "scenario": "redirect URI non enregistrée ou retour libre",
+      "expected": "DENY",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "MFA-01",
+      "domain": "MFA",
+      "scenario": "ACR connu et niveau exigé atteint, droits serveur valides",
+      "expected": "ALLOW",
+      "pbi": "AUTH01-A",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "MFA-02",
+      "domain": "MFA",
+      "scenario": "ACR absent/inconnu, assurance insuffisante ou MFA trop ancienne",
+      "expected": "DENY",
+      "pbi": "AUTH01-A",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "MFA-03",
+      "domain": "MFA",
+      "scenario": "Jeton/session avec indicateur MFA forgé côté navigateur",
+      "expected": "DENY",
+      "pbi": "AUTH01-A",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "SESSION-01",
+      "domain": "Session",
+      "scenario": "Cookie opaque hôte-only, Secure/HttpOnly/SameSite, rotation et TTL",
+      "expected": "ALLOW",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "SESSION-02",
+      "domain": "Session",
+      "scenario": "Session révoquée, expirée ou rejouée après changement tenant",
+      "expected": "DENY",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "SESSION-03",
+      "domain": "Session",
+      "scenario": "Mutation sans CSRF ou Origin non autorisée",
+      "expected": "DENY",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "SESSION-04",
+      "domain": "Session",
+      "scenario": "Tentative de lire token dans URL, localStorage ou log",
+      "expected": "DENY",
+      "pbi": "AUTH01-C",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "RBAC-01",
+      "domain": "Tenant",
+      "scenario": "Droit BA, appId stable, tenant actif, mapping workspace et lecture explicite",
+      "expected": "ALLOW",
+      "pbi": "AUTH01-A",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "RBAC-02",
+      "domain": "Tenant",
+      "scenario": "Session Atlas/Maestro seule ou réutilisation credential service d'un autre client",
+      "expected": "DENY",
+      "pbi": "AUTH01-A",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "RBAC-03",
+      "domain": "Tenant",
+      "scenario": "Tenant ou workspace d'un autre client, désactivé ou mapping absent",
+      "expected": "DENY",
+      "pbi": "AUTH01-B",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "RBAC-04",
+      "domain": "Tenant",
+      "scenario": "Élévation par header rôle, workspace ou tenant fourni par navigateur",
+      "expected": "DENY",
+      "pbi": "AUTH01-A",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "RBAC-05",
+      "domain": "Tenant",
+      "scenario": "Révocation du grant ou indisponibilité de l'autorité/audit, cache ancien",
+      "expected": "DENY",
+      "pbi": "AUTH01-A",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "RBAC-06",
+      "domain": "Tenant",
+      "scenario": "Renommage commercial sans changement des appId, audiences ou données",
+      "expected": "ALLOW",
+      "pbi": "AUTH01-B",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "RBAC-07",
+      "domain": "Tenant",
+      "scenario": "Tentative de rattacher localStorage automatiquement à un compte",
+      "expected": "DENY",
+      "pbi": "AUTH01-B",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "TLS-01",
+      "domain": "TLS",
+      "scenario": "Chaîne CA approuvée, nom exact, TLS 1.2+",
+      "expected": "ALLOW",
+      "pbi": "AUTH01-D",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "TLS-02",
+      "domain": "TLS",
+      "scenario": "Certificat inconnu, expiré ou hostname incorrect",
+      "expected": "DENY",
+      "pbi": "AUTH01-D",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "TLS-03",
+      "domain": "TLS",
+      "scenario": "Protocole antérieur à TLS 1.2 ou connexion HTTP avec credentials",
+      "expected": "DENY",
+      "pbi": "AUTH01-D",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "TLS-04",
+      "domain": "TLS",
+      "scenario": "Accès direct depuis réseau externe au port BA / endpoint introspection",
+      "expected": "DENY",
+      "pbi": "AUTH01-D",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "TLS-05",
+      "domain": "TLS",
+      "scenario": "Spoof de headers forwarded ou identité via proxy non approuvé",
+      "expected": "DENY",
+      "pbi": "AUTH01-D",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "TLS-06",
+      "domain": "TLS",
+      "scenario": "Journal contenant credential, cookie ou secret",
+      "expected": "DENY",
+      "pbi": "AUTH01-D",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "ENR-01",
+      "domain": "Inscription",
+      "scenario": "Email vérifié, rattachement autorisé, rôle minimal",
+      "expected": "ALLOW",
+      "pbi": "AUTH02",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "ENR-02",
+      "domain": "Inscription",
+      "scenario": "Auto-attribution admin ou email non vérifié",
+      "expected": "DENY",
+      "pbi": "AUTH02",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "MFA-04",
+      "domain": "MFA",
+      "scenario": "Codes expirés/rejoués, essais ou renvois abusifs",
+      "expected": "DENY",
+      "pbi": "AUTH04",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "id": "REC-01",
+      "domain": "Récupération",
+      "scenario": "Récupération non autorisée / ambiguë / énumération de comptes",
+      "expected": "DENY",
+      "pbi": "AUTH05",
+      "priority": "P0",
+      "execution": "NOT_EXECUTED"
+    }
+  ]
+}
